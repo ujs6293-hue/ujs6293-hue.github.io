@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI 지적업무 편람 · 충청남도 지적업무 AX실험실</title>
+<meta name="theme-color" content="#2f4f8f">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<style>
+/*
+VOICE: 공공 AI 실험실 포털. 밝고 친절하게, 서비스 카드가 주인공.
+IDEA: 실험실 출입 안내판 — 왼쪽 방 목록, 가운데 인사와 검색, 아래 서비스 바로가기 카드.
+PICTURE: 카드마다 그 업무의 사물을 그린 입체감 있는 아이콘(측량 표석, 장부, 현장사진, 돋보기, 계산서).
+COLOUR and TYPE: 흰 바탕, 청색 #2f5fd0 → 보라 #8b5cf6 그라데이션 강조, 옅은 회청 사이드. 맑은 고딕.
+LAYOUT: 260px 사이드 + 본문 최대 980px 가운데 정렬, 카드 3열 → 2열 → 1열.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--side:light-dark(#eef1f7,#161d2c);--ink:light-dark(#16202e,#e7ecf4);--mute:light-dark(#5e6a7c,#9aa7b9);--line:light-dark(#dfe4ec,#29344a);--card:light-dark(#ffffff,#151d2b);--blue:light-dark(#2f5fd0,#7ea2ff);--vio:light-dark(#8b5cf6,#b89cff);--soft:light-dark(#eaf0fd,#1b2742);--hl:light-dark(#d6e3fb,#22345a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip}
+a{color:inherit}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);padding:14px 12px;display:flex;flex-direction:column;gap:10px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:4px 6px 10px;text-decoration:none}
+.logo svg{flex:none}.logo b{color:var(--blue)}
+.room{background:var(--card);border-radius:10px;padding:8px}
+.room h4{margin:0 0 4px;font-size:13px;color:var(--mute);padding:4px 8px;font-weight:600}
+.room a{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;text-decoration:none;font-size:14px;min-height:40px}
+.room a:hover{background:var(--soft)}
+.room a.on{background:var(--hl);font-weight:700;color:var(--blue)}
+.room a i{font-style:normal;width:22px;text-align:center}
+.sp{flex:1}
+.help{display:block;border:1px solid light-dark(#d9cdfb,#3b3166);background:light-dark(#f4f0ff,#1f1a33);color:var(--vio);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;text-decoration:none}
+.help small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+main{overflow-x:clip;padding:clamp(24px,5vw,64px) clamp(16px,4vw,48px) 60px}
+.wrap{max-width:980px;margin:0 auto}
+.dept{position:absolute;right:24px;top:18px;font-size:12px;color:var(--mute)}
+.hero{position:relative;padding:20px 0 8px}
+.hero:before{content:"";position:absolute;right:-10%;top:-40px;width:min(520px,90vw);height:360px;background:radial-gradient(closest-side,light-dark(#e8dcff,#2c2350),transparent),radial-gradient(closest-side at 30% 60%,light-dark(#dde8ff,#1d2d55),transparent);filter:blur(10px);z-index:-1;opacity:.9}
+.hero .hi{font-size:clamp(20px,2.6vw,26px);font-weight:700;color:var(--mute);margin:0}
+.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.12;margin:6px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero h1 span{background:linear-gradient(90deg,var(--blue),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);margin:0 0 22px}
+.search{border-radius:16px;padding:2px;background:linear-gradient(90deg,#6d8cf5,#b07af0,#e28be0)}
+.search .in{background:var(--card);border-radius:14px;overflow:hidden}
+.search .bar{background:linear-gradient(90deg,#6d8cf5,#b07af0,#e28be0);color:#fff;font-size:12.5px;font-weight:600;padding:6px 14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.search label{display:flex;align-items:center;gap:10px;padding:14px 16px}
+.search input{border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;width:100%;min-height:32px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+.chips button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 12px;cursor:pointer;min-height:34px}
+.chips button.on{background:var(--soft);border-color:var(--blue);color:var(--blue);font-weight:700}
+h2{font-size:20px;margin:44px 0 2px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.svc{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;text-decoration:none;background:var(--card);transition:transform .15s,box-shadow .15s,border-color .15s;min-height:210px;position:relative}
+.svc:hover,.svc:focus-visible{transform:translateY(-3px);box-shadow:0 10px 28px light-dark(#2f5fd01f,#0008);border-color:light-dark(#b9c9f3,#3a4f86);outline:0}
+.svc .ic{width:56px;height:56px;margin-bottom:4px}
+.svc h3{margin:0;font-size:17px;line-height:1.35}
+.svc p{margin:0;font-size:13.5px;color:var(--mute)}
+.svc .meta{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.tag{font-size:11.5px;font-weight:600;border-radius:5px;padding:2px 7px;background:var(--soft);color:var(--blue)}
+.tag.t{background:light-dark(#fff1dd,#3a2b12);color:light-dark(#b45f06,#f2b25c)}
+.tag.m{background:light-dark(#e6f6ee,#163327);color:light-dark(#1d7a4c,#63d39c)}
+.svc .go{position:absolute;right:16px;top:18px;color:var(--mute);font-size:18px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:30px;border:1px dashed var(--line);border-radius:14px}
+.news{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.news a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);text-decoration:none;min-height:52px}
+.news a:last-child{border-bottom:0}
+.news a:hover{background:var(--soft)}
+.news .d{color:var(--mute);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.news b{font-weight:600}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rules div{background:var(--side);border-radius:12px;padding:14px 16px;font-size:14px}
+.rules b{display:block;margin-bottom:2px}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.room,.help,.sp{display:none}.dept{position:static;display:block;margin-bottom:8px}}
+@media (prefers-reduced-motion:reduce){.svc{transition:none}.svc:hover{transform:none}}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+.stats div{background:var(--side);border-radius:12px;padding:12px 16px}
+.stats b{display:block;font-size:26px;line-height:1.2;background:linear-gradient(90deg,var(--blue),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--mute)}
+.crumb{font-size:13px;color:var(--mute);margin-bottom:8px}.crumb a{color:var(--blue);text-decoration:none}
+.svc .team{font-size:12px;color:var(--mute);font-weight:600}
+.svc .cnt{margin-left:auto;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.note2{background:light-dark(#fff8e8,#2f2614);border:1px solid light-dark(#f1d9a6,#5a4520);border-radius:12px;padding:12px 16px;font-size:13.5px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <a class="logo" href="../"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f6fe0"/><stop offset="1" stop-color="#9b6cf6"/></linearGradient></defs><rect x="1" y="1" width="24" height="24" rx="7" fill="url(#lg)"/><path d="M6 18 L13 6 L20 18 Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="13" cy="14" r="2" fill="#ffd27a"/></svg><span><b>충청남도</b> 지적업무 AX실험실</span></a>
+  <div class="room"><h4>실험실</h4>
+    <a href="../#svc"><i>▦</i>서비스 바로가기</a>
+    <a class="on" href="./"><i>▤</i>AI 지적업무 편람</a>
+    <a href="../#news"><i>✎</i>업데이트 소식</a>
+    <a href="../#rules"><i>ⓘ</i>사용 원칙</a>
+  </div>
+  <div class="sp"></div>
+  <a class="help" href="#how">편람 사용법<small>업무 질문을 쓰면 근거 자료와 함께 답합니다</small></a>
+</aside>
+<main>
+<div class="wrap">
+  <div class="dept" style="position:relative;right:auto;top:auto;text-align:right">충청남도 토지공간정책과</div>
+  <section class="hero">
+    <p class="crumb"><a href="../">지적업무 AX실험실</a> › AI 지적업무 편람</p>
+    <h1>업무가 막힐 때,<br><span>AI 지적업무 편람</span>에 물어보세요</h1>
+    <p>팀별 법령·지침·질의회신 자료를 학습한 업무편람 노트북입니다. 편람을 골라 들어가 궁금한 내용을 질문하면 근거 자료를 함께 보여 줍니다.</p>
+    <div class="stats"><div><b>10</b><span>업무편람</span></div><div><b>6</b><span>소관팀</span></div><div><b>230</b><span>탑재 자료(건)</span></div></div>
+    <div class="search" style="margin-top:18px"><div class="in">
+      <label for="q"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="편람 찾기 (예: 보상, 드론, 주소, 중개)" autocomplete="off"></label>
+      <div class="chips" id="chips"></div>
+    </div></div>
+  </section>
+  <h2 id="list">업무편람</h2>
+  <p class="sub">카드를 누르면 해당 편람(Gemini 노트북)이 새 창에서 열립니다.</p>
+  <div class="grid" id="grid"></div>
+  <h2 id="how">사용법</h2>
+  <div class="rules">
+    <div><b>1. 편람 고르기</b>업무에 맞는 편람 카드를 누릅니다. Google 계정 로그인 화면이 나오면 로그인합니다.</div>
+    <div><b>2. 질문하기</b>“토지거래허가 이용의무 기간은?”처럼 업무 상황을 문장으로 묻습니다. 답변의 번호를 누르면 근거 자료가 보입니다.</div>
+    <div><b>3. 원문 확인</b>AI 답변은 참고용입니다. 법령·지침 원문과 기준일을 확인한 뒤 업무에 쓰십시오. 개인정보는 질문에 넣지 마십시오.</div>
+  </div>
+  <div class="note2"><b>열리지 않을 때:</b> 편람은 Google 노트북으로 운영되어, 소유자가 공유한 계정이나 링크 공유가 허용된 경우에만 열립니다. ‘액세스 권한 필요’가 뜨면 소관팀에 공유를 요청하십시오. 행정망 PC에서는 외부 사이트 차단으로 열리지 않을 수 있습니다.</div>
+  <footer>출처: 「충청남도 AI 업무편람」 개별업무 서비스 URL(2026. 12. 7.) · 충청남도 토지공간정책과</footer>
+</div>
+</main>
+</div>
+<script>
+{
+const B=[{"id": "jijeok", "team": "지적관리, 재조사", "t": "충청남도 AI 지적업무 편람", "d": "지적관리·지적재조사 업무 질의응답", "url": "https://notebook.google.com/notebook/02acea3c-891a-4d39-824d-c6ed83fc0252", "n": 51, "ic": "<svg class=\"ic\" viewBox=\"0 0 56 56\" aria-hidden=\"true\"><defs><linearGradient id=\"g0a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8fd18a\"/><stop offset=\"1\" stop-color=\"#3f9c48\"/></linearGradient></defs><rect x=\"7\" y=\"9\" width=\"42\" height=\"38\" rx=\"5\" fill=\"url(#g0a)\"/><path d=\"M7 26h20l6-17M27 26l-4 21M33 9l3 22 13 2M36 31l-5 16\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/><circle cx=\"27\" cy=\"26\" r=\"2.5\" fill=\"#ff5a5a\"/><circle cx=\"36\" cy=\"31\" r=\"2.5\" fill=\"#ff5a5a\"/></svg>"}, {"id": "survey", "team": "지적관리, 재조사", "t": "충청남도 AI 측량업, 부동산개발업 업무편람", "d": "측량업·부동산개발업 등록·관리 업무", "url": "https://notebook.google.com/notebook/9868af68-3817-4492-a9ff-1460bcd287bb", "n": 24, "ic": "<svg class=\"ic\" viewBox=\"0 0 56 56\" aria-hidden=\"true\"><defs><linearGradient id=\"g1a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffd36b\"/><stop offset=\"1\" stop-color=\"#f0a020\"/></linearGradient></defs><path d=\"M28 30l-11 18M28 30l11 18M28 30v18\" stroke=\"#7a5a2a\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"18\" y=\"14\" width=\"20\" height=\"13\" rx=\"3\" fill=\"url(#g1a)\"/><circle cx=\"28\" cy=\"20.5\" r=\"4\" fill=\"#fff\"/><circle cx=\"28\" cy=\"20.5\" r=\"2\" fill=\"#3a6fe0\"/><rect x=\"25\" y=\"8\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"#e0901a\"/></svg>"}, {"id": "devcharge", "team": "토지정책", "t": "충청남도 AI 개발부담금 업무편람", "d": "개발부담금 부과·산정·징수 업무", "url": "https://notebook.google.com/notebook/9836ed73-737a-43eb-9cc5-ab627775e7cc", "n": 15, "ic": "<svg class=\"ic\" viewBox=\"0 0 56 56\" aria-hidden=\"true\"><defs><linearGradient id=\"g2a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffe08a\"/><stop offset=\"1\" stop-color=\"#f4a62a\"/></linearGradient></defs><circle cx=\"28\" cy=\"29\" r=\"18\" fill=\"url(#g2a)\" stroke=\"#d88a12\" stroke-width=\"2\"/><text x=\"28\" y=\"37\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#8a4b00\" font-family=\"Malgun Gothic,sans-serif\">₩</text><ellipse cx=\"22\" cy=\"19\" rx=\"6\" ry=\"3\" fill=\"#fff6d6\" opacity=\".7\"/></svg>"}, {"id": "ltp", "team": "토지정책", "t": "충청남도 AI 토지거래허가 업무편람", "d": "토지거래허가구역 허가·이용 의무 업무", "url": "https://notebook.google.com/notebook/fc5ae65a-4dc8-4f40-8670-b30e91b39cc9", "n": 12, "ic": "<svg class=\"ic\" viewBox=\"0 0 56 56\" aria-hidden=\"true\"><defs><linearGradient id=\"g3a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#9fc2ff\"/><stop offset=\"1\" stop-color=\"#3a6fe0\"/></linearGradient></defs><rect x=\"8\" y=\"10\" width=\"28\" height=\"36\" rx=\"3\" fill=\"#f3f6fc\" stroke=\"#c6d0e2\"/><path d=\"M13 18h18M13 24h14M13 30h16\" stroke=\"#c0c9db\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"38\" cy=\"38\" r=\"11\" fill=\"url(#g3a)\"/><path d=\"M33 38l4 4 7-8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}, {"id": "broker", "team": "토지정책", "t": "충청남도 AI 부동산중개업, 실명법 업무편람", "d": "부동산중개업·부동산실명법 업무", "url": "https://notebook.google.com/notebook/028f3b39-4c2c-448c-82ad-e37bf053b49b", "n": 34, "ic": "<svg class=\"ic\" viewBox=\"0 0 56 56\" aria-hidden=\"true\"><defs><linearGradient id=\"g4a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff9f8a\"/><stop offset=\"1\" stop-color=\"#e2553a\"/></linearGradient></defs><path d=\"M8 28L28 11l20 17\" fill=\"none\" stroke=\"#b33a22\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"13\" y=\"26\" width=\"30\" height=\"21\" rx=\"2\" fill=\"url(#g4a)\"/><rect x=\"24\" y=\"34\" width=\"8\" height=\"13\" fill=\"#fff3ea\"/><circle cx=\"41\" cy=\"16\" r=\"5\" fill=\"none\" stroke=\"#f4b42a\" stroke-width=\"3\"/><path d=\"M44 19l6 6M48 23l-2 2\" stroke=\"#f4b42a\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"}, {"id": "addr", "team": "주소정책", "t": "충청남도 AI 주소정보 업무편람", "d": "도로명주소·주소정보 업무", "url": "https://notebook.google.com/notebook/74ae5caa-e8e2-44df-a40d-b42e4927a52e", "n": 28, "ic": "<svg class=\"ic\" viewBox=\"0 0 56 56\" aria-hidden=\"true\"><defs><linearGradient id=\"g5a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#7fd3c3\"/><stop offset=\"1\" stop-color=\"#1f9a86\"/></linearGradient></defs><rect x=\"26\" y=\"20\" width=\"4\" height=\"30\" rx=\"1\" fill=\"#6b7a8f\"/><path d=\"M10 12h30l6 6-6 6H10z\" fill=\"url(#g5a)\"/><path d=\"M46 28H18l-6 5 6 5h28z\" fill=\"#3a6fe0\"/><text x=\"25\" y=\"21\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#fff\" font-family=\"Malgun Gothic,sans-serif\">도로명</text></svg>"}, {"id": "place", "team": "공간정보", "t": "충청남도 AI 지명업무 편람", "d": "지명 제정·변경 업무", "url": "https://notebook.google.com/notebook/acb03f87-c639-408b-86d0-0875412ad97a", "n": 15, "ic": "<svg class=\"ic\" viewBox=\"0 0 56 56\" aria-hidden=\"true\"><defs><linearGradient id=\"g6a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#c9b6ff\"/><stop offset=\"1\" stop-color=\"#8b5cf6\"/></linearGradient></defs><path d=\"M8 44c8-6 14 2 20-4s14-2 20-6v12H8z\" fill=\"#9bd59a\"/><rect x=\"18\" y=\"10\" width=\"3\" height=\"34\" rx=\"1\" fill=\"#6b7a8f\"/><path d=\"M21 11h22l-5 7 5 7H21z\" fill=\"url(#g6a)\"/><circle cx=\"19.5\" cy=\"9\" r=\"2.5\" fill=\"#f4b42a\"/></svg>"}, {"id": "drone", "team": "무인항측", "t": "충남 AI 드론업무 편람", "d": "드론(무인항측) 업무", "url": "https://notebook.google.com/notebook/9b322fa5-f857-4950-8758-93d96237475e", "n": 18, "ic": "<svg class=\"ic\" viewBox=\"0 0 56 56\" aria-hidden=\"true\"><defs><linearGradient id=\"g7a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#9fd8ff\"/><stop offset=\"1\" stop-color=\"#3a8fe0\"/></linearGradient></defs><rect x=\"20\" y=\"22\" width=\"16\" height=\"10\" rx=\"4\" fill=\"url(#g7a)\"/><path d=\"M20 25l-9-7M36 25l9-7M20 29l-9 7M36 29l9 7\" stroke=\"#4a5a72\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><g fill=\"#4a5a72\"><ellipse cx=\"11\" cy=\"17\" rx=\"7\" ry=\"2\"/><ellipse cx=\"45\" cy=\"17\" rx=\"7\" ry=\"2\"/><ellipse cx=\"11\" cy=\"37\" rx=\"7\" ry=\"2\"/><ellipse cx=\"45\" cy=\"37\" rx=\"7\" ry=\"2\"/></g><circle cx=\"28\" cy=\"34\" r=\"3\" fill=\"#2f3b52\"/><circle cx=\"28\" cy=\"34\" r=\"1.2\" fill=\"#9fd8ff\"/></svg>"}, {"id": "public", "team": "지적관리", "t": "충청남도 AI 공유재산 업무편람", "d": "공유재산 관리 업무", "url": "https://notebook.google.com/notebook/a9755ff2-c78e-4029-b8c7-d8a43aa0de68", "n": 19, "ic": "<svg class=\"ic\" viewBox=\"0 0 56 56\" aria-hidden=\"true\"><defs><linearGradient id=\"g8a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#b9c6de\"/><stop offset=\"1\" stop-color=\"#6f84a8\"/></linearGradient></defs><path d=\"M8 22L28 10l20 12z\" fill=\"#e2553a\"/><rect x=\"11\" y=\"22\" width=\"34\" height=\"4\" fill=\"url(#g8a)\"/><g fill=\"#eef2f8\" stroke=\"#8fa0bd\"><rect x=\"14\" y=\"27\" width=\"5\" height=\"15\"/><rect x=\"25.5\" y=\"27\" width=\"5\" height=\"15\"/><rect x=\"37\" y=\"27\" width=\"5\" height=\"15\"/></g><rect x=\"9\" y=\"42\" width=\"38\" height=\"5\" rx=\"1\" fill=\"url(#g8a)\"/></svg>"}, {"id": "comp", "team": "지적관리", "t": "충청남도 공익사업 손실보상 업무편람", "d": "공익사업 토지보상·손실보상 업무", "url": "https://notebook.google.com/notebook/c46c2f0d-5e6f-47cd-9499-30448394bb05", "n": 14, "ic": "<svg class=\"ic\" viewBox=\"0 0 56 56\" aria-hidden=\"true\"><defs><linearGradient id=\"g9a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffd36b\"/><stop offset=\"1\" stop-color=\"#e09a17\"/></linearGradient></defs><rect x=\"26.5\" y=\"12\" width=\"3\" height=\"32\" fill=\"#6b7a8f\"/><rect x=\"18\" y=\"44\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#6b7a8f\"/><path d=\"M12 18h32\" stroke=\"#6b7a8f\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M12 18l-6 14h12zM44 18l-6 14h12z\" fill=\"none\" stroke=\"#6b7a8f\" stroke-width=\"1.5\"/><path d=\"M5 32a7 4 0 0 0 14 0z\" fill=\"url(#g9a)\"/><path d=\"M37 32a7 4 0 0 0 14 0z\" fill=\"url(#g9a)\"/><circle cx=\"28\" cy=\"11\" r=\"3\" fill=\"#f4b42a\"/></svg>"}];
+const TEAMS=["전체", "공간정보", "무인항측", "재조사", "주소정책", "지적관리", "토지정책"];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let team='전체';
+function chips(){$('#chips').innerHTML=TEAMS.map(t=>`<button type="button" class="${t===team?'on':''}" data-t="${esc(t)}">${esc(t)}</button>`).join('');document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{team=b.dataset.t;chips();render()})}
+function render(){const q=$('#q').value.trim().toLowerCase();
+  const list=B.filter(b=>(team==='전체'||b.team.split(',').map(x=>x.trim()).includes(team))&&(!q||(b.t+' '+b.d+' '+b.team).toLowerCase().includes(q)));
+  $('#grid').innerHTML=list.length?list.map(b=>`<a class="svc" href="${esc(b.url)}" target="_blank" rel="noopener" aria-label="${esc(b.t)} 새 창에서 열기">${b.ic}<span class="go" aria-hidden="true">↗</span><span class="team">${esc(b.team)}</span><h3>${esc(b.t.replace(/^충청남도 |^충남 /,''))}</h3><p>${esc(b.d)}</p><div class="meta"><span class="tag">AI 노트북</span><span class="cnt">자료 ${b.n}건</span></div></a>`).join(''):`<div class="empty">‘${esc(q)}’에 맞는 편람이 없습니다.</div>`}
+$('#q').addEventListener('input',render);chips();render();
+}
+</script>
+</body>
+</html>
