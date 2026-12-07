@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>충청남도 지적업무 AX실험실</title>
+<meta name="description" content="충청남도 토지공간정책과 지적관리팀이 만든 지적업무 AI·디지털 도구 모음">
+<meta name="theme-color" content="#2f4f8f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="지적 AX실험실">
+<style>
+/*
+VOICE: 공공 AI 실험실 포털. 밝고 친절하게, 서비스 카드가 주인공.
+IDEA: 실험실 출입 안내판 — 왼쪽 방 목록, 가운데 인사와 검색, 아래 서비스 바로가기 카드.
+PICTURE: 카드마다 그 업무의 사물을 그린 입체감 있는 아이콘(측량 표석, 장부, 현장사진, 돋보기, 계산서).
+COLOUR and TYPE: 흰 바탕, 청색 #2f5fd0 → 보라 #8b5cf6 그라데이션 강조, 옅은 회청 사이드. 맑은 고딕.
+LAYOUT: 260px 사이드 + 본문 최대 980px 가운데 정렬, 카드 3열 → 2열 → 1열.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--side:light-dark(#eef1f7,#161d2c);--ink:light-dark(#16202e,#e7ecf4);--mute:light-dark(#5e6a7c,#9aa7b9);--line:light-dark(#dfe4ec,#29344a);--card:light-dark(#ffffff,#151d2b);--blue:light-dark(#2f5fd0,#7ea2ff);--vio:light-dark(#8b5cf6,#b89cff);--soft:light-dark(#eaf0fd,#1b2742);--hl:light-dark(#d6e3fb,#22345a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip}
+a{color:inherit}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);padding:14px 12px;display:flex;flex-direction:column;gap:10px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:4px 6px 10px;text-decoration:none}
+.logo svg{flex:none}.logo b{color:var(--blue)}
+.room{background:var(--card);border-radius:10px;padding:8px}
+.room h4{margin:0 0 4px;font-size:13px;color:var(--mute);padding:4px 8px;font-weight:600}
+.room a{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;text-decoration:none;font-size:14px;min-height:40px}
+.room a:hover{background:var(--soft)}
+.room a.on{background:var(--hl);font-weight:700;color:var(--blue)}
+.room a i{font-style:normal;width:22px;text-align:center}
+.sp{flex:1}
+.help{display:block;border:1px solid light-dark(#d9cdfb,#3b3166);background:light-dark(#f4f0ff,#1f1a33);color:var(--vio);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;text-decoration:none}
+.help small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+main{overflow-x:clip;padding:clamp(24px,5vw,64px) clamp(16px,4vw,48px) 60px}
+.wrap{max-width:980px;margin:0 auto}
+.dept{position:absolute;right:24px;top:18px;font-size:12px;color:var(--mute)}
+.hero{position:relative;padding:20px 0 8px}
+.hero:before{content:"";position:absolute;right:-10%;top:-40px;width:min(520px,90vw);height:360px;background:radial-gradient(closest-side,light-dark(#e8dcff,#2c2350),transparent),radial-gradient(closest-side at 30% 60%,light-dark(#dde8ff,#1d2d55),transparent);filter:blur(10px);z-index:-1;opacity:.9}
+.hero .hi{font-size:clamp(20px,2.6vw,26px);font-weight:700;color:var(--mute);margin:0}
+.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.12;margin:6px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero h1 span{background:linear-gradient(90deg,var(--blue),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);margin:0 0 22px}
+.search{border-radius:16px;padding:2px;background:linear-gradient(90deg,#6d8cf5,#b07af0,#e28be0)}
+.search .in{background:var(--card);border-radius:14px;overflow:hidden}
+.search .bar{background:linear-gradient(90deg,#6d8cf5,#b07af0,#e28be0);color:#fff;font-size:12.5px;font-weight:600;padding:6px 14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.search label{display:flex;align-items:center;gap:10px;padding:14px 16px}
+.search input{border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;width:100%;min-height:32px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+.chips button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 12px;cursor:pointer;min-height:34px}
+.chips button.on{background:var(--soft);border-color:var(--blue);color:var(--blue);font-weight:700}
+h2{font-size:20px;margin:44px 0 2px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.svc{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;text-decoration:none;background:var(--card);transition:transform .15s,box-shadow .15s,border-color .15s;min-height:210px;position:relative}
+.svc:hover,.svc:focus-visible{transform:translateY(-3px);box-shadow:0 10px 28px light-dark(#2f5fd01f,#0008);border-color:light-dark(#b9c9f3,#3a4f86);outline:0}
+.svc .ic{width:56px;height:56px;margin-bottom:4px}
+.svc h3{margin:0;font-size:17px;line-height:1.35}
+.svc p{margin:0;font-size:13.5px;color:var(--mute)}
+.svc .meta{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.tag{font-size:11.5px;font-weight:600;border-radius:5px;padding:2px 7px;background:var(--soft);color:var(--blue)}
+.tag.t{background:light-dark(#fff1dd,#3a2b12);color:light-dark(#b45f06,#f2b25c)}
+.tag.m{background:light-dark(#e6f6ee,#163327);color:light-dark(#1d7a4c,#63d39c)}
+.svc .go{position:absolute;right:16px;top:18px;color:var(--mute);font-size:18px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:30px;border:1px dashed var(--line);border-radius:14px}
+.news{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.news a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);text-decoration:none;min-height:52px}
+.news a:last-child{border-bottom:0}
+.news a:hover{background:var(--soft)}
+.news .d{color:var(--mute);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.news b{font-weight:600}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rules div{background:var(--side);border-radius:12px;padding:14px 16px;font-size:14px}
+.rules b{display:block;margin-bottom:2px}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.room,.help,.sp{display:none}.dept{position:static;display:block;margin-bottom:8px}}
+@media (prefers-reduced-motion:reduce){.svc{transition:none}.svc:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <a class="logo" href="#"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f6fe0"/><stop offset="1" stop-color="#9b6cf6"/></linearGradient></defs><rect x="1" y="1" width="24" height="24" rx="7" fill="url(#lg)"/><path d="M6 18 L13 6 L20 18 Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="13" cy="14" r="2" fill="#ffd27a"/></svg><span><b>충청남도</b> 지적업무 AX실험실</span></a>
+  <div class="room"><h4>실험실</h4>
+    <a class="on" href="#svc"><i>▦</i>서비스 바로가기</a>
+    <a href="#news"><i>✎</i>업데이트 소식</a>
+    <a href="#rules"><i>ⓘ</i>사용 원칙</a>
+  </div>
+  <div class="sp"></div>
+  <a class="help" href="#rules">처음이신가요?<small>설치 없이 브라우저에서 바로 열립니다</small></a>
+</aside>
+<main>
+<div class="wrap">
+  <div class="dept" style="position:relative;right:auto;top:auto;text-align:right">충청남도 토지공간정책과 지적관리팀</div>
+  <section class="hero">
+    <p class="hi">지적 담당자님,</p>
+    <h1>오늘 어떤 지적업무를<br><span>함께 해볼까요?</span></h1>
+    <p>측량 성과검사부터 개발부담금 산정까지, 지적업무에 맞춘 AI·디지털 도구를 한곳에 모았습니다.</p>
+    <div class="search"><div class="in">
+      <div class="bar"><span>● 설치 없이 브라우저에서 실행 · 자료는 각자 기기 안에만 저장</span><span>PC · 휴대폰</span></div>
+      <label for="q"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="찾는 업무를 입력하세요 (예: 확정측량, 표본검사, 부담금)" autocomplete="off"></label>
+      <div class="chips" id="chips"></div>
+    </div></div>
+  </section>
+
+  <h2 id="svc">서비스 바로가기</h2>
+  <p class="sub">카드를 누르면 새 창에서 열립니다. 휴대폰에서는 열린 화면에서 ‘홈 화면에 추가’로 앱처럼 쓸 수 있습니다.</p>
+  <div class="grid" id="grid"></div>
+
+  <h2 id="news">업데이트 소식</h2>
+  <p class="sub">실험실에 새로 올라오거나 바뀐 도구입니다.</p>
+  <div class="news" id="newsList"></div>
+
+  <h2 id="rules">사용 원칙</h2>
+  <p class="sub">모든 도구에 공통으로 적용됩니다.</p>
+  <div class="rules">
+    <div><b>설치 없이 실행</b>크롬·엣지 브라우저에서 주소만 열면 됩니다. 서버나 계정이 필요 없습니다.</div>
+    <div><b>자료는 내 기기 안에</b>입력한 자료는 쓰는 PC·휴대폰 안에만 저장되고 서버로 보내지 않습니다. 각 도구의 ‘백업 저장(파일 저장)’으로 주기적으로 보관하십시오.</div>
+    <div><b>결과는 검토 보조용</b>판정·산정·판독 결과는 업무 참고용이며, 최종 판단과 결재는 담당자가 합니다. 개인정보(주민번호·연락처)는 입력하지 마십시오.</div>
+  </div>
+
+  <footer>충청남도 토지공간정책과 지적관리팀 · 지적업무 AX실험실 · 각 도구는 시범 운영 중이며 개선 의견은 지적관리팀으로 전해 주십시오.</footer>
+</div>
+</main>
+</div>
+
+<template id="ic-devcharge"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb0ff"/><stop offset="1" stop-color="#3a6fe0"/></linearGradient><linearGradient id="a2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f4a62a"/></linearGradient></defs><rect x="9" y="6" width="30" height="40" rx="4" fill="#e9eef8"/><rect x="9" y="6" width="30" height="9" rx="4" fill="url(#a1)"/><rect x="14" y="20" width="20" height="3" rx="1.5" fill="#b9c6de"/><rect x="14" y="26" width="14" height="3" rx="1.5" fill="#b9c6de"/><rect x="14" y="32" width="17" height="3" rx="1.5" fill="#b9c6de"/><circle cx="38" cy="38" r="12" fill="url(#a2)"/><circle cx="38" cy="38" r="12" fill="none" stroke="#d88a12" stroke-width="1.5"/><text x="38" y="43" text-anchor="middle" font-size="14" font-weight="700" fill="#8a4b00" font-family="Malgun Gothic,sans-serif">₩</text><ellipse cx="34" cy="31" rx="4" ry="2" fill="#fff6d6" opacity=".7"/></svg></template>
+<template id="ic-ledger"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="b1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd36b"/><stop offset="1" stop-color="#f2b02e"/></linearGradient></defs><rect x="10" y="7" width="34" height="42" rx="4" fill="url(#b1)"/><rect x="10" y="7" width="7" height="42" rx="3" fill="#e09a17"/><g fill="#9a6200"><circle cx="13.5" cy="14" r="1.6"/><circle cx="13.5" cy="22" r="1.6"/><circle cx="13.5" cy="30" r="1.6"/><circle cx="13.5" cy="38" r="1.6"/></g><rect x="21" y="14" width="18" height="12" rx="2" fill="#fff8e1"/><path d="M23 23l4-5 4 3 5-5" fill="none" stroke="#3a6fe0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="21" y="31" width="16" height="2.5" rx="1.2" fill="#fff3c8"/><rect x="21" y="36" width="11" height="2.5" rx="1.2" fill="#fff3c8"/></svg></template>
+<template id="ic-field"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="c1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd8ff"/><stop offset="1" stop-color="#d9f2ff"/></linearGradient><linearGradient id="c2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ccf7a"/><stop offset="1" stop-color="#3f9c48"/></linearGradient></defs><rect x="6" y="10" width="44" height="34" rx="5" fill="#2f3b52"/><rect x="9" y="13" width="38" height="28" rx="3" fill="url(#c1)"/><path d="M9 33 L20 24 L28 30 L36 22 L47 31 L47 41 L9 41 Z" fill="url(#c2)"/><path d="M14 38 L26 27 L40 35" fill="none" stroke="#ff4d4d" stroke-width="2.2" stroke-dasharray="3 2"/><circle cx="26" cy="27" r="2.4" fill="#fff" stroke="#ff4d4d" stroke-width="1.5"/><circle cx="40" cy="18" r="3.5" fill="#ffd34d"/><rect x="20" y="6" width="16" height="6" rx="2" fill="#2f3b52"/></svg></template>
+<template id="ic-inspect"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="d1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9b6ff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect x="8" y="6" width="30" height="40" rx="3" fill="#f3f5fb" stroke="#c7cfe0"/><path d="M13 14h20M13 20h14M13 26h18" stroke="#c0c9db" stroke-width="2.4" stroke-linecap="round"/><path d="M13 34l4 4 6-8" fill="none" stroke="#2fb36b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="33" r="10" fill="#fff" fill-opacity=".55" stroke="url(#d1)" stroke-width="4"/><path d="M43 40l7 7" stroke="#6b3fd6" stroke-width="5" stroke-linecap="round"/><text x="36" y="37" text-anchor="middle" font-size="10" font-weight="700" fill="#6b3fd6" font-family="Arial,sans-serif">AI</text></svg></template>
+
+<script>
+{
+const SVC=[
+ {id:'devcharge',ic:'devcharge',t:'개발부담금 산정관리',d:'부과대상 판정, 진행·기한 경보, 산정·가산정(충남 표준비용), 부과·징수 현황을 한 줄 대장으로 관리합니다.',url:'https://ujs6293-hue.github.io/chungnam-devcharge/',cat:'부과·관리',tags:['웹앱','휴대폰 설치'],kw:'개발부담금 부담금 가산정 표준비용 부과 징수 제척 대장 개발비용 정상지가',up:'2026-12-04'},
+ {id:'hwakjeong',ic:'ledger',t:'지적확정측량 내역 관리',d:'시·군 확정측량 건의 사업명·검사일·측량업체·면적·수수료를 기록하고, 연도별 비교표를 엑셀·한글용으로 내보냅니다.',url:'https://ujs6293-hue.github.io/hwakjeong-survey-manager-web2/',cat:'측량·성과검사',tags:['웹앱','엑셀 내보내기'],kw:'확정측량 내역 수수료 측량업체 LX 비교표 성과검사 바인더',up:'2026-11-09'},
+ {id:'field',ic:'field',t:'지적확정측량 현장지원',d:'현장사진에 경계선·지번을 표시하고 촬영위치도와 현지사진 보고서(PPT·PDF·워드)를 만듭니다. DXF·SHP 성과 불러오기.',url:'https://ujs6293-hue.github.io/jijeok-field/',cat:'측량·성과검사',tags:['웹앱','현장용'],kw:'현장 사진 경계 지번 보고서 촬영위치도 DXF SHP 성과검사 드론',up:'2026-11-08'},
+ {id:'inspect',ic:'inspect',t:'AI 지적측량 표본검사',d:'측량결과도(PDF·이미지·ZIP)를 올리면 브라우저 안에서 글자를 인식하고 규칙에 따라 검토 후보를 뽑습니다. 담당자가 적합·지적을 확정합니다.',url:'https://ujs6293-hue.github.io/cadastral-inspection-web/',cat:'측량·성과검사',tags:['AI','시범 v0.4'],trial:true,kw:'표본검사 측량결과도 AI 판독 OCR 검토 지도점검',up:'2026-11-09'}
+];
+const NEWS=[
+ {d:'2026-12-04',t:'개발부담금 산정관리 프로그램 공개',s:'시·군 관리대장 서식 반영, 휴대폰 앱 설치 지원',id:'devcharge'},
+ {d:'2026-11-09',t:'지적확정측량 내역 관리 웹판 공개',s:'연도별 비교표 엑셀·한글용 내보내기',id:'hwakjeong'},
+ {d:'2026-11-09',t:'AI 지적측량 표본검사 v0.4(브라우저 단독형)',s:'설치·서버 없이 도면 판독, 정밀 판단 기능은 준비 중',id:'inspect'},
+ {d:'2026-11-08',t:'지적확정측량 현장지원 웹앱 공개',s:'현장사진 경계 표시와 현지사진 보고서 자동 작성',id:'field'}
+];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cats=['전체',...new Set(SVC.map(s=>s.cat))];let cat='전체';
+function chips(){$('#chips').innerHTML=cats.map(c=>`<button type="button" class="${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;chips();render()})}
+function render(){const q=$('#q').value.trim().toLowerCase();
+  const list=SVC.filter(s=>(cat==='전체'||s.cat===cat)&&(!q||(s.t+' '+s.d+' '+s.kw).toLowerCase().includes(q)));
+  $('#grid').innerHTML=list.length?list.map(s=>`<a class="svc" href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.t)} 새 창에서 열기">${document.getElementById('ic-'+s.ic).innerHTML}<span class="go" aria-hidden="true">↗</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="meta">${s.tags.map(t=>`<span class="tag${/시범/.test(t)?' t':/휴대폰|현장/.test(t)?' m':''}">${esc(t)}</span>`).join('')}<span class="tag" style="background:none;color:var(--mute);font-weight:400">${esc(s.up.slice(5).replace('-','.'))} 갱신</span></div></a>`).join(''):`<div class="empty">‘${esc(q)}’에 맞는 도구가 없습니다. 다른 낱말로 찾아보십시오.</div>`}
+$('#q').addEventListener('input',render);
+$('#newsList').innerHTML=NEWS.map(n=>{const s=SVC.find(x=>x.id===n.id);return `<a href="${esc(s.url)}" target="_blank" rel="noopener"><span class="tag${s.trial?' t':''}">${esc(s.cat)}</span><span><b>${esc(n.t)}</b><br><span style="color:var(--mute);font-size:13px">${esc(n.s)}</span></span><span class="d">${esc(n.d.slice(5).replace('-','.'))}</span></a>`}).join('');
+chips();render();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
