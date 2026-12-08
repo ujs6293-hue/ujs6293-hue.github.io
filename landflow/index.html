@@ -45,7 +45,7 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:14px;white-space:now
 #chartBand.full .canvas{max-height:none;height:calc(100vh - 210px)}
 #chartBand.full .help,#chartBand.full .warns{display:none}
 .canvas.pan{cursor:grabbing}
-.canvas{cursor:grab}
+.canvas{cursor:default}
 .nd{cursor:grab;touch-action:none}
 .nd.drag{cursor:grabbing;opacity:.85}
 .ed{position:absolute;z-index:6;background:var(--node);border:2px solid var(--main);border-radius:3px;box-shadow:0 0 0 4px color-mix(in srgb,var(--main) 18%,transparent);--z:1}
@@ -107,6 +107,11 @@ button.busy{opacity:.6;pointer-events:none}
 .canvas svg{display:block}
 svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 svg .nd text{stroke:var(--node)}
+.mq{position:absolute;z-index:5;border:1.5px dashed var(--main);background:color-mix(in srgb,var(--main) 10%,transparent);pointer-events:none}
+.selbar{position:absolute;left:14px;top:8px;z-index:5;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--main);border-radius:8px;padding:6px 8px;box-shadow:0 6px 18px rgba(0,0,0,.12);font-size:13px}
+.selbar[hidden]{display:none}
+.selbar button{min-height:30px;padding:3px 9px;font-size:13px}
+.selbar input{width:52px;font:inherit;padding:3px 4px;border:1px solid var(--rule);border-radius:4px;margin:0 3px;background:var(--bg);color:var(--ink)}
 .brh{cursor:ns-resize;pointer-events:stroke}.brh.bx{cursor:ew-resize}.brh:hover{stroke:color-mix(in srgb,var(--main) 30%,transparent)}
 .nd{cursor:pointer}
 .nd:hover rect.box{stroke-width:2.5}
@@ -320,8 +325,8 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--rule)}
     <p class="help" style="margin:6px 0 0">분할은 분할 전 면적과 분할 후 합계, 합병은 합병 전 합계와 합병 후 면적을 비교합니다. 줄을 누르면 그 상자로 갑니다.</p>
   </div>
   <div class="legend" id="legend"></div>
-  <p class="help" style="margin:-2px 0 8px">상자를 누르면 칸 안에서 바로 고칩니다(Tab 다음 칸 · Enter 확정). <b>분할→ (Ctrl+→)</b> 같은 분할에 옆 필지 추가 · <b>이동↓ (Ctrl+↓)</b> 사유를 골라 아래로 다음 이동(지목변경·분할·등록전환·합병 등) · <b>✕ 또는 Ctrl+Delete</b> 지우기 · <b>가로줄은 위아래, 세로줄은 좌우로 끌어</b> 줄 위치 조정 · 마우스 휠로 확대·축소 · 빈 곳을 끌어 이동</p>
-  <div class="stage" id="stage"><div class="ovl"><button id="addRoot" title="새 지번 상자를 추가합니다">＋ 지번</button><button id="fsDn" title="상자 글자 작게">가−</button><button id="fsUp" title="상자 글자 크게">가＋</button><button id="gapBtn" title="상자 사이 가로·세로 간격">간격</button><button id="fit" title="켜 두면 상자가 늘어날 때 자동으로 한 화면에 맞춥니다">자동 맞춤</button><button id="fullBtn" title="흐름도를 화면 가득 크게 봅니다">⛶ 전체화면</button></div><div class="gap" id="gapPanel" hidden><label>가로 간격<input type="range" id="gH" min="12" max="200" step="4"><span id="gHv"></span></label><label>세로 간격<input type="range" id="gV" min="30" max="220" step="5"><span id="gVv"></span></label><label style="grid-template-columns:auto 1fr"><input type="checkbox" id="autoGap"> 상자를 더하면 간격 자동 맞춤</label><button id="gapReset">기본값</button></div><div class="canvas" id="canvas"></div><div class="ed" id="ed" hidden></div></div>
+  <p class="help" style="margin:-2px 0 8px">상자를 누르면 칸 안에서 바로 고칩니다(Tab 다음 칸 · Enter 확정). <b>분할→ (Ctrl+→)</b> 같은 분할에 옆 필지 추가 · <b>이동↓ (Ctrl+↓)</b> 사유를 골라 아래로 다음 이동(지목변경·분할·등록전환·합병 등) · <b>✕ 또는 Ctrl+Delete</b> 지우기 · <b>가로줄은 위아래, 세로줄은 좌우로 끌어</b> 줄 위치 조정 · <b>빈 곳을 끌면 범위 선택</b>(Shift+클릭 추가) → 붙이기·간격 같게 · 선택 후 ←→ 미세 이동 · 마우스 휠 확대·축소 · 화면 이동은 스페이스+끌기 또는 휠 버튼 끌기</p>
+  <div class="stage" id="stage"><div class="ovl"><button id="addRoot" title="새 지번 상자를 추가합니다">＋ 지번</button><button id="fsDn" title="상자 글자 작게">가−</button><button id="fsUp" title="상자 글자 크게">가＋</button><button id="gapBtn" title="상자 사이 가로·세로 간격">간격</button><button id="fit" title="켜 두면 상자가 늘어날 때 자동으로 한 화면에 맞춥니다">자동 맞춤</button><button id="fullBtn" title="흐름도를 화면 가득 크게 봅니다">⛶ 전체화면</button></div><div class="gap" id="gapPanel" hidden><label>가로 간격<input type="range" id="gH" min="12" max="200" step="4"><span id="gHv"></span></label><label>세로 간격<input type="range" id="gV" min="30" max="220" step="5"><span id="gVv"></span></label><label style="grid-template-columns:auto 1fr"><input type="checkbox" id="autoGap"> 상자를 더하면 간격 자동 맞춤</label><button id="gapReset">기본값</button></div><div class="canvas" id="canvas"></div><div id="mqBox" class="mq" hidden></div><div class="selbar" id="selBar" hidden><b><span id="selN">0</span>개 선택</b><button data-sop="pack" title="고른 상자를 왼쪽 상자 옆으로 바짝 붙입니다">⇤ 붙이기</button><button data-sop="even" title="줄마다 양끝 상자는 두고 사이 간격을 같게">↔ 간격 같게</button><label>간격<input id="selGap" type="number" min="0" max="300" step="2" value="16">px</label><button data-sop="gap" title="입력한 간격으로 나란히">맞추기</button><button data-sop="line" title="맨 위 상자에 맞춰 세로로 일직선">⇕ 세로 일직선</button><button data-sop="reset" title="고른 상자만 처음 위치로">처음 위치</button><button data-sop="clear" title="선택 해제 (Esc)">✕</button></div><div class="ed" id="ed" hidden></div></div>
   <div class="warns" id="warns" hidden></div>
 </section>
 
@@ -595,8 +600,23 @@ function svgMarkup(L,z,h){
       <text x="${cx}" y="${y+(own?42:50)*k}" text-anchor="middle" font-size="${12.5*k}" fill="var(--ink)">${esc([n.jimok,ap.sub].filter(Boolean).join(' · '))}</text>
       <text x="${cx}" y="${y+(own?61:72)*k}" text-anchor="middle" font-size="${(ar.length>11?12:ar.length>8?13.5:15)*k}" font-weight="700" fill="var(--ink)">${esc(ar)}</text>
       ${n.partial||n.pend?`<rect x="${x+4}" y="${y+4}" width="${62*k}" height="${15*k}" rx="3" fill="var(--warnSoft)"/><text x="${x+8}" y="${y+15*k}" font-size="${10*k}" font-weight="600" fill="var(--warn)">${n.pend?'일자 입력':'일자 미확정'}</text>`:n.src==='수기'?`<text x="${x+6}" y="${y+13*k}" font-size="${10*k}" fill="var(--warn)">수기</text>`:''}</g>`}
+  if(h!==-2&&sel.size)for(const n of nodes)if(!n.ghost&&sel.has(n.row))s+=`<rect x="${n.x-5}" y="${n.y-5}" width="${BW+10}" height="${BH+10}" rx="6" fill="none" stroke="var(--main)" stroke-width="2.5" stroke-dasharray="6 4" pointer-events="none"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W*z}" height="${H*z}" viewBox="0 0 ${W} ${H}" font-family="IBM Plex Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif">${s}</svg>`}
 let lastL=null;
+let sel=new Set(),mq=null;
+/* 선택한 상자: 붙이기·간격 같게·세로 일직선 (PPT 맞춤처럼) */
+function selNodes(){return lastL?lastL.nodes.filter(n=>!n.ghost&&sel.has(n.row)):[]}
+function shiftTo(n,x){const r=rows[n.row];if(!r)return;const m=mode();r.pos=r.pos||{};const o=r.pos[m]||[0,0];r.pos[m]=[Math.round(o[0]+(x-n.x)),o[1]]}
+function byRow(ns){const g=new Map();ns.forEach(n=>{const k=Math.round(n.y);(g.get(k)||g.set(k,[]).get(k)).push(n)});return[...g.values()].map(a=>a.sort((p,q)=>p.x-q.x))}
+function selOp(op){const ns=selNodes();if(ns.length<2)return toast('상자를 2개 이상 고르세요 · 빈 곳을 끌어서 범위를 잡거나 Shift+클릭');snap();const gap=Math.max(10,Math.round((SW-BW)*.35));let moved=0;
+  if(op==='pack')byRow(ns).forEach(a=>{let x=a[0].x;a.forEach((n,i)=>{if(i){x+=BW+gap;shiftTo(n,x);moved++}})});
+  if(op==='even')byRow(ns).forEach(a=>{if(a.length<3)return;const x0=a[0].x,x1=a[a.length-1].x,st=(x1-x0)/(a.length-1);a.forEach((n,i)=>{if(i&&i<a.length-1){shiftTo(n,x0+st*i);moved++}})});
+  if(op==='gap'){const w=+($('selGap').value||gap);byRow(ns).forEach(a=>{let x=a[0].x;a.forEach((n,i)=>{if(i){x+=BW+w;shiftTo(n,x);moved++}})})}
+  if(op==='line'){const t=ns.slice().sort((p,q)=>p.y-q.y||p.x-q.x)[0];ns.forEach(n=>{if(n!==t){shiftTo(n,t.x);moved++}})}
+  if(op==='reset'){const m=mode();ns.forEach(n=>{const r=rows[n.row];if(r&&r.pos){delete r.pos[m];moved++}})}
+  save();draw();selBar();toast({pack:'옆 상자와 붙였습니다',even:'줄마다 양끝을 두고 간격을 같게 맞췄습니다',gap:'지정한 간격으로 맞췄습니다',line:'맨 위 상자에 맞춰 세로 일직선으로 맞췄습니다',reset:'고른 상자의 위치를 처음으로 되돌렸습니다'}[op]+' · Ctrl+Z 되돌리기')}
+function selBar(){const b=$('selBar');if(!b)return;b.hidden=sel.size<1;$('selN').textContent=sel.size}
+
 function draw(){applyGap();renderTabs();
   const L=layout(),{nodes,warns,lanes}=L;
   const cv=$('canvas');
@@ -704,10 +724,13 @@ function addNext(t){const i0=edRow,r=rows[i0];if(!r)return;const j=r.to||splitJ(
   if(!n.to&&t==='등록말소'){}toast(msg)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&edRow>=0)closeEd()});
 /* 끌어서 옮기기 */
-$('canvas').addEventListener('pointerdown',e=>{const g=e.target.closest('.nd');if(!g||e.button>0)return;e.preventDefault();drag={g,row:+g.dataset.row,x0:e.clientX,y0:e.clientY,dx:0,dy:0,moved:false};try{g.setPointerCapture(e.pointerId)}catch(_){}});
+$('canvas').addEventListener('pointerdown',e=>{const g=e.target.closest('.nd');if(!g||e.button>0)return;e.preventDefault();drag={g,row:+g.dataset.row,x0:e.clientX,y0:e.clientY,dx:0,dy:0,moved:false,add:e.shiftKey||e.ctrlKey||e.metaKey,multi:sel.size>1&&sel.has(+g.dataset.row)};try{g.setPointerCapture(e.pointerId)}catch(_){}});
 $('canvas').addEventListener('pointermove',e=>{if(!drag)return;drag.dx=(e.clientX-drag.x0)/zoom;drag.dy=(e.clientY-drag.y0)/zoom;
-  if(!drag.moved&&Math.hypot(drag.dx,drag.dy)>5){drag.moved=true;drag.g.classList.add('drag')}if(drag.moved)drag.g.setAttribute('transform',`translate(${drag.dx},${drag.dy})`)});
+  if(!drag.moved&&Math.hypot(drag.dx,drag.dy)>5){drag.moved=true;drag.g.classList.add('drag')}if(drag.moved){const tr=`translate(${drag.dx},${drag.multi&&mode()==='v'?0:drag.dy})`;if(drag.multi)document.querySelectorAll('#canvas .nd').forEach(n=>{if(sel.has(+n.dataset.row))n.setAttribute('transform',tr)});else drag.g.setAttribute('transform',tr)}});
 const endDrag=e=>{if(!drag)return;const d=drag;drag=null;
+  if(!d.moved&&d.add){sel.has(d.row)?sel.delete(d.row):sel.add(d.row);closeEd();draw();selBar();return}
+  if(d.moved&&d.multi){snap();const m=mode();sel.forEach(i=>{const r=rows[i];if(!r)return;r.pos=r.pos||{};const o=r.pos[m]||[0,0];r.pos[m]=[Math.round((o[0]+d.dx)/4)*4,m==='v'?0:Math.round((o[1]+d.dy)/4)*4]});save();draw();selBar();toast(`선택한 ${sel.size}개를 함께 옮겼습니다`);return}
+  if(!d.moved&&sel.size){sel.clear();selBar()}
   if(d.moved){snap();const r=rows[d.row];r.pos=r.pos||{};const o=r.pos[mode()]||[0,0];
     if(mode()==='v'&&lastL&&lastL.vt){const n=lastL.nodes.find(n=>n.row===d.row),vt=lastL.vt;r.pos.v=[Math.round((o[0]+d.dx)/4)*4,0];
       if(n&&Math.abs(d.dy)>RHd/2){const ny=n.y+d.dy;let best=null,bd=1e9;for(const vr of vt.rows){const cy=vr.kind==='dec'?vr.y+vr.h/2-BH/2:vr.y,dd=Math.abs(ny-cy);if(dd<bd){bd=dd;best=vr}}
@@ -734,11 +757,22 @@ let bdrag=null;const bget=(r,d)=>d.sub!=null?+((r[d.k]||{})[d.sub]||0):+(r[d.k]|
 $('canvas').addEventListener('pointerdown',e=>{const h=e.target.closest('.brh');if(!h||e.button>0)return;e.preventDefault();e.stopImmediatePropagation();const d={row:+h.dataset.row,k:h.dataset.k,ax:h.dataset.ax,sub:h.dataset.sub};if(!rows[d.row])return;snap();bdrag={...d,p0:d.ax==='x'?e.clientX:e.clientY,st:bget(rows[d.row],d)};document.body.style.cursor=d.ax==='x'?'ew-resize':'ns-resize'},true);
 window.addEventListener('pointermove',e=>{if(!bdrag)return;const r=rows[bdrag.row];if(!r)return;bset(r,bdrag,Math.round(bdrag.st+((bdrag.ax==='x'?e.clientX:e.clientY)-bdrag.p0)/zoom));draw()});
 window.addEventListener('pointerup',()=>{if(!bdrag)return;bdrag=null;document.body.style.cursor='';save();renderTable();draw()});
-$('canvas').addEventListener('pointerdown',e=>{if(e.target.closest('.nd,.gh,.brh')||e.button>0)return;const cv=$('canvas');pan={x:e.clientX,y:e.clientY,l:cv.scrollLeft,t:cv.scrollTop};cv.classList.add('pan')});
+$('canvas').addEventListener('pointerdown',e=>{if(e.target.closest('.nd,.gh,.brh'))return;const cv=$('canvas');
+  if(e.button===1||spaceDown){e.preventDefault();pan={x:e.clientX,y:e.clientY,l:cv.scrollLeft,t:cv.scrollTop};cv.classList.add('pan');return}if(e.button>0)return;
+  const r=cv.getBoundingClientRect();mq={x0:e.clientX,y0:e.clientY,add:e.shiftKey||e.ctrlKey||e.metaKey,moved:false};if(!mq.add&&sel.size){sel.clear();draw();selBar()}});
+window.addEventListener('pointermove',e=>{if(!mq)return;const dx=e.clientX-mq.x0,dy=e.clientY-mq.y0;if(!mq.moved&&Math.hypot(dx,dy)<6)return;mq.moved=true;const st=$('stage').getBoundingClientRect(),b=$('mqBox');
+  b.hidden=false;b.style.left=Math.min(e.clientX,mq.x0)-st.left+'px';b.style.top=Math.min(e.clientY,mq.y0)-st.top+'px';b.style.width=Math.abs(dx)+'px';b.style.height=Math.abs(dy)+'px'});
+window.addEventListener('pointerup',e=>{if(!mq)return;const m=mq;mq=null;$('mqBox').hidden=true;if(!m.moved||!lastL)return;const cv=$('canvas'),r=cv.getBoundingClientRect(),
+  X=v=>(v-r.left+cv.scrollLeft)/zoom,Y=v=>(v-r.top+cv.scrollTop)/zoom,x1=X(Math.min(e.clientX,m.x0)),x2=X(Math.max(e.clientX,m.x0)),y1=Y(Math.min(e.clientY,m.y0)),y2=Y(Math.max(e.clientY,m.y0));
+  lastL.nodes.forEach(n=>{if(n.ghost||n.row==null)return;if(n.x<x2&&n.x+BW>x1&&n.y<y2&&n.y+BH>y1)sel.add(n.row)});closeEd();draw();selBar();if(sel.size)toast(`${sel.size}개 상자를 골랐습니다 · 위 도구로 붙이기·간격 맞추기`)});
+let spaceDown=false;document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/input|textarea|select/i.test(e.target.tagName)&&e.target.closest&&!e.target.closest('#ed')){spaceDown=true;if(e.target===document.body||e.target.closest('#chartBand'))e.preventDefault()}});document.addEventListener('keyup',e=>{if(e.code==='Space')spaceDown=false});
 window.addEventListener('pointermove',e=>{if(!pan)return;const cv=$('canvas');cv.scrollLeft=pan.l-(e.clientX-pan.x);cv.scrollTop=pan.t-(e.clientY-pan.y)});
 window.addEventListener('pointerup',()=>{if(pan){pan=null;$('canvas').classList.remove('pan')}});
 $('addRoot').onclick=()=>{snap();rows.unshift(mk(['','사정','','새 지번','','','','','수기']));save();openEd(0);const f=$('ed').querySelector('[data-ek=to]');if(f){f.focus();f.select()}toast('새 지번 상자를 만들었습니다 · 지번과 일자를 입력하세요')};
+$('selBar').addEventListener('click',e=>{const b=e.target.closest('[data-sop]');if(!b)return;const o=b.dataset.sop;if(o==='clear'){sel.clear();draw();selBar();return}selOp(o)});
 document.addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLowerCase(),typing=tag==='input'||tag==='textarea'||tag==='select';
+  if(!typing&&sel.size&&edRow<0){if(e.key==='Escape'){sel.clear();draw();selBar();return}
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();snap();const d=(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?20:4),m=mode();sel.forEach(i=>{const r=rows[i];if(!r)return;r.pos=r.pos||{};const o=r.pos[m]||[0,0];r.pos[m]=[o[0]+d,o[1]]});save();draw();return}}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!typing){e.preventDefault();$('undo').click();return}
   if(e.key==='Escape'&&cb.classList.contains('full')&&edRow<0){setFull(false);return}
   if((e.key==='Delete')&&!typing&&edRow>=0){e.preventDefault();delRow(edRow)}});
@@ -752,7 +786,7 @@ $('fsUp').onclick=()=>{view.fs=Math.min(1.6,Math.round(((view.fs||1)+.1)*10)/10)
 $('gapReset').onclick=()=>{view.gH=56;view.gV=70;$('gH').value=56;$('gV').value=70;gapTxt();saveView();draw()};
 /* 여러 흐름도 (탭) */
 function renderTabs(){const t=$('tabs');if(!t)return;t.innerHTML=charts.map((c,i)=>{const nm=(i===ci?view.base:c.base)||c.name||`흐름도 ${i+1}`;return `<div class="tab${i===ci?' on':''}" data-tab="${i}"><span>${esc(nm)}</span>${charts.length>1?`<button class="tx" data-tdel="${i}" title="이 흐름도 지우기">✕</button>`:''}</div>`}).join('')+'<button class="tab add" id="tabAdd">＋ 흐름도 추가</button>'}
-function switchTab(i){if(i===ci)return;save();ci=i;rows=charts[i].rows||[];view.base=charts[i].base||'';$('baseJ').value=view.base;saveView();hist=[];edRow=-1;$('ed').hidden=true;hit=-1;$('loadBand').hidden=true;refresh()}
+function switchTab(i){if(i===ci)return;sel.clear();selBar();save();ci=i;rows=charts[i].rows||[];view.base=charts[i].base||'';$('baseJ').value=view.base;saveView();hist=[];edRow=-1;$('ed').hidden=true;hit=-1;$('loadBand').hidden=true;refresh()}
 let tdArm=-1,tdT=0;
 $('tabs').addEventListener('click',e=>{if(e.target.closest('#tabAdd')){save();charts.push({id:Date.now(),rows:[],base:''});switchTab(charts.length-1);toast('새 흐름도를 만들었습니다 · 맨 위 검색창에 지번을 넣거나 ＋ 지번으로 시작하세요');$('q').value='';$('q').focus();window.scrollTo({top:0,behavior:'smooth'});return}
   const d=e.target.closest('[data-tdel]');if(d){const i=+d.dataset.tdel;if(tdArm!==i||Date.now()-tdT>3000){tdArm=i;tdT=Date.now();toast('한 번 더 누르면 이 흐름도를 지웁니다');return}charts.splice(i,1);tdArm=-1;const n=Math.min(ci>i?ci-1:ci,charts.length-1);ci=-1;switchTab(n);return}
@@ -889,7 +923,7 @@ const VARS=['--bg','--ink','--mute','--rule','--node','--own','--ownInk','--warn
 function lightColors(x){const r=document.documentElement,old=r.getAttribute('data-theme');r.setAttribute('data-theme','light');
   for(const v of VARS){const p=document.createElement('i');p.style.color=`var(${v})`;document.body.appendChild(p);const c=getComputedStyle(p).color;p.remove();x=x.split(`var(${v})`).join(c)}
   old==null?r.removeAttribute('data-theme'):r.setAttribute('data-theme',old);return x}
-function chartCanvas(L,sc){const x=lightColors(svgMarkup(L,1,-1));return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=L.W*sc;c.height=L.H*sc;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);res(c)};img.onerror=()=>rej(new Error('img'));img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x)})}
+function chartCanvas(L,sc){const x=lightColors(svgMarkup(L,1,-2));return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=L.W*sc;c.height=L.H*sc;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);res(c)};img.onerror=()=>rej(new Error('img'));img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x)})}
 const moves=L=>new Set(L.nodes.filter(n=>!n.ghost).map(n=>n.date)).size;
 async function sheetCanvas(L){const ch=await chartCanvas(L,2),pad=48,head=160,wl=L.warns.slice(0,8),foot=wl.length?70+wl.length*44:0;
   const W=Math.max(ch.width+pad*2,1400),H=head+ch.height+foot+pad,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
