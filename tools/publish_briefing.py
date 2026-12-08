@@ -7,7 +7,7 @@
 사용: python3 -I tools/publish_briefing.py <YYYYMMDD_내용.json> [저장소 경로]
 결과: briefing/data/YYYYMMDD.json 생성, briefing/data/index.json 갱신
 """
-import json, re, sys, os
+import json, re, sys, os, datetime
 
 KEEP = ('충남', '직무')
 
@@ -47,6 +47,35 @@ def main():
                     links.append({'media': x['media'], 'md': x['md'], 'title': x['title'], 'url': x['url']})
         if cur is not None and k != 'B':
             cur['items'].append([k, v, links] if k == 'R' else [k, v])
+    # 2) 기사 기간 원칙(2026. 12. 8. 담당자 지시): 전날 기사가 원칙, 필요 시 전전일까지만.
+    #    출처 날짜가 모두 전전일보다 오래된 항목(T부터 다음 T 전까지)은 건수와 관계없이 뺀다.
+    base = datetime.date.fromisoformat(date)
+    cutoff = base - datetime.timedelta(days=2)
+    def to_date(md):
+        m = re.match(r'(\d{1,2})\.(\d{1,2})\.', md)
+        if not m: return None
+        y = base.year if int(m.group(1)) <= base.month else base.year - 1
+        try: return datetime.date(y, int(m.group(1)), int(m.group(2)))
+        except ValueError: return None
+    dropped = []
+    for sec in secs:
+        groups, g = [], []
+        for it in sec['items']:
+            if it[0] == 'T' and g: groups.append(g); g = []
+            g.append(it)
+        if g: groups.append(g)
+        keep = []
+        for g in groups:
+            ds = [to_date(m.group(1)) for it in g if it[0] == 'R' for m in re.finditer(r'\((\d{1,2}\.\d{1,2}\.)\)', it[1])]
+            ds = [x for x in ds if x]
+            if g[0][0] == 'T' and ds and max(ds) < cutoff:
+                dropped.append(g[0][1]); continue
+            keep.append(g)
+        sec['items'] = [it for g in keep for it in g]
+        if not any(it[0] == 'T' for it in sec['items']):
+            sec['items'] = [['N', '※ 전일·전전일 관련 보도 없음']]
+    if dropped:
+        print('기간 초과로 제외:', ' / '.join(dropped))
     sources = [l for s in secs for it in s['items'] if it[0] == 'R' for l in it[2]]
     out = {'date': date, 'sections': secs, 'sources': sources}
     ddir = os.path.join(repo, 'briefing', 'data')
