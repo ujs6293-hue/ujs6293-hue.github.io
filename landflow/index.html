@@ -68,6 +68,11 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:14px;white-space:now
 .in-del:hover{color:var(--t5)}
 .in-more{right:-11px;bottom:-11px;width:22px;height:22px;background:var(--bg);color:var(--mute);border:1px solid var(--rule)}
 .in-more:hover{color:var(--main)}
+.in-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:42px;z-index:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:max(100%,232px);background:var(--bg);border:1px solid var(--main);border-radius:8px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.in-menu[hidden]{display:none}
+.in-menu button{min-height:28px;padding:3px 6px;font-size:12.5px;border-radius:5px}
+.in-menu button.first{border-color:var(--main);color:var(--main);font-weight:700}
+.in-down small{font-weight:400;opacity:.85;font-size:10.5px}
 .in-extra{position:absolute;top:100%;left:0;margin-top:42px;display:grid;gap:4px;width:max(100%,220px);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:6px;z-index:2}
 .in-extra[hidden]{display:none}
 .in-extra input{font:inherit;font-size:13px;border:1px solid var(--rule);border-radius:4px;padding:5px 7px;background:var(--bg);color:var(--ink)}
@@ -315,7 +320,7 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--rule)}
     <p class="help" style="margin:6px 0 0">분할은 분할 전 면적과 분할 후 합계, 합병은 합병 전 합계와 합병 후 면적을 비교합니다. 줄을 누르면 그 상자로 갑니다.</p>
   </div>
   <div class="legend" id="legend"></div>
-  <p class="help" style="margin:-2px 0 8px">상자를 누르면 칸 안에서 바로 고칩니다(Tab 다음 칸 · Enter 확정). <b>분할→ 또는 Ctrl+→</b> 옆으로 분할 · <b>이동↓ 또는 Ctrl+↓</b> 아래로 다음 이동 · <b>✕ 또는 Ctrl+Delete</b> 지우기 · <b>가로줄은 위아래, 세로줄은 좌우로 끌어</b> 줄 위치 조정 · 마우스 휠로 확대·축소 · 빈 곳을 끌어 이동</p>
+  <p class="help" style="margin:-2px 0 8px">상자를 누르면 칸 안에서 바로 고칩니다(Tab 다음 칸 · Enter 확정). <b>분할→ (Ctrl+→)</b> 같은 분할에 옆 필지 추가 · <b>이동↓ (Ctrl+↓)</b> 사유를 골라 아래로 다음 이동(지목변경·분할·등록전환·합병 등) · <b>✕ 또는 Ctrl+Delete</b> 지우기 · <b>가로줄은 위아래, 세로줄은 좌우로 끌어</b> 줄 위치 조정 · 마우스 휠로 확대·축소 · 빈 곳을 끌어 이동</p>
   <div class="stage" id="stage"><div class="ovl"><button id="addRoot" title="새 지번 상자를 추가합니다">＋ 지번</button><button id="fsDn" title="상자 글자 작게">가−</button><button id="fsUp" title="상자 글자 크게">가＋</button><button id="gapBtn" title="상자 사이 가로·세로 간격">간격</button><button id="fit" title="켜 두면 상자가 늘어날 때 자동으로 한 화면에 맞춥니다">자동 맞춤</button><button id="fullBtn" title="흐름도를 화면 가득 크게 봅니다">⛶ 전체화면</button></div><div class="gap" id="gapPanel" hidden><label>가로 간격<input type="range" id="gH" min="12" max="200" step="4"><span id="gHv"></span></label><label>세로 간격<input type="range" id="gV" min="30" max="220" step="5"><span id="gVv"></span></label><label style="grid-template-columns:auto 1fr"><input type="checkbox" id="autoGap"> 상자를 더하면 간격 자동 맞춤</label><button id="gapReset">기본값</button></div><div class="canvas" id="canvas"></div><div class="ed" id="ed" hidden></div></div>
   <div class="warns" id="warns" hidden></div>
 </section>
@@ -504,7 +509,7 @@ function packX(nodes,prim,kids){const ys=[...new Set(nodes.map(n=>n.y))].sort((a
     return{A,items,offs}};
   const pk=n=>{const ks=(kids.get(n)||[]).slice().sort((a,c)=>a.slot-c.slot),me=ri.get(n.y);
     if(!ks.length)return{C:new Map([[me,[0,BW]]]),list:[[n,0]]};
-    const {A,items,offs}=row(ks.map(pk));const p=(offs[0]+offs[offs.length-1])/2;merge(A,new Map([[me,[0,BW]]]),p);
+    const {A,items,offs}=row(ks.map(pk));const ri2=ks.findIndex(c=>c.jibun===n.jibun),p=ri2>=0?offs[ri2]:(offs[0]+offs[offs.length-1])/2;merge(A,new Map([[me,[0,BW]]]),p);
     const C=new Map();for(const [r,[a,b]] of A)C.set(r,[a-p,b-p]);return{C,list:[[n,0],...items.map(([m,x])=>[m,x-p])]}};
   const roots=nodes.filter(n=>!prim.has(n)).sort((a,c)=>a.slot-c.slot);const {items}=row(roots.map(pk));
   const mn=Math.min(...items.map(([,x])=>x));items.forEach(([m,x])=>m.x=GUT+x-mn)}
@@ -524,7 +529,7 @@ function layout(){
   if(vertical){
     const prim=new Map();nodes.forEach(n=>{const ps=pre.get(n);if(ps.length){const e=ps.find(e=>e.a.jibun===n.jibun)||ps[0];prim.set(n,e)}});
     const kids=new Map(nodes.map(n=>[n,[]]));prim.forEach((e,n)=>kids.get(e.a).push(n));
-    let slot=0;const place=n=>{const k=kids.get(n).sort((a,c)=>a.col-c.col||a.id-c.id);if(!k.length){n.slot=slot++;return}k.forEach(place);n.slot=(k[0].slot+k[k.length-1].slot)/2};
+    let slot=0;const place=n=>{const k=kids.get(n).sort((a,c)=>a.col-c.col||a.id-c.id);if(!k.length){n.slot=slot++;return}k.forEach(place);const rm=k.find(c=>c.jibun===n.jibun);n.slot=rm?rm.slot:(k[0].slot+k[k.length-1].slot)/2};
     nodes.filter(n=>!prim.has(n)).sort((a,c)=>a.col-c.col||a.id-c.id).forEach(place);
     if(view.autoGap){const cv=$('canvas'),cw=(cv&&cv.clientWidth||1100)/.9,ch=(cv&&cv.clientHeight||700)/.85,mc=Math.max(1,...nodes.map(n=>n.col+1));
       SW=BW+Math.max(18*FS,Math.min(120*FS,slot>1?(cw-GUT-slot*BW)/(slot-1):56*FS));RH=BH+Math.max(40*FS,Math.min(110*FS,(ch-PADT-4*RHd-mc*BH)/mc))}
@@ -642,7 +647,8 @@ function openEd(i,focusKey){edRow=i;hit=i;const r=rows[i],E=$('ed');if(!r){close
     <input class="in-o" data-ek="owner" value="${esc(r.owner)}" placeholder="소유자">
   </div>
   <button class="in-h in-right" data-ea="split" title="옆으로 분할 (갈라져 나온 지번을 옆에 추가) · Ctrl+→">분할<br>→</button>
-  <button class="in-h in-down" data-ea="next" title="아래로 다음 이동 (지목변경 등) · Ctrl+↓">이동 ↓</button>
+  <button class="in-h in-down" data-ea="next" title="아래로 다음 이동 — 사유를 골라 추가 · Ctrl+↓">이동 ↓ <small>사유 선택</small></button>
+  <div class="in-menu" hidden>${NEXT_T.map((t,i)=>`<button data-ea="pick" data-t="${t}"${i===0?' class="first"':''}>${t}</button>`).join('')}</div>
   <button class="in-h in-del" data-ea="del" title="지우기 (Delete)">✕</button>
   <button class="in-h in-more" data-ea="more" title="이전 지번·비고">⋯</button>
   <div class="in-extra" hidden><input data-ek="from" value="${esc(r.from)}" placeholder="이전 지번 (합병은 쉼표)"><input data-ek="note" value="${esc(r.note)}" placeholder="비고·근거"></div>`;
@@ -665,15 +671,37 @@ $('ed').addEventListener('click',e=>{const b=e.target.closest('[data-ea]');if(!b
   if(a==='table'){const tr=document.querySelector(`tr[data-i="${edRow}"]`);tr&&tr.scrollIntoView({behavior:'smooth',block:'center'});return}
   if(a==='del'){delRow(edRow);return}
   if(a==='unpos'){snap();delete r.pos[mode()];save();openEd(edRow);return}
+  if(a==='next'){const m=$('ed').querySelector('.in-menu');m.hidden=!m.hidden;if(!m.hidden)m.querySelector('button').focus();return}
+  if(a==='pick')return addNext(b.dataset.t);
   snap();
-  const after=r.date?'':(r.sk||'');const base={sk:r.date?normDate(r.date)+'~':(r.sk?r.sk.replace(/~*$/,'~'):'')};
-  let nr,msg;
-  if(a==='split'){
-    if(r.type==='분할'&&r.from){const src=splitJ(r.from)[0];nr=[Object.assign(mk([r.date,'분할',r.from,nextSub(src),r.jimok,'','','','수기']),r.date?{}:{sk:r.sk})];msg=`${nr[0].to}을(를) 같은 분할에 옆으로 추가했습니다 · 지번·면적을 바로 입력하세요`}
-    else{const pg=rows.find(x=>x.grp&&x.type==='분할'&&splitJ(x.from)[0]===j&&x.to!==j&&!x.date&&x.sk===base.sk);if(pg){nr=[Object.assign(mk(['','분할',j,nextSub(j),r.jimok,'','','','수기']),{sk:pg.sk,grp:pg.grp})];msg=`${nr[0].to}을(를) 같은 분할에 옆으로 추가했습니다`}else{const k=nextSub(j);nr=[Object.assign(mk(['','분할',j,j,r.jimok,'','','','수기']),base),Object.assign(mk(['','분할',j,k,r.jimok,'','','','수기']),base)];msg=`${j}을(를) ${j}·${k}로 나눴습니다 · 분할 일자와 면적을 입력하세요`}}}
-  else{nr=[Object.assign(mk(['','지목변경',j,j,r.jimok,r.area,r.owner,'','수기']),base)];msg='아래로 이어지는 이동을 추가했습니다 · 일자와 사유를 입력하세요'}
-  const gid=nr[0].grp||(r.type==='분할'&&r.grp&&a==='split'?r.grp:'g'+Date.now());nr.forEach(x=>x.grp=gid);if(a==='split'&&r.type==='분할'&&!r.grp)r.grp=gid;
-  rows.splice(edRow+1,0,...nr);save();const ni=edRow+nr.length;openEd(ni,a==='split'&&r.type==='분할'?'area':'date');toast(msg)});
+  const kOf=x=>x.date?normDate(x.date):(x.sk||'0000-00-00'),rk=kOf(r);
+  const base={sk:r.date?normDate(r.date)+'~':(r.sk?r.sk.replace(/~*$/,'~'):'')};
+  let nr,msg,at=edRow+1,focus='to';
+  if(r.type==='분할'&&r.from){const src=splitJ(r.from)[0];nr=[Object.assign(mk([r.date,'분할',r.from,nextSub(src),r.jimok,'','','','수기']),r.date?{}:{sk:r.sk},r.grp?{grp:r.grp}:{})];focus='area';msg=`${nr[0].to}을(를) 같은 분할에 옆으로 추가했습니다 · 면적을 바로 입력하세요`}
+  else{/* 이 지번에서 바로 다음에 일어난 분할이 있으면 그 분할에 한 필지를 더함 */
+    const nx=rows.map((x,i)=>({x,i,k:kOf(x)})).filter(o=>o.i!==edRow&&splitJ(o.x.from).includes(j)&&o.k>rk).sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:a.i-b.i)[0];
+    if(nx&&nx.x.type==='분할'&&splitJ(nx.x.from).length===1){const g=rows.map((x,i)=>({x,i})).filter(o=>o.x.type==='분할'&&o.x.from===nx.x.from&&kOf(o.x)===nx.k);at=Math.max(...g.map(o=>o.i))+1;
+      nr=[Object.assign(mk([nx.x.date,'분할',nx.x.from,nextSub(j),nx.x.jimok||r.jimok,'','','','수기']),nx.x.date?{}:{sk:nx.x.sk},nx.x.grp?{grp:nx.x.grp}:{})];focus='area';msg=`${nr[0].to}을(를) ${fmtD(nx.k)} 분할에 옆으로 추가했습니다 · 면적을 입력하세요`}
+    else{const k=nextSub(j);nr=[Object.assign(mk(['','분할',j,j,r.jimok,'','','','수기']),base),Object.assign(mk(['','분할',j,k,r.jimok,'','','','수기']),base)];focus='date';msg=`${j}을(를) ${j}·${k}로 나눴습니다 · 분할 일자와 면적을 입력하세요`}}
+  const gid=nr[0].grp||r.grp&&r.type==='분할'&&r.grp||'g'+Date.now();nr.forEach(x=>x.grp=gid);if(r.type==='분할'&&!r.grp)r.grp=gid;
+  rows.splice(at,0,...nr);save();openEd(at+nr.length-1,focus);toast(msg)});
+/* 아래로 다음 이동: 사유를 골라서 추가 */
+const NEXT_T=['지목변경','분할','등록전환','합병','경계정정','면적정정','등록사항정정','지번변경','행정구역변경','지적재조사','축척변경','토지개발사업','소유권변동','등록말소','기타'];
+function addNext(t){const i0=edRow,r=rows[i0];if(!r)return;const j=r.to||splitJ(r.from)[0]||'';snap();
+  const base={sk:r.date?normDate(r.date)+'~':(r.sk?r.sk.replace(/~*$/,'~'):'')};
+  if(t==='분할'){const k=nextSub(j),gid='g'+Date.now(),pr=[Object.assign(mk(['','분할',j,j,r.jimok,'',r.owner,'','수기']),base,{grp:gid}),Object.assign(mk(['','분할',j,k,r.jimok,'',r.owner,'','수기']),base,{grp:gid})];
+    rows.splice(i0+1,0,...pr);save();openEd(i0+1,'date');toast(`${j}을(를) 아래에서 ${j}·${k}로 나눴습니다 · 분할 일자와 면적을 입력하세요 (더 나누려면 분할→)`);return}
+  const n=Object.assign(mk(['',t,j,j,r.jimok,r.area,r.owner,'','수기']),base);let focus='date',msg=`${t}을(를) 아래에 추가했습니다 · 일자를 입력하세요`;
+  if(t==='등록전환'){n.to='';n.jimok='';n.area='';focus='to';msg='등록전환을 추가했습니다 · 새 지번(예: 산45-1 → 415)을 먼저 입력하세요'}
+  else if(t==='지번변경'){n.to='';focus='to';msg='지번변경을 추가했습니다 · 바뀐 지번을 입력하세요'}
+  else if(t==='합병'){n.from=j+', ';focus='from';msg='합병을 추가했습니다 · 이전 지번 칸에 함께 합병된 지번을 쉼표로 더하세요'}
+  else if(t==='등록말소'){n.to='';focus='date';msg='등록말소를 추가했습니다 · 이 지번은 여기서 끝납니다'}
+  else if(t==='지목변경'){n.jimok='';focus='jimok';msg='지목변경을 추가했습니다 · 바뀐 지목과 일자를 입력하세요'}
+  else if(/정정|지적재조사|축척변경/.test(t)){focus='area';msg=`${t}을(를) 추가했습니다 · 바뀐 면적과 일자를 입력하세요`}
+  else if(t==='소유권변동'){focus='owner';msg='소유권변동을 추가했습니다 · 새 소유자와 일자를 입력하세요'}
+  rows.splice(i0+1,0,n);save();openEd(i0+1,focus==='from'?false:focus);
+  if(focus==='from'){const x=$('ed').querySelector('.in-extra');x.hidden=false;const f=x.querySelector('[data-ek=from]');f.focus();f.setSelectionRange(f.value.length,f.value.length)}
+  if(!n.to&&t==='등록말소'){}toast(msg)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&edRow>=0)closeEd()});
 /* 끌어서 옮기기 */
 $('canvas').addEventListener('pointerdown',e=>{const g=e.target.closest('.nd');if(!g||e.button>0)return;e.preventDefault();drag={g,row:+g.dataset.row,x0:e.clientX,y0:e.clientY,dx:0,dy:0,moved:false};try{g.setPointerCapture(e.pointerId)}catch(_){}});
