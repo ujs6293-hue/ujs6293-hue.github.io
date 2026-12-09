@@ -64,12 +64,19 @@ td.n{color:var(--green);font-weight:700;text-align:center;width:28px}
 .toast.show{opacity:1}
 footer{color:var(--mute);font-size:12.5px;padding:10px max(3vw,16px) 30px;max-width:1600px;margin:0 auto}
 kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0 5px;font:12px ui-monospace,Consolas,monospace;background:#f8fafc;color:#14161a}
+.unkw{border:1px solid var(--warn);background:var(--warnSoft);border-radius:8px;padding:6px 10px;margin:6px 0}
+.unk{display:flex;flex-wrap:wrap;gap:6px;max-height:220px;overflow:auto}
+.gl{display:grid;gap:2px;justify-items:center;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:4px;width:58px}
+.gl.new{border-color:var(--warn)}
+.gl img{height:30px;max-width:48px;image-rendering:pixelated}
+.gl input{width:44px;text-align:center;font-size:15px;padding:2px}
 .flowp{font-size:13px;margin:8px 0 0;padding:8px 10px;background:var(--panel);border-radius:6px;line-height:1.7}
 .flowp b{color:var(--main)}
 </style>
 <script src="ocr/pdf.min.js" defer></script>
 <script src="ocr/pdf.worker.min.js" defer></script>
 <script src="ocr/cmaps-ko.js" defer></script>
+<script src="ocr/glyphs-seed.js" defer></script>
 <script src="ocr/tesseract-core-lstm.wasm.js" defer></script>
 <script src="ocr/lang-kor.js" defer></script>
 </head><body>
@@ -85,7 +92,7 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0
   <section>
     <div class="kind" role="group" aria-label="대장 종류">
       <button id="kCard" class="on" data-k="card">카드대장 · 가로형<small>연혁이 가로 줄로 · 줄마다 한 건</small></button>
-      <button id="kHan" data-k="han">부책 한글화 PDF · 자동<small>칸 이름(지번·지목·지적·연혁·적요)으로 알아서 읽기</small></button>
+      <button id="kHan" data-k="han">부책 한글화 PDF · 자동<small>칸 이름으로 구조 파악 · 글자 사전으로 정확히 읽기</small></button>
       <button id="kBook" data-k="book">부책대장 · 세로형<small>세로쓰기 · 오른쪽 칸부터 한 건씩</small></button>
     </div>
     <div class="bar">
@@ -114,6 +121,8 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0
       <div class="bar"><label style="font-size:13.5px">이 대장의 지번 <input id="jb" value="산100" style="width:110px"></label><label style="font-size:13.5px" title="손으로 그은 표 선을 지우고 읽습니다"><input type="checkbox" id="lines" checked> 표 선 지우기</label><label style="font-size:13.5px"><input type="checkbox" id="han"> 한자 포함</label></div>
       <div class="bar"><button class="pri" id="read" disabled>📖 범위 읽기</button><span class="help" style="margin:0" id="readHelp">카드대장: 범위 안의 가로 줄(표의 행)마다 한 건씩 읽습니다.</span></div>
       <p class="status" id="st"></p>
+      <div id="unkWrap" class="unkw" hidden><div class="bar" style="margin:6px 0"><b id="unkN" style="color:var(--warn)"></b><label style="font-size:13px"><input type="checkbox" id="showAll"> 읽은 글자 모두 보기·고치기</label><button class="pri" id="teach">사전에 넣고 다시 읽기</button></div><div id="unk" class="unk"></div></div>
+      <div class="bar" style="font-size:12.5px;color:var(--mute)">글자 사전 <b id="gdN">0</b>자 · <button id="gdExp" style="min-height:26px;padding:1px 8px;font-size:12px">사전 내보내기</button><label class="btn" style="min-height:26px;padding:1px 8px;font-size:12px">사전 가져오기<input type="file" id="gdImp" accept=".json" hidden></label></div>
       <textarea id="txt" placeholder="읽은 연혁이 한 줄에 한 건씩 나옵니다. 틀린 글자는 바로 고치고 ‘후보 다시 만들기’를 누르세요."></textarea>
     </div>
     <div class="card"><h2><span>3</span>연혁 정리 → 흐름도</h2>
@@ -124,7 +133,7 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0
     </div>
   </section>
 </main>
-<footer>시범 기능 · 자동 판독과 자동 가리기는 놓치거나 틀릴 수 있으니 반드시 원본 대장과 대조하세요. 가린 자료라도 외부 AI에 넣을 수 있는지는 기관 보안규정과 승인된 AI 범위를 확인해야 합니다. 사용 부품: pdf.js(Apache-2.0), Tesseract 판독 엔진·언어 자료(Apache-2.0) — 모두 이 사이트에 함께 올린 파일을 씁니다.</footer>
+<footer>시범 기능 · 자동 판독과 자동 가리기는 놓치거나 틀릴 수 있으니 반드시 원본 대장과 대조하세요. 가린 자료라도 외부 AI에 넣을 수 있는지는 기관 보안규정과 승인된 AI 범위를 확인해야 합니다. 글자 사전은 이 PC 브라우저에만 저장되며, ‘사전 내보내기’ 파일로 동료·시군과 나눌 수 있습니다(글자 모양만 들어 있고 대장 내용은 없음). 사용 부품: pdf.js(Apache-2.0), Tesseract 판독 엔진·언어 자료(Apache-2.0) — 모두 이 사이트에 함께 올린 파일을 씁니다.</footer>
 <div class="toast" id="toast"></div>
 <script>
 {
@@ -133,7 +142,7 @@ const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clear
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let srcUrl='',src=null,work=null,rot=0,fname='',masks=[],zones=[],ents=[],mode='read',kind='card',drag=null,M=null,api=null,langs='',cands=[];
-let pdf=null,pno=1,ptext=[];/* ptext: 전자 PDF의 글자 조각 [{t,x,y,w,h}] (작업 그림 좌표) */
+let pdf=null,pno=1,ptext=[],pimgs=[],lastGlyphs=[];/* ptext: 전자 PDF의 글자 조각 [{t,x,y,w,h}] (작업 그림 좌표) */
 const cv=$('cv'),g=cv.getContext('2d');
 const st=(m,w)=>{const e=$('st');e.textContent=m;e.className='status'+(w?' warn':'')};
 /* ---------- 보안 차단 시험 ---------- */
@@ -155,13 +164,14 @@ async function openFile(f){if(!f)return;const isPdf=f.type==='application/pdf'||
 async function showPage(){const page=await pdf.getPage(pno),v0=page.getViewport({scale:1}),sc=kind==='han'?Math.min(4.2,3600/Math.max(v0.width,v0.height)):Math.min(3,Math.max(1.2,2400/Math.max(v0.width,v0.height))),vp=page.getViewport({scale:sc});
   const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
   await page.render({canvasContext:x,viewport:vp}).promise;
+  pimgs=[];try{pimgs=await pageImages(page,vp)}catch(e){}
   ptext=[];try{const tc=await page.getTextContent();for(const it of tc.items){const s=(it.str||'').trim();if(!s)continue;const t=pdfjsLib.Util.transform(vp.transform,it.transform),h=Math.hypot(t[2],t[3])||10,w=Math.max(it.width*sc,h*.5*s.length);
       ptext.push({t:s,x:t[4],y:t[5]-h,w,h,vert:Math.abs(t[1])>Math.abs(t[0])})}}catch(e){}
   src=c;rot=0;masks=[];zones=[];ents=[];build();$('pInfo').textContent=`${pno}/${pdf.numPages}`;badge(ptext.length>5);
   ready(kind==='han'?`한글화 부책 PDF ${pno}쪽 · ‘🔍 자동으로 찾아 가리기’로 소유자를 가린 뒤 ‘📖 범위 읽기’를 누르세요 (범위를 안 그리면 전체)`:ptext.length>5?`전자 PDF ${pno}쪽 · 글자가 들어 있어 판독 없이 그대로 읽습니다`:`스캔 PDF ${pno}쪽 · 연혁 범위를 끌어 지정한 뒤 ‘범위 읽기’를 누르세요`)}
 function badge(dig){const b=$('srcBadge');b.hidden=false;b.textContent=dig?'전자 PDF · 글자 그대로':'스캔 · 판독(OCR)';b.className='badge'+(dig?'':' ocr')}
 $('pPrev').onclick=()=>{if(pdf&&pno>1){pno--;showPage()}};$('pNext').onclick=()=>{if(pdf&&pno<pdf.numPages){pno++;showPage()}};
-function resetAll(keepMsg){if(srcUrl)URL.revokeObjectURL(srcUrl);srcUrl='';if(pdf){try{pdf.destroy()}catch(e){}}pdf=null;ptext=[];src=null;work=null;rot=0;fname='';masks=[];zones=[];ents=[];cands=[];
+function resetAll(keepMsg){if(srcUrl)URL.revokeObjectURL(srcUrl);srcUrl='';pimgs=[];lastGlyphs=[];renderUnknown();if(pdf){try{pdf.destroy()}catch(e){}}pdf=null;ptext=[];src=null;work=null;rot=0;fname='';masks=[];zones=[];ents=[];cands=[];
   try{if(M)M.FS.unlink('/input')}catch(err){}cv.width=cv.height=0;cv.hidden=true;$('drop').hidden=false;$('pages').hidden=true;$('srcBadge').hidden=true;$('txt').value='';$('chk').checked=false;$('flowp').hidden=true;renderList();renderC();enable(false);if(!keepMsg)st('')}
 $('clearImg').onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm='1';b.textContent='한 번 더 누르면 지웁니다';setTimeout(()=>{delete b.dataset.arm;b.textContent='🗑 지우기'},3000);return}
   delete b.dataset.arm;b.textContent='🗑 지우기';resetAll();st('PDF·사진과 판독 내용을 지웠습니다 (양식 틀은 남아 있습니다)');toast('지웠습니다')};
@@ -274,14 +284,61 @@ function hanLabels(){const cells=new Map();for(const p of ptext){const c=cellAt(
 function textIn(c){return ptext.filter(p=>!/^(토\s*지\s*대\s*장|임\s*야\s*대\s*장|참\s*고\s*용)$/.test(p.t)).filter(p=>p.x+p.w/2>c.x&&p.x+p.w/2<c.x+c.w&&p.y+p.h/2>c.y&&p.y+p.h/2<c.y+c.h&&!masked(p)).sort((a,b)=>a.y-b.y||b.x-a.x).map(p=>p.t).join('').trim()}
 const masked=p=>masks.some(m=>p.x+p.w/2>=m.x&&p.x+p.w/2<=m.x+m.w&&p.y+p.h/2>=m.y&&p.y+p.h/2<=m.y+m.h);
 /* 칸 안 그림 글씨(한글화 값은 그림으로 들어 있음) 읽기: 세로로 길면 세로쓰기, 아니면 가로 한 줄 */
-async function ocrCell(c){const t=textIn(c);if(t)return t;const inset=3,z={x:c.x+inset,y:c.y+inset,w:Math.max(4,c.w-2*inset),h:Math.max(4,c.h-2*inset)},B=binOf(z);let any=0;for(let i=0;i<B.b.length;i++)if(B.b[i]){any=1;break}if(!any)return'';
+/* ================= 글자 사전 판독 =================
+   한글화 PDF의 값 칸은 같은 글꼴로 기계가 그린 그림이라, 글자 모양을 사전과 그대로 대조하면 정확합니다.
+   처음 보는 글자만 담당자가 한 번 알려주면 사전에 쌓입니다(이 PC 브라우저 + 파일로 공유). */
+const GK='land-flow-glyph-dict',GN=20;
+async function pageImages(page,vp){const ol=await page.getOperatorList(),O=pdfjsLib.OPS,out=[],st=[];let ctm=[1,0,0,1,0,0];
+  const mul=(a,b)=>[a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]];
+  for(let i=0;i<ol.fnArray.length;i++){const f=ol.fnArray[i],a=ol.argsArray[i];if(f===O.save)st.push(ctm.slice());else if(f===O.restore)ctm=st.pop()||ctm;else if(f===O.transform)ctm=mul(ctm,a);
+    else if(f===O.paintImageXObject||f===O.paintInlineImageXObject){let im=null;try{im=typeof a[0]==='string'?page.objs.get(a[0]):a[0]}catch(e){}if(!im||!im.width)continue;
+      const t=mul(vp.transform,ctm),c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');
+      if(im.bitmap)x.drawImage(im.bitmap,0,0);else if(im.data){const id=x.createImageData(im.width,im.height),d=im.data,n=im.width*im.height;if(d.length>=n*4)id.data.set(d.subarray?d.subarray(0,n*4):d.slice(0,n*4));else if(d.length>=n*3){for(let p=0,q=0;p<n;p++){id.data[q++]=d[p*3];id.data[q++]=d[p*3+1];id.data[q++]=d[p*3+2];id.data[q++]=255}}else continue;x.putImageData(id,0,0)}else continue;
+      const x0=Math.min(t[4],t[4]+t[0]),y0=Math.min(t[5],t[5]+t[3]);out.push({x:x0,y:y0,w:Math.abs(t[0]),h:Math.abs(t[3]),cv:c})}}
+  return out}
+/* 그림 → 글자들. 글자 사이가 붙거나 한 글자가 여러 조각(ㄴ·ㅕ 등)으로 나뉘는 문제는
+   '조각 묶음' 중 사전과 가장 잘 맞는 나누기를 고르는 방식(동적 계획)으로 풉니다. */
+function binCv(cv){const W=cv.width,H=cv.height,d=cv.getContext('2d').getImageData(0,0,W,H).data,b=new Uint8Array(W*H);for(let i=0;i<W*H;i++)b[i]=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)<160?1:0;return{b,W,H}}
+function piecesAlong(B,vert,a0,a1){/* vert: 세로 줄 x∈[a0,a1) 안에서 y방향 조각 / 가로: 줄 y∈[a0,a1) 안에서 x방향 조각 */
+  const {b,W,H}=B,N=vert?H:W,ink=k=>{if(vert){for(let x=a0;x<a1;x++)if(b[k*W+x])return 1}else{for(let y=a0;y<a1;y++)if(b[y*W+k])return 1}return 0},cnt=k=>{let c=0;if(vert){for(let x=a0;x<a1;x++)c+=b[k*W+x]}else{for(let y=a0;y<a1;y++)c+=b[y*W+k]}return c};
+  const em=a1-a0,out=[];runs(ink,N).forEach(([s0,s1])=>{while(s1-s0>em*1.3){let best=-1,bv=1e9;for(let k=Math.round(s0+em*.45);k<Math.min(s1-3,s0+em*1.2);k++){const c=cnt(k);if(c<bv){bv=c;best=k}}if(best<0)break;out.push([s0,best]);s0=best+1}out.push([s0,s1])});return{pcs:out,em}}
+function groupGlyph(B,vert,a0,a1,s0,s1,em){const {b,W}=B;let lo=1e9,hi=-1;for(let k=s0;k<s1;k++)for(let t=a0;t<a1;t++){const v=vert?b[k*W+t]:b[t*W+k];if(v){if(t<lo)lo=t;if(t>hi)hi=t}}if(hi<0)return null;
+  return vert?norm1(b,W,lo,s0,hi+1,s1,em):norm1(b,W,s0,lo,s1,hi+1,em)}
+function segDP(B,vert,a0,a1,truthLen){const {pcs,em}=piecesAlong(B,vert,a0,a1),n=pcs.length,best=new Array(n+1).fill(1e9),from=new Array(n+1).fill(-1),gl=new Array(n+1);best[0]=0;
+  const memo=new Map();for(let i=1;i<=n;i++)for(let j=i-1;j>=0;j--){const h=pcs[i-1][1]-pcs[j][0];if(i-j>1&&h>em*1.45)break;const key=j+','+i;let g=memo.get(key);if(!g){g=groupGlyph(B,vert,a0,a1,pcs[j][0],pcs[i-1][1],em);if(g){const m=gmatch(g);g.c=m?m.c:'';g.s=m?m.s:null}memo.set(key,g)}if(!g)continue;
+    const cost=g.c?g.s:.55+.35*Math.abs(Math.log(Math.max(1,h)/em));if(best[j]+cost<best[i]){best[i]=best[j]+cost;from[i]=j;gl[i]=g}}
+  const out=[];for(let i=n;i>0;i=from[i]){if(from[i]<0)break;out.unshift(gl[i])}return out}
+function glyphsOf(cv){const B=binCv(cv),{b,W,H}=B,vert=H>=W*1.2,out=[];
+  if(vert){const cr=runs(x=>{for(let y=0;y<H;y++)if(b[y*W+x])return 1;return 0},W),cols=[];cr.forEach(r=>{const L=cols[cols.length-1];if(L&&r[0]-L[1]<3)L[1]=r[1];else cols.push([...r])});cols.reverse().forEach(([x0,x1])=>out.push(...segDP(B,true,x0,x1)))}
+  else{const rr=runs(y=>{for(let x=0;x<W;x++)if(b[y*W+x])return 1;return 0},H),lines=[];rr.forEach(r=>{const L=lines[lines.length-1];if(L&&r[0]-L[1]<3)L[1]=r[1];else lines.push([...r])});lines.forEach(([y0,y1])=>out.push(...segDP(B,false,y0,y1)))}
+  return out}
+function norm1(b,W,x0,y0,x1,y1,em){const w=x1-x0,h=y1-y0,bits=new Uint8Array(GN*GN);
+  for(let j=0;j<GN;j++)for(let i=0;i<GN;i++){const sx0=x0+Math.floor(i*w/GN),sx1=Math.max(sx0+1,x0+Math.floor((i+1)*w/GN)),sy0=y0+Math.floor(j*h/GN),sy1=Math.max(sy0+1,y0+Math.floor((j+1)*h/GN));let v=0;for(let y=sy0;y<sy1&&!v;y++)for(let x=sx0;x<sx1;x++)if(b[y*W+x]){v=1;break}bits[j*GN+i]=v}
+  /* 작은 미리보기 */const c=document.createElement('canvas');c.width=w+4;c.height=h+4;const g2=c.getContext('2d');g2.fillStyle='#fff';g2.fillRect(0,0,c.width,c.height);g2.fillStyle='#000';for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++)if(b[y*W+x])g2.fillRect(x-x0+2,y-y0+2,1,1);
+  return{k:Array.from(bits).join(''),ar:w/h,rel:h/Math.max(1,em),rw:w/Math.max(1,em),img:c.toDataURL()}}
+let GD=null;function gdict(){if(GD&&(GD._s||!window.GLYPH_SEED))return GD;GD=[];GD._s=!!window.GLYPH_SEED;const seen=new Set();const add=e=>{const key=e.k+'|'+e.c;if(seen.has(key))return;seen.add(key);GD.push(e)};(window.GLYPH_SEED||[]).forEach(add);LS.get(GK,[]).forEach(add);return GD}
+function gsave(){LS.set(GK,gdict().filter(e=>!e.seed))}
+function gmatch(g){const D=gdict();let best=null,bs=1e9;for(const e of D){if(Math.abs(Math.log((e.ar||1)/(g.ar||1)))>.45)continue;if(e.rel&&g.rel&&Math.abs(Math.log(e.rel/g.rel))>.5)continue;let m=0;for(let i=0;i<e.k.length;i++)if(e.k.charCodeAt(i)!==g.k.charCodeAt(i))m++;
+    const sc=m/(GN*GN)+.25*Math.abs(Math.log((e.ar||1)/(g.ar||1)));if(sc<bs){bs=sc;best=e}}return best&&bs<.1?{c:best.c,s:bs}:null}
+/* 칸 그림 읽기: 모르는 글자는 □로 두고 목록에 모음 */
+function glyphRead(cv){const gs=glyphsOf(cv);let t='';gs.forEach(g=>{lastGlyphs.push(g);t+=g.c||'□'});return t}
+function renderUnknown(){const box=$('unk');if(!box)return;const uniq=new Map();lastGlyphs.forEach(g=>{if(!uniq.has(g.k))uniq.set(g.k,g)});const all=[...uniq.values()],unk=all.filter(g=>!g.c),show=$('showAll')&&$('showAll').checked?all:unk;
+  $('unkN').textContent=unk.length?`처음 보는 글자 ${unk.length}개`:(all.length?'모든 글자를 사전으로 읽었습니다':'');$('gdN').textContent=gdict().length;
+  box.innerHTML=show.map((g,i)=>`<label class="gl${g.c?'':' new'}"><img src="${g.img}" alt=""><input data-k="${g.k}" value="${esc(g.c||'')}" maxlength="2" placeholder="?"></label>`).join('');$('unkWrap').hidden=!all.length}
+function teach(){const ins=[...document.querySelectorAll('#unk input')];let n=0;const D=gdict();
+  ins.forEach(i=>{const v=i.value.trim();if(!v)return;const g=lastGlyphs.find(x=>x.k===i.dataset.k);if(!g)return;if(g.c===v)return;
+    for(let j=D.length-1;j>=0;j--)if(D[j].k===g.k&&!D[j].seed)D.splice(j,1);D.push({k:g.k,ar:g.ar,rel:g.rel,c:v});n++});
+  if(n){gsave();toast(`사전에 ${n}글자를 넣었습니다 · 다시 읽습니다`);$('read').click()}else toast('입력한 글자가 없습니다')}
+async function ocrCell(c){const t=textIn(c);if(t)return t;
+  const im=pimgs.filter(p=>p.x+p.w/2>c.x&&p.x+p.w/2<c.x+c.w&&p.y+p.h/2>c.y&&p.y+p.h/2<c.y+c.h&&!masks.some(m=>p.x+p.w/2>=m.x&&p.x+p.w/2<=m.x+m.w&&p.y+p.h/2>=m.y&&p.y+p.h/2<=m.y+m.h));
+  if(im.length){let out='';for(const p of im.sort((a,b)=>b.x-a.x||a.y-b.y))out+=glyphRead(p.cv);if(out)return out}const inset=3,z={x:c.x+inset,y:c.y+inset,w:Math.max(4,c.w-2*inset),h:Math.max(4,c.h-2*inset)},B=binOf(z);let any=0;for(let i=0;i<B.b.length;i++)if(B.b[i]){any=1;break}if(!any)return'';
   if(z.h>z.w*1.3){const r=await readBook(z);return r.map(e=>e.t).join('')}
   const r=await ocrCanvas(toCanvas(B,0,0,B.W,B.H,Math.min(3,Math.max(1.4,40/B.H))),'7');return r.text.replace(/\s+/g,'')}
 /* 행 이름 칸 왼쪽의 자료 칸들(오른쪽부터 = 기록 순서) */
 function rowCells(lab){const G=gridOf(),c=lab.c,ym=c.y+c.h/2,xs=G.vs.filter(v=>v.x<c.x-2&&v.y0<=ym&&v.y1>=ym).map(v=>v.x).sort((a,b)=>b-a),out=[];let right=c.x-1;
   for(const x of xs){if(right-x>8){const cc=cellAt((x+right)/2,ym);if(cc.w>8)out.push(cc)}right=x}return out}
 const inZones=c=>!zones.length||zones.some(z=>c.x<z.x+z.w&&c.x+c.w>z.x&&c.y<z.y+z.h&&c.y+c.h>z.y);
-async function readHan(){const L=hanLabels(),need=['지번','지목','연혁'].filter(k=>!L[k]);if(need.length)throw new Error('칸 이름('+need.join('·')+')을 찾지 못했습니다 · 한글화 부책 PDF가 맞는지 확인하거나 다른 대장 종류를 고르세요');
+async function readHan(){lastGlyphs=[];const L=hanLabels(),need=['지번','지목','연혁'].filter(k=>!L[k]);if(need.length)throw new Error('칸 이름('+need.join('·')+')을 찾지 못했습니다 · 한글화 부책 PDF가 맞는지 확인하거나 다른 대장 종류를 고르세요');
   const below=k=>L[k]?cellAt(L[k].c.x+L[k].c.w/2,L[k].c.y+L[k].c.h+6):null;
   st('지번·동리·적요 읽는 중…');const info={};for(const k of ['동리','지번','적요','등급']){const c=below(k);info[k]=c&&c.h>6?(await ocrCell(c)).replace(/[|]/g,''):''}
   const rowsOf={};for(const k of ['지목','지적','연혁']){rowsOf[k]=L[k]?rowCells(L[k]):[]}
@@ -290,7 +347,7 @@ async function readHan(){const L=hanLabels(),need=['지번','지목','연혁'].f
   const n=Math.max(...Object.values(rowsOf).map(a=>a.length),0),recs=[];ents=[];
   for(let i=0;i<n;i++){const r={};let any=false;for(const k of ['지목','지적','연혁']){const c=rowsOf[k][i];if(!c||!inZones(c)){r[k]='';continue}st(`${i+1}번째 기록 · ${k} 읽는 중…`);r[k]=await ocrCell(c);if(r[k]){any=true;ents.push({...c,t:r[k],conf:100})}draw()}
     if(any)recs.push(r)}
-  return{info,recs}}
+  renderUnknown();return{info,recs}}
 function readDigital(z){const inside=p=>p.x+p.w/2>=z.x&&p.x+p.w/2<=z.x+z.w&&p.y+p.h/2>=z.y&&p.y+p.h/2<=z.y+z.h,masked=p=>masks.some(m=>p.x+p.w/2>=m.x&&p.x+p.w/2<=m.x+m.w&&p.y+p.h/2>=m.y&&p.y+p.h/2<=m.y+m.h);
   const its=ptext.filter(p=>inside(p)&&!masked(p));if(!its.length)return[];const B=binOf(z);
   /* 표 선으로 건(행·칸) 나누기 → 없으면 글줄로 */
@@ -408,7 +465,13 @@ const rowsOut=()=>cands.filter(c=>c.ok).map(c=>({date:c.date,type:c.type,from:c.
 $('send').onclick=()=>{const r=rowsOut();if(!r.length)return toast('체크된 후보가 없습니다');LS.set('land-flow-ocr-inbox',{at:new Date().toISOString(),jibun:$('jb').value.trim(),rows:r});toast(`${r.length}건을 보냈습니다 · 흐름도 화면에서 ‘대장 판독 결과’를 넣으세요`)};
 $('copy').onclick=async()=>{const t=rowsOut().map(r=>[r.date,r.type,r.from,r.to,r.jimok,r.area,'',r.note].join('\t')).join('\n');try{await navigator.clipboard.writeText(t);toast('표를 복사했습니다 · 흐름도의 「연혁표 → 붙여넣기」에 붙이세요')}catch(e){$('txt').value=t;toast('복사가 막혀 위 칸에 표를 넣었습니다 · 직접 복사하세요')}};
 window.addEventListener('resize',()=>{if(work)draw()});
-renderList();
+$('teach').onclick=teach;$('showAll').onchange=renderUnknown;
+$('unk').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();teach()}});
+$('gdExp').onclick=()=>{const blob=new Blob([JSON.stringify({kind:'토지이동흐름도 글자 사전',ver:1,at:new Date().toISOString(),glyphs:gdict().filter(e=>!e.seed)})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='한글화부책_글자사전.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)};
+$('gdImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text()),arr=Array.isArray(o)?o:o.glyphs;if(!Array.isArray(arr))throw 0;const D=gdict();let n=0;arr.forEach(g=>{if(g&&typeof g.k==='string'&&g.k.length===GN*GN&&g.c&&!D.some(x=>x.k===g.k&&x.c===g.c)){D.push({k:g.k,ar:+g.ar||1,rel:+g.rel||0,c:String(g.c).slice(0,2)});n++}});gsave();renderUnknown();toast(`사전에 ${n}글자를 더했습니다`)}catch(err){toast('글자 사전 파일이 아닙니다')}};
+
+renderList();try{$('gdN').textContent=gdict().length}catch(e){}
+window.LF_GLYPH={glyphsOf,binCv,piecesAlong,groupGlyph,runs,get pimgs(){return pimgs}};
 }
 </script>
 </body></html>
