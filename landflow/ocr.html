@@ -38,6 +38,8 @@ select,input[type=text],input:not([type]){font:inherit;font-size:14px;border:1px
 #viewSec.full{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:12px 16px}
 #viewSec.full .stage{height:calc(100vh - 150px)}
 #viewSec.full .kind{display:none}
+.ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px;padding:9px 12px;border:2px solid var(--red);border-radius:8px;background:#fdeeee;font-size:14px}
+.ask b{color:var(--red)}.ask button{min-height:30px}.ask .yes{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
 .zp{font-size:12.5px;color:var(--mute);min-width:40px;display:inline-block;text-align:right}
 .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);padding:20px;border:2px dashed var(--rule);border-radius:8px;margin:10px;cursor:pointer}
 .empty.on{border-color:var(--main);background:var(--mainSoft)}
@@ -114,6 +116,7 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0
       <button id="fullBtn" title="판독 화면을 전체화면으로 크게 봅니다 (Esc로 닫기)">⛶ 전체화면</button>
       <button id="undo" title="마지막에 그린 칸 지우기">되돌리기</button>
     </div>
+    <div class="ask" id="ask" hidden><span id="askT"></span><button class="yes" id="askYes">가리기</button><button id="askNo">가리지 않기</button></div>
     <div class="stage" id="stage"><canvas id="cv" hidden></canvas><div class="empty" id="drop"><div><b>📄 대장 PDF를 여기에 끌어다 놓거나 눌러서 고르세요</b><br>스캔 PDF·전자 PDF 모두 됩니다 (사진 JPG·PNG도 가능)<br><small>파일은 업로드되지 않고 이 화면에서만 처리됩니다</small></div></div></div>
     <div class="legend"><span><i style="border:2px dashed #1f5fbf;background:transparent"></i>연혁 범위</span><span><i style="border:2px solid #2e7d32;background:rgba(46,125,50,.08)"></i>읽은 한 건(번호)</span><span><i style="background:rgba(179,38,30,.45)"></i>가릴 칸</span><span>칸을 <b>클릭</b>하면 지워집니다</span><span>휠: 확대·축소 · <b>Space+끌기</b>(또는 휠 버튼 끌기): 화면 이동 · Ctrl+0: 맞춤</span></div>
   </section>
@@ -149,6 +152,7 @@ const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clear
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let srcUrl='',src=null,work=null,rot=0,fname='',masks=[],zones=[],ents=[],mode='read',kind='card',drag=null,M=null,api=null,langs='',cands=[];
+let pend=[],maskAsked=false;
 let pdf=null,pno=1,ptext=[],pimgs=[],lastGlyphs=[];/* ptext: 전자 PDF의 글자 조각 [{t,x,y,w,h}] (작업 그림 좌표) */
 const cv=$('cv'),g=cv.getContext('2d');
 const st=(m,w)=>{const e=$('st');e.textContent=m;e.className='status'+(w?' warn':'')};
@@ -157,11 +161,11 @@ $('secTest').onclick=async()=>{const r=$('secRes');r.textContent='시험 중…'
 /* ---------- 대장 종류 ---------- */
 function setKind(k){kind=k;$('kCard').classList.toggle('on',k==='card');$('kBook').classList.toggle('on',k==='book');$('kHan').classList.toggle('on',k==='han');
   $('readHelp').textContent=k==='han'?'한글화 부책: 칸 이름(동리·지번·지목·지적·연혁·적요·소유자)을 찾아 칸마다 읽습니다. 범위를 그리면 그 안의 칸만 읽습니다.':k==='card'?'카드대장: 범위 안의 가로 줄(표의 행)마다 한 건씩 읽습니다.':'부책: 범위 안의 세로 칸을 오른쪽부터 한 건씩, 세로 글씨를 가로로 바꿔 읽습니다.';
-  if(k==='book')$('han').checked=true;LS.set('land-flow-ocr-kind',k)}
+  if(k==='book')$('han').checked=true;LS.set('land-flow-ocr-kind',k);if(work&&!masks.length&&!maskAsked)setTimeout(afterOpen,30)}
 $('kCard').onclick=()=>setKind('card');$('kHan').onclick=()=>setKind('han');$('kBook').onclick=()=>setKind('book');setKind(LS.get('land-flow-ocr-kind','card'));
 /* ---------- 파일 열기: PDF(주) · 사진 ---------- */
 const enable=on=>['auto','read','tplSave','tplApply','saveMasked','clearImg'].forEach(k=>$(k).disabled=!on);
-function ready(msg){$('drop').hidden=true;cv.hidden=false;enable(true);fit();renderList();st(msg)}
+function ready(msg){$('drop').hidden=true;cv.hidden=false;enable(true);fit();renderList();st(msg);setTimeout(afterOpen,30)}
 async function openFile(f){if(!f)return;const isPdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);
   if(!isPdf&&!/^image\//.test(f.type))return toast('PDF 또는 사진 파일을 골라 주세요');resetAll(true);fname=f.name.replace(/\.[^.]+$/,'');
   if(isPdf){try{if(!window.pdfjsLib)throw new Error('PDF 부품(ocr/pdf.min.js)을 찾지 못했습니다');st('PDF를 여는 중…');
@@ -174,11 +178,12 @@ async function showPage(){const page=await pdf.getPage(pno),v0=page.getViewport(
   pimgs=[];try{pimgs=await pageImages(page,vp)}catch(e){}
   ptext=[];try{const tc=await page.getTextContent();for(const it of tc.items){const s=(it.str||'').trim();if(!s)continue;const t=pdfjsLib.Util.transform(vp.transform,it.transform),h=Math.hypot(t[2],t[3])||10,w=Math.max(it.width*sc,h*.5*s.length);
       ptext.push({t:s,x:t[4],y:t[5]-h,w,h,vert:Math.abs(t[1])>Math.abs(t[0])})}}catch(e){}
+  if(kind!=='han'&&looksHan()){setKind('han');toast('한글화 부책 PDF로 보여 ‘부책 한글화 PDF · 자동’으로 바꿨습니다');return showPage()}
   src=c;rot=0;masks=[];zones=[];ents=[];build();$('pInfo').textContent=`${pno}/${pdf.numPages}`;badge(ptext.length>5);
-  ready(kind==='han'?`한글화 부책 PDF ${pno}쪽 · ‘🔍 자동으로 찾아 가리기’로 소유자를 가린 뒤 ‘📖 범위 읽기’를 누르세요 (범위를 안 그리면 전체)`:ptext.length>5?`전자 PDF ${pno}쪽 · 글자가 들어 있어 판독 없이 그대로 읽습니다`:`스캔 PDF ${pno}쪽 · 연혁 범위를 끌어 지정한 뒤 ‘범위 읽기’를 누르세요`)}
+  ready(kind==='han'?`한글화 부책 PDF ${pno}쪽 · 소유자 칸을 가릴지 정한 뒤 ‘📖 범위 읽기’를 누르세요 (범위를 안 그리면 전체)`:ptext.length>5?`전자 PDF ${pno}쪽 · 글자가 들어 있어 판독 없이 그대로 읽습니다`:`스캔 PDF ${pno}쪽 · 연혁 범위를 끌어 지정한 뒤 ‘범위 읽기’를 누르세요`)}
 function badge(dig){const b=$('srcBadge');b.hidden=false;b.textContent=dig?'전자 PDF · 글자 그대로':'스캔 · 판독(OCR)';b.className='badge'+(dig?'':' ocr')}
 $('pPrev').onclick=()=>{if(pdf&&pno>1){pno--;showPage()}};$('pNext').onclick=()=>{if(pdf&&pno<pdf.numPages){pno++;showPage()}};
-function resetAll(keepMsg){if(srcUrl)URL.revokeObjectURL(srcUrl);srcUrl='';pimgs=[];lastGlyphs=[];renderUnknown();if(pdf){try{pdf.destroy()}catch(e){}}pdf=null;ptext=[];src=null;work=null;rot=0;fname='';masks=[];zones=[];ents=[];cands=[];
+function resetAll(keepMsg){pend=[];maskAsked=false;$('ask').hidden=true;if(srcUrl)URL.revokeObjectURL(srcUrl);srcUrl='';pimgs=[];lastGlyphs=[];renderUnknown();if(pdf){try{pdf.destroy()}catch(e){}}pdf=null;ptext=[];src=null;work=null;rot=0;fname='';masks=[];zones=[];ents=[];cands=[];
   try{if(M)M.FS.unlink('/input')}catch(err){}cv.width=cv.height=0;cv.hidden=true;$('drop').hidden=false;$('pages').hidden=true;$('srcBadge').hidden=true;$('txt').value='';$('chk').checked=false;$('flowp').hidden=true;renderList();renderC();enable(false);if(!keepMsg)st('')}
 $('clearImg').onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm='1';b.textContent='한 번 더 누르면 지웁니다';setTimeout(()=>{delete b.dataset.arm;b.textContent='🗑 지우기'},3000);return}
   delete b.dataset.arm;b.textContent='🗑 지우기';resetAll();st('PDF·사진과 판독 내용을 지웠습니다 (양식 틀은 남아 있습니다)');toast('지웠습니다')};
@@ -216,6 +221,7 @@ $('fitBtn').onclick=fit;
 function draw(){if(!work)return;cv.width=Math.round(work.width*Z);cv.height=Math.round(work.height*Z);g.setTransform(Z,0,0,Z,0,0);g.drawImage(work,0,0);
   for(const m of masks){g.fillStyle=m.src==='auto'?'rgba(179,38,30,.45)':'rgba(179,38,30,.75)';g.fillRect(m.x,m.y,m.w,m.h);g.strokeStyle='#b3261e';g.lineWidth=2/Z;g.strokeRect(m.x,m.y,m.w,m.h)}
   ents.forEach((e,i)=>{g.fillStyle='rgba(46,125,50,.07)';g.fillRect(e.x,e.y,e.w,e.h);g.strokeStyle='#2e7d32';g.lineWidth=1.5/Z;g.strokeRect(e.x,e.y,e.w,e.h);g.fillStyle='#2e7d32';g.font=`bold ${Math.round(14/Z)}px sans-serif`;g.fillText(String(i+1),e.x+3/Z,e.y+15/Z)});
+  for(const m of pend){g.setLineDash([10/Z,6/Z]);g.strokeStyle='#b3261e';g.lineWidth=3/Z;g.fillStyle='rgba(179,38,30,.12)';g.fillRect(m.x,m.y,m.w,m.h);g.strokeRect(m.x,m.y,m.w,m.h);g.setLineDash([])}
   for(const z of zones){g.setLineDash([8/Z,5/Z]);g.strokeStyle='#1f5fbf';g.lineWidth=3/Z;g.strokeRect(z.x,z.y,z.w,z.h);g.setLineDash([])}
   if(drag&&drag.w){g.setLineDash([6/Z,4/Z]);g.strokeStyle=mode==='mask'?'#b3261e':'#1f5fbf';g.lineWidth=2/Z;g.strokeRect(drag.x,drag.y,drag.w,drag.h);g.setLineDash([])}}
 const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/Z,(e.clientY-r.top)/Z]};
@@ -337,7 +343,10 @@ function segDP(B,vert,a0,a1,truthLen){const {pcs,em}=piecesAlong(B,vert,a0,a1),n
   const memo=new Map();for(let i=1;i<=n;i++)for(let j=i-1;j>=0;j--){const h=pcs[i-1][1]-pcs[j][0];if(i-j>1&&h>em*1.45)break;const key=j+','+i;let g=memo.get(key);if(!g){g=groupGlyph(B,vert,a0,a1,pcs[j][0],pcs[i-1][1],em);if(g){const m=gmatch(g);g.c=m?m.c:'';g.s=m?m.s:null}memo.set(key,g)}if(!g)continue;
     const cost=g.c?g.s:.55+.35*Math.abs(Math.log(Math.max(1,h)/em));if(best[j]+cost<best[i]){best[i]=best[j]+cost;from[i]=j;gl[i]=g}}
   const out=[];for(let i=n;i>0;i=from[i]){if(from[i]<0)break;out.unshift(gl[i])}return out}
-function glyphsOf(cv){const B=binCv(cv),{b,W,H}=B,vert=H>=W*1.2,out=[];
+function glyphsOf(cv,fv){if(fv!=null)return glyphsDir(cv,fv);const d=cv.height>=cv.width*1.2,A=glyphsDir(cv,d);const ra=g=>g.length?g.filter(x=>x.c).length/g.length:0;
+  /* 세로로 긴 칸이라도 가로 여러 줄(예: 1919년/05월/05일)일 수 있어, 반대 방향도 읽어 사전에 더 잘 맞는 쪽을 고름 */
+  if(cv.height<cv.width*4&&cv.width<cv.height*4&&ra(A)<1){const Bv=glyphsDir(cv,!d);if(ra(Bv)>ra(A)+.15)return Bv}return A}
+function glyphsDir(cv,vert){const B=binCv(cv),{b,W,H}=B,out=[];
   if(vert){const cr=runs(x=>{for(let y=0;y<H;y++)if(b[y*W+x])return 1;return 0},W),cols=[];cr.forEach(r=>{const L=cols[cols.length-1];if(L&&r[0]-L[1]<3)L[1]=r[1];else cols.push([...r])});cols.reverse().forEach(([x0,x1])=>out.push(...segDP(B,true,x0,x1)))}
   else{const rr=runs(y=>{for(let x=0;x<W;x++)if(b[y*W+x])return 1;return 0},H),lines=[];rr.forEach(r=>{const L=lines[lines.length-1];if(L&&r[0]-L[1]<3)L[1]=r[1];else lines.push([...r])});lines.forEach(([y0,y1])=>out.push(...segDP(B,false,y0,y1)))}
   return out}
@@ -376,6 +385,8 @@ async function readHan(){lastGlyphs=[];const L=hanLabels(),need=['지번','지�
   const n=Math.max(...Object.values(rowsOf).map(a=>a.length),0),recs=[];ents=[];
   for(let i=0;i<n;i++){const r={};let any=false;for(const k of ['지목','지적','연혁']){const c=rowsOf[k][i];if(!c||!inZones(c)){r[k]='';continue}st(`${i+1}번째 기록 · ${k} 읽는 중…`);r[k]=await ocrCell(c);if(r[k]){any=true;ents.push({...c,t:r[k],conf:100})}draw()}
     if(any)recs.push(r)}
+  /* 소유 연혁의 '사고'에서 사정 찾기 → 그 칸의 년월일 = 사정일 (주소·성명 줄은 읽지 않음) */
+  if(L['사고']&&L['년월일']){const sc=rowCells(L['사고']).filter(c=>!bigIn(c)),dc=rowCells(L['년월일']).filter(c=>!bigIn(c));for(let i=0;i<sc.length;i++){const t=await ocrCell(sc[i]);if(/사\s*정|査定/.test(t)){const d=dc[i]?await ocrCell(dc[i]):'';info['사정']=d.replace(/\s+/g,'');ents.push({...sc[i],t,conf:100});if(dc[i])ents.push({...dc[i],t:d,conf:100});break}}}
   renderUnknown();return{info,recs}}
 function readDigital(z){const inside=p=>p.x+p.w/2>=z.x&&p.x+p.w/2<=z.x+z.w&&p.y+p.h/2>=z.y&&p.y+p.h/2<=z.y+z.h,masked=p=>masks.some(m=>p.x+p.w/2>=m.x&&p.x+p.w/2<=m.x+m.w&&p.y+p.h/2>=m.y&&p.y+p.h/2<=m.y+m.h);
   const its=ptext.filter(p=>inside(p)&&!masked(p));if(!its.length)return[];const B=binOf(z);
@@ -387,22 +398,58 @@ function readDigital(z){const inside=p=>p.x+p.w/2>=z.x&&p.x+p.w/2<=z.x+z.w&&p.y+
   const strips=cutsFrom(rules(B,'v',.5),B.W,6).reverse();let groups=strips.map(([a,c])=>its.filter(p=>p.x+p.w/2-z.x>=a&&p.x+p.w/2-z.x<c));if(strips.length<=1){groups=[];its.slice().sort((a,b)=>b.x-a.x).forEach(p=>{const L=groups[groups.length-1];if(L&&Math.abs(p.x-L[0].x)<Math.max(p.w,p.h)*.7)L.push(p);else groups.push([p])})}
   return groups.filter(gq=>gq.length).map(gq=>{const cols=[];gq.slice().sort((a,b)=>b.x-a.x).forEach(p=>{const L=cols[cols.length-1];if(L&&Math.abs(p.x-L[0].x)<Math.max(p.w,p.h)*.6)L.push(p);else cols.push([p])});
     const t=cols.map(c=>join(c.sort((a,b)=>a.y-b.y))).join('');const x0=Math.min(...gq.map(p=>p.x)),y0=Math.min(...gq.map(p=>p.y)),x1=Math.max(...gq.map(p=>p.x+p.w)),y1=Math.max(...gq.map(p=>p.y+p.h));return{t,x:x0,y:y0,w:x1-x0,h:y1-y0,conf:100}})}
-$('read').onclick=async()=>{const b=$('read');b.disabled=true;try{if(!zones.length&&kind!=='han'){zones=[{x:0,y:0,w:work.width,h:work.height}];toast('범위를 지정하지 않아 쪽 전체를 읽습니다 · 연혁 부분만 끌어 지정하면 더 정확합니다')}
-  if(!masks.length){try{const n=await autoMask();toast(n?`읽기 전에 개인정보 ${n}곳을 자동으로 가렸습니다 · 빨간 칸을 확인하세요`:'자동으로 가릴 곳을 찾지 못했습니다 · 이름·주소가 결과에 들어가면 가린 뒤 다시 읽으세요')}catch(e){}}
+$('read').onclick=async()=>{const b=$('read');b.disabled=true;try{if(!zones.length&&kind!=='han'){const az=autoZones();if(az.length){zones=az;draw();toast('양식 위치로 연혁(사유)·변동일자 칸을 자동으로 지정했습니다 · 다르면 직접 끌어 지정하세요')}}
+  if(!zones.length&&kind!=='han'){zones=[{x:0,y:0,w:work.width,h:work.height}];toast('범위를 지정하지 않아 쪽 전체를 읽습니다 · 연혁 부분만 끌어 지정하면 더 정확합니다')}
+  if(pend.length){if(confirm(`소유자 칸 ${pend.length}곳(점선)을 가리고 읽을까요?\n[확인] 가리고 읽기  [취소] 가리지 않고 읽기`))askAnswer(true);else askAnswer(false)}
+  else if(!masks.length&&!maskAsked){try{const n=await autoMask();toast(n?`읽기 전에 개인정보 ${n}곳을 자동으로 가렸습니다 · 빨간 칸을 확인하세요`:'자동으로 가릴 곳을 찾지 못했습니다 · 이름·주소가 결과에 들어가면 가린 뒤 다시 읽으세요')}catch(e){}}
   if(kind==='han'){if(!ptext.length)throw new Error('한글화 부책 자동 인식은 칸 이름 글자가 들어 있는 PDF에서만 됩니다 · 다른 대장 종류를 고르세요');
     const {info,recs}=await readHan();if(info['지번'])$('jb').value=normJ(info['지번']);
-    $('txt').value=[`지번 ${info['지번']||'?'} | 동리 ${info['동리']||''} | 적요 ${info['적요']||''}`,...recs.map(r=>`지목 ${r['지목']} | 지적 ${r['지적']} | 연혁 ${r['연혁']}`)].join('\n');draw();
+    $('txt').value=[`지번 ${info['지번']||'?'} | 동리 ${info['동리']||''} | 적요 ${info['적요']||''}`,...(info['사정']!=null?[`사정 ${info['사정']}`]:[]),...recs.map(r=>`지목 ${r['지목']} | 지적 ${r['지적']} | 연혁 ${r['연혁']}`)].join('\n');draw();
     st(`${recs.length}건의 기록을 읽었습니다 (지번 ${info['지번']||'?'}${info['적요']?' · 적요 '+info['적요']:''}) · 아래 연혁 정리를 확인하세요`,!recs.length);makeC();return}
+  if(kind==='card'&&!ptext.length){const T=tableBox();if(T){await readCardHead(T)}}
   ents=[];for(const z of zones){const r=ptext.length>5&&!rot?readDigital(z):kind==='book'?await readBook(z):await readCard(z);ents.push(...r);draw()}
   $('txt').value=ents.map(e=>e.t).join('\n');const low=ents.filter(e=>e.conf<60).length;
   st(ents.length?`${ents.length}건을 읽었습니다${ptext.length>5?' (전자 PDF 글자 그대로)':''}${low?` · ${low}건은 판독이 불확실합니다`:''} · 아래 연혁 정리를 확인하세요`:'읽은 글자가 없습니다 · 범위나 대장 종류를 확인하세요',!ents.length||low>0);
   makeC()}catch(e){st('읽기 실패: '+e.message,true)}finally{b.disabled=false}};
+/* ---------- 양식 위치(고정 배치)로 표·소유자 칸 찾기 ---------- */
+function looksHan(){const t=ptext.map(p=>p.t).join('').replace(/\s/g,'');return /연혁/.test(t)&&/지목/.test(t)&&/지번/.test(t)&&/(년월일|사고|적요|동리)/.test(t)}
+/* 끊긴 표 선(스캔·사진)을 같은 높이·같은 x끼리 이어 붙임 */
+function joinLines(arr,pos,a,b,gap){const o=arr.slice().sort((p,q)=>p[pos]-q[pos]||p[a]-q[a]),out=[];
+  for(const l of o){const m=out.find(k=>Math.abs(k[pos]-l[pos])<=3&&l[a]-k[b]<=gap&&l[b]>=k[a]-gap);if(m){m[a]=Math.min(m[a],l[a]);m[b]=Math.max(m[b],l[b])}else out.push({...l})}return out}
+function tableBox(){const G=gridOf(),W=G.W,H=G.H,hs=joinLines(G.hs,'y','x0','x1',18).filter(h=>h.x1-h.x0>W*.45),vs=joinLines(G.vs,'x','y0','y1',18).filter(v=>v.y1-v.y0>H*.3);
+  if(hs.length<2||vs.length<2)return null;/* 위아래는 긴 세로선 끝, 좌우는 그 안의 긴 가로선 끝 (위 눈금자 띠 제외) */const T=Math.min(...vs.map(v=>v.y0)),B=Math.max(...vs.map(v=>v.y1)),hin=hs.filter(h=>h.y>=T-6&&h.y<=B+6);if(!hin.length)return null;const L=Math.min(...hin.map(h=>h.x0)),R=Math.max(...hin.map(h=>h.x1));
+  if(B-T<H*.3||R-L<W*.4)return null;const allV=joinLines(G.vs,'x','y0','y1',18),allH=joinLines(G.hs,'y','x0','x1',18);return{T,B,L,R,W:R-L,H:B-T,allV,allH}}
+/* 표 너비·높이 비율 근처의 실제 선 위치 (없으면 비율 그대로) */
+function nearV(T,f,tol,yIn){const want=T.L+T.W*f,c=T.allV.filter(v=>Math.abs(v.x-want)<T.W*tol&&v.y1-v.y0>T.H*.25&&(yIn==null||(v.y0<=yIn&&v.y1>=yIn)));return c.length?c.sort((a,b)=>Math.abs(a.x-want)-Math.abs(b.x-want))[0].x:Math.round(want)}
+function nearH(T,f,tol,xIn){const want=T.T+T.H*f,c=T.allH.filter(h=>Math.abs(h.y-want)<T.H*tol&&h.x1-h.x0>T.W*.2&&(xIn==null||(h.x0<=xIn&&h.x1>=xIn)));return c.length?c.sort((a,b)=>Math.abs(a.y-want)-Math.abs(b.y-want))[0].y:Math.round(want)}
+/* 카드대장(가로형, 토지·임야대장 카드) 배치: 왼쪽 토지표시(지목·면적·사유) | 오른쪽 소유권(변동일자·원인 | 주소 | 주민번호·성명) */
+function cardLayout(T){const xOwn=nearV(T,.669,.05,T.T+T.H*.6),xChg=nearV(T,.547,.04,T.T+T.H*.6),xWhy=nearV(T,.232,.04,T.T+T.H*.6),yHead=nearH(T,.24,.05,T.L+T.W*.8),yData=nearH(T,.327,.04,T.L+T.W*.4);
+  return{xOwn,xChg,xWhy,yHead,yData}}
+function ownerTemplate(){const T=tableBox();if(!T)return[];const out=[];
+  if(kind==='card'){const c=cardLayout(T);out.push({x:c.xOwn+2,y:c.yHead+2,w:T.R-c.xOwn-4,h:T.B-c.yHead-4,src:'auto',why:'카드대장 양식 위치 · 소유권(주소·주민등록번호·성명) 칸'})}
+  else if(kind==='book'){const y0=nearH(T,.71,.06),xr=nearV(T,.955,.04,T.T+T.H*.85);out.push({x:T.L+2,y:y0+2,w:xr-T.L-4,h:T.B-y0-4,src:'auto',why:'부책 양식 위치 · 소유자(주소·성명) 줄 · 확인 필요'})}
+  return out}
+function hanOwner(){const L=hanLabels(),out=[];for(const k of ['주소','성명']){if(!L[k])continue;const cs=rowCells(L[k]);if(!cs.length)continue;const x0=Math.min(...cs.map(c=>c.x)),x1=Math.max(...cs.map(c=>c.x+c.w));out.push({x:x0,y:L[k].c.y,w:x1-x0,h:L[k].c.h,src:'auto',why:`소유자 ${k} 줄 전체`})}return out}
+function autoZones(){if(kind!=='card'||ptext.length>5)return[];const T=tableBox();if(!T)return[];const c=cardLayout(T);
+  return[{x:c.xWhy+2,y:c.yData+2,w:c.xChg-c.xWhy-4,h:T.B-c.yData-4,lab:'사유'},{x:c.xChg+2,y:c.yData+2,w:c.xOwn-c.xChg-4,h:T.B-c.yData-4,lab:'변동일자'}]}
+/* 카드대장 머리칸: 지번·토지소재 */
+async function readCardHead(T){try{const yA=T.T+T.H*.095,yB=T.T+T.H*.178,jz={x:Math.round(T.L+T.W*.395),y:Math.round(yA),w:Math.round(T.W*.28),h:Math.round(yB-yA)},sz={x:Math.round(T.L+T.W*.056),y:Math.round(yA),w:Math.round(T.W*.27),h:Math.round(yB-yA)};
+  st('지번·토지소재 읽는 중…');const B1=binOf(jz),r1=await ocrCanvas(toCanvas(B1,0,0,B1.W,B1.H,Math.min(2.5,Math.max(1,60/B1.H))),'7');const t1=norm(r1.text.replace(/\s+/g,'').replace(/[—–ー一]/g,'-').replace(/[lI|]/g,'1').replace(/[oO]/g,'0')),m=t1.match(/(산)?(\d{1,4})(?:-(\d{1,4}))?/);
+  if(m&&($('jb').value==='산100'||!$('jb').value.trim())){$('jb').value=(m[1]||(/산|山/.test(r1.text)?'산':''))+m[2]+(m[3]?'-'+m[3]:'');toast(`지번을 ‘${$('jb').value}’로 읽었습니다 · 대장과 다르면 ‘이 대장의 지번’ 칸을 고치세요`)}
+  const B2=binOf(sz),r2=await ocrCanvas(toCanvas(B2,0,0,B2.W,B2.H,Math.min(2.5,Math.max(1,60/B2.H))),'7'),dm=r2.text.replace(/\s+/g,'').match(/([가-힣]{1,4}[리동])$/);if(dm)cardDong=dm[1]}catch(e){}}
+let cardDong='';
+function afterOpen(){if(!work)return;let p=[];try{p=kind==='han'&&ptext.length?hanOwner():ownerTemplate()}catch(e){p=[]}
+  pend=p;maskAsked=false;if(!p.length){$('ask').hidden=true;draw();return}
+  $('askT').innerHTML=`🔒 <b>소유자 칸 ${p.length}곳</b>을 양식 위치로 찾았습니다(빨간 점선). 판독 전에 가릴까요?`;$('ask').hidden=false;draw()}
+function askAnswer(yes){if(yes){masks.push(...pend);toast(`소유자 칸 ${pend.length}곳을 가렸습니다 · 판독에서 빠집니다`);st('소유자 칸을 가렸습니다 · 위치가 다르면 칸을 클릭해 빼고 ‘■ 가리기 칸’으로 다시 그리세요')}
+  else{st('소유자 칸을 가리지 않았습니다 · 결과에 이름·주소가 들어가지 않는지 확인하세요',true)}pend=[];maskAsked=true;$('ask').hidden=true;$('chk').checked=false;renderList();draw()}
+$('askYes').onclick=()=>askAnswer(true);$('askNo').onclick=()=>askAnswer(false);
 /* ---------- 자동 가리기 ---------- */
 const LAB=/(성명|씨명|氏名|소유자|소유者|所有者|주소|住所|주민|住民|생년월일|전화|연락처)/;
 async function wordsAll(){if(ptext.length>5&&!rot)return ptext.map((p,i)=>({...p,k:'p'+Math.round(p.y/Math.max(4,p.h*.6))}));
   const s=Math.min(1.5,2400/Math.max(work.width,work.height)),c=document.createElement('canvas');c.width=Math.round(work.width*s);c.height=Math.round(work.height*s);const x=c.getContext('2d');x.drawImage(work,0,0,c.width,c.height);
   const r=await ocrCanvas(c,'3'),out=[];for(const l of r.tsv.split('\n')){const f=l.split('\t');if(f[0]!=='5'||!f[11]||!f[11].trim())continue;out.push({k:f[2]+'.'+f[3]+'.'+f[4],x:(+f[6])/s,y:(+f[7])/s,w:(+f[8])/s,h:(+f[9])/s,t:f[11]})}return out}
-async function autoMask(){st('개인정보 위치를 찾는 중…');if(kind==='han'&&ptext.length){const L=hanLabels(),before=masks.length;for(const k of ['주소','성명']){if(!L[k])continue;const cs=rowCells(L[k]);if(!cs.length)continue;const x0=Math.min(...cs.map(c=>c.x)),x1=Math.max(...cs.map(c=>c.x+c.w));masks.push({x:x0,y:L[k].c.y,w:x1-x0,h:L[k].c.h,src:'auto',why:`소유자 ${k} 줄 전체`})}
+async function autoMask(){st('개인정보 위치를 찾는 중…');if(kind!=='han'&&!ptext.length){const tp=ownerTemplate().filter(m=>!masks.some(o=>Math.abs(o.x-m.x)<8&&Math.abs(o.y-m.y)<8));if(tp.length){masks.push(...tp);pend=[];maskAsked=true;$('ask').hidden=true;renderList();draw();st(`양식 위치로 소유자 칸 ${tp.length}곳을 가렸습니다 · 확인하세요`);$('chk').checked=false;return tp.length}}if(kind==='han'&&ptext.length){const L=hanLabels(),before=masks.length;for(const k of ['주소','성명']){if(!L[k])continue;const cs=rowCells(L[k]);if(!cs.length)continue;const x0=Math.min(...cs.map(c=>c.x)),x1=Math.max(...cs.map(c=>c.x+c.w));masks.push({x:x0,y:L[k].c.y,w:x1-x0,h:L[k].c.h,src:'auto',why:`소유자 ${k} 줄 전체`})}
     renderList();draw();const n=masks.length-before;st(n?`소유자 주소·성명 줄 ${n}곳을 가렸습니다 · 확인하세요`:'소유자 칸 이름을 찾지 못했습니다 · 직접 가려 주세요',!n);$('chk').checked=false;return n}
   const words=await wordsAll(),before=masks.length,lines=new Map();words.forEach(w=>{(lines.get(w.k)||lines.set(w.k,[]).get(w.k)).push(w)});
   const add=(bx,why)=>{const p=4;const m={x:Math.max(0,bx.x-p),y:Math.max(0,bx.y-p),w:bx.w+2*p,h:bx.h+2*p,src:'auto',why};if(!masks.some(o=>Math.abs(o.x-m.x)<8&&Math.abs(o.y-m.y)<8&&Math.abs(o.w-m.w)<8))masks.push(m)};
@@ -436,7 +483,7 @@ function kanjiNum(s){/* 한자 숫자 → 아라비아 (十·百·千 자리, �
   return s.replace(/[〇零○一壹二貳三參四五六七八九十拾百千]+/g,m=>{if(!/[十拾百千]/.test(m))return[...m].map(c=>KN[c]).join('');let total=0,cur=0;for(const c of m){if(c in KN)cur=KN[c];else{const u=c==='千'?1000:c==='百'?100:10;total+=(cur||1)*u;cur=0}}return String(total+cur)})}
 function norm(s){s=kanjiNum(String(s));return s.replace(/서기|西紀/g,'').replace(/(\d)\s*의\s*(\d)/g,'$1-$2').replace(/[．·]/g,'.').replace(/[ー－‐]/g,'-').replace(/山\s*(\d)/g,'산$1').replace(/(\d+)\s*番\s*(?:地)?\s*(?:ノ|の|之|乃|\/|丿)\s*(\d+)/g,'$1-$2').replace(/(\d+)\s*番地?/g,'$1')
   .replace(/(?:ヨリ|より|ヨり|ョリ)/g,'에서 ').replace(/ニ(?=\s*(?:分割|分筆|登錄|登録|轉換|変換))/g,'로 ').replace(/年/g,'년 ').replace(/月/g,'월 ').replace(/日/g,'일 ').replace(/町/g,'정').replace(/[段反]/g,'단').replace(/畝/g,'무').replace(/[歩步]/g,'보').replace(/坪/g,'평')}
-const TYPEX=[[/등록.{0,60}전환|登錄轉換|登録転換|登錄変換|登錄轉/,'등록전환'],[/분\s*할|分割|分筆/,'분할'],[/합\s*병|合倂|合併|合筆/,'합병'],[/지목\s*변경|地目變更|地目変更/,'지목변경'],[/사\s*정|査定|查定/,'사정'],[/신규\s*등록|新規登錄/,'신규등록'],[/면적\s*정정|面積訂正/,'면적정정'],[/경계\s*정정/,'경계정정'],[/등록\s*사항\s*정정/,'등록사항정정'],[/지번\s*변경|地番變更/,'지번변경'],[/행정\s*구역|구역\s*변경/,'행정구역변경'],[/축척\s*변경/,'축척변경'],[/지적\s*재조사/,'지적재조사'],[/말\s*소|폐\s*쇄|閉鎖|抹消/,'등록말소'],[/면적\s*환산|평방\s*미터|미터법/,'기타'],[/소유권|이\s*전|매\s*매|보\s*존|移轉|賣買|保存/,'소유권변동']];
+const TYPEX=[[/토지\s*등급|등급\s*(?:설정|수정)|地位等級|土地等級/,'토지등급'],[/카.{0,2}드?\s*에\s*이\s*기|카드\s*이기|카드화/,'카드이기'],[/등록.{0,60}전환|登錄轉換|登録転換|登錄変換|登錄轉/,'등록전환'],[/분\s*할|分割|分筆/,'분할'],[/합\s*병|合倂|合併|合筆/,'합병'],[/지목\s*(?:변경|수정|정정)|地目(?:變更|変更|訂正|修正)/,'지목변경'],[/사\s*정|査定|查定/,'사정'],[/신규\s*등록|新規登錄/,'신규등록'],[/면적\s*정정|面積訂正/,'면적정정'],[/경계\s*정정/,'경계정정'],[/등록\s*사항\s*정정/,'등록사항정정'],[/지번\s*변경|地番變更/,'지번변경'],[/행정\s*구역|구역\s*변경/,'행정구역변경'],[/축척\s*변경/,'축척변경'],[/지적\s*재조사/,'지적재조사'],[/말\s*소|폐\s*쇄|閉鎖|抹消/,'등록말소'],[/면적\s*환산|평방\s*미터|미터법/,'기타'],[/소유권|이\s*전|매\s*매|보\s*존|移轉|賣買|保存/,'소유권변동']];
 const JIM=[['임야','임야'],['묘지','묘지'],['도로','도로'],['구거','구거'],['하천','하천'],['잡종지','잡종지'],['과수원','과수원'],['공장용지','공장용지'],['학교용지','학교용지'],['제방','제방'],['유지','유지'],['林野','임야'],['墳墓地','묘지'],['道路','도로'],['溝渠','구거'],['河川','하천'],['雜種地','잡종지'],['池沼','유지'],['垈','대'],['畓','답'],['田','전'],['전','전'],['답','답'],['대','대']];
 const pad=n=>String(n).padStart(2,'0');
 function dateOf(s){let m;const E={소화:1925,昭和:1925,대정:1911,大正:1911,명치:1867,明治:1867,광무:1896,光武:1896,융희:1906,隆熙:1906};
@@ -458,7 +505,12 @@ function parseLine(l,me){const raw=l.trim();if(!raw)return[];const s0=norm(raw),
   let jimok='';for(const [k,v] of JIM)if(new RegExp('(^|[\\s|(（\\d])'+k+'($|[\\s|)）\\d])').test(s)||(k.length>1&&s.includes(k))){jimok=v;break}
   let area='';if(m=s.match(/([\d,]+(?:\.\d+)?)\s*(㎡|m2|평)/))area=m[1].replace(/,/g,'')+(m[2]==='평'?'평':'');
   else{for(const mm of s.matchAll(/(\d+\s*정\s*)?(\d+\s*단\s*)?(\d+\s*무\s*)?(\d+\s*보)?/g)){const t=mm[0].replace(/\s/g,'');if(/\d+(정|단|무|보)/.test(t)){area=t;break}}}
-  const base={ok:true,date,type:type||'기타',jimok,area,raw};
+  const info=type==='토지등급'||type==='카드이기';/* 토지이동이 아닌 기록: 기본으로 체크 해제 */
+  const base={ok:!info,date,type:type==='카드이기'?'기타':type||'기타',jimok,area,raw};
+  /* 옛 분할 표기: '분할되여 본번의2 내지 의4를 부하야' → 산101-2, -3, -4 새로 생김 */
+  if(type==='분할'){const bm=(me.match(/^(산?\d+)/)||[])[1];let mm=s0.match(/본\s*번\s*(?:에|ノ|の)?\s*(?:의|ノ|の|之)\s*(\d+)\s*(?:내지|乃至|~|부터|ヨリ)\s*(?:의|ノ|の|之)?\s*(\d+)/)||raw.match(/本\s*番\s*(?:ノ|の|之)\s*(\d+)\s*(?:乃至|~|ヨリ)\s*(?:ノ|の|之)?\s*(\d+)/);
+    let ks=[];if(mm){const a=+mm[1],b=+mm[2];if(b>=a&&b-a<40)for(let k=a;k<=b;k++)ks.push(k)}else if(mm=s0.match(/본\s*번\s*(?:에|ノ|の)?\s*(?:의|ノ|の|之)\s*(\d+)\s*(?:을|를|ヲ)/))ks=[+mm[1]];
+    if(bm&&ks.length&&me){const kids=ks.map(k=>bm+'-'+k).filter(j=>j!==me);if(kids.length)return[{...base,from:me,to:me,raw:raw+' (남는 필지)'},...kids.map(j=>({...base,from:me,to:j,area:'',kid:1,raw:raw+` (새 필지 ${j})`}))]}}
   if(outTo&&type==='분할'&&from===me)return[{...base,from:me,to:me,area:'',raw:raw+' (남는 필지)'},{...base,from:me,to:outTo}];/* 분할해 나간 필지 + 남는 필지 */
   if(outTo&&from===me)return[{...base,from:me,to:outTo}];
   return[{...base,from,to}]}
@@ -469,19 +521,20 @@ const jimokOf=t=>{t=String(t||'').replace(/\s/g,'');for(const [k,v] of JIM)if(t=
 function parseHan(r,ctx,n){const me=ctx.me,out=[];const jm=jimokOf(r.지목),ar=norm(r.지적||'').replace(/\s/g,'');
   const fixed=norm(r.연혁||'').split(/(?=\d{4}\s*년\s*\d{1,2}\s*월)/).map(x=>x.trim()).filter(Boolean);
   /* 앞 건의 사유 뒤에 붙은 말(예: 분할 + '토지대장등록지')은 다음 날짜 건의 설명이므로 옮김 */
-  for(let i=0;i<fixed.length-1;i++){const m=fixed[i].match(/(분할|합병|등록전환|지목변경|사정|말소|정정|변경)/);if(!m)continue;const cut=m.index+m[0].length,tail=fixed[i].slice(cut).trim();if(tail){fixed[i]=fixed[i].slice(0,cut);fixed[i+1]=tail+' '+fixed[i+1]}}
+  for(let i=0;i<fixed.length-1;i++){const m=fixed[i].match(/(분할|합병|등록전환|지목변경|사정|말소|정정|변경)/);if(!m)continue;const cut=m.index+m[0].length,tail=fixed[i].slice(cut).trim();if(tail&&/(대장\s*등록|등록지)\s*$/.test(tail)){fixed[i]=fixed[i].slice(0,cut);fixed[i+1]=tail+' '+fixed[i+1]}}
   for(const sg of (fixed.length?fixed:[''])){const raw=sg;let cs=sg?parseLine(sg,me):[];
     if(/토지대장\s*등록|등록\s*전환|대장\s*등록/.test(sg)&&/말소|폐쇄|전환/.test(sg)){const to=ctx.jy&&/\d/.test(ctx.jy)?ctx.jy:'';cs=[{ok:true,date:dateOf(sg),type:to?'등록전환':'등록말소',from:me,to:to||'',jimok:'',area:'',raw}]}
     if(!cs.length&&(jm||ar))cs=[{ok:true,date:'',type:'기타',from:me,to:me,jimok:'',area:'',raw:raw||'(연혁 없음)'}];
-    cs.forEach(c=>{if(c.type==='등록전환'){if(!c.jimok)c.jimok=jm}else if(c.type!=='등록말소'){if(!c.jimok)c.jimok=jm;if(!c.area)c.area=ar}c.n=n;c.raw=(c.raw||raw)+(ctx.dong?` [${ctx.dong}]`:'');out.push(c)})}
+    cs.forEach(c=>{if(c.type==='등록전환'){if(!c.jimok)c.jimok=jm}else if(c.type!=='등록말소'){if(!c.jimok)c.jimok=jm;if(!c.area&&!c.kid)c.area=ar}c.n=n;c.raw=(c.raw||raw)+(ctx.dong?` [${ctx.dong}]`:'');out.push(c)})}
   return out}
 function makeC(){if(kind==='han'||/^지번 .*\|/.test($('txt').value.trim())){const lines=$('txt').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);const ctx={me:($('jb').value||'').trim()};cands=[];let n=0;
     for(const l of lines){const f={};l.split('|').forEach(part=>{const m=part.trim().match(/^(\S+)\s*(.*)$/);if(m)f[m[1]]=m[2].trim()});
       if(f['지번']!=null&&f['연혁']==null){if(f['지번']&&f['지번']!=='?')ctx.me=normJ(f['지번']);ctx.dong=f['동리']||'';ctx.jy=normJ(f['적요']||'');continue}
+      if(f['사정']!=null&&f['연혁']==null){cands.push({ok:true,n:0,date:dateOf(norm(f['사정'])),type:'사정',from:'',to:ctx.me,jimok:'',area:'',raw:'사정 '+f['사정']+(ctx.dong?` [${ctx.dong}]`:'')});continue}
       if(f['연혁']!=null||f['지목']!=null){n++;cands.push(...parseHan(f,ctx,n))}}
     cands.sort((a,b)=>(a.date||'9999')<(b.date||'9999')?-1:(a.date||'9999')>(b.date||'9999')?1:0);renderC();return}
 const me=($('jb').value||'').trim(),L=[];$('txt').value.split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{if(L.length&&!dateOf(norm(x))&&x.length<=12&&/^[가-힣]/.test(x))L[L.length-1]+=x;else L.push(x)});
-  cands=[];L.forEach((x,i)=>parseLine(x,me).forEach(c=>cands.push({...c,n:i+1})));cands.sort((a,b)=>(a.date||'9999')<(b.date||'9999')?-1:(a.date||'9999')>(b.date||'9999')?1:0);renderC()}
+  cands=[];L.forEach((x,i)=>parseLine(x,me).forEach(c=>cands.push({...c,n:i+1,raw:c.raw+(cardDong?` [${cardDong}]`:'')})));cands.sort((a,b)=>(a.date||'9999')<(b.date||'9999')?-1:(a.date||'9999')>(b.date||'9999')?1:0);renderC()}
 function renderC(){$('tb').innerHTML=cands.length?cands.map((c,i)=>`<tr data-i="${i}"><td class="n">${c.n||''}</td><td><input type="checkbox" data-k="ok" ${c.ok?'checked':''}></td>${['date','type','from','to','jimok','area'].map(k=>`<td><input data-k="${k}" value="${esc(c[k])}" ${k==='date'?'placeholder="YYYY-MM-DD"':''}></td>`).join('')}<td style="color:var(--mute);font-size:12px;max-width:220px">${esc(c.raw)}</td></tr>`).join(''):'<tr><td colspan="9" class="help" style="padding:10px">일자나 사유가 있는 줄을 찾지 못했습니다. 위 글을 고치거나 직접 적어 보세요.</td></tr>';
   $('send').disabled=$('copy').disabled=!cands.length;
   const f=$('flowp'),ok=cands.filter(c=>c.ok);f.hidden=!ok.length;if(ok.length){const js=new Set();ok.forEach(c=>{js.add(c.to);c.from.split(/,\s*/).forEach(x=>x&&js.add(x))});
