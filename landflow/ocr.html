@@ -57,6 +57,9 @@ select,input[type=text],input:not([type]){font:inherit;font-size:14px;border:1px
 textarea{width:100%;min-height:130px;font:13px/1.5 ui-monospace,Consolas,monospace;border:1px solid var(--rule);border-radius:6px;padding:8px;background:var(--bg);color:var(--ink)}
 .status{font-size:13px;color:var(--main);min-height:18px;margin:6px 0 0}
 .status.warn{color:var(--warn)}
+.cutbox{margin:8px 0 0;padding:10px 12px;border-radius:8px;border:2px solid var(--green);background:#eef7ee;font-size:14px;display:grid;gap:8px}.cutbox[hidden]{display:none}.cutbox b{color:var(--green)}.cutbox .bad{color:var(--red)}
+button.cut{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}button.cut:hover{color:#fff;opacity:.9}button.go{background:var(--green);border-color:var(--green);color:#fff;font-weight:700;min-height:40px}button.go:hover{color:#fff;opacity:.9}
+.gate{font-size:13px;color:var(--warn);background:var(--warnSoft);border-radius:6px;padding:6px 10px;margin:0 0 8px}.gate[hidden]{display:none}
 .mlist{list-style:none;margin:6px 0 0;padding:0;font-size:13px;max-height:140px;overflow:auto}
 .mlist li{display:flex;gap:6px;align-items:center;padding:3px 0;border-bottom:1px solid var(--rule)}
 .mlist li b{color:var(--red);font-weight:600}.mlist li button{margin-left:auto;min-height:24px;padding:0 7px;font-size:12px}
@@ -102,7 +105,7 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0
 <header>
   <div class="top"><a href="./" id="backLink">← 토지이동 흐름도로</a><span class="org">충청남도 토지공간정책과 지적관리팀</span></div>
   <h1>대장 판독 <small style="font-size:.55em;color:#9fc0de;font-weight:400">시범 · PC 안에서만</small></h1>
-  <p class="lead">부책·카드대장 <b>PDF(또는 사진)</b>를 열고, 대장 종류를 고른 뒤 <b>연혁 범위</b>만 끌어 지정하면 줄·칸을 나눠 연혁을 읽고 흐름도 연혁으로 정리합니다. 개인정보는 먼저 가립니다.</p>
+  <p class="lead">부책·카드대장 <b>PDF(또는 사진)</b>를 열고, 대장 종류를 고른 뒤 먼저 <b>개인정보 칸을 잘라내면</b>(그림에서 아예 지움) 연혁을 자동으로 읽어 흐름도 연혁으로 정리합니다.</p>
   <div class="sec"><span>🔒 <b>외부 연결 차단</b> · 이 화면은 브라우저 규칙(CSP)으로 어떤 인터넷 주소에도 연결할 수 없습니다</span>
     <button id="secTest" title="외부 주소 연결을 일부러 시도해 막히는지 확인합니다">차단 시험</button><span class="res" id="secRes"></span>
     <span style="color:#9fc0de">직접 확인: <kbd>F12</kbd> → 네트워크 탭에서 판독 중 나가는 요청이 없는지 보세요</span></div>
@@ -121,27 +124,29 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0
       <button id="clearImg" disabled title="열어 둔 PDF·사진과 가린 칸·판독 결과를 이 화면에서 모두 지웁니다">🗑 지우기</button>
     </div>
     <div class="bar">
-      <div class="seg" role="group" aria-label="그리기 모드"><button id="mRead" class="on" title="끌어서 연혁이 적힌 범위를 지정합니다">▭ 연혁 범위</button><button id="mMask" title="끌어서 가릴 칸을 그립니다">■ 가리기 칸</button></div>
+      <div class="seg" role="group" aria-label="그리기 모드"><button id="mRead" class="on" title="끌어서 연혁이 적힌 범위를 지정합니다">▭ 연혁 범위</button><button id="mMask" title="끌어서 잘라낼(지울) 개인정보 칸을 지정합니다">✂ 잘라낼 칸</button></div>
       <button id="rot" title="90도 회전">⟳ 회전</button>
       <label style="font-size:13px;color:var(--mute)">배율 <input type="range" id="zoom" min="10" max="300" value="60" style="width:100px;vertical-align:middle"></label><span class="zp" id="zp">60%</span>
       <button id="fitBtn" title="화면 너비에 맞춥니다 (Ctrl+0)">↔ 맞춤</button>
       <button id="fullBtn" title="판독 화면을 전체화면으로 크게 봅니다 (Esc로 닫기)">⛶ 전체화면</button>
       <button id="undo" title="마지막에 그린 칸 지우기">되돌리기</button>
     </div>
-    <div class="ask" id="ask" hidden><span id="askT"></span><button class="yes" id="askYes">가리기</button><button id="askNo">가리지 않기</button></div>
+    <div class="ask" id="ask" hidden><span id="askT"></span><button class="yes" id="askYes">잘라낼 칸으로 지정</button><button id="askNo">아니요</button></div>
     <div class="stage" id="stage"><canvas id="cv" hidden></canvas><div class="empty" id="drop"><div><b>📄 대장 PDF를 여기에 끌어다 놓거나 눌러서 고르세요</b><br>스캔 PDF·전자 PDF 모두 됩니다 (사진 JPG·PNG도 가능)<br><small>파일은 업로드되지 않고 이 화면에서만 처리됩니다</small></div></div></div>
-    <div class="legend"><span><i style="border:2px dashed #1f5fbf;background:transparent"></i>연혁 범위</span><span><i style="border:2px solid #2e7d32;background:rgba(46,125,50,.08)"></i>읽은 한 건(번호)</span><span><i style="background:rgba(179,38,30,.45)"></i>가릴 칸</span><span>칸을 <b>클릭</b>하면 지워집니다</span><span>휠: 확대·축소 · <b>Space+끌기</b>(또는 휠 버튼 끌기): 화면 이동 · Ctrl+0: 맞춤</span></div>
+    <div class="legend"><span><i style="border:2px dashed #1f5fbf;background:transparent"></i>연혁 범위</span><span><i style="border:2px solid #2e7d32;background:rgba(46,125,50,.08)"></i>읽은 한 건(번호)</span><span><i style="background:rgba(179,38,30,.45)"></i>잘라낼 칸</span><span><i style="border:2px dashed #888;background:#fff"></i>지운 자리</span><span>칸을 <b>클릭</b>하면 지워집니다</span><span>휠: 확대·축소 · <b>Space+끌기</b>(또는 휠 버튼 끌기): 화면 이동 · Ctrl+0: 맞춤</span></div>
   </section>
   <section>
-    <div class="card"><h2><span>1</span>개인정보 가리기</h2>
-      <div class="bar"><button class="pri" id="auto" disabled>🔍 자동으로 찾아 가리기</button><select id="tplSel"><option value="">양식 틀 고르기</option></select><button id="tplApply" disabled>틀 적용</button><button id="tplSave" disabled>지금 칸을 틀로 저장</button><button id="tplDel">틀 삭제</button></div>
-      <p class="help">주민등록번호·전화번호, ‘성명·소유자·주소·주민’ 머리글 아래 칸을 찾아 빨갛게 표시합니다. 놓친 곳은 ‘■ 가리기 칸’으로 더하세요. 가린 칸은 판독에서도 빠집니다.</p>
+    <div class="card"><h2><span>1</span>개인정보 잘라내기</h2>
+      <p class="help" style="margin-top:0"><b>① 범위 지정</b> 왼쪽 그림에서 소유자 주소·성명·주민등록번호 칸을 끌어 빨간 칸으로 지정합니다(여러 곳 가능 · 칸을 클릭하면 빠짐). <b>② ✂ 잘라내기</b>를 누르면 그 자리가 그림에서 <b>하얗게 지워져 되살릴 수 없습니다</b>(전자 PDF는 그 안의 글자 정보도 삭제 · 원본 파일은 그대로). <b>③ 확인</b>하면 2번 자동 판독이 바로 시작됩니다. 연혁 범위(파란 점선)를 미리 끌어 두거나, 확인 뒤 연혁 부분을 끌어 지정하면 그 즉시 읽습니다.</p>
+      <div class="bar"><button id="auto" disabled>🔍 개인정보 칸 자동 찾기</button><select id="tplSel"><option value="">양식 틀 고르기</option></select><button id="tplApply" disabled>틀 적용</button><button id="tplSave" disabled>지금 칸을 틀로 저장</button><button id="tplDel">틀 삭제</button></div>
       <ul class="mlist" id="mlist"></ul>
-      <div class="bar" style="margin-top:8px"><label style="font-size:13.5px"><input type="checkbox" id="chk"> 가린 칸을 <b>눈으로 확인</b>했습니다</label><button id="saveMasked" disabled>🖼 가린 쪽 저장(.png)</button></div>
+      <div class="bar" style="margin-top:8px"><button class="cut" id="doCut" disabled>✂ 지정한 칸 잘라내기</button><button id="noPI" disabled title="이 쪽에 이름·주소·주민등록번호가 없을 때만 누르세요">개인정보가 없는 쪽 · 바로 판독</button></div>
+      <div class="cutbox" id="cutBox" hidden><span id="cutMsg"></span><div class="bar" style="margin:0"><button class="go" id="cutOk">✔ 지워진 것을 확인했습니다 · 자동 판독 시작</button><button id="saveMasked" title="개인정보를 지운 쪽 그림을 업무 폴더에 보관합니다">🖼 지운 쪽 저장(.png)</button></div></div>
     </div>
     <div class="card"><h2><span>2</span>연혁 범위 → 자동 읽기</h2>
       <div class="bar"><label style="font-size:13.5px">이 대장의 지번 <input id="jb" value="산100" style="width:110px"></label><label style="font-size:13.5px" title="손으로 그은 표 선을 지우고 읽습니다"><input type="checkbox" id="lines" checked> 표 선 지우기</label><label style="font-size:13.5px" title="한국어 인식 AI 모델로 카드대장 글씨를 읽습니다. 모델은 이 사이트에 함께 들어 있고 PC 브라우저 안에서만 돌아갑니다(외부 전송 없음)"><input type="checkbox" id="ai"> 로컬 AI 판독</label><span class="aiState" id="aiState"></span><label style="font-size:13.5px"><input type="checkbox" id="han"> 한자 포함</label></div>
-      <div class="bar"><button class="pri" id="read" disabled>📖 범위 읽기</button><span class="help" style="margin:0" id="readHelp">카드대장: 범위 안의 가로 줄(표의 행)마다 한 건씩 읽습니다.</span></div>
+      <p class="gate" id="gateMsg">🔒 1번에서 개인정보를 잘라내고 확인하면 자동으로 읽습니다</p>
+      <div class="bar"><button class="pri" id="read" disabled>📖 다시 읽기</button><span class="help" style="margin:0" id="readHelp">카드대장: 범위 안의 가로 줄(표의 행)마다 한 건씩 읽습니다.</span></div>
       <p class="status" id="st"></p>
       <div id="unkWrap" class="unkw" hidden><div class="bar" style="margin:6px 0"><b id="unkN" style="color:var(--warn)"></b><label style="font-size:13px"><input type="checkbox" id="showAll"> 읽은 글자 모두 보기·고치기</label><button class="pri" id="teach">사전에 넣고 다시 읽기</button></div><div id="unk" class="unk"></div></div>
       <div class="bar" style="font-size:12.5px;color:var(--mute)">글자 사전 <b id="gdN">0</b>자 · <button id="gdExp" style="min-height:26px;padding:1px 8px;font-size:12px">사전 내보내기</button><label class="btn" style="min-height:26px;padding:1px 8px;font-size:12px">사전 가져오기<input type="file" id="gdImp" accept=".json" hidden></label></div>
@@ -155,7 +160,7 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0
     </div>
   </section>
 </main>
-<footer>시범 기능 · 자동 판독과 자동 가리기는 놓치거나 틀릴 수 있으니 반드시 원본 대장과 대조하세요. 가린 자료라도 외부 AI에 넣을 수 있는지는 기관 보안규정과 승인된 AI 범위를 확인해야 합니다. 글자 사전은 이 PC 브라우저에만 저장되며, ‘사전 내보내기’ 파일로 동료·시군과 나눌 수 있습니다(글자 모양만 들어 있고 대장 내용은 없음). 판독 보정·검증 규칙(ocr/rules.js)은 표준 문구 사전과 점검 규칙으로 후보를 고치고 표시할 뿐, 원본 대조를 대신하지 않습니다. 사용 부품: pdf.js(Apache-2.0), Tesseract 판독 엔진·언어 자료(Apache-2.0) — 모두 이 사이트에 함께 올린 파일을 씁니다.</footer>
+<footer>시범 기능 · 자동 판독과 개인정보 칸 자동 찾기는 놓치거나 틀릴 수 있으니 반드시 원본 대장과 대조하세요. 가린 자료라도 외부 AI에 넣을 수 있는지는 기관 보안규정과 승인된 AI 범위를 확인해야 합니다. 글자 사전은 이 PC 브라우저에만 저장되며, ‘사전 내보내기’ 파일로 동료·시군과 나눌 수 있습니다(글자 모양만 들어 있고 대장 내용은 없음). 판독 보정·검증 규칙(ocr/rules.js)은 표준 문구 사전과 점검 규칙으로 후보를 고치고 표시할 뿐, 원본 대조를 대신하지 않습니다. 사용 부품: pdf.js(Apache-2.0), Tesseract 판독 엔진·언어 자료(Apache-2.0) — 모두 이 사이트에 함께 올린 파일을 씁니다.</footer>
 <div class="toast" id="toast"></div>
 <div class="modal" id="aiModal" hidden role="dialog" aria-modal="true" aria-labelledby="aiMt"><div class="box">
   <h3 id="aiMt"><span class="ck" aria-hidden="true">✓</span>로컬 AI 판독 이용 안내</h3>
@@ -175,7 +180,7 @@ const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clear
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let srcUrl='',src=null,work=null,rot=0,fname='',masks=[],zones=[],ents=[],mode='read',kind='card',drag=null,M=null,api=null,langs='',cands=[];
-let pend=[],maskAsked=false;
+let pend=[],maskAsked=false,cuts=[],gate=false;
 let pdf=null,pno=1,ptext=[],pimgs=[],lastGlyphs=[];/* ptext: 전자 PDF의 글자 조각 [{t,x,y,w,h}] (작업 그림 좌표) */
 const cv=$('cv'),g=cv.getContext('2d');
 const st=(m,w)=>{const e=$('st');e.textContent=m;e.className='status'+(w?' warn':'')};
@@ -187,14 +192,16 @@ function setKind(k){kind=k;$('kCard').classList.toggle('on',k==='card');$('kBook
   if(k==='book')$('han').checked=true;LS.set('land-flow-ocr-kind',k);if(work&&!masks.length&&!maskAsked)setTimeout(afterOpen,30)}
 $('kCard').onclick=()=>setKind('card');$('kHan').onclick=()=>setKind('han');$('kBook').onclick=()=>setKind('book');setKind(LS.get('land-flow-ocr-kind','card'));
 /* ---------- 파일 열기: PDF(주) · 사진 ---------- */
-const enable=on=>['auto','read','tplSave','tplApply','saveMasked','clearImg'].forEach(k=>$(k).disabled=!on);
-function ready(msg){$('drop').hidden=true;cv.hidden=false;enable(true);fit();renderList();st(msg);setTimeout(afterOpen,30)}
+const enable=on=>{['auto','tplSave','tplApply','clearImg','noPI'].forEach(k=>$(k).disabled=!on);setGate(false)};
+/* 판독 문: 1번(잘라내기 확인 또는 '개인정보 없음')을 마쳐야 열림 */
+function setGate(on){gate=!!on;$('read').disabled=!gate||!work;$('gateMsg').hidden=gate||!work;if(!on)$('cutBox').hidden=true;setCutBtn()}
+function ready(msg){$('drop').hidden=true;cv.hidden=false;cuts=[];enable(true);setMode('mask');fit();renderList();st(msg.replace(/ · [^·]*누르세요.*$/,'')+' · 먼저 1번에서 개인정보 칸을 잘라내세요');setTimeout(afterOpen,30)}
 async function openFile(f){if(!f)return;const isPdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);
   if(!isPdf&&!/^image\//.test(f.type))return toast('PDF 또는 사진 파일을 골라 주세요');resetAll(true);fname=f.name.replace(/\.[^.]+$/,'');
   if(isPdf){try{if(!window.pdfjsLib)throw new Error('PDF 부품(ocr/pdf.min.js)을 찾지 못했습니다');st('PDF를 여는 중…');
       pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false,disableFontFace:true,useSystemFonts:true,CMapReaderFactory:LocalCMaps,cMapUrl:'ocr/',cMapPacked:true,stopAtErrors:false}).promise;
       pno=1;$('pages').hidden=pdf.numPages<2;await showPage();}catch(e){st('PDF를 열지 못했습니다: '+e.message,true)}return}
-  srcUrl=URL.createObjectURL(f);const im=new Image();im.onload=()=>{src=im;rot=0;ptext=[];build();badge(false);ready('사진을 열었습니다 · 가릴 칸을 확인하고 연혁 범위를 끌어 지정하세요')};im.onerror=()=>toast('사진을 열지 못했습니다');im.src=srcUrl}
+  srcUrl=URL.createObjectURL(f);const im=new Image();im.onload=()=>{src=im;rot=0;ptext=[];build();badge(false);ready('사진을 열었습니다')};im.onerror=()=>toast('사진을 열지 못했습니다');im.src=srcUrl}
 async function showPage(){const page=await pdf.getPage(pno),v0=page.getViewport({scale:1}),sc=kind==='han'?Math.min(4.2,3600/Math.max(v0.width,v0.height)):Math.min(3,Math.max(1.2,2400/Math.max(v0.width,v0.height))),vp=page.getViewport({scale:sc});
   const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
   await page.render({canvasContext:x,viewport:vp}).promise;
@@ -206,8 +213,8 @@ async function showPage(){const page=await pdf.getPage(pno),v0=page.getViewport(
   ready(kind==='han'?`한글화 부책 PDF ${pno}쪽 · 소유자 칸을 가릴지 정한 뒤 ‘📖 범위 읽기’를 누르세요 (범위를 안 그리면 전체)`:ptext.length>5?`전자 PDF ${pno}쪽 · 글자가 들어 있어 판독 없이 그대로 읽습니다`:`스캔 PDF ${pno}쪽 · 연혁 범위를 끌어 지정한 뒤 ‘범위 읽기’를 누르세요`)}
 function badge(dig){const b=$('srcBadge');b.hidden=false;b.textContent=dig?'전자 PDF · 글자 그대로':'스캔 · 판독(OCR)';b.className='badge'+(dig?'':' ocr')}
 $('pPrev').onclick=()=>{if(pdf&&pno>1){pno--;showPage()}};$('pNext').onclick=()=>{if(pdf&&pno<pdf.numPages){pno++;showPage()}};
-function resetAll(keepMsg){pend=[];maskAsked=false;$('ask').hidden=true;if(srcUrl)URL.revokeObjectURL(srcUrl);srcUrl='';pimgs=[];lastGlyphs=[];renderUnknown();if(pdf){try{pdf.destroy()}catch(e){}}pdf=null;ptext=[];src=null;work=null;rot=0;fname='';masks=[];zones=[];ents=[];cands=[];
-  try{if(M)M.FS.unlink('/input')}catch(err){}cv.width=cv.height=0;cv.hidden=true;$('drop').hidden=false;$('pages').hidden=true;$('srcBadge').hidden=true;$('txt').value='';$('chk').checked=false;$('flowp').hidden=true;renderList();renderC();enable(false);if(!keepMsg)st('')}
+function resetAll(keepMsg){pend=[];maskAsked=false;cuts=[];$('ask').hidden=true;if(srcUrl)URL.revokeObjectURL(srcUrl);srcUrl='';pimgs=[];lastGlyphs=[];renderUnknown();if(pdf){try{pdf.destroy()}catch(e){}}pdf=null;ptext=[];src=null;work=null;rot=0;fname='';masks=[];zones=[];ents=[];cands=[];
+  try{if(M)M.FS.unlink('/input')}catch(err){}cv.width=cv.height=0;cv.hidden=true;$('drop').hidden=false;$('pages').hidden=true;$('srcBadge').hidden=true;$('txt').value='';$('flowp').hidden=true;renderList();renderC();enable(false);if(!keepMsg)st('')}
 $('clearImg').onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm='1';b.textContent='한 번 더 누르면 지웁니다';setTimeout(()=>{delete b.dataset.arm;b.textContent='🗑 지우기'},3000);return}
   delete b.dataset.arm;b.textContent='🗑 지우기';resetAll();st('PDF·사진과 판독 내용을 지웠습니다 (양식 틀은 남아 있습니다)');toast('지웠습니다')};
 $('file').onchange=e=>{openFile(e.target.files[0]);e.target.value=''};
@@ -216,7 +223,7 @@ $('drop').onclick=()=>$('file').click();
 $('stage').addEventListener('dragleave',()=>$('drop').classList.remove('on'));
 $('stage').addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('on');openFile(e.dataTransfer.files[0])});
 function build(){const w=rot%180?src.height:src.width,h=rot%180?src.width:src.height;work=document.createElement('canvas');work.width=w;work.height=h;const c=work.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,w,h);c.translate(w/2,h/2);c.rotate(rot*Math.PI/180);c.drawImage(src,-src.width/2,-src.height/2)}
-$('rot').onclick=()=>{if(!src)return;rot=(rot+90)%360;masks=[];zones=[];ents=[];if(rot)ptext=[];badge(false);build();fit();renderList();toast(rot?'회전했습니다 · 회전한 쪽은 판독(OCR)으로 읽습니다':'원래 방향')};
+$('rot').onclick=()=>{if(!src)return;rot=(rot+90)%360;masks=[];zones=[];ents=[];cuts=[];if(rot)ptext=[];badge(false);build();fit();renderList();toast(rot?'회전했습니다 · 회전한 쪽은 판독(OCR)으로 읽습니다':'원래 방향')};
 let Z=.6;function zui(){$('zoom').value=Math.round(Z*100);$('zp').textContent=Math.round(Z*100)+'%'}
 function fit(){if(!work)return;const s=$('stage');Z=Math.min(1,(s.clientWidth-20)/work.width);zui();draw()}
 $('zoom').oninput=e=>{Z=e.target.value/100;zui();draw()};
@@ -242,6 +249,7 @@ $('fullBtn').onclick=()=>setFull(!$('viewSec').classList.contains('full'));
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('viewSec').classList.contains('full'))setFull(false)});
 $('fitBtn').onclick=fit;
 function draw(){if(!work)return;cv.width=Math.round(work.width*Z);cv.height=Math.round(work.height*Z);g.setTransform(Z,0,0,Z,0,0);g.drawImage(work,0,0);
+  for(const c of cuts){g.setLineDash([7/Z,5/Z]);g.strokeStyle='#888';g.lineWidth=1.5/Z;g.strokeRect(c.x,c.y,c.w,c.h);g.setLineDash([]);g.fillStyle='#888';g.font=`${Math.round(12/Z)}px sans-serif`;g.fillText('✂ 지움',c.x+4/Z,c.y+14/Z)}
   for(const m of masks){g.fillStyle=m.src==='auto'?'rgba(179,38,30,.45)':'rgba(179,38,30,.75)';g.fillRect(m.x,m.y,m.w,m.h);g.strokeStyle='#b3261e';g.lineWidth=2/Z;g.strokeRect(m.x,m.y,m.w,m.h)}
   ents.forEach((e,i)=>{g.fillStyle='rgba(46,125,50,.07)';g.fillRect(e.x,e.y,e.w,e.h);g.strokeStyle='#2e7d32';g.lineWidth=1.5/Z;g.strokeRect(e.x,e.y,e.w,e.h);g.fillStyle='#2e7d32';g.font=`bold ${Math.round(14/Z)}px sans-serif`;g.fillText(String(i+1),e.x+3/Z,e.y+15/Z)});
   for(const m of pend){g.setLineDash([10/Z,6/Z]);g.strokeStyle='#b3261e';g.lineWidth=3/Z;g.fillStyle='rgba(179,38,30,.12)';g.fillRect(m.x,m.y,m.w,m.h);g.strokeRect(m.x,m.y,m.w,m.h);g.setLineDash([])}
@@ -251,14 +259,15 @@ const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/Z,(e.c
 cv.addEventListener('pointerdown',e=>{if(!work)return;const [x,y]=pt(e);drag={x0:x,y0:y,x,y,w:0,h:0};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const [x,y]=pt(e);drag.x=Math.min(x,drag.x0);drag.y=Math.min(y,drag.y0);drag.w=Math.abs(x-drag.x0);drag.h=Math.abs(y-drag.y0);draw()});
 cv.addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=null;const inB=b=>d.x0>=b.x&&d.x0<=b.x+b.w&&d.y0>=b.y&&d.y0<=b.y+b.h;
-  if(d.w<6/Z&&d.h<6/Z){let i=masks.findIndex(inB);if(i>=0){masks.splice(i,1);$('chk').checked=false;renderList();draw();return}i=zones.findIndex(inB);if(i>=0){zones.splice(i,1);ents=[];draw()}return}
+  if(d.w<6/Z&&d.h<6/Z){let i=masks.findIndex(inB);if(i>=0){masks.splice(i,1);renderList();draw();return}i=zones.findIndex(inB);if(i>=0){zones.splice(i,1);ents=[];draw()}return}
   const b={x:Math.round(d.x),y:Math.round(d.y),w:Math.round(d.w),h:Math.round(d.h)};
-  if(mode==='mask'){masks.push({...b,src:'hand',why:'직접 그림'});$('chk').checked=false;renderList()}else{zones.push(b);ents=[];st('연혁 범위를 지정했습니다 · ‘📖 범위 읽기’를 누르세요')}draw()});
-$('mMask').onclick=()=>{mode='mask';$('mMask').classList.add('on');$('mRead').classList.remove('on')};
-$('mRead').onclick=()=>{mode='read';$('mRead').classList.add('on');$('mMask').classList.remove('on')};
+  if(mode==='mask'){masks.push({...b,src:'hand',why:'직접 그림'});renderList()}else{zones=zones.filter(z=>!z.auto);/* 직접 끌면 자동 지정 칸은 버림 */zones.push(b);ents=[];if(gate&&!masks.length){draw();setTimeout(()=>$('read').click(),50);return}st(gate?'연혁 범위를 지정했습니다 · ‘📖 다시 읽기’를 누르세요':'연혁 범위를 지정했습니다 · 1번 잘라내기를 마치면 이 범위로 읽습니다')}draw()});
+function setMode(m){mode=m;$('mMask').classList.toggle('on',m==='mask');$('mRead').classList.toggle('on',m==='read')}
+$('mMask').onclick=()=>setMode('mask');$('mRead').onclick=()=>setMode('read');
 $('undo').onclick=()=>{mode==='read'&&zones.length?(zones.pop(),ents=[]):masks.pop();renderList();draw()};
-function renderList(){$('mlist').innerHTML=masks.map((m,i)=>`<li><b>■</b>${esc(m.why)} <span style="color:var(--mute)">(${m.src==='auto'?'자동':m.src==='tpl'?'틀':'직접'})</span><button data-i="${i}">빼기</button></li>`).join('')||'<li style="color:var(--mute)">가린 칸이 없습니다</li>'}
-$('mlist').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;masks.splice(+b.dataset.i,1);$('chk').checked=false;renderList();draw()};
+function renderList(){try{setCutBtn()}catch(e){}$('mlist').innerHTML=cuts.map(c=>`<li><b style="color:var(--mute)">✂</b>${esc(c.why)} <span style="color:var(--mute)">(지움)</span></li>`).join('')+masks.map((m,i)=>`<li><b>■</b>${esc(m.why)} <span style="color:var(--mute)">(${m.src==='auto'?'자동':m.src==='tpl'?'틀':'직접'} · 잘라낼 칸)</span><button data-i="${i}">빼기</button></li>`).join('')||'<li style="color:var(--mute)">지정한 칸이 없습니다 · 그림에서 개인정보 칸을 끌어 지정하세요</li>'}
+function setCutBtn(){$('read').disabled=!gate||!work||masks.length>0;$('doCut').disabled=!work||!masks.length;$('doCut').textContent=masks.length?`✂ 지정한 칸 ${masks.length}곳 잘라내기`:'✂ 지정한 칸 잘라내기'}
+$('mlist').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;masks.splice(+b.dataset.i,1);renderList();draw()};
 /* ---------- 판독 엔진 (이 사이트 파일만, 인터넷 연결 없음) ---------- */
 const b64=s=>{const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u};
 function loadScript(p){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=p;s.onload=res;s.onerror=()=>rej(new Error('파일 없음: '+p));document.head.appendChild(s)})}
@@ -463,10 +472,8 @@ function readDigital(z){const inside=p=>p.x+p.w/2>=z.x&&p.x+p.w/2<=z.x+z.w&&p.y+
   const strips=cutsFrom(rules(B,'v',.5),B.W,6).reverse();let groups=strips.map(([a,c])=>its.filter(p=>p.x+p.w/2-z.x>=a&&p.x+p.w/2-z.x<c));if(strips.length<=1){groups=[];its.slice().sort((a,b)=>b.x-a.x).forEach(p=>{const L=groups[groups.length-1];if(L&&Math.abs(p.x-L[0].x)<Math.max(p.w,p.h)*.7)L.push(p);else groups.push([p])})}
   return groups.filter(gq=>gq.length).map(gq=>{const cols=[];gq.slice().sort((a,b)=>b.x-a.x).forEach(p=>{const L=cols[cols.length-1];if(L&&Math.abs(p.x-L[0].x)<Math.max(p.w,p.h)*.6)L.push(p);else cols.push([p])});
     const t=cols.map(c=>join(c.sort((a,b)=>a.y-b.y))).join('');const x0=Math.min(...gq.map(p=>p.x)),y0=Math.min(...gq.map(p=>p.y)),x1=Math.max(...gq.map(p=>p.x+p.w)),y1=Math.max(...gq.map(p=>p.y+p.h));return{t,x:x0,y:y0,w:x1-x0,h:y1-y0,conf:100}})}
-$('read').onclick=async()=>{const b=$('read');b.disabled=true;try{if(!zones.length&&kind!=='han'){const az=autoZones();if(az.length){zones=az;draw();toast('양식 위치로 연혁(사유)·변동일자 칸을 자동으로 지정했습니다 · 다르면 직접 끌어 지정하세요')}}
-  if(!zones.length&&kind!=='han'){zones=[{x:0,y:0,w:work.width,h:work.height}];toast('범위를 지정하지 않아 쪽 전체를 읽습니다 · 연혁 부분만 끌어 지정하면 더 정확합니다')}
-  if(pend.length){if(confirm(`소유자 칸 ${pend.length}곳(점선)을 가리고 읽을까요?\n[확인] 가리고 읽기  [취소] 가리지 않고 읽기`))askAnswer(true);else askAnswer(false)}
-  else if(!masks.length&&!maskAsked){try{const n=await autoMask();toast(n?`읽기 전에 개인정보 ${n}곳을 자동으로 가렸습니다 · 빨간 칸을 확인하세요`:'자동으로 가릴 곳을 찾지 못했습니다 · 이름·주소가 결과에 들어가면 가린 뒤 다시 읽으세요')}catch(e){}}
+$('read').onclick=async()=>{if(!gate)return toast('먼저 1번에서 개인정보를 잘라내고 확인하세요');if(masks.length)return toast('잘라내지 않은 빨간 칸이 있습니다 · ✂ 잘라내기를 먼저 누르세요');const b=$('read');b.disabled=true;try{if(!zones.length&&kind!=='han'){const az=autoZones();if(az.length){zones=az.map(z=>({...z,auto:1}));draw();toast('양식 위치로 연혁(사유)·변동일자 칸을 자동으로 지정했습니다 · 다르면 직접 끌어 지정하세요')}}
+  if(!zones.length&&kind!=='han'){if(ptext.length>5&&!rot){zones=[{x:0,y:0,w:work.width,h:work.height}];toast('전자 PDF라 쪽 전체 글자를 읽습니다')}else{setMode('read');st('이제 왼쪽 그림에서 연혁(일자·사유)이 적힌 부분을 끌어 지정하세요 · 지정하면 바로 읽습니다 (쪽 전체를 읽으면 표 선·도장 때문에 많이 틀립니다)');toast('연혁 부분을 끌어 지정하면 바로 읽습니다');return}}
   if(kind==='han'){if(!ptext.length)throw new Error('한글화 부책 자동 인식은 칸 이름 글자가 들어 있는 PDF에서만 됩니다 · 다른 대장 종류를 고르세요');
     const {info,recs}=await readHan();if(info['지번'])$('jb').value=normJ(info['지번']);
     $('txt').value=[`지번 ${info['지번']||'?'} | 동리 ${info['동리']||''} | 적요 ${info['적요']||''}`,...(info['사정']!=null?[`사정 ${info['사정']}`]:[]),...recs.map(r=>`지목 ${r['지목']} | 지적 ${r['지적']} | 연혁 ${r['연혁']}`)].join('\n');draw();
@@ -511,17 +518,17 @@ async function readCardHead(T){try{const yA=T.T+T.H*.095,yB=T.T+T.H*.178,jz={x:M
 let cardDong='';
 function afterOpen(){if(!work)return;let p=[];try{p=kind==='han'&&ptext.length?hanOwner():ownerTemplate()}catch(e){p=[]}
   pend=p;maskAsked=false;if(!p.length){$('ask').hidden=true;draw();return}
-  $('askT').innerHTML=`🔒 <b>소유자 칸 ${p.length}곳</b>을 양식 위치로 찾았습니다(빨간 점선). 판독 전에 가릴까요?`;$('ask').hidden=false;draw()}
-function askAnswer(yes){if(yes){masks.push(...pend);toast(`소유자 칸 ${pend.length}곳을 가렸습니다 · 판독에서 빠집니다`);st('소유자 칸을 가렸습니다 · 위치가 다르면 칸을 클릭해 빼고 ‘■ 가리기 칸’으로 다시 그리세요')}
-  else{st('소유자 칸을 가리지 않았습니다 · 결과에 이름·주소가 들어가지 않는지 확인하세요',true)}pend=[];maskAsked=true;$('ask').hidden=true;$('chk').checked=false;renderList();draw()}
+  $('askT').innerHTML=`🔒 <b>소유자 칸 ${p.length}곳</b>을 양식 위치로 찾았습니다(빨간 점선). 잘라낼 칸으로 지정할까요?`;$('ask').hidden=false;draw()}
+function askAnswer(yes){if(yes){masks.push(...pend);toast(`소유자 칸 ${pend.length}곳을 잘라낼 칸으로 지정했습니다`);st('잘라낼 칸을 지정했습니다 · 위치가 맞는지 보고 ‘✂ 잘라내기’를 누르세요 (다르면 칸을 클릭해 빼고 직접 끌어 지정)')}
+  else{st('자동으로 찾은 칸을 쓰지 않았습니다 · 개인정보 칸을 직접 끌어 지정하세요',true)}pend=[];maskAsked=true;$('ask').hidden=true;renderList();draw()}
 $('askYes').onclick=()=>askAnswer(true);$('askNo').onclick=()=>askAnswer(false);
 /* ---------- 자동 가리기 ---------- */
 const LAB=/(성명|씨명|氏名|소유자|소유者|所有者|주소|住所|주민|住民|생년월일|전화|연락처)/;
 async function wordsAll(){if(ptext.length>5&&!rot)return ptext.map((p,i)=>({...p,k:'p'+Math.round(p.y/Math.max(4,p.h*.6))}));
   const s=Math.min(1.5,2400/Math.max(work.width,work.height)),c=document.createElement('canvas');c.width=Math.round(work.width*s);c.height=Math.round(work.height*s);const x=c.getContext('2d');x.drawImage(work,0,0,c.width,c.height);
   const r=await ocrCanvas(c,'3'),out=[];for(const l of r.tsv.split('\n')){const f=l.split('\t');if(f[0]!=='5'||!f[11]||!f[11].trim())continue;out.push({k:f[2]+'.'+f[3]+'.'+f[4],x:(+f[6])/s,y:(+f[7])/s,w:(+f[8])/s,h:(+f[9])/s,t:f[11]})}return out}
-async function autoMask(){st('개인정보 위치를 찾는 중…');if(kind!=='han'&&!ptext.length){const tp=ownerTemplate().filter(m=>!masks.some(o=>Math.abs(o.x-m.x)<8&&Math.abs(o.y-m.y)<8));if(tp.length){masks.push(...tp);pend=[];maskAsked=true;$('ask').hidden=true;renderList();draw();st(`양식 위치로 소유자 칸 ${tp.length}곳을 가렸습니다 · 확인하세요`);$('chk').checked=false;return tp.length}}if(kind==='han'&&ptext.length){const L=hanLabels(),before=masks.length;for(const k of ['주소','성명']){if(!L[k])continue;const cs=rowCells(L[k]);if(!cs.length)continue;const x0=Math.min(...cs.map(c=>c.x)),x1=Math.max(...cs.map(c=>c.x+c.w));masks.push({x:x0,y:L[k].c.y,w:x1-x0,h:L[k].c.h,src:'auto',why:`소유자 ${k} 줄 전체`})}
-    renderList();draw();const n=masks.length-before;st(n?`소유자 주소·성명 줄 ${n}곳을 가렸습니다 · 확인하세요`:'소유자 칸 이름을 찾지 못했습니다 · 직접 가려 주세요',!n);$('chk').checked=false;return n}
+async function autoMask(){st('개인정보 위치를 찾는 중…');if(kind!=='han'&&!ptext.length){const tp=ownerTemplate().filter(m=>!masks.some(o=>Math.abs(o.x-m.x)<8&&Math.abs(o.y-m.y)<8));if(tp.length){masks.push(...tp);pend=[];maskAsked=true;$('ask').hidden=true;renderList();draw();st(`양식 위치로 소유자 칸 ${tp.length}곳을 찾아 지정했습니다 · 확인하고 ‘✂ 잘라내기’를 누르세요`);return tp.length}}if(kind==='han'&&ptext.length){const L=hanLabels(),before=masks.length;for(const k of ['주소','성명']){if(!L[k])continue;const cs=rowCells(L[k]);if(!cs.length)continue;const x0=Math.min(...cs.map(c=>c.x)),x1=Math.max(...cs.map(c=>c.x+c.w));masks.push({x:x0,y:L[k].c.y,w:x1-x0,h:L[k].c.h,src:'auto',why:`소유자 ${k} 줄 전체`})}
+    renderList();draw();const n=masks.length-before;st(n?`소유자 주소·성명 줄 ${n}곳을 찾아 지정했습니다 · 확인하고 ‘✂ 잘라내기’를 누르세요`:'소유자 칸 이름을 찾지 못했습니다 · 직접 가려 주세요',!n);return n}
   const words=await wordsAll(),before=masks.length,lines=new Map();words.forEach(w=>{(lines.get(w.k)||lines.set(w.k,[]).get(w.k)).push(w)});
   const add=(bx,why)=>{const p=4;const m={x:Math.max(0,bx.x-p),y:Math.max(0,bx.y-p),w:bx.w+2*p,h:bx.h+2*p,src:'auto',why};if(!masks.some(o=>Math.abs(o.x-m.x)<8&&Math.abs(o.y-m.y)<8&&Math.abs(o.w-m.w)<8))masks.push(m)};
   const uni=ws=>{const x0=Math.min(...ws.map(w=>w.x)),y0=Math.min(...ws.map(w=>w.y)),x1=Math.max(...ws.map(w=>w.x+w.w)),y1=Math.max(...ws.map(w=>w.y+w.h));return{x:x0,y:y0,w:x1-x0,h:y1-y0}};
@@ -534,20 +541,38 @@ async function autoMask(){st('개인정보 위치를 찾는 중…');if(kind!=='
       const nb=ws.filter(o=>o!==w),L=nb.filter(o=>o.x+o.w<=w.x).pop(),R=nb.find(o=>o.x>=w.x+w.w),x0=L?(L.x+L.w+w.x)/2:Math.max(0,w.x-w.w),x1=R?(w.x+w.w+R.x)/2:Math.min(work.width,w.x+w.w*2.2);
       let xe=x1;if(/주소|住所/.test(lab)&&!ws.some(o=>/성명|씨명|氏名|소유/.test(o.t)))xe=R?Math.max(x1,R.x+R.w+6):(work.width-x1<work.width*.3?work.width:x1);
       if(/성명|씨명|氏名|소유|所有|주소|住所|주민|住民/.test(lab))add({x:x0,y:w.y+w.h+2,w:xe-x0,h:work.height-(w.y+w.h+2)},lab+(xe>x1?'·옆(성명) ':' ')+'머리글 아래 칸')})}
-  renderList();draw();const n=masks.length-before;st(n?`${n}곳을 찾아 빨갛게 표시했습니다 · 빠진 곳은 ‘■ 가리기 칸’으로 더하고, 잘못 잡힌 칸은 클릭해 빼세요`:'자동으로 찾은 곳이 없습니다 · 양식 틀을 쓰거나 직접 그려 주세요',!n);$('chk').checked=false;return n}
+  renderList();draw();const n=masks.length-before;st(n?`${n}곳을 찾아 빨갛게 표시했습니다 · 빠진 곳은 끌어서 더 지정하고, 잘못 잡힌 칸은 클릭해 빼세요`:'자동으로 찾은 곳이 없습니다 · 양식 틀을 쓰거나 직접 그려 주세요',!n);return n}
 $('auto').onclick=async()=>{const b=$('auto');b.disabled=true;try{await autoMask()}catch(e){st('자동 찾기 실패: '+e.message,true)}finally{b.disabled=false}};
 /* ---------- 양식 틀 ---------- */
 const TK='land-flow-ocr-tpl';
 function tpls(){const o=LS.get(TK,{});$('tplSel').innerHTML='<option value="">양식 틀 고르기</option>'+Object.keys(o).map(k=>`<option>${esc(k)}</option>`).join('');return o}tpls();
-$('tplSave').onclick=()=>{if(!masks.length&&!zones.length)return toast('저장할 칸이 없습니다');const nm=(prompt('틀 이름 (예: 카드대장, 부책)',kind==='book'?'부책':'카드대장')||'').trim();if(!nm)return;
-  const o=LS.get(TK,{}),rel=r=>({x:r.x/work.width,y:r.y/work.height,w:r.w/work.width,h:r.h/work.height});o[nm]={kind,masks:masks.map(m=>({...rel(m),why:m.why})),zones:zones.map(rel)};LS.set(TK,o);tpls();$('tplSel').value=nm;toast(`‘${nm}’ 틀을 저장했습니다 (가리기 칸·연혁 범위·대장 종류, 이 PC에만)`)};
+$('tplSave').onclick=()=>{if(!masks.length&&!cuts.length&&!zones.length)return toast('저장할 칸이 없습니다');const nm=(prompt('틀 이름 (예: 카드대장, 부책)',kind==='book'?'부책':'카드대장')||'').trim();if(!nm)return;
+  const o=LS.get(TK,{}),rel=r=>({x:r.x/work.width,y:r.y/work.height,w:r.w/work.width,h:r.h/work.height});o[nm]={kind,masks:masks.concat(cuts).map(m=>({...rel(m),why:m.why})),zones:zones.map(rel)};LS.set(TK,o);tpls();$('tplSel').value=nm;toast(`‘${nm}’ 틀을 저장했습니다 (가리기 칸·연혁 범위·대장 종류, 이 PC에만)`)};
 $('tplApply').onclick=()=>{const o=LS.get(TK,{}),t=o[$('tplSel').value];if(!t)return toast('틀을 먼저 고르세요');const ab=r=>({x:Math.round(r.x*work.width),y:Math.round(r.y*work.height),w:Math.round(r.w*work.width),h:Math.round(r.h*work.height)});
   const T=Array.isArray(t)?{masks:t,zones:[]}:t;if(T.kind)setKind(T.kind);T.masks.forEach(r=>masks.push({...ab(r),src:'tpl',why:'틀: '+(r.why||$('tplSel').value)}));if(T.zones&&T.zones.length){zones=T.zones.map(ab);ents=[]}
-  $('chk').checked=false;renderList();draw();toast('틀을 적용했습니다 · 위치가 맞는지 확인하고 ‘범위 읽기’를 누르세요')};
+  renderList();draw();toast('틀을 적용했습니다 · 빨간 칸 위치가 맞는지 확인하고 ‘✂ 잘라내기’를 누르세요')};
 $('tplDel').onclick=()=>{const k=$('tplSel').value;if(!k)return;const o=LS.get(TK,{});delete o[k];LS.set(TK,o);tpls();toast('틀을 지웠습니다')};
-$('saveMasked').onclick=()=>{if(!masks.length)return toast('가린 칸이 없습니다');if(!$('chk').checked)return toast('가린 칸을 눈으로 확인한 뒤 체크해 주세요');
-  const c=document.createElement('canvas');c.width=work.width;c.height=work.height;const x=c.getContext('2d');x.drawImage(work,0,0);x.fillStyle='#000';masks.forEach(m=>x.fillRect(m.x,m.y,m.w,m.h));
-  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`${fname||'대장'}${pdf?'_'+pno+'쪽':''}_가림.png`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('가린 쪽을 저장했습니다 (원본은 그대로)')},'image/png')};
+/* ---------- 개인정보 잘라내기: 지정한 칸을 그림에서 하얗게 지우고(되살릴 수 없음), 전자 PDF 글자·그림 정보도 삭제 → 자동 검사 → 확인하면 판독 ---------- */
+function doCut(){if(!work||!masks.length)return;const x=work.getContext('2d'),P=2;x.setTransform(1,0,0,1,0,0);/* build()의 회전 좌표 초기화 */x.fillStyle='#fff';
+  const R=masks.map(m=>{const r={x:Math.max(0,Math.floor(m.x-P)),y:Math.max(0,Math.floor(m.y-P)),why:m.why};r.w=Math.min(Math.ceil(m.w+2*P),work.width-r.x);r.h=Math.min(Math.ceil(m.h+2*P),work.height-r.y);return r}).filter(r=>r.w>0&&r.h>0);
+  R.forEach(r=>x.fillRect(r.x,r.y,r.w,r.h));
+  const hit=p=>R.some(r=>p.x+p.w>r.x&&p.x<r.x+r.w&&p.y+p.h>r.y&&p.y<r.y+r.h);const nT=ptext.length,nI=pimgs.length;ptext=ptext.filter(p=>!hit(p));pimgs=pimgs.filter(p=>!hit(p));
+  /* 자동 검사: 지운 자리에 흰색이 아닌 점이 남았는지 */
+  let left=0;for(const r of R){const d=x.getImageData(r.x,r.y,r.w,r.h).data;for(let i=0;i<d.length;i+=4)if(d[i]<250||d[i+1]<250||d[i+2]<250)left++}
+  /* 지운 그림을 원본 자리에 덮어씀 → 회전·다시 그리기로도 되살아나지 않음 */
+  const c2=document.createElement('canvas');c2.width=work.width;c2.height=work.height;c2.getContext('2d').drawImage(work,0,0);src=c2;rot=0;
+  cuts.push(...R);masks=[];pend=[];maskAsked=true;$('ask').hidden=true;ents=[];setGate(false);renderList();draw();
+  const dT=nT-ptext.length,dI=nI-pimgs.length;
+  $('cutMsg').innerHTML=left?`<span class="bad">⚠ 지운 자리에 남은 점 ${left}개 — 다시 지정해 잘라내세요</span>`:`✂ <b>${R.length}곳을 그림에서 지웠습니다</b> · 자동 검사: 지운 자리에 남은 점 <b>0개</b>${dT?` · 글자 정보 ${dT}개 삭제`:''}${dI?` · 그림 조각 ${dI}개 삭제`:''}<br>왼쪽 그림의 회색 점선 칸(✂ 지움)이 하얗게 비었는지, 빠진 개인정보가 없는지 눈으로 확인하세요. 남았으면 더 지정해 다시 잘라내면 됩니다.`;
+  $('cutBox').hidden=false;$('cutOk').disabled=!!left;$('saveMasked').disabled=!!left;
+  st(left?'지운 자리에 남은 점이 있습니다 · 다시 잘라내세요':`개인정보 ${R.length}곳을 지웠습니다 · 확인 버튼을 누르면 자동으로 판독합니다`,!!left);if(!left)$('cutOk').focus()}
+function startRead(why){setGate(true);setMode('read');$('cutBox').hidden=true;toast(why);$('read').click()}
+$('doCut').onclick=doCut;
+$('cutOk').onclick=()=>{if(masks.length)return toast('아직 잘라내지 않은 빨간 칸이 있습니다 · 먼저 잘라내세요');startRead('개인정보를 지운 그림으로 자동 판독을 시작합니다')};
+$('noPI').onclick=()=>{if(masks.length)return toast('지정한 빨간 칸이 있습니다 · 잘라내거나 빼세요');if(!confirm('이 쪽에 소유자 주소·성명·주민등록번호 같은 개인정보가 없습니까?\n[확인] 없음 · 바로 판독   [취소] 돌아가서 잘라내기'))return;startRead('개인정보 없음으로 확인하고 판독합니다')};
+$('saveMasked').onclick=()=>{if(!cuts.length)return toast('지운 칸이 없습니다');if(masks.length)return toast('아직 잘라내지 않은 빨간 칸이 있습니다 · 먼저 잘라내세요');
+  const c=document.createElement('canvas');c.width=work.width;c.height=work.height;c.getContext('2d').drawImage(work,0,0);
+  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`${fname||'대장'}${pdf?'_'+pno+'쪽':''}_개인정보삭제.png`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('개인정보를 지운 쪽을 저장했습니다 (원본 파일은 그대로)')},'image/png')};
 /* ---------- 연혁 정리 ---------- */
 const KN={'〇':0,'零':0,'○':0,'一':1,'壹':1,'二':2,'貳':2,'三':3,'參':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
 function kanjiNum(s){/* 한자 숫자 → 아라비아 (十·百·千 자리, 四二九〇 같은 나열 모두) */
