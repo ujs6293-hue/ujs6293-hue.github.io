@@ -34,6 +34,7 @@ aside{background:var(--side);padding:14px 12px;display:flex;flex-direction:colum
 .room a:hover{background:var(--soft)}
 .room a.on{background:var(--hl);font-weight:700;color:var(--blue)}
 .room a i{font-style:normal;width:22px;text-align:center}
+.room.ext{margin-top:10px}.room.ext h4 span{font-weight:400;font-size:11.5px;margin-left:4px}.room.ext a{min-height:36px;padding:6px 10px}.room.ext a span{display:flex;flex-direction:column;line-height:1.25}.room.ext a small{font-size:11.5px;color:var(--mute)}.room.ext a::after{content:'↗';margin-left:auto;color:var(--mute);font-size:12px}
 .sp{flex:1}
 .help{display:block;border:1px solid light-dark(#d9cdfb,#3b3166);background:light-dark(#f4f0ff,#1f1a33);color:var(--vio);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;text-decoration:none}
 .help small{display:block;color:var(--mute);font-weight:400;font-size:12px}
@@ -81,7 +82,7 @@ h2{font-size:20px;margin:44px 0 2px}
 .rules div{background:var(--side);border-radius:12px;padding:14px 16px;font-size:14px}
 .rules b{display:block;margin-bottom:2px}
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px}
-@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.room,.help,.sp{display:none}.dept{position:static;display:block;margin-bottom:8px}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.room,.help,.sp{display:none}.room.ext{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;width:100%;margin:6px 0 0;padding:6px}.room.ext h4{flex:none;align-self:center;margin:0}.room.ext h4 span{display:none}.room.ext a{flex:none;min-height:32px;border:1px solid var(--line,#e3e7ef);white-space:nowrap}.room.ext a small,.room.ext a i,.room.ext a::after{display:none}.dept{position:static;display:block;margin-bottom:8px}}
 @media (prefers-reduced-motion:reduce){.svc{transition:none}.svc:hover{transform:none}}
 </style>
 <script src="counter.js" data-page="home" defer></script>
@@ -96,6 +97,15 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
     <a href="./briefing/"><i>◉</i>AI 지적업무 이슈 브리핑</a>
     <a href="#news"><i>✎</i>업데이트 소식</a>
     <a href="#rules"><i>ⓘ</i>사용 원칙</a>
+  </div>
+  <div class="room ext" id="rel" aria-label="관련 공공 사이트(새 창)"><h4>관련 공공 사이트 <span>새 창</span></h4>
+    <a href="https://www.vworld.kr" target="_blank" rel="noopener"><i>🗺</i><span>브이월드<small>국토교통부 공간정보</small></span></a>
+    <a href="https://www.eum.go.kr" target="_blank" rel="noopener"><i>▣</i><span>토지이음<small>토지이용계획·고시</small></span></a>
+    <a href="https://kras.go.kr" target="_blank" rel="noopener"><i>▤</i><span>일사편리<small>부동산종합공부</small></span></a>
+    <a href="https://cngis.chungnam.go.kr/public/main.do" target="_blank" rel="noopener"><i>◈</i><span>충남 공간정보포털<small>충청남도</small></span></a>
+    <a href="https://land.lx.or.kr/myland" target="_blank" rel="noopener"><i>⌂</i><span>내땅야호<small>LX · AI 토지활용 안내</small></span></a>
+    <a href="https://www.law.go.kr" target="_blank" rel="noopener"><i>§</i><span>국가법령정보센터<small>법제처</small></span></a>
+    <a href="https://www.data.go.kr" target="_blank" rel="noopener"><i>◫</i><span>공공데이터포털<small>행정안전부</small></span></a>
   </div>
   <div class="sp"></div>
   <a class="help" href="#rules">처음이신가요?<small>설치 없이 브라우저에서 바로 열립니다</small></a>
@@ -141,7 +151,6 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 <template id="ic-ledger"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="b1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd36b"/><stop offset="1" stop-color="#f2b02e"/></linearGradient></defs><rect x="10" y="7" width="34" height="42" rx="4" fill="url(#b1)"/><rect x="10" y="7" width="7" height="42" rx="3" fill="#e09a17"/><g fill="#9a6200"><circle cx="13.5" cy="14" r="1.6"/><circle cx="13.5" cy="22" r="1.6"/><circle cx="13.5" cy="30" r="1.6"/><circle cx="13.5" cy="38" r="1.6"/></g><rect x="21" y="14" width="18" height="12" rx="2" fill="#fff8e1"/><path d="M23 23l4-5 4 3 5-5" fill="none" stroke="#3a6fe0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="21" y="31" width="16" height="2.5" rx="1.2" fill="#fff3c8"/><rect x="21" y="36" width="11" height="2.5" rx="1.2" fill="#fff3c8"/></svg></template>
 <template id="ic-field"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="c1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd8ff"/><stop offset="1" stop-color="#d9f2ff"/></linearGradient><linearGradient id="c2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ccf7a"/><stop offset="1" stop-color="#3f9c48"/></linearGradient></defs><rect x="6" y="10" width="44" height="34" rx="5" fill="#2f3b52"/><rect x="9" y="13" width="38" height="28" rx="3" fill="url(#c1)"/><path d="M9 33 L20 24 L28 30 L36 22 L47 31 L47 41 L9 41 Z" fill="url(#c2)"/><path d="M14 38 L26 27 L40 35" fill="none" stroke="#ff4d4d" stroke-width="2.2" stroke-dasharray="3 2"/><circle cx="26" cy="27" r="2.4" fill="#fff" stroke="#ff4d4d" stroke-width="1.5"/><circle cx="40" cy="18" r="3.5" fill="#ffd34d"/><rect x="20" y="6" width="16" height="6" rx="2" fill="#2f3b52"/></svg></template>
 <template id="ic-inspect"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="d1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9b6ff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect x="8" y="6" width="30" height="40" rx="3" fill="#f3f5fb" stroke="#c7cfe0"/><path d="M13 14h20M13 20h14M13 26h18" stroke="#c0c9db" stroke-width="2.4" stroke-linecap="round"/><path d="M13 34l4 4 6-8" fill="none" stroke="#2fb36b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="33" r="10" fill="#fff" fill-opacity=".55" stroke="url(#d1)" stroke-width="4"/><path d="M43 40l7 7" stroke="#6b3fd6" stroke-width="5" stroke-linecap="round"/><text x="36" y="37" text-anchor="middle" font-size="10" font-weight="700" fill="#6b3fd6" font-family="Arial,sans-serif">AI</text></svg></template>
-<template id="ic-lxland"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="l1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe0b4"/><stop offset="1" stop-color="#2f9e6a"/></linearGradient><linearGradient id="l2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb0ff"/><stop offset="1" stop-color="#3a6fe0"/></linearGradient></defs><path d="M6 38 L20 30 L34 35 L50 27 L50 46 L6 46 Z" fill="url(#l1)"/><path d="M6 38 L20 30 L34 35 L50 27" fill="none" stroke="#1f7a50" stroke-width="2" stroke-linejoin="round"/><path d="M28 8c-6.6 0-11 4.8-11 10.6 0 7.4 11 17.4 11 17.4s11-10 11-17.4C39 12.8 34.6 8 28 8z" fill="url(#l2)"/><circle cx="28" cy="18.6" r="4.4" fill="#fff"/><path d="M41 9l1.6 3.2L46 13l-2.5 2.4.6 3.4-3.1-1.6-3.1 1.6.6-3.4L36 13l3.4-.8z" fill="#ffd36b"/></svg></template>
 
 <script>
 {
@@ -151,11 +160,10 @@ const SVC=[
  {id:'devcharge',ic:'devcharge',t:'개발부담금 산정관리',d:'부과대상 판정, 진행·기한 경보, 산정·가산정(충남 표준비용), 부과·징수 현황을 한 줄 대장으로 관리합니다.',url:'https://ujs6293-hue.github.io/chungnam-devcharge/',cat:'부과·관리',tags:['웹앱','휴대폰 설치'],kw:'개발부담금 부담금 가산정 표준비용 부과 징수 제척 대장 개발비용 정상지가',up:'2026-12-04'},
  {id:'hwakjeong',ic:'ledger',t:'지적확정측량 내역 관리',d:'시·군 확정측량 건의 사업명·검사일·측량업체·면적·수수료를 기록하고, 연도별 비교표를 엑셀·한글용으로 내보냅니다.',url:'https://ujs6293-hue.github.io/hwakjeong-survey-manager-web2/',cat:'측량·성과검사',tags:['웹앱','엑셀 내보내기'],kw:'확정측량 내역 수수료 측량업체 LX 비교표 성과검사 바인더',up:'2026-11-09'},
  {id:'field',ic:'field',t:'지적확정측량 현장지원',d:'현장사진에 경계선·지번을 표시하고 촬영위치도와 현지사진 보고서(PPT·PDF·워드)를 만듭니다. DXF·SHP 성과 불러오기.',url:'https://ujs6293-hue.github.io/jijeok-field/',cat:'측량·성과검사',tags:['웹앱','현장용'],kw:'현장 사진 경계 지번 보고서 촬영위치도 DXF SHP 성과검사 드론',up:'2026-11-08'},
- {id:'inspect',ic:'inspect',t:'AI 지적측량 표본검사',d:'측량결과도(PDF·이미지·ZIP)를 올리면 브라우저 안에서 글자를 인식하고 규칙에 따라 검토 후보를 뽑습니다. 담당자가 적합·지적을 확정합니다.',url:'https://ujs6293-hue.github.io/cadastral-inspection-web/',cat:'측량·성과검사',tags:['AI','시범 v0.4'],trial:true,kw:'표본검사 측량결과도 AI 판독 OCR 검토 지도점검',up:'2026-11-09'},
- {id:'lxland',ic:'lxland',t:'내땅야호 (LX 연계)',d:'LX한국국토정보공사의 AI 토지활용 안내 서비스입니다. 주소만 넣으면 집·카페·창고·농막 등 21가지 이용을 안 돼요·조건부·바로 돼요로 알려 줍니다.',url:'https://land.lx.or.kr/myland',cat:'유관기관 연계',tags:['LX 서비스','외부 링크'],kw:'내땅야호 LX 국토정보공사 토지활용 토지이용 규제 농막 카페 건축 가능 맹지 진입로 재해',up:'2026-12-11'}
+ {id:'inspect',ic:'inspect',t:'AI 지적측량 표본검사',d:'측량결과도(PDF·이미지·ZIP)를 올리면 브라우저 안에서 글자를 인식하고 규칙에 따라 검토 후보를 뽑습니다. 담당자가 적합·지적을 확정합니다.',url:'https://ujs6293-hue.github.io/cadastral-inspection-web/',cat:'측량·성과검사',tags:['AI','시범 v0.4'],trial:true,kw:'표본검사 측량결과도 AI 판독 OCR 검토 지도점검',up:'2026-11-09'}
 ];
 const NEWS=[
- {d:'2026-12-11',t:'LX 내땅야호 연계 링크 추가',s:'주소로 토지활용 가능 여부를 확인하는 LX AI 서비스(12.9. 공개)',id:'lxland'},
+ {d:'2026-12-11',t:'관련 공공 사이트 메뉴 추가',s:'브이월드·토지이음·일사편리·충남 공간정보포털·내땅야호(LX)·국가법령정보센터·공공데이터포털',url:'#rel',cat:'바로가기'},
  {d:'2026-12-07',t:'AI 지적업무 이슈 브리핑 방 개설',s:'매일 아침 충남·직무 동향 자동 반영(12.4.부터)',id:'briefing'},
  {d:'2026-12-07',t:'AI 지적업무 편람 방 개설',s:'6개 팀 업무편람 10개(자료 230건)를 한곳에서',id:'handbook'},
  {d:'2026-12-04',t:'개발부담금 산정관리 프로그램 공개',s:'시·군 관리대장 서식 반영, 휴대폰 앱 설치 지원',id:'devcharge'},
@@ -171,7 +179,7 @@ function render(){const q=$('#q').value.trim().toLowerCase();
   const list=SVC.filter(s=>(cat==='전체'||s.cat===cat)&&(!q||(s.t+' '+s.d+' '+s.kw).toLowerCase().includes(q)));
   $('#grid').innerHTML=list.length?list.map(s=>`<a class="svc" href="${esc(s.url)}"${s.inner?'':' target="_blank" rel="noopener"'} aria-label="${esc(s.t)}${s.inner?' 방으로 이동':' 새 창에서 열기'}">${document.getElementById('ic-'+s.ic).innerHTML}<span class="go" aria-hidden="true">${s.inner?'→':'↗'}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="meta">${s.tags.map(t=>`<span class="tag${/시범/.test(t)?' t':/휴대폰|현장/.test(t)?' m':''}">${esc(t)}</span>`).join('')}<span class="tag" style="background:none;color:var(--mute);font-weight:400">${esc(s.up.slice(5).replace('-','.'))} 갱신</span></div></a>`).join(''):`<div class="empty">‘${esc(q)}’에 맞는 도구가 없습니다. 다른 낱말로 찾아보십시오.</div>`}
 $('#q').addEventListener('input',render);
-$('#newsList').innerHTML=NEWS.map(n=>{const s=SVC.find(x=>x.id===n.id);return `<a href="${esc(s.url)}"${s.inner?'':' target="_blank" rel="noopener"'}><span class="tag${s.trial?' t':''}">${esc(s.cat)}</span><span><b>${esc(n.t)}</b><br><span style="color:var(--mute);font-size:13px">${esc(n.s)}</span></span><span class="d">${esc(n.d.slice(5).replace('-','.'))}</span></a>`}).join('');
+$('#newsList').innerHTML=NEWS.map(n=>{const s=SVC.find(x=>x.id===n.id)||{url:n.url||'#',cat:n.cat||'바로가기',inner:true};return `<a href="${esc(s.url)}"${s.inner?'':' target="_blank" rel="noopener"'}><span class="tag${s.trial?' t':''}">${esc(s.cat)}</span><span><b>${esc(n.t)}</b><br><span style="color:var(--mute);font-size:13px">${esc(n.s)}</span></span><span class="d">${esc(n.d.slice(5).replace('-','.'))}</span></a>`}).join('');
 chips();render();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
