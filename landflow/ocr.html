@@ -60,6 +60,7 @@ textarea{width:100%;min-height:130px;font:13px/1.5 ui-monospace,Consolas,monospa
 .cutbox{margin:8px 0 0;padding:10px 12px;border-radius:8px;border:2px solid var(--green);background:#eef7ee;font-size:14px;display:grid;gap:8px}.cutbox[hidden]{display:none}.cutbox b{color:var(--green)}.cutbox .bad{color:var(--red)}
 button.cut{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}button.cut:hover{color:#fff;opacity:.9}button.go{background:var(--green);border-color:var(--green);color:#fff;font-weight:700;min-height:40px}button.go:hover{color:#fff;opacity:.9}
 .tip{position:relative;font-style:normal;font-size:12.5px;font-weight:400;color:var(--main);border:1px solid var(--rule);border-radius:999px;padding:1px 9px;cursor:help;margin-left:auto}.tip .pop{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:20;width:min(420px,80vw);background:#fff;color:var(--ink);border:1px solid var(--main);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.16);font-style:normal}.tip:hover .pop,.tip:focus .pop,.tip:focus-within .pop{display:block}
+.alt{margin:8px 0 0;padding:9px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);font-size:13.5px}.alt.poor{border:2px solid var(--warn);background:var(--warnSoft)}.alt .bar{margin:6px 0 0}
 .gate{font-size:13px;color:var(--warn);background:var(--warnSoft);border-radius:6px;padding:6px 10px;margin:0 0 8px}.gate[hidden]{display:none}
 .mlist{list-style:none;margin:6px 0 0;padding:0;font-size:13px;max-height:140px;overflow:auto}
 .mlist li{display:flex;gap:6px;align-items:center;padding:3px 0;border-bottom:1px solid var(--rule)}
@@ -148,6 +149,8 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0
       <p class="gate" id="gateMsg">🔒 1번에서 개인정보를 잘라내고 확인하면 자동으로 읽습니다</p>
       <div class="bar"><button class="pri" id="read" disabled>📖 다시 읽기</button><span class="help" style="margin:0" id="readHelp">카드대장: 범위 안의 가로 줄(표의 행)마다 한 건씩 읽습니다.</span></div>
       <p class="status" id="st"></p>
+      <div class="alt" id="extAlt" hidden><b id="altT">로컬 판독이 잘 안 되나요?</b> 개인정보를 지운 그림을 <b>본인 API 키의 Claude·GPT</b>로 읽어 연혁을 정리할 수 있습니다 <span style="color:var(--mute)">(외부 전송 · 매번 동의 · 기관 보안규정 확인)</span>
+        <div class="bar"><button class="pri" id="extGo">외부 AI로 연혁 정리 ↗</button><span class="help" style="margin:0">이 화면은 계속 외부 연결이 막혀 있고, 새 화면에서만 전송합니다</span></div></div>
       <div id="unkWrap" class="unkw" hidden><div class="bar" style="margin:6px 0"><b id="unkN" style="color:var(--warn)"></b><label style="font-size:13px"><input type="checkbox" id="showAll"> 읽은 글자 모두 보기·고치기</label><button class="pri" id="teach">사전에 넣고 다시 읽기</button></div><div id="unk" class="unk"></div></div>
       <div class="bar" style="font-size:12.5px;color:var(--mute)">글자 사전 <b id="gdN">0</b>자 · <button id="gdExp" style="min-height:26px;padding:1px 8px;font-size:12px">사전 내보내기</button><label class="btn" style="min-height:26px;padding:1px 8px;font-size:12px">사전 가져오기<input type="file" id="gdImp" accept=".json" hidden></label></div>
       <textarea id="txt" placeholder="읽은 연혁이 한 줄에 한 건씩 나옵니다. 틀린 글자는 바로 고치고 ‘후보 다시 만들기’를 누르세요."></textarea>
@@ -215,7 +218,7 @@ async function showPage(){const page=await pdf.getPage(pno),v0=page.getViewport(
 function badge(dig){const b=$('srcBadge');b.hidden=false;b.textContent=dig?'전자 PDF · 글자 그대로':'스캔 · 판독(OCR)';b.className='badge'+(dig?'':' ocr')}
 $('pPrev').onclick=()=>{if(pdf&&pno>1){pno--;showPage()}};$('pNext').onclick=()=>{if(pdf&&pno<pdf.numPages){pno++;showPage()}};
 function resetAll(keepMsg){pend=[];maskAsked=false;cuts=[];$('ask').hidden=true;if(srcUrl)URL.revokeObjectURL(srcUrl);srcUrl='';pimgs=[];lastGlyphs=[];renderUnknown();if(pdf){try{pdf.destroy()}catch(e){}}pdf=null;ptext=[];src=null;work=null;rot=0;fname='';masks=[];zones=[];ents=[];cands=[];
-  try{if(M)M.FS.unlink('/input')}catch(err){}cv.width=cv.height=0;cv.hidden=true;$('drop').hidden=false;$('pages').hidden=true;$('srcBadge').hidden=true;$('txt').value='';$('jb').value='';delete $('jb').dataset.auto;$('flowp').hidden=true;renderList();renderC();enable(false);if(!keepMsg)st('')}
+  try{if(M)M.FS.unlink('/input')}catch(err){}cv.width=cv.height=0;cv.hidden=true;$('drop').hidden=false;$('pages').hidden=true;$('srcBadge').hidden=true;$('txt').value='';$('extAlt').hidden=true;$('jb').value='';delete $('jb').dataset.auto;$('flowp').hidden=true;renderList();renderC();enable(false);if(!keepMsg)st('')}
 $('clearImg').onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm='1';b.textContent='한 번 더 누르면 지웁니다';setTimeout(()=>{delete b.dataset.arm;b.textContent='🗑 지우기'},3000);return}
   delete b.dataset.arm;b.textContent='🗑 지우기';resetAll();st('PDF·사진과 판독 내용을 지웠습니다 (양식 틀은 남아 있습니다)');toast('지웠습니다')};
 $('file').onchange=e=>{openFile(e.target.files[0]);e.target.value=''};
@@ -511,7 +514,7 @@ $('read').onclick=async()=>{if(!gate)return toast('먼저 1번에서 개인정�
   if(kind==='han'){if(!ptext.length)throw new Error('한글화 부책 자동 인식은 칸 이름 글자가 들어 있는 PDF에서만 됩니다 · 다른 대장 종류를 고르세요');
     const {info,recs}=await readHan();if(info['지번'])$('jb').value=normJ(info['지번']);
     $('txt').value=[`지번 ${info['지번']||'?'} | 동리 ${info['동리']||''} | 적요 ${info['적요']||''}`,...(info['사정']!=null?[`사정 ${info['사정']}`]:[]),...recs.map(r=>`지목 ${r['지목']} | 지적 ${r['지적']} | 연혁 ${r['연혁']}`)].join('\n');draw();
-    st(`${recs.length}건의 기록을 읽었습니다 (지번 ${info['지번']||'?'}${info['적요']?' · 적요 '+info['적요']:''}) · 아래 연혁 정리를 확인하세요`,!recs.length);makeC();return}
+    st(`${recs.length}건의 기록을 읽었습니다 (지번 ${info['지번']||'?'}${info['적요']?' · 적요 '+info['적요']:''}) · 아래 연혁 정리를 확인하세요`,!recs.length);makeC();showAlt(!recs.length);return}
   if(kind==='card'&&!ptext.length&&!useAI()&&!aiConsent())toast('손글씨 카드대장은 ‘로컬 AI 판독’을 켜면 더 잘 읽습니다 (유의사항 동의 필요)');
   if(kind==='card'&&!ptext.length){const T=cardBox()||tableBox();if(T){await readCardHead(T)}
     st('고유번호로 지번 확인 중…');const gj=await findGoyu(T);if(gj){const cur=$('jb').value.trim();if(!cur||$('jb').dataset.auto==='1'){if(cur&&cur!==gj)toast(`판독한 지번 ‘${cur}’ 대신 고유번호 기준 ‘${gj}’로 바꿨습니다`);else toast(`고유번호로 지번 ‘${gj}’를 확인했습니다`);$('jb').value=gj;$('jb').dataset.auto='1';$('jb').title='고유번호에서 계산한 지번'}else if(cur!==gj)toast(`입력한 지번(${cur})과 고유번호 기준 지번(${gj})이 다릅니다 · 확인하세요`)}}
@@ -521,7 +524,12 @@ $('read').onclick=async()=>{if(!gate)return toast('먼저 1번에서 개인정�
   $('jb').classList.toggle('need',!$('jb').value.trim());if(!$('jb').value.trim())toast('지번을 읽지 못했습니다 · ‘이 대장의 지번’ 칸에 직접 넣어 주세요');
   $('txt').value=ents.map(e=>e.t).join('\n');const low=ents.filter(e=>e.conf<60).length;
   st(ents.length?`${ents.length}건을 읽었습니다${ptext.length>5?' (전자 PDF 글자 그대로)':''}${low?` · ${low}건은 판독이 불확실합니다`:''} · 아래 연혁 정리를 확인하세요`:'읽은 글자가 없습니다 · 범위나 대장 종류를 확인하세요',!ents.length||low>0);
-  makeC()}catch(e){st('읽기 실패: '+e.message,true)}finally{b.disabled=false}};
+  makeC();showAlt(!ents.length||low>0||!cands.length||cands.filter(c=>(c.flags||[]).some(f=>f.lv==='warn')).length*2>=cands.length)}catch(e){st('읽기 실패: '+e.message,true);showAlt(true)}finally{b.disabled=false}};
+function showAlt(poor){if(!work)return;$('extAlt').hidden=false;$('extAlt').classList.toggle('poor',!!poor);$('altT').textContent=poor?'⚠ 로컬 판독 결과가 좋지 않습니다.':'로컬 판독이 잘 안 되나요?'}
+/* 외부 AI 화면으로 넘기기: 개인정보를 지운 그림만(같은 사이트 브라우저 저장소 · 새 화면이 읽자마자 지움) */
+$('extGo').onclick=()=>{if(!gate)return toast('먼저 1번에서 개인정보를 잘라내고 확인하세요');if(masks.length)return toast('아직 잘라내지 않은 빨간 칸이 있습니다');
+  const k=Math.min(1,2200/Math.max(work.width,work.height)),c=document.createElement('canvas');c.width=Math.round(work.width*k);c.height=Math.round(work.height*k);c.getContext('2d').drawImage(work,0,0,c.width,c.height);
+  LS.set('land-flow-ai-handoff',{at:new Date().toISOString(),img:c.toDataURL('image/jpeg',.9),jibun:$('jb').value.trim(),cuts:cuts.length,kind});const w=window.open('ai.html','_blank');if(w){try{w.opener=null}catch(e){}}else toast('새 창이 막혔습니다 · 브라우저에서 팝업을 허용하거나 ai.html을 직접 여세요')};
 /* ---------- 양식 위치(고정 배치)로 표·소유자 칸 찾기 ---------- */
 function looksHan(){const t=ptext.map(p=>p.t).join('').replace(/\s/g,'');return /연혁/.test(t)&&/지목/.test(t)&&/지번/.test(t)&&/(년월일|사고|적요|동리)/.test(t)}
 /* 끊긴 표 선(스캔·사진)을 같은 높이·같은 x끼리 이어 붙임 */
