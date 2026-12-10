@@ -1,0 +1,9 @@
+대장 판독 · 로컬 AI 구성 파일 (모두 이 사이트에서만 불러오며, 판독은 PC 브라우저 안에서만 이루어집니다)
+
+1) kor-model.js  : PaddleOCR korean_PP-OCRv5_mobile_rec 한국어 줄 인식 모델(ONNX 변환본)을 base64로 담은 파일
+   - 출처: PaddlePaddle/PaddleOCR (Apache License 2.0)
+2) kor-dict.js   : 위 모델의 글자 목록(11,945자)
+3) ort.wasm.min.js, ort-wasm-simd-threaded.mjs, ort-wasm.js(ort-wasm-simd-threaded.wasm의 base64)
+   - ONNX Runtime Web v1.20.1, Copyright (c) Microsoft Corporation (MIT License)
+
+외부 연결(connect-src)은 계속 'none'으로 막혀 있어, 모델·엔진도 네트워크 요청이 아닌 스크립트 파일로 불러옵니다.

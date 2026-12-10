@@ -128,7 +128,7 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0
       <div class="bar" style="margin-top:8px"><label style="font-size:13.5px"><input type="checkbox" id="chk"> 가린 칸을 <b>눈으로 확인</b>했습니다</label><button id="saveMasked" disabled>🖼 가린 쪽 저장(.png)</button></div>
     </div>
     <div class="card"><h2><span>2</span>연혁 범위 → 자동 읽기</h2>
-      <div class="bar"><label style="font-size:13.5px">이 대장의 지번 <input id="jb" value="산100" style="width:110px"></label><label style="font-size:13.5px" title="손으로 그은 표 선을 지우고 읽습니다"><input type="checkbox" id="lines" checked> 표 선 지우기</label><label style="font-size:13.5px"><input type="checkbox" id="han"> 한자 포함</label></div>
+      <div class="bar"><label style="font-size:13.5px">이 대장의 지번 <input id="jb" value="산100" style="width:110px"></label><label style="font-size:13.5px" title="손으로 그은 표 선을 지우고 읽습니다"><input type="checkbox" id="lines" checked> 표 선 지우기</label><label style="font-size:13.5px" title="한국어 인식 AI 모델로 카드대장 글씨를 읽습니다. 모델은 이 사이트에 함께 들어 있고 PC 브라우저 안에서만 돌아갑니다(외부 전송 없음)"><input type="checkbox" id="ai" checked> 로컬 AI 판독</label><label style="font-size:13.5px"><input type="checkbox" id="han"> 한자 포함</label></div>
       <div class="bar"><button class="pri" id="read" disabled>📖 범위 읽기</button><span class="help" style="margin:0" id="readHelp">카드대장: 범위 안의 가로 줄(표의 행)마다 한 건씩 읽습니다.</span></div>
       <p class="status" id="st"></p>
       <div id="unkWrap" class="unkw" hidden><div class="bar" style="margin:6px 0"><b id="unkN" style="color:var(--warn)"></b><label style="font-size:13px"><input type="checkbox" id="showAll"> 읽은 글자 모두 보기·고치기</label><button class="pri" id="teach">사전에 넣고 다시 읽기</button></div><div id="unk" class="unk"></div></div>
@@ -260,8 +260,40 @@ function toCanvas(B,x0,y0,w,h,scale){const c=document.createElement('canvas');c.
   const id=x.createImageData(w,h);for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){const v=B.b[(y0+yy)*B.W+x0+xx]?0:255,o=(yy*w+xx)*4;id.data[o]=id.data[o+1]=id.data[o+2]=v;id.data[o+3]=255}
   const t=document.createElement('canvas');t.width=w;t.height=h;t.getContext('2d').putImageData(id,0,0);x.imageSmoothingQuality='high';x.drawImage(t,12,12,Math.round(w*scale),Math.round(h*scale));return c}
 const inkY=(B,x0,x1,y0,y1)=>{for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++)if(B.b[y*B.W+x])return true;return false};
+/* ===== 로컬 AI: 한국어 줄 인식 모델(PaddleOCR korean PP-OCRv5 mobile rec · ONNX) — 모델·엔진 모두 이 사이트 파일, PC 브라우저 안에서만 실행 ===== */
+let AI=null,aiLoading=null;
+const b64u=s=>{const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u};
+async function aiReady(){if(AI)return AI;if(aiLoading)return aiLoading;aiLoading=(async()=>{st('로컬 AI 준비 중… (처음 한 번만 · 약 33MB · 이 사이트 안의 파일만 씁니다)');
+    for(const p of ['ocr/ai/ort.wasm.min.js','ocr/ai/ort-wasm.js','ocr/ai/kor-model.js','ocr/ai/kor-dict.js'])await loadScript(p);
+    ort.env.wasm.numThreads=1;ort.env.wasm.proxy=false;ort.env.wasm.wasmPaths={mjs:new URL('ocr/ai/ort-wasm-simd-threaded.mjs',location.href).href};ort.env.wasm.wasmBinary=b64u(window.ORT_WASM_B64);window.ORT_WASM_B64=null;
+    const sess=await ort.InferenceSession.create(b64u(window.KOR_REC_B64),{executionProviders:['wasm']});window.KOR_REC_B64=null;AI={sess,dict:['',...window.KOR_DICT,' ']};return AI})();
+  try{return await aiLoading}catch(e){aiLoading=null;throw e}}
+/* 한 줄 그림 → 글자 (높이 48로 맞춰 넣고, 칸별 최댓값을 이어 붙이는 방식) */
+async function aiRec(c){const A=await aiReady(),h=48,w=Math.max(16,Math.min(3200,Math.round(c.width*h/c.height))),t=document.createElement('canvas');t.width=w;t.height=h;const x=t.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.imageSmoothingQuality='high';x.drawImage(c,0,0,w,h);
+  const d=x.getImageData(0,0,w,h).data,n=h*w,f=new Float32Array(3*n);for(let i=0;i<n;i++){f[i]=d[i*4]/127.5-1;f[n+i]=d[i*4+1]/127.5-1;f[2*n+i]=d[i*4+2]/127.5-1}
+  const o=(await A.sess.run({[A.sess.inputNames[0]]:new ort.Tensor('float32',f,[1,3,h,w])}))[A.sess.outputNames[0]],T=o.dims[1],C=o.dims[2],a=o.data;let s='',last=0,ps=0,k=0;
+  for(let i=0;i<T;i++){let bi=0,bv=-1;for(let j=0;j<C;j++){const v=a[i*C+j];if(v>bv){bv=v;bi=j}}if(bi!==0&&bi!==last){s+=A.dict[bi]||'';ps+=bv;k++}last=bi}return{text:s.trim(),conf:k?Math.round(ps/k*100):0}}
+/* 원본(색) 그림에서 잘라내기 · 가린 칸은 흰색 */
+function colorCrop(bx){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bx.w));c.height=Math.max(1,Math.round(bx.h));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(work,bx.x,bx.y,bx.w,bx.h,0,0,bx.w,bx.h);x.fillStyle='#fff';for(const m of masks)x.fillRect(m.x-bx.x,m.y-bx.y,m.w,m.h);return c}
+const useAI=()=>$('ai')&&$('ai').checked;
 /* 카드대장(가로형): 표의 가로 선으로 행을 나누고(없으면 글줄 간격으로), 행마다 한 건 */
-async function readCard(z){const B=binOf(z),hs=rules(B,'h',.55),vs=rules(B,'v',.5);if($('lines').checked||hs.length)wipe(B,hs,$('lines').checked?vs:[]);
+/* 로컬 AI용 글줄 찾기: 바탕보다 확실히 어두운 글씨 + 빨간 글씨만 잉크로 보고, 표 선(긴 가로·세로 줄)은 빼고 줄 단위로 자름 */
+function textLines(z){const c=colorCrop(z),W=c.width,H=c.height,d=c.getContext('2d').getImageData(0,0,W,H).data,L=new Uint8Array(W*H),hist=new Uint32Array(256);
+  for(let i=0;i<W*H;i++){const v=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)|0;L[i]=v;hist[v]++}let acc=0,bg=230;for(let k=255;k>=0;k--){acc+=hist[k];if(acc>W*H*.5){bg=k;break}}
+  const t=new Uint8Array(W*H);for(let i=0;i<W*H;i++){const R=d[i*4],G=d[i*4+1],Bb=d[i*4+2];t[i]=(L[i]<bg-75||(R-G>45&&R-Bb>35&&L[i]<bg-25))?1:0}
+  /* 표 선: 한 줄로 길게 이어진 잉크(가로 너비의 30%↑, 세로 높이의 25%↑)는 지움 · 위아래 1px도 함께 */
+  const longest=(get,n)=>{let m=0,c=0;for(let i=0;i<n;i++){if(get(i)){c++;if(c>m)m=c}else c=0}return m},kh=[],kv=[];
+  for(let y=0;y<H;y++)if(longest(x=>t[y*W+x],W)>W*.3)kh.push(y);for(let x=0;x<W;x++)if(longest(y=>t[y*W+x],H)>H*.25||x<4||x>W-5)kv.push(x);
+  kh.forEach(y=>{for(let k=-1;k<=1;k++){const yy=y+k;if(yy>=0&&yy<H)for(let x=0;x<W;x++)t[yy*W+x]=0}});kv.forEach(x=>{for(let k=-1;k<=1;k++){const xx=x+k;if(xx>=0&&xx<W)for(let y=0;y<H;y++)t[y*W+xx]=0}});
+  /* 한 칸(행)에 두 줄씩 쓰는 양식이라 줄 높이 ≈ 칸 높이/13.5 · 붙어 있는 여러 줄은 잉크가 가장 적은 높이에서 나눔 */
+  const Lh=Math.max(20,z.lh||z.h/13.5),cnt=new Uint32Array(H);for(let y=0;y<H;y++){let n=0;for(let x=0;x<W;x++)n+=t[y*W+x];cnt[y]=n}
+  const rr=runs(y=>cnt[y]>=3,H),ls0=[];rr.forEach(q=>{const P=ls0[ls0.length-1];if(P&&q[0]-P[1]<5&&(q[1]-P[0])<Lh*1.25)P[1]=q[1];else ls0.push([...q])});
+  const ls=[];for(const [a0,b0] of ls0){let a=a0;while(b0-a>Lh*1.45){const lo=Math.round(a+Lh*.6),hi=Math.min(b0-8,Math.round(a+Lh*1.35));let by=-1,bv=1e9;for(let y=lo;y<=hi;y++){const v=cnt[y]+(y>0?cnt[y-1]:0)+(y<H-1?cnt[y+1]:0);if(v<bv){bv=v;by=y}}if(by<0)break;ls.push([a,by]);a=by+1}ls.push([a,b0])}
+  return ls.filter(([a,b])=>b-a>=9).map(([a,b])=>{let x0=W,x1=-1;for(let y=a;y<b;y++)for(let x=0;x<W;x++)if(t[y*W+x]){if(x<x0)x0=x;if(x>x1)x1=x}const hh=b-a,pad=Math.round(hh*.22);
+    return{x:z.x+Math.max(0,x0-8),y:z.y+Math.max(0,a-pad),w:Math.min(W,x1+9)-Math.max(0,x0-8),h:Math.min(H,b+pad)-Math.max(0,a-pad)}}).filter(b=>b.w>12)}
+async function readCardAI(z){const ls=textLines(z),out=[];for(let i=0;i<ls.length;i++){st(`로컬 AI 판독 ${i+1}/${ls.length}줄…`);const b=ls[i],r=await aiRec(colorCrop(b));const k=r.text.replace(/[\s|.,'`·\-_~]/g,'');if(k.length>=2&&!/^(년월일|년월|월일|년일)$/.test(k))out.push({t:r.text,...b,conf:r.conf})}return out}/* 빈 양식 글자(년 월 일)는 뺌 */
+async function readCard(z){if(useAI()){try{await aiReady();return await readCardAI(z)}catch(e){st('로컬 AI를 쓰지 못해 기본 판독으로 읽습니다: '+e.message,true);$('ai').checked=false}}
+  const B=binOf(z),hs=rules(B,'h',.55),vs=rules(B,'v',.5);if($('lines').checked||hs.length)wipe(B,hs,$('lines').checked?vs:[]);
   let bands=cutsFrom(hs,B.H,B.H*.025+6).filter(([a,c])=>inkY(B,0,B.W,a,c));
   if(bands.length<=1){const rp=runs(i=>{for(let x=0;x<B.W;x++)if(B.b[i*B.W+x])return true;return false},B.H);bands=[];rp.forEach(r=>{const L=bands[bands.length-1];if(L&&r[0]-L[1]<(r[1]-r[0])*.6)L[1]=r[1];else bands.push([...r])})}
   const out=[];for(let i=0;i<bands.length;i++){const [a,c]=bands[i];if(c-a<6)continue;st(`카드대장 ${i+1}/${bands.length}줄 읽는 중…`);
@@ -436,12 +468,13 @@ function ownerTemplate(){const T=kind==='card'?(cardBox()||tableBox()):tableBox(
   return out}
 function hanOwner(){const L=hanLabels(),out=[];for(const k of ['주소','성명']){if(!L[k])continue;const cs=rowCells(L[k]);if(!cs.length)continue;const x0=Math.min(...cs.map(c=>c.x)),x1=Math.max(...cs.map(c=>c.x+c.w));out.push({x:x0,y:L[k].c.y,w:x1-x0,h:L[k].c.h,src:'auto',why:`소유자 ${k} 줄 전체`})}return out}
 function autoZones(){if(kind!=='card'||ptext.length>5)return[];const T=cardBox()||tableBox();if(!T)return[];const c=cardLayout(T);
-  return[{x:c.xWhy+2,y:c.yData+2,w:c.xChg-c.xWhy-4,h:T.B-c.yData-4,lab:'사유'},{x:c.xChg+2,y:c.yData+2,w:c.xOwn-c.xChg-4,h:T.B-c.yData-4,lab:'변동일자'}]}
+  const lh=Math.round(T.W*.02);/* 글줄 높이 ≈ 표 너비의 2% */
+  return[{x:c.xWhy+2,y:c.yData+2,w:c.xChg-c.xWhy-4,h:T.B-c.yData-4,lab:'사유',lh},{x:c.xChg+2,y:c.yData+2,w:c.xOwn-c.xChg-4,h:T.B-c.yData-4,lab:'변동일자',lh}]}
 /* 카드대장 머리칸: 지번·토지소재 */
 async function readCardHead(T){try{const yA=T.T+T.H*.095,yB=T.T+T.H*.178,jz={x:Math.round(T.L+T.W*.395),y:Math.round(yA),w:Math.round(T.W*.28),h:Math.round(yB-yA)},sz={x:Math.round(T.L+T.W*.056),y:Math.round(yA),w:Math.round(T.W*.27),h:Math.round(yB-yA)};
-  st('지번·토지소재 읽는 중…');const B1=binOf(jz),r1=await ocrCanvas(toCanvas(B1,0,0,B1.W,B1.H,Math.min(2.5,Math.max(1,60/B1.H))),'7');const t1=norm(r1.text.replace(/\s+/g,'').replace(/[—–ー一]/g,'-').replace(/[lI|]/g,'1').replace(/[oO]/g,'0')),m=t1.match(/^(산)?([1-9]\d{0,3})(?:-([1-9]\d{0,3}))?$/);/* 깨끗하게 읽힌 경우만(앞자리 0·잡글자 있으면 버림) */
+  st('지번·토지소재 읽는 중…');const B1=binOf(jz);let r1=null;const tight=bx=>{const L=textLines({...bx,lh:bx.h*.6});if(!L.length)return bx;const x0=Math.min(...L.map(q=>q.x)),y0=Math.min(...L.map(q=>q.y)),x1=Math.max(...L.map(q=>q.x+q.w)),y1=Math.max(...L.map(q=>q.y+q.h));return{x:x0,y:y0,w:x1-x0,h:y1-y0}};if(useAI()){try{r1=await aiRec(colorCrop(tight(jz)))}catch(e){}}if(!r1)r1=await ocrCanvas(toCanvas(B1,0,0,B1.W,B1.H,Math.min(2.5,Math.max(1,60/B1.H))),'7');const t1=norm(r1.text.replace(/\s+/g,'').replace(/[—–ー一]/g,'-').replace(/[lI|]/g,'1').replace(/[oO]/g,'0')),m=t1.match(/^(산)?([1-9]\d{0,3})(?:-([1-9]\d{0,3}))?$/);/* 깨끗하게 읽힌 경우만(앞자리 0·잡글자 있으면 버림) */
   if(m&&($('jb').value==='산100'||!$('jb').value.trim())){$('jb').value=(m[1]||(/산|山/.test(r1.text)?'산':''))+m[2]+(m[3]?'-'+m[3]:'');toast(`지번을 ‘${$('jb').value}’로 읽었습니다 · 대장과 다르면 ‘이 대장의 지번’ 칸을 고치세요`)}
-  const B2=binOf(sz),r2=await ocrCanvas(toCanvas(B2,0,0,B2.W,B2.H,Math.min(2.5,Math.max(1,60/B2.H))),'7'),dm=r2.text.replace(/\s+/g,'').match(/([가-힣]{1,4}[리동])$/);if(dm)cardDong=dm[1]}catch(e){}}
+  const B2=binOf(sz);let r2=null;if(useAI()){try{r2=await aiRec(colorCrop(tight(sz)))}catch(e){}}if(!r2)r2=await ocrCanvas(toCanvas(B2,0,0,B2.W,B2.H,Math.min(2.5,Math.max(1,60/B2.H))),'7');const dm=r2.text.replace(/\s+/g,'').match(/(?:면|읍|구)([가-힣]{1,3}[리동])$/);if(dm)cardDong=dm[1]}catch(e){}}
 let cardDong='';
 function afterOpen(){if(!work)return;let p=[];try{p=kind==='han'&&ptext.length?hanOwner():ownerTemplate()}catch(e){p=[]}
   pend=p;maskAsked=false;if(!p.length){$('ask').hidden=true;draw();return}
@@ -488,7 +521,7 @@ function kanjiNum(s){/* 한자 숫자 → 아라비아 (十·百·千 자리, �
   return s.replace(/[〇零○一壹二貳三參四五六七八九十拾百千]+/g,m=>{if(!/[十拾百千]/.test(m))return[...m].map(c=>KN[c]).join('');let total=0,cur=0;for(const c of m){if(c in KN)cur=KN[c];else{const u=c==='千'?1000:c==='百'?100:10;total+=(cur||1)*u;cur=0}}return String(total+cur)})}
 function norm(s){s=kanjiNum(String(s));return s.replace(/서기|西紀/g,'').replace(/(\d)\s*의\s*(\d)/g,'$1-$2').replace(/[．·]/g,'.').replace(/[ー－‐]/g,'-').replace(/山\s*(\d)/g,'산$1').replace(/(\d+)\s*番\s*(?:地)?\s*(?:ノ|の|之|乃|\/|丿)\s*(\d+)/g,'$1-$2').replace(/(\d+)\s*番地?/g,'$1')
   .replace(/(?:ヨリ|より|ヨり|ョリ)/g,'에서 ').replace(/ニ(?=\s*(?:分割|分筆|登錄|登録|轉換|変換))/g,'로 ').replace(/年/g,'년 ').replace(/月/g,'월 ').replace(/日/g,'일 ').replace(/町/g,'정').replace(/[段反]/g,'단').replace(/畝/g,'무').replace(/[歩步]/g,'보').replace(/坪/g,'평')}
-const TYPEX=[[/토지\s*등급|등급\s*(?:설정|수정)|地位等級|土地等級/,'토지등급'],[/카.{0,2}드?\s*에\s*이\s*기|카드\s*이기|카드화/,'카드이기'],[/등록.{0,60}전환|登錄轉換|登録転換|登錄変換|登錄轉/,'등록전환'],[/분\s*할|分割|分筆/,'분할'],[/합\s*병|合倂|合併|合筆/,'합병'],[/지목\s*(?:변경|수정|정정)|地目(?:變更|変更|訂正|修正)/,'지목변경'],[/사\s*정|査定|查定/,'사정'],[/신규\s*등록|新規登錄/,'신규등록'],[/면적\s*정정|面積訂正/,'면적정정'],[/경계\s*정정/,'경계정정'],[/등록\s*사항\s*정정/,'등록사항정정'],[/지번\s*변경|地番變更/,'지번변경'],[/행정\s*구역|구역\s*변경/,'행정구역변경'],[/축척\s*변경/,'축척변경'],[/지적\s*재조사/,'지적재조사'],[/말\s*소|폐\s*쇄|閉鎖|抹消/,'등록말소'],[/면적\s*환산|평방\s*미터|미터법/,'기타'],[/소유권|이\s*전|매\s*매|보\s*존|移轉|賣買|保存/,'소유권변동']];
+const TYPEX=[[/카드\s*작성|대장\s*작성|^\S{0,12}\s*작\s*성|전산\s*입력|정리\s*아니\s*함|정리\s*아니/,'참고'],[/토지\s*등급|등급\s*(?:설정|수정)|地位等級|土地等級/,'토지등급'],[/카.{0,2}드?\s*에\s*이\s*기|카드\s*이기|카드화/,'카드이기'],[/등록.{0,60}전환|登錄轉換|登録転換|登錄変換|登錄轉/,'등록전환'],[/분\s*할|分割|分筆/,'분할'],[/합\s*병|合倂|合併|合筆/,'합병'],[/지목\s*(?:변경|수정|정정)|地目(?:變更|変更|訂正|修正)/,'지목변경'],[/사\s*정|査定|查定/,'사정'],[/신규\s*등록|新規登錄/,'신규등록'],[/면적\s*정정|面積訂正/,'면적정정'],[/경계\s*정정/,'경계정정'],[/등록\s*사항\s*정정/,'등록사항정정'],[/지번\s*변경|地番變更/,'지번변경'],[/행정\s*구역|구역\s*변경/,'행정구역변경'],[/축척\s*변경/,'축척변경'],[/지적\s*재조사/,'지적재조사'],[/말\s*소|폐\s*쇄|閉鎖|抹消/,'등록말소'],[/면적\s*환산|평방\s*미터|미터법/,'기타'],[/소유권|이\s*전|매\s*매|보\s*존|移轉|賣買|保存/,'소유권변동']];
 const JIM=[['임야','임야'],['묘지','묘지'],['도로','도로'],['구거','구거'],['하천','하천'],['잡종지','잡종지'],['과수원','과수원'],['공장용지','공장용지'],['학교용지','학교용지'],['제방','제방'],['유지','유지'],['林野','임야'],['墳墓地','묘지'],['道路','도로'],['溝渠','구거'],['河川','하천'],['雜種地','잡종지'],['池沼','유지'],['垈','대'],['畓','답'],['田','전'],['전','전'],['답','답'],['대','대']];
 const pad=n=>String(n).padStart(2,'0');
 function dateOf(s){let m;const E={소화:1925,昭和:1925,대정:1911,大正:1911,명치:1867,明治:1867,광무:1896,光武:1896,융희:1906,隆熙:1906};
@@ -510,7 +543,7 @@ function parseLine(l,me){const raw=l.trim();if(!raw)return[];const s0=norm(raw),
   let jimok='';for(const [k,v] of JIM)if(new RegExp('(^|[\\s|(（\\d])'+k+'($|[\\s|)）\\d])').test(s)||(k.length>1&&s.includes(k))){jimok=v;break}
   let area='';if(m=s.match(/([\d,]+(?:\.\d+)?)\s*(㎡|m2|평)/))area=m[1].replace(/,/g,'')+(m[2]==='평'?'평':'');
   else{for(const mm of s.matchAll(/(\d+\s*정\s*)?(\d+\s*단\s*)?(\d+\s*무\s*)?(\d+\s*보)?/g)){const t=mm[0].replace(/\s/g,'');if(/\d+(정|단|무|보)/.test(t)){area=t;break}}}
-  const info=type==='토지등급'||type==='카드이기';/* 토지이동이 아닌 기록: 기본으로 체크 해제 */
+  const info=type==='토지등급'||type==='카드이기'||type==='참고';if(type==='참고')type='카드이기';/* 토지이동이 아닌 기록: 기본으로 체크 해제 */
   const base={ok:!info,date,type:type==='카드이기'?'기타':type||'기타',jimok,area,raw};
   /* 옛 분할 표기: '분할되여 본번의2 내지 의4를 부하야' → 산101-2, -3, -4 새로 생김 */
   if(type==='분할'){const bm=(me.match(/^(산?\d+)/)||[])[1];let mm=s0.match(/본\s*번\s*(?:에|ノ|の)?\s*(?:의|ノ|の|之)\s*(\d+)\s*(?:내지|乃至|~|부터|ヨリ)\s*(?:의|ノ|の|之)?\s*(\d+)/)||raw.match(/本\s*番\s*(?:ノ|の|之)\s*(\d+)\s*(?:乃至|~|ヨリ)\s*(?:ノ|の|之)?\s*(\d+)/);
@@ -538,7 +571,7 @@ function makeC(){if(kind==='han'||/^지번 .*\|/.test($('txt').value.trim())){co
       if(f['사정']!=null&&f['연혁']==null){cands.push({ok:true,n:0,date:dateOf(norm(f['사정'])),type:'사정',from:'',to:ctx.me,jimok:'',area:'',raw:'사정 '+f['사정']+(ctx.dong?` [${ctx.dong}]`:'')});continue}
       if(f['연혁']!=null||f['지목']!=null){n++;cands.push(...parseHan(f,ctx,n))}}
     cands.sort((a,b)=>(a.date||'9999')<(b.date||'9999')?-1:(a.date||'9999')>(b.date||'9999')?1:0);renderC();return}
-const me=($('jb').value||'').trim(),L=[];$('txt').value.split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{if(L.length&&!dateOf(norm(x))&&x.length<=12&&/^[가-힣]/.test(x))L[L.length-1]+=x;else L.push(x)});
+const me=($('jb').value||'').trim(),L=[],hasT=s=>TYPEX.some(([re])=>re.test(s)||re.test(norm(s)));$('txt').value.split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{const P=L[L.length-1];if(P&&!dateOf(norm(x))&&((x.length<=12&&/^[가-힣]/.test(x))||(dateOf(norm(P))&&!hasT(P))))L[L.length-1]+=' '+x;else L.push(x)});
   cands=[];L.forEach((x,i)=>parseLine(x,me).forEach(c=>cands.push({...c,n:i+1,raw:c.raw+(cardDong?` [${cardDong}]`:'')})));cands.sort((a,b)=>(a.date||'9999')<(b.date||'9999')?-1:(a.date||'9999')>(b.date||'9999')?1:0);renderC()}
 function renderC(){$('tb').innerHTML=cands.length?cands.map((c,i)=>`<tr data-i="${i}"><td class="n">${c.n||''}</td><td><input type="checkbox" data-k="ok" ${c.ok?'checked':''}></td>${['date','type','from','to','jimok','area'].map(k=>`<td><input data-k="${k}" value="${esc(c[k])}" ${k==='date'?'placeholder="YYYY-MM-DD"':''}></td>`).join('')}<td style="color:var(--mute);font-size:12px;max-width:220px">${esc(c.raw)}</td></tr>`).join(''):'<tr><td colspan="9" class="help" style="padding:10px">일자나 사유가 있는 줄을 찾지 못했습니다. 위 글을 고치거나 직접 적어 보세요.</td></tr>';
   $('send').disabled=$('copy').disabled=!cands.length;
@@ -558,7 +591,7 @@ $('gdExp').onclick=()=>{const blob=new Blob([JSON.stringify({kind:'토지이동�
 $('gdImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text()),arr=Array.isArray(o)?o:o.glyphs;if(!Array.isArray(arr))throw 0;const D=gdict();let n=0;arr.forEach(g=>{if(g&&typeof g.k==='string'&&g.k.length===GN*GN&&g.c&&!D.some(x=>x.k===g.k&&x.c===g.c)){D.push({k:g.k,ar:+g.ar||1,rel:+g.rel||0,c:String(g.c).slice(0,2)});n++}});gsave();renderUnknown();toast(`사전에 ${n}글자를 더했습니다`)}catch(err){toast('글자 사전 파일이 아닙니다')}};
 
 renderList();try{$('gdN').textContent=gdict().length}catch(e){}
-window.LF_GLYPH={glyphsOf,binCv,piecesAlong,groupGlyph,runs,get pimgs(){return pimgs}};
+window.LF_DBG={textLines:z=>textLines(z),readCard:z=>readCard(z),aiRec:c=>aiRec(c),colorCrop:b=>colorCrop(b)};window.LF_GLYPH={glyphsOf,binCv,piecesAlong,groupGlyph,runs,get pimgs(){return pimgs}};
 }
 </script>
 </body></html>
