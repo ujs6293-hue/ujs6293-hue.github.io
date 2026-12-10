@@ -139,6 +139,13 @@ td.del button{border:none;color:var(--mute);min-height:30px;padding:4px 8px}
 details.paste{margin-top:12px;border:1px solid var(--rule);border-radius:8px;padding:10px 14px}
 details.paste summary{cursor:pointer;font-weight:500}
 textarea{width:100%;min-height:110px;font:13px/1.5 ui-monospace,Consolas,monospace;border:1px solid var(--rule);border-radius:6px;padding:8px;background:var(--bg);color:var(--ink);margin:8px 0}
+.cmodal{position:fixed;inset:0;z-index:70;background:rgba(10,12,14,.62);display:grid;place-items:center;padding:16px}.cmodal[hidden]{display:none}
+.cmodal .box{background:#17191c;color:#e9ecef;border-radius:16px;max-width:680px;width:100%;max-height:90vh;overflow:auto;padding:24px 28px 18px}
+.cmodal h3{margin:0 0 14px;font-size:18px;color:#fff}.cmodal ul{margin:0 0 12px;padding-left:20px;font-size:14.5px;line-height:1.7}.cmodal ul li{margin-bottom:6px}.cmodal b{color:#fff}
+.cmodal .note{border-top:1px solid #2f3337;padding-top:10px;font-size:12.5px;color:#a9b0b6;margin:0 0 14px}
+.cmodal .yes{display:block;width:100%;min-height:48px;border-radius:12px;border:2px solid #cfe58f;background:#1a7f62;color:#fff;font-size:15px;font-weight:700}
+.cmodal .later{display:block;margin:10px auto 0;background:none;border:0;color:#9aa3aa;font-size:13px;text-decoration:underline;min-height:auto}
+.cbtbl{overflow:auto;border:1px solid var(--rule);border-radius:8px;margin-top:10px}.cbtbl table{min-width:820px}.cbtbl td input{padding:3px 5px}.cbtbl td.uns{color:var(--warn);font-size:12.5px;min-width:140px}.cbtbl tr.u td{background:var(--warnSoft)}
 .drop{border:2px dashed var(--rule);border-radius:8px;padding:18px;text-align:center;color:var(--mute);cursor:pointer}
 .drop.on{border-color:var(--main);background:var(--mainSoft);color:var(--main)}
 .thumbs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
@@ -246,6 +253,7 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--rule)}
   <button type="button" class="sampleBtn" id="heroSample"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="1.5" width="11" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 5h6M5 8h6M5 11h4" stroke="currentColor" stroke-width="1.4"/></svg>예시 파일 불러오기<span>지번·지역·소유자는 임의로 바꾼 가상 자료</span></button>
   <button type="button" class="sampleBtn" id="heroNew"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.5v7M4.5 8h7" stroke="currentColor" stroke-width="1.6"/></svg>새 흐름도 그리기<span>빈 화면에서 상자를 직접 추가</span></button>
   <a class="sampleBtn ocrLink" href="ocr.html" target="_blank" rel="noopener" style="text-decoration:none"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 3.5l1-1.6h3l1 1.6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>대장 판독(PDF)<span>🔒 PC 안에서만 · 부책·카드대장 · 개인정보 자동 가림 · 시범</span></a>
+  <button type="button" class="sampleBtn" id="heroClaude"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.6 4.3 4.4.2-3.5 2.7 1.3 4.3L8 10.5l-3.8 2.5 1.3-4.3L2 6l4.4-.2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Claude로 대장 판독<span>로컬 판독이 안 될 때 · 개인정보 지운 그림만 · 동의 후</span></button>
   <p class="qmsg" id="qMsg" role="status"></p>
   <div class="fb" id="fb" hidden>
     <b>바로 조회가 막힌 화면입니다 · <span id="fbStep">이력 불러오기</span></b>
@@ -338,6 +346,21 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--rule)}
 
 <section class="band opts">
   <h2 class="optsh">더 쓰는 방법</h2>
+  <details class="opt" id="claudeBox">
+    <summary><b>Claude로 대장 판독</b><span>개인정보를 지운 대장 그림을 Claude가 읽어 연혁을 정리하고 흐름도를 그립니다 · 유의사항 동의 필요</span></summary>
+    <div id="cbOut" class="keystat bad" style="margin-top:10px" hidden>이 기능은 <b>Claude 앱 안의 토지이동 흐름도</b>에서만 됩니다. <a href="https://claude.ai/artifact/XDY1esyk1DcQxoauwwTdof" target="_blank" rel="noopener">Claude에서 토지이동 흐름도 열기 ↗</a> → 같은 칸 「Claude로 대장 판독」을 쓰세요.</div>
+    <div id="cbIn">
+      <ol class="steps"><li><a class="ocrLink" href="ocr.html" target="_blank" rel="noopener">대장 판독</a>에서 개인정보를 잘라내고 「🖼 지운 쪽 저장」으로 그림을 받습니다.</li><li>받은 그림을 아래에 끌어다 놓고, 개인정보가 없음을 확인합니다.</li><li>유의사항에 동의하면 Claude가 연혁을 정리합니다. 표를 확인·수정하고 「흐름도 만들기」를 누릅니다.</li></ol>
+      <div class="drop" id="cbDrop" style="margin-top:10px">개인정보를 지운 대장 그림(PNG·JPG)을 끌어다 놓거나 눌러서 선택<input type="file" id="cbFile" accept="image/*" hidden></div>
+      <div class="tools" style="margin-top:10px;align-items:center"><img id="cbPrev" alt="보낼 그림 미리보기" style="max-height:150px;border:1px solid var(--rule);border-radius:6px" hidden>
+        <label class="fld">이 대장의 지번(알면)<input id="cbJ" placeholder="비우면 Claude가 읽음"></label>
+        <label class="chk" style="white-space:normal;max-width:360px"><input type="checkbox" id="cbPI"> 그림에 소유자 주소·성명·주민등록번호가 <b>없음</b>을 눈으로 확인했습니다</label>
+        <button class="pri" id="cbGo" disabled>✨ Claude로 연혁 읽기</button></div>
+      <p class="keystat" id="cbSt"></p>
+      <div id="cbRes" hidden><p class="help" id="cbNote" style="margin:6px 0 0"></p><div class="cbtbl"><table><thead><tr><th>✓</th><th>일자</th><th>사유</th><th>이전 지번</th><th>결과 지번</th><th>지목</th><th>면적</th><th>원문</th><th>불확실</th></tr></thead><tbody id="cbTb"></tbody></table></div>
+        <div class="tools" style="margin-top:8px"><button class="pri" id="cbMake">⬇ 흐름도 만들기 (새 탭)</button><button id="cbAdd">지금 흐름도에 더하기</button><span class="help" style="margin:0">주황색 줄은 Claude가 확실하지 않다고 한 줄입니다 · 일자가 없는 참고 기록은 체크를 꺼 두었습니다 · 원본과 대조하세요</span></div></div>
+    </div>
+  </details>
   <details class="opt rec" id="apiSetBox">
     <summary><b>API 연결 설정</b><em class="recTag">추천 · 먼저 설정</em><span>브이월드 인증키 · 연결이 막힐 때 결과 붙여넣기</span></summary>
     <div class="tools" style="margin-top:12px">
@@ -427,6 +450,18 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--rule)}
 </section>
 
 <footer class="band"><b>시범 운영판 v1.0</b> (2026. 12. 8.) · 충청남도 토지공간정책과 지적관리팀 · 예시 파일(검색창 아래 「예시 파일 불러오기」)은 실제 보고서의 틀만 살리고 지번·지역·소유자를 임의로 바꾼 가상 자료입니다. 기재한 연혁은 이 브라우저에만 임시 보관되니 작업파일이나 엑셀로 내려받아 보관하세요. 전산 이력 제공 범위와 사유 문구에서 읽어 낸 관련 지번은 대장과 대조해 확인이 필요합니다.</footer>
+<div class="cmodal" id="cbModal" hidden role="dialog" aria-modal="true" aria-labelledby="cbMt"><div class="box">
+  <h3 id="cbMt">Claude 판독 유의사항</h3>
+  <ul>
+    <li>이 기능은 대장 그림을 <b>Claude(Anthropic) 서버로 보내</b> 읽습니다. PC 안에서만 처리되는 ‘대장 판독’ 화면과 달리 <b>외부로 전송</b>됩니다.</li>
+    <li>보내는 그림에는 <b>소유자 주소·성명·주민등록번호 등 개인정보가 없어야</b> 합니다. 대장 판독 화면에서 잘라낸 뒤 저장한 그림만 쓰세요.</li>
+    <li>개인정보를 지운 자료라도 외부 AI에 넣을 수 있는지는 <b>기관 정보보안 규정과 승인된 AI 이용 범위</b>를 먼저 확인하세요.</li>
+    <li>Claude가 읽은 결과는 <b>틀릴 수 있습니다.</b> 흐름도는 법적 효력이 없는 참고 자료이며, <b>반드시 원본 대장과 대조</b>하세요.</li>
+  </ul>
+  <p class="note">동의 기록은 이 브라우저에만 저장됩니다. 보낼 때마다 ‘개인정보 없음’ 확인 체크가 필요합니다.</p>
+  <button class="yes" id="cbYes">위 내용을 확인했으며 동의합니다 · Claude로 읽기</button>
+  <button class="later" id="cbNo">취소</button>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1426,6 +1461,57 @@ $('ocrPut').onclick=()=>ocrAdd(false);
 function ocrAdd(fresh){if(!ocrBox)return;if(!fresh)snap();const n0=rows.length;ocrBox.rows.forEach(r=>rows.push({...mk([r.date,r.type,r.from,r.to,r.jimok,'',r.owner||'',r.note||'대장 판독(확인 필요)','수기']),area:r.area||''}));rows.slice(n0).forEach(r=>convArea(r));
   try{localStorage.removeItem(OCRK)}catch(e){}ocrBox=null;$('ocrIn').hidden=true;refresh();toast(fresh?'판독 결과로 새 흐름도를 만들었습니다 · 상자마다 원본 대장과 대조하세요':'판독 결과를 지금 흐름도에 더했습니다 · 상자마다 원본 대장과 대조하세요')}
 $('ocrDrop').onclick=()=>{try{localStorage.removeItem(OCRK)}catch(e){}ocrBox=null;$('ocrIn').hidden=true;toast('판독 결과를 버렸습니다')};
+/* ---------- Claude로 대장 판독 (Claude 앱 안의 흐름도에서만 · 개인정보 지운 그림 · 유의사항 동의 후) ---------- */
+{const CK='land-flow-claude-consent',CV='2026-12-10';let cbBlob=null,cbRows=[];
+const smpP=inClaude?Promise.race([Promise.resolve(window.claude.use('sample')).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),20000))]):Promise.resolve(null);
+const cst=(t,cls)=>{const e=$('cbSt');e.textContent=t;e.className='keystat'+(cls?' '+cls:'')};
+const ready=()=>{$('cbGo').disabled=!(cbBlob&&$('cbPI').checked)};
+$('cbOut').hidden=inClaude;$('cbIn').hidden=!inClaude;
+smpP.then(s=>{if(inClaude&&!s){$('cbOut').hidden=false;$('cbOut').textContent='이 화면에서는 Claude 판독 기능을 쓸 수 없습니다(권한이 없거나 연결 실패). Claude 앱에서 다시 열어 보세요.';$('cbIn').hidden=true}});
+$('heroClaude').onclick=()=>{const d=$('claudeBox');d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})};
+async function takeImg(f){if(!f||!/^image\//.test(f.type))return toast('PNG·JPG 그림을 골라 주세요');
+  try{const bm=await createImageBitmap(f),k=Math.min(1,2400/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);
+    cbBlob=await new Promise(r=>c.toBlob(r,'image/png'));const u=URL.createObjectURL(cbBlob);$('cbPrev').src=u;$('cbPrev').hidden=false;$('cbPI').checked=false;
+    cst(/개인정보삭제/.test(f.name)?'그림을 넣었습니다 · 미리보기에서 개인정보가 없는지 확인하고 체크하세요':'⚠ 대장 판독 화면에서 「지운 쪽 저장」한 그림이 아닐 수 있습니다 · 개인정보가 남아 있지 않은지 꼭 확인하세요',/개인정보삭제/.test(f.name)?'':'bad');ready()}catch(e){toast('그림을 열지 못했습니다')}}
+$('cbDrop').onclick=()=>$('cbFile').click();$('cbFile').onchange=e=>{takeImg(e.target.files[0]);e.target.value=''};
+['dragover','dragenter'].forEach(ev=>$('cbDrop').addEventListener(ev,e=>{e.preventDefault();$('cbDrop').classList.add('on')}));$('cbDrop').addEventListener('dragleave',()=>$('cbDrop').classList.remove('on'));
+$('cbDrop').addEventListener('drop',e=>{e.preventDefault();$('cbDrop').classList.remove('on');takeImg(e.dataTransfer.files[0])});
+$('cbPI').onchange=ready;
+const consented=()=>{try{const c=JSON.parse(localStorage.getItem(CK)||'null');return c&&c.v===CV}catch(e){return false}};
+const askConsent=()=>new Promise(res=>{const m=$('cbModal');m.hidden=false;$('cbYes').focus();const done=v=>{m.hidden=true;res(v)};$('cbYes').onclick=()=>{try{localStorage.setItem(CK,JSON.stringify({v:CV,at:new Date().toISOString()}))}catch(e){}done(true)};$('cbNo').onclick=()=>done(false)});
+const TL=TYPES.map(t=>t[0]).filter(t=>t!=='전산 초기').join(', ');
+function prompt(jb){return `당신은 충청남도 지적 담당 공무원을 돕는 토지대장 판독 보조자입니다. 첨부 그림은 소유자 개인정보를 지운 토지대장·임야대장(카드형 또는 부책)입니다.
+할 일: 그림의 '토지 표시' 연혁(일자·사유·지목·면적)을 오래된 것부터 읽어 아래 JSON 하나로만 답하세요. 설명 문장은 쓰지 마세요.
+규칙:
+- 소유자 이름·주소·주민등록번호는 절대 적지 마세요. 지워진(하얀) 칸은 무시합니다.
+- date는 서기 YYYY-MM-DD. 단기(4xxx년)·소화·대정·명치는 서기로 바꿉니다. 읽지 못한 자리는 추측하지 말고 비운 뒤 unsure에 이유를 적습니다.
+- type은 다음 중 하나: ${TL}. 대장 작성·면적 단위 환산(평→㎡)·정리 안 함 같은 기록은 '기타'로 하고 raw에 원문을 남깁니다.
+- from(이전 지번)·to(결과 지번)는 이 필지 기준입니다. 분할로 새 지번이 생기면 결과 지번마다 한 줄(남는 필지도 한 줄), 합병은 from에 쉼표로 묶습니다. 지번이 바뀌지 않는 기록은 from과 to를 같은 지번으로. 대장의 첫 기록(대장 작성·사정·신규등록·등록전환으로 생김)은 from을 비웁니다.
+- jimok은 지목 정식 명칭(전·답·대·임야 등), area는 적힌 숫자와 단위 그대로(㎡·평·정단무보). 같은 기록에 평과 ㎡가 함께 있으면 ㎡를 씁니다.
+- raw는 그 줄의 원문을 그대로, unsure는 확실하지 않은 부분 설명(없으면 빈 문자열).
+형식: {"jibun":"217","region":"충남 ○○군 ○○면 ○○리","rows":[{"date":"1976-08-24","type":"기타","from":"217","to":"217","jimok":"대","area":"","raw":"1976년 8월 24일 작성","unsure":""}],"notes":"판독 전체의 유의점"}
+${jb?`이 대장의 지번은 ${jb}입니다.`:'지번은 그림의 지번 칸에서 읽습니다.'}`}
+const parseJ=t=>{const m=String(t||'').match(/\{[\s\S]*\}/);if(!m)throw new Error('Claude 답에서 표를 찾지 못했습니다');return JSON.parse(m[0])};
+$('cbGo').onclick=async()=>{if(!cbBlob||!$('cbPI').checked)return;const sample=await smpP;if(!sample)return cst('이 화면에서는 Claude 판독을 쓸 수 없습니다','bad');
+  if(!consented()){const ok=await askConsent();if(!ok)return cst('동의하지 않아 보내지 않았습니다')}
+  try{const L=sample.limits?await sample.limits():{images:true};if(L&&L.images===false)return cst('이 화면에서는 그림을 Claude로 보낼 수 없습니다','bad')}catch(e){}
+  const b=$('cbGo');b.disabled=true;b.classList.add('busy');cst('Claude가 대장을 읽는 중… (20초~1분)');
+  try{const jb=$('cbJ').value.trim(),opt={images:[cbBlob],modelTier:'complex'};let v;
+    try{v=await sample.json(prompt(jb),opt)}catch(e){if(e&&(e.code==='not_granted'||e.code==='rate_limited'))throw e;const r=await sample(prompt(jb),opt);v=parseJ(r.text)}
+    if(typeof v==='string')v=parseJ(v);if(!v||!Array.isArray(v.rows))throw new Error('Claude 답의 형식이 맞지 않습니다');
+    cbRows=v.rows.map(r=>({ok:!!String(r.date||'').trim()||(TI[r.type]!=null&&r.type!=='기타'),date:String(r.date||''),type:TI[r.type]!=null?r.type:'기타',from:String(r.from||''),to:String(r.to||v.jibun||jb||''),jimok:String(r.jimok||''),area:String(r.area||''),raw:String(r.raw||''),unsure:String(r.unsure||'')}));
+    if(!jb&&v.jibun)$('cbJ').value=String(v.jibun);
+    $('cbNote').textContent=`Claude 판독: 지번 ${v.jibun||jb||'?'}${v.region?' · '+v.region:''} · ${cbRows.length}건${v.notes?' · '+v.notes:''}`;renderCB();$('cbRes').hidden=false;
+    cst(cbRows.length?`${cbRows.length}건을 읽었습니다 · 표를 확인·수정하고 「흐름도 만들기」를 누르세요`:'연혁을 찾지 못했습니다 · 그림을 확인하세요',cbRows.length?'ok':'bad')}
+  catch(e){cst(e&&e.code==='not_granted'?'Claude 사용이 허락되지 않았습니다':e&&e.code==='rate_limited'?'잠시 뒤 다시 시도하세요 (사용량 제한)':'Claude 판독 실패: '+(e&&e.message||e),'bad')}
+  finally{b.classList.remove('busy');ready()}};
+function renderCB(){$('cbTb').innerHTML=cbRows.map((r,i)=>`<tr data-i="${i}"${r.unsure?' class="u"':''}><td><input type="checkbox" data-k="ok" ${r.ok?'checked':''}></td>${['date','type','from','to','jimok','area'].map(k=>`<td><input data-k="${k}" value="${esc(r[k])}"></td>`).join('')}<td class="mute" style="font-size:12.5px;min-width:160px">${esc(r.raw)}</td><td class="uns">${esc(r.unsure)}</td></tr>`).join('')}
+$('cbTb').addEventListener('input',e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const r=cbRows[+tr.dataset.i],k=e.target.dataset.k;r[k]=k==='ok'?e.target.checked:e.target.value});
+function cbSend(fresh){const sel=cbRows.filter(r=>r.ok);if(!sel.length)return toast('체크된 줄이 없습니다');
+  ocrBox={at:new Date().toISOString(),jibun:$('cbJ').value.trim(),rows:sel.map(r=>({date:r.date,type:r.type,from:r.from,to:r.to,jimok:r.jimok,area:r.area,owner:'',note:'Claude 판독(확인 필요): '+r.raw.slice(0,60)+(r.unsure?' · ⚠ '+r.unsure.slice(0,60):'')}))};
+  if(fresh)$('ocrNew').click();else ocrAdd(false);setTimeout(()=>$('chartBand').scrollIntoView({behavior:'smooth'}),120)}
+$('cbMake').onclick=()=>cbSend(true);$('cbAdd').onclick=()=>cbSend(false);
+}
 }
 </script>
 
