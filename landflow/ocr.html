@@ -59,13 +59,14 @@ textarea{width:100%;min-height:130px;font:13px/1.5 ui-monospace,Consolas,monospa
 .status.warn{color:var(--warn)}
 .cutbox{margin:8px 0 0;padding:10px 12px;border-radius:8px;border:2px solid var(--green);background:#eef7ee;font-size:14px;display:grid;gap:8px}.cutbox[hidden]{display:none}.cutbox b{color:var(--green)}.cutbox .bad{color:var(--red)}
 button.cut{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}button.cut:hover{color:#fff;opacity:.9}button.go{background:var(--green);border-color:var(--green);color:#fff;font-weight:700;min-height:40px}button.go:hover{color:#fff;opacity:.9}
+.tip{position:relative;font-style:normal;font-size:12.5px;font-weight:400;color:var(--main);border:1px solid var(--rule);border-radius:999px;padding:1px 9px;cursor:help;margin-left:auto}.tip .pop{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:20;width:min(420px,80vw);background:#fff;color:var(--ink);border:1px solid var(--main);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.16);font-style:normal}.tip:hover .pop,.tip:focus .pop,.tip:focus-within .pop{display:block}
 .gate{font-size:13px;color:var(--warn);background:var(--warnSoft);border-radius:6px;padding:6px 10px;margin:0 0 8px}.gate[hidden]{display:none}
 .mlist{list-style:none;margin:6px 0 0;padding:0;font-size:13px;max-height:140px;overflow:auto}
 .mlist li{display:flex;gap:6px;align-items:center;padding:3px 0;border-bottom:1px solid var(--rule)}
 .mlist li b{color:var(--red);font-weight:600}.mlist li button{margin-left:auto;min-height:24px;padding:0 7px;font-size:12px}
 .tbl{overflow:auto;border:1px solid var(--rule);border-radius:6px;margin-top:8px}
-.fl{display:block;font-size:11.5px;line-height:1.35;border-radius:4px;padding:1px 5px;margin:1px 0;white-space:normal;min-width:0}.fl.warn{background:var(--warnSoft);color:var(--warn);font-weight:600}.fl.info{background:#eef3fb;color:var(--blue)}.fl.ok{background:#eaf5ea;color:var(--green)}
-tr.need td{background:#fffaf2}#tb td:nth-child(3){min-width:170px;max-width:220px}#tb input[data-k=date]{min-width:104px}#tb input[data-k=type]{min-width:84px}#tb input[data-k=from],#tb input[data-k=to]{min-width:70px}.chkSum{font-size:13.5px;margin:8px 0 0;padding:6px 10px;border-radius:6px;background:var(--panel)}.chkSum:empty{display:none}.chkSum b.w{color:var(--warn)}
+.fl{display:inline-block;font-size:11px;line-height:1.3;border-radius:4px;padding:0 5px;margin:1px 2px 1px 0;white-space:normal;min-width:0}.fl.warn{background:var(--warnSoft);color:var(--warn);font-weight:600}.fl.info{background:#eef3fb;color:var(--blue)}.fl.ok{background:#eaf5ea;color:var(--green)}
+tr.need td{background:#fffaf2}#tb td:nth-child(3){min-width:180px;max-width:260px}#tb td{padding:1px 2px;vertical-align:middle}#tb input{padding:2px 4px}#tb td.raw{max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute);font-size:12px}#tb input[data-k=date]{min-width:104px}#tb input[data-k=type]{min-width:84px}#tb input[data-k=from],#tb input[data-k=to]{min-width:70px}.need{border-color:var(--warn)!important;background:var(--warnSoft)!important}.chkSum{font-size:13.5px;margin:8px 0 0;padding:6px 10px;border-radius:6px;background:var(--panel)}.chkSum:empty{display:none}.chkSum b.w{color:var(--warn)}
 table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
 th{background:var(--panel);color:var(--mute);font-weight:500;text-align:left;padding:5px;white-space:nowrap}
 td{border-top:1px solid var(--rule);padding:2px}
@@ -103,7 +104,7 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0
 <script src="ocr/lang-kor.js" defer></script>
 </head><body>
 <header>
-  <div class="top"><a href="./" id="backLink">← 토지이동 흐름도로</a><span class="org">충청남도 토지공간정책과 지적관리팀</span></div>
+  <div class="top"><a href="./" id="backLink">← 토지이동 흐름도로</a><span class="org"><a href="#" id="guideOpen" style="margin-right:14px">ⓘ 이용 안내</a>충청남도 토지공간정책과 지적관리팀</span></div>
   <h1>대장 판독 <small style="font-size:.55em;color:#9fc0de;font-weight:400">시범 · PC 안에서만</small></h1>
   <p class="lead">부책·카드대장 <b>PDF(또는 사진)</b>를 열고, 대장 종류를 고른 뒤 먼저 <b>개인정보 칸을 잘라내면</b>(그림에서 아예 지움) 연혁을 자동으로 읽어 흐름도 연혁으로 정리합니다.</p>
   <div class="sec"><span>🔒 <b>외부 연결 차단</b> · 이 화면은 브라우저 규칙(CSP)으로 어떤 인터넷 주소에도 연결할 수 없습니다</span>
@@ -136,15 +137,14 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0
     <div class="legend"><span><i style="border:2px dashed #1f5fbf;background:transparent"></i>연혁 범위</span><span><i style="border:2px solid #2e7d32;background:rgba(46,125,50,.08)"></i>읽은 한 건(번호)</span><span><i style="background:rgba(179,38,30,.45)"></i>잘라낼 칸</span><span><i style="border:2px dashed #888;background:#fff"></i>지운 자리</span><span>칸을 <b>클릭</b>하면 지워집니다</span><span>휠: 확대·축소 · <b>Space+끌기</b>(또는 휠 버튼 끌기): 화면 이동 · Ctrl+0: 맞춤</span></div>
   </section>
   <section>
-    <div class="card"><h2><span>1</span>개인정보 잘라내기</h2>
-      <p class="help" style="margin-top:0"><b>① 범위 지정</b> 왼쪽 그림에서 소유자 주소·성명·주민등록번호 칸을 끌어 빨간 칸으로 지정합니다(여러 곳 가능 · 칸을 클릭하면 빠짐). <b>② ✂ 잘라내기</b>를 누르면 그 자리가 그림에서 <b>하얗게 지워져 되살릴 수 없습니다</b>(전자 PDF는 그 안의 글자 정보도 삭제 · 원본 파일은 그대로). <b>③ 확인</b>하면 2번 자동 판독이 바로 시작됩니다. 연혁 범위(파란 점선)를 미리 끌어 두거나, 확인 뒤 연혁 부분을 끌어 지정하면 그 즉시 읽습니다.</p>
+    <div class="card"><h2><span>1</span>개인정보 잘라내기<i class="tip" tabindex="0">ⓘ 사용법<em class="pop"><b>① 범위 지정</b> 왼쪽 그림에서 소유자 주소·성명·주민등록번호 칸을 끌어 빨간 칸으로 지정합니다(여러 곳 가능 · 칸을 클릭하면 빠짐). <b>② ✂ 잘라내기</b>를 누르면 그 자리가 그림에서 <b>하얗게 지워져 되살릴 수 없습니다</b>(전자 PDF는 그 안의 글자 정보도 삭제 · 원본 파일은 그대로). <b>③ 확인</b>하면 2번 자동 판독이 바로 시작됩니다. 연혁 범위(파란 점선)를 미리 끌어 두거나, 확인 뒤 연혁 부분을 끌어 지정하면 그 즉시 읽습니다.</em></i></h2>
       <div class="bar"><button id="auto" disabled>🔍 개인정보 칸 자동 찾기</button><select id="tplSel"><option value="">양식 틀 고르기</option></select><button id="tplApply" disabled>틀 적용</button><button id="tplSave" disabled>지금 칸을 틀로 저장</button><button id="tplDel">틀 삭제</button></div>
       <ul class="mlist" id="mlist"></ul>
       <div class="bar" style="margin-top:8px"><button class="cut" id="doCut" disabled>✂ 지정한 칸 잘라내기</button><button id="noPI" disabled title="이 쪽에 이름·주소·주민등록번호가 없을 때만 누르세요">개인정보가 없는 쪽 · 바로 판독</button></div>
       <div class="cutbox" id="cutBox" hidden><span id="cutMsg"></span><div class="bar" style="margin:0"><button class="go" id="cutOk">✔ 지워진 것을 확인했습니다 · 자동 판독 시작</button><button id="saveMasked" title="개인정보를 지운 쪽 그림을 업무 폴더에 보관합니다">🖼 지운 쪽 저장(.png)</button></div></div>
     </div>
     <div class="card"><h2><span>2</span>연혁 범위 → 자동 읽기</h2>
-      <div class="bar"><label style="font-size:13.5px">이 대장의 지번 <input id="jb" value="산100" style="width:110px"></label><label style="font-size:13.5px" title="손으로 그은 표 선을 지우고 읽습니다"><input type="checkbox" id="lines" checked> 표 선 지우기</label><label style="font-size:13.5px" title="한국어 인식 AI 모델로 카드대장 글씨를 읽습니다. 모델은 이 사이트에 함께 들어 있고 PC 브라우저 안에서만 돌아갑니다(외부 전송 없음)"><input type="checkbox" id="ai"> 로컬 AI 판독</label><span class="aiState" id="aiState"></span><label style="font-size:13.5px"><input type="checkbox" id="han"> 한자 포함</label></div>
+      <div class="bar"><label style="font-size:13.5px">이 대장의 지번 <input id="jb" value="" placeholder="판독하면 자동 입력" style="width:150px"></label><label style="font-size:13.5px" title="손으로 그은 표 선을 지우고 읽습니다"><input type="checkbox" id="lines" checked> 표 선 지우기</label><label style="font-size:13.5px" title="한국어 인식 AI 모델로 카드대장 글씨를 읽습니다. 모델은 이 사이트에 함께 들어 있고 PC 브라우저 안에서만 돌아갑니다(외부 전송 없음)"><input type="checkbox" id="ai"> 로컬 AI 판독</label><span class="aiState" id="aiState"></span><label style="font-size:13.5px"><input type="checkbox" id="han"> 한자 포함</label></div>
       <p class="gate" id="gateMsg">🔒 1번에서 개인정보를 잘라내고 확인하면 자동으로 읽습니다</p>
       <div class="bar"><button class="pri" id="read" disabled>📖 다시 읽기</button><span class="help" style="margin:0" id="readHelp">카드대장: 범위 안의 가로 줄(표의 행)마다 한 건씩 읽습니다.</span></div>
       <p class="status" id="st"></p>
@@ -152,9 +152,9 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0
       <div class="bar" style="font-size:12.5px;color:var(--mute)">글자 사전 <b id="gdN">0</b>자 · <button id="gdExp" style="min-height:26px;padding:1px 8px;font-size:12px">사전 내보내기</button><label class="btn" style="min-height:26px;padding:1px 8px;font-size:12px">사전 가져오기<input type="file" id="gdImp" accept=".json" hidden></label></div>
       <textarea id="txt" placeholder="읽은 연혁이 한 줄에 한 건씩 나옵니다. 틀린 글자는 바로 고치고 ‘후보 다시 만들기’를 누르세요."></textarea>
     </div>
-    <div class="card"><h2><span>3</span>연혁 정리 → 흐름도</h2>
+    <div class="card"><h2><span>3</span>연혁 정리 → 흐름도<i class="tip" tabindex="0">ⓘ 사용법<em class="pop">일자(단기·소화·대정·명치·광무·융희, 한자 숫자도 서기로)·사유·지번·지목·면적(정단무보·평)을 찾아 정리합니다. 분할로 다른 지번이 생긴 건은 <b>남는 필지</b>도 함께 만듭니다. <b>확인</b> 칸: 판독이 조금 틀린 연혁 문구는 표준 문구 사전으로 고치고(바꾼 내용 표시), 일자·지번·지목·면적(평↔㎡ 환산)·줄 순서·판독 신뢰도를 점검해 <span style="color:var(--warn);font-weight:600">주황색</span>으로 알립니다. 주황색 줄을 먼저 원본과 대조하세요.</em></i></h2>
       <div class="bar"><button id="parse">후보 다시 만들기</button><button class="pri" id="send" disabled>➜ 흐름도로 보내기</button><button id="copy" disabled>표 복사</button></div>
-      <p class="help">일자(단기·소화·대정·명치·광무·융희, 한자 숫자도 서기로)·사유·지번·지목·면적(정단무보·평)을 찾아 정리합니다. 분할로 다른 지번이 생긴 건은 <b>남는 필지</b>도 함께 만듭니다. <b>확인</b> 칸: 판독이 조금 틀린 연혁 문구는 표준 문구 사전으로 고치고(바꾼 내용 표시), 일자·지번·지목·면적(평↔㎡ 환산)·줄 순서·판독 신뢰도를 점검해 <span style="color:var(--warn);font-weight:600">주황색</span>으로 알립니다. 주황색 줄을 먼저 원본과 대조하세요.</p>
+      
       <p class="chkSum" id="chkSum"></p><div class="tbl"><table><thead><tr><th>#</th><th>✓</th><th>확인</th><th>일자</th><th>사유</th><th>이전 지번</th><th>결과 지번</th><th>지목</th><th>면적</th><th>원문</th></tr></thead><tbody id="tb"><tr><td colspan="10" class="help" style="padding:10px">아직 후보가 없습니다</td></tr></tbody></table></div>
       <div class="flowp" id="flowp" hidden></div>
     </div>
@@ -163,15 +163,16 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0
 <footer>시범 기능 · 자동 판독과 개인정보 칸 자동 찾기는 놓치거나 틀릴 수 있으니 반드시 원본 대장과 대조하세요. 가린 자료라도 외부 AI에 넣을 수 있는지는 기관 보안규정과 승인된 AI 범위를 확인해야 합니다. 글자 사전은 이 PC 브라우저에만 저장되며, ‘사전 내보내기’ 파일로 동료·시군과 나눌 수 있습니다(글자 모양만 들어 있고 대장 내용은 없음). 판독 보정·검증 규칙(ocr/rules.js)은 표준 문구 사전과 점검 규칙으로 후보를 고치고 표시할 뿐, 원본 대조를 대신하지 않습니다. 사용 부품: pdf.js(Apache-2.0), Tesseract 판독 엔진·언어 자료(Apache-2.0) — 모두 이 사이트에 함께 올린 파일을 씁니다.</footer>
 <div class="toast" id="toast"></div>
 <div class="modal" id="aiModal" hidden role="dialog" aria-modal="true" aria-labelledby="aiMt"><div class="box">
-  <h3 id="aiMt"><span class="ck" aria-hidden="true">✓</span>로컬 AI 판독 이용 안내</h3>
+  <h3 id="aiMt"><span class="ck" aria-hidden="true">✓</span>대장 판독 이용 안내</h3>
   <ul>
-    <li>판독은 <b>이 PC 브라우저 안에서만</b> 이루어지며, 대장 그림과 판독 결과는 <b>외부로 전송되지 않습니다.</b></li>
-    <li>AI가 읽은 결과는 <b>틀릴 수 있습니다.</b> 특히 손글씨 숫자·날짜는 <b>반드시 원본 대장과 대조</b>한 뒤 사용하세요.</li>
-    <li>판독 전 <b>소유자(주소·주민등록번호·성명) 칸이 가려졌는지 확인</b>하고, 업무용 PC에서는 <b>기관 정보보안 규정</b>에 따라 사용하세요.</li>
+    <li>판독은 <b>이 PC 브라우저 안에서만</b> 이루어집니다. 화면이 외부 연결을 막고 있어 대장 그림과 판독 결과는 <b>외부로 전송되지 않습니다.</b></li>
+    <li>순서: <b>① 개인정보 잘라내기</b>(소유자 주소·성명·주민등록번호 칸을 그림에서 지움) → <b>② 로컬 AI 자동 판독</b>(지운 것을 확인하면 연혁을 읽음) → <b>③ 연혁 정리</b>(주황색 ‘확인 필요’ 줄을 원본과 대조한 뒤 흐름도로 보냄)</li>
+    <li>AI가 읽은 결과는 <b>틀릴 수 있습니다.</b> 손글씨 숫자·날짜·지번은 <b>반드시 원본 대장과 대조</b>하세요. 판독 결과와 흐름도는 <b>법적 효력이 없는 참고 자료</b>입니다.</li>
+    <li>업무용 PC에서는 <b>기관 정보보안 규정과 승인된 AI 이용 범위</b>에 따라 사용하세요.</li>
   </ul>
-  <p class="note">판독 결과는 법적 효력이 없는 참고 자료입니다. 처음 한 번 판독 부품(약 33MB)을 이 사이트에서 내려받으며, 동의 기록은 이 PC 브라우저에만 저장되고 언제든 ‘동의 철회’로 끌 수 있습니다.</p>
-  <button class="yes" id="aiOk">위 내용을 확인했으며 동의합니다</button>
-  <button class="later" id="aiCancel">다음에 하기</button>
+  <p class="note">로컬 AI 판독이 기본입니다. 처음 한 번 판독 부품(약 33MB)을 이 사이트에서 내려받아 이 PC에서만 실행합니다. 동의 기록은 이 PC 브라우저에만 저장되며, 화면의 ‘동의 철회’로 언제든 끌 수 있습니다. 동의하지 않으면 기본 판독(Tesseract)으로 읽으며, 손글씨는 정확도가 많이 떨어집니다.</p>
+  <button class="yes" id="aiOk">위 내용을 확인했으며 동의합니다 · 로컬 AI 판독 사용</button>
+  <button class="later" id="aiCancel">동의하지 않고 기본 판독만 쓰기</button>
 </div></div>
 <script>
 {
@@ -195,7 +196,7 @@ $('kCard').onclick=()=>setKind('card');$('kHan').onclick=()=>setKind('han');$('k
 const enable=on=>{['auto','tplSave','tplApply','clearImg','noPI'].forEach(k=>$(k).disabled=!on);setGate(false)};
 /* 판독 문: 1번(잘라내기 확인 또는 '개인정보 없음')을 마쳐야 열림 */
 function setGate(on){gate=!!on;$('read').disabled=!gate||!work;$('gateMsg').hidden=gate||!work;if(!on)$('cutBox').hidden=true;setCutBtn()}
-function ready(msg){$('drop').hidden=true;cv.hidden=false;cuts=[];enable(true);setMode('mask');fit();renderList();st(msg.replace(/ · [^·]*누르세요.*$/,'')+' · 먼저 1번에서 개인정보 칸을 잘라내세요');setTimeout(afterOpen,30)}
+function ready(msg){if(useAI())aiReady().catch(()=>{});/* 판독 부품 미리 준비 */$('drop').hidden=true;cv.hidden=false;cuts=[];enable(true);setMode('mask');fit();renderList();st(msg.replace(/ · [^·]*누르세요.*$/,'')+' · 먼저 1번에서 개인정보 칸을 잘라내세요');setTimeout(afterOpen,30)}
 async function openFile(f){if(!f)return;const isPdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);
   if(!isPdf&&!/^image\//.test(f.type))return toast('PDF 또는 사진 파일을 골라 주세요');resetAll(true);fname=f.name.replace(/\.[^.]+$/,'');
   if(isPdf){try{if(!window.pdfjsLib)throw new Error('PDF 부품(ocr/pdf.min.js)을 찾지 못했습니다');st('PDF를 여는 중…');
@@ -214,7 +215,7 @@ async function showPage(){const page=await pdf.getPage(pno),v0=page.getViewport(
 function badge(dig){const b=$('srcBadge');b.hidden=false;b.textContent=dig?'전자 PDF · 글자 그대로':'스캔 · 판독(OCR)';b.className='badge'+(dig?'':' ocr')}
 $('pPrev').onclick=()=>{if(pdf&&pno>1){pno--;showPage()}};$('pNext').onclick=()=>{if(pdf&&pno<pdf.numPages){pno++;showPage()}};
 function resetAll(keepMsg){pend=[];maskAsked=false;cuts=[];$('ask').hidden=true;if(srcUrl)URL.revokeObjectURL(srcUrl);srcUrl='';pimgs=[];lastGlyphs=[];renderUnknown();if(pdf){try{pdf.destroy()}catch(e){}}pdf=null;ptext=[];src=null;work=null;rot=0;fname='';masks=[];zones=[];ents=[];cands=[];
-  try{if(M)M.FS.unlink('/input')}catch(err){}cv.width=cv.height=0;cv.hidden=true;$('drop').hidden=false;$('pages').hidden=true;$('srcBadge').hidden=true;$('txt').value='';$('flowp').hidden=true;renderList();renderC();enable(false);if(!keepMsg)st('')}
+  try{if(M)M.FS.unlink('/input')}catch(err){}cv.width=cv.height=0;cv.hidden=true;$('drop').hidden=false;$('pages').hidden=true;$('srcBadge').hidden=true;$('txt').value='';$('jb').value='';delete $('jb').dataset.auto;$('flowp').hidden=true;renderList();renderC();enable(false);if(!keepMsg)st('')}
 $('clearImg').onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm='1';b.textContent='한 번 더 누르면 지웁니다';setTimeout(()=>{delete b.dataset.arm;b.textContent='🗑 지우기'},3000);return}
   delete b.dataset.arm;b.textContent='🗑 지우기';resetAll();st('PDF·사진과 판독 내용을 지웠습니다 (양식 틀은 남아 있습니다)');toast('지웠습니다')};
 $('file').onchange=e=>{openFile(e.target.files[0]);e.target.value=''};
@@ -308,7 +309,7 @@ async function aiRec(c){const A=await aiReady(),h=48,w=Math.max(16,Math.min(3200
 /* 원본(색) 그림에서 잘라내기 · 가린 칸은 흰색 */
 function colorCrop(bx){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bx.w));c.height=Math.max(1,Math.round(bx.h));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(work,bx.x,bx.y,bx.w,bx.h,0,0,bx.w,bx.h);x.fillStyle='#fff';for(const m of masks)x.fillRect(m.x-bx.x,m.y-bx.y,m.w,m.h);return c}
 /* 로컬 AI는 유의사항에 동의한 경우에만 사용 (동의 기록: 이 PC 브라우저, 내용이 바뀌면 다시 동의) */
-const AIK='land-flow-ai-consent',AIV='2026-12-10b';
+const AIK='land-flow-ai-consent',AIV='2026-12-10c';
 const aiConsent=()=>{const c=LS.get(AIK,null);return c&&c.v===AIV?c:null};
 const useAI=()=>!!($('ai')&&$('ai').checked&&aiConsent());
 function aiUI(){const c=aiConsent();$('ai').checked=!!(c&&c.on!==false);$('aiState').innerHTML=c?` (동의 ${esc(c.at.slice(0,10))} · <a id="aiRevoke">동의 철회</a>)`:' (사용 전 동의 필요)';const a=$('aiRevoke');if(a)a.onclick=()=>{try{localStorage.removeItem(AIK)}catch(e){}aiUI();toast('로컬 AI 동의를 철회했습니다 · 기본 판독으로 읽습니다')}}
@@ -317,6 +318,9 @@ function aiAsk(){return new Promise(res=>{const m=$('aiModal');m.hidden=false;$(
   $('aiOk').onclick=()=>{LS.set(AIK,{v:AIV,at:new Date().toISOString(),on:true});done(true)};$('aiCancel').onclick=()=>done(false)})}
 $('ai').addEventListener('change',async e=>{if(e.target.checked){if(!aiConsent()){const ok=await aiAsk();if(!ok){e.target.checked=false;toast('동의하지 않아 기본 판독으로 읽습니다 · 로컬 AI는 동의 후 쓸 수 있습니다');aiUI();return}toast('로컬 AI 판독을 켰습니다')}const c=aiConsent();c.on=true;LS.set(AIK,c)}else{const c=aiConsent();if(c){c.on=false;LS.set(AIK,c)}}aiUI()});
 setTimeout(aiUI,0);
+/* 화면을 열 때: 이번 안내에 아직 동의하지 않았으면 안내문을 띄움 · 동의하면 로컬 AI가 기본으로 켜짐 */
+setTimeout(async()=>{if(aiConsent())return;const ok=await aiAsk();if(ok){toast('로컬 AI 판독을 기본으로 켰습니다')}else{LS.set(AIK+'-no',{v:AIV,at:new Date().toISOString()});toast('기본 판독으로 읽습니다 · 위쪽 ‘ⓘ 이용 안내’에서 언제든 동의할 수 있습니다')}aiUI()},400);
+$('guideOpen').onclick=async e=>{e.preventDefault();const had=aiConsent();const ok=await aiAsk();if(ok&&!had)toast('로컬 AI 판독을 켰습니다');aiUI()};
 /* 카드대장(가로형): 표의 가로 선으로 행을 나누고(없으면 글줄 간격으로), 행마다 한 건 */
 /* 로컬 AI용 글줄 찾기: 바탕보다 확실히 어두운 글씨 + 빨간 글씨만 잉크로 보고, 표 선(긴 가로·세로 줄)은 빼고 줄 단위로 자름 */
 function textLines(z){const c=colorCrop(z),W=c.width,H=c.height,d=c.getContext('2d').getImageData(0,0,W,H).data,L=new Uint8Array(W*H),hist=new Uint32Array(256);
@@ -480,7 +484,10 @@ $('read').onclick=async()=>{if(!gate)return toast('먼저 1번에서 개인정�
     st(`${recs.length}건의 기록을 읽었습니다 (지번 ${info['지번']||'?'}${info['적요']?' · 적요 '+info['적요']:''}) · 아래 연혁 정리를 확인하세요`,!recs.length);makeC();return}
   if(kind==='card'&&!ptext.length&&!useAI()&&!aiConsent())toast('손글씨 카드대장은 ‘로컬 AI 판독’을 켜면 더 잘 읽습니다 (유의사항 동의 필요)');
   if(kind==='card'&&!ptext.length){const T=cardBox()||tableBox();if(T){await readCardHead(T)}}
+  if(!$('jb').value.trim()&&kind!=='han'){try{await findJibun()}catch(e){}}
   ents=[];for(const z of zones){const r=ptext.length>5&&!rot?readDigital(z):kind==='book'?await readBook(z):await readCard(z);ents.push(...r);draw()}
+  if(!$('jb').value.trim()){const jm=ents.map(e=>e.t).join(' ').match(/지\s*번\s*[:：]?\s*(산\s*)?(\d{1,5}(?:\s*-\s*\d{1,4})?)/);if(jm){$('jb').value=(jm[1]?'산':'')+jm[2].replace(/\s/g,'');$('jb').dataset.auto='1'}}
+  $('jb').classList.toggle('need',!$('jb').value.trim());if(!$('jb').value.trim())toast('지번을 읽지 못했습니다 · ‘이 대장의 지번’ 칸에 직접 넣어 주세요');
   $('txt').value=ents.map(e=>e.t).join('\n');const low=ents.filter(e=>e.conf<60).length;
   st(ents.length?`${ents.length}건을 읽었습니다${ptext.length>5?' (전자 PDF 글자 그대로)':''}${low?` · ${low}건은 판독이 불확실합니다`:''} · 아래 연혁 정리를 확인하세요`:'읽은 글자가 없습니다 · 범위나 대장 종류를 확인하세요',!ents.length||low>0);
   makeC()}catch(e){st('읽기 실패: '+e.message,true)}finally{b.disabled=false}};
@@ -513,8 +520,14 @@ function autoZones(){if(kind!=='card'||ptext.length>5)return[];const T=cardBox()
 /* 카드대장 머리칸: 지번·토지소재 */
 async function readCardHead(T){try{const yA=T.T+T.H*.095,yB=T.T+T.H*.178,jz={x:Math.round(T.L+T.W*.395),y:Math.round(yA),w:Math.round(T.W*.28),h:Math.round(yB-yA)},sz={x:Math.round(T.L+T.W*.056),y:Math.round(yA),w:Math.round(T.W*.27),h:Math.round(yB-yA)};
   st('지번·토지소재 읽는 중…');const B1=binOf(jz);let r1=null;const tight=bx=>{const L=textLines({...bx,lh:bx.h*.6});if(!L.length)return bx;const x0=Math.min(...L.map(q=>q.x)),y0=Math.min(...L.map(q=>q.y)),x1=Math.max(...L.map(q=>q.x+q.w)),y1=Math.max(...L.map(q=>q.y+q.h));return{x:x0,y:y0,w:x1-x0,h:y1-y0}};if(useAI()){try{r1=await aiRec(colorCrop(tight(jz)))}catch(e){}}if(!r1)r1=await ocrCanvas(toCanvas(B1,0,0,B1.W,B1.H,Math.min(2.5,Math.max(1,60/B1.H))),'7');const t1=norm(r1.text.replace(/\s+/g,'').replace(/[—–ー一]/g,'-').replace(/[lI|]/g,'1').replace(/[oO]/g,'0')),m=t1.match(/^(산)?([1-9]\d{0,3})(?:-([1-9]\d{0,3}))?$/);/* 깨끗하게 읽힌 경우만(앞자리 0·잡글자 있으면 버림) */
-  if(m&&($('jb').value==='산100'||!$('jb').value.trim())){$('jb').value=(m[1]||(/산|山/.test(r1.text)?'산':''))+m[2]+(m[3]?'-'+m[3]:'');toast(`지번을 ‘${$('jb').value}’로 읽었습니다 · 대장과 다르면 ‘이 대장의 지번’ 칸을 고치세요`)}
+  if(m&&(!$('jb').value.trim()||$('jb').dataset.auto==='1')){$('jb').value=(m[1]||(/산|山/.test(r1.text)?'산':''))+m[2]+(m[3]?'-'+m[3]:'');$('jb').dataset.auto='1';toast(`지번을 ‘${$('jb').value}’로 읽었습니다 · 대장과 다르면 ‘이 대장의 지번’ 칸을 고치세요`)}
   const B2=binOf(sz);let r2=null;if(useAI()){try{r2=await aiRec(colorCrop(tight(sz)))}catch(e){}}if(!r2)r2=await ocrCanvas(toCanvas(B2,0,0,B2.W,B2.H,Math.min(2.5,Math.max(1,60/B2.H))),'7');const dm=r2.text.replace(/\s+/g,'').match(/(?:면|읍|구)([가-힣]{1,3}[리동])$/);if(dm)cardDong=dm[1]}catch(e){}}
+/* 지번 찾기(양식 칸으로 못 읽었을 때): 대장 위쪽 30%에서 '지번' 글자 옆 숫자를 찾음 · 전자 PDF는 글자 그대로 */
+async function findJibun(){const RE=/지\s*번\s*[:：|]?\s*(산|山)?\s*([1-9]\d{0,4}(?:\s*[-—–ー의]\s*[1-9]\d{0,3})?)(?!\d)/,put=m=>{$('jb').value=(m[1]?'산':'')+m[2].replace(/\s/g,'').replace(/[—–ー의]/g,'-');$('jb').dataset.auto='1';toast(`지번을 ‘${$('jb').value}’로 읽었습니다 · 대장과 다르면 고치세요`);return true};
+  if(ptext.length>5&&!rot){const rows=[];ptext.slice().sort((a,b)=>a.y-b.y||a.x-b.x).forEach(p=>{const L=rows[rows.length-1];if(L&&Math.abs(p.y-L[0].y)<p.h*.6)L.push(p);else rows.push([p])});for(const r of rows){const m=r.sort((a,b)=>a.x-b.x).map(p=>p.t).join(' ').match(RE);if(m)return put(m)}return false}
+  st('지번 찾는 중…');const top={x:0,y:0,w:work.width,h:Math.round(work.height*.3),lh:Math.max(24,Math.round(work.height*.035))};
+  if(useAI()){const ls=textLines(top).slice(0,14);for(const b of ls){const r=await aiRec(colorCrop(b));const m=norm(r.text).match(RE);if(m)return put(m)}return false}
+  const B=binOf(top),r=await ocrCanvas(toCanvas(B,0,0,B.W,B.H,Math.min(2,Math.max(1,1600/B.W))),'6');const m=norm(r.text.replace(/\n/g,' ')).match(RE);return m?put(m):false}
 let cardDong='';
 function afterOpen(){if(!work)return;let p=[];try{p=kind==='han'&&ptext.length?hanOwner():ownerTemplate()}catch(e){p=[]}
   pend=p;maskAsked=false;if(!p.length){$('ask').hidden=true;draw();return}
@@ -636,13 +649,14 @@ const me=($('jb').value||'').trim(),L=[],hasT=s=>TYPEX.some(([re])=>re.test(s)||
 function flagsOf(){try{return window.LF_RULES?LF_RULES.check(cands):cands.map(()=>[])}catch(e){return cands.map(()=>[])}}
 function renderC(){const FL=flagsOf();cands.forEach((c,i)=>c.flags=FL[i]||[]);const nW=cands.filter(c=>c.ok&&c.flags.some(f=>f.lv==='warn')).length,nF=cands.filter(c=>(c.fixes||[]).length).length,nOk=cands.filter(c=>c.flags.some(f=>f.lv==='ok')).length;
   $('chkSum').innerHTML=cands.length?(nW?`<b class="w">⚠ 확인 필요 ${nW}건</b> (주황색 줄)`:'✔ 규칙 점검에서 걸린 건이 없습니다 (그래도 원본 대조 필요)')+(nF?` · 자동 보정 ${nF}건`:'')+(nOk?` · 평↔㎡ 환산 일치 ${nOk}건`:''):'';
-  $('tb').innerHTML=cands.length?cands.map((c,i)=>`<tr data-i="${i}"${c.ok&&c.flags.some(f=>f.lv==='warn')?' class="need"':''}><td class="n">${c.n||''}</td><td><input type="checkbox" data-k="ok" ${c.ok?'checked':''}></td><td>${c.flags.map(f=>`<span class="fl ${f.lv}">${f.lv==='warn'?'⚠ ':f.lv==='ok'?'✔ ':''}${esc(f.m)}</span>`).join('')||'<span class="fl ok">✔</span>'}</td>${['date','type','from','to','jimok','area'].map(k=>`<td><input data-k="${k}" value="${esc(c[k])}" ${k==='date'?'placeholder="YYYY-MM-DD"':''}></td>`).join('')}<td style="color:var(--mute);font-size:12px;max-width:220px"${c.orig?` title="판독 원문: ${esc(c.orig)}"`:''}>${esc(c.raw)}${c.orig?`<br><s style="opacity:.7">${esc(c.orig)}</s>`:''}</td></tr>`).join(''):'<tr><td colspan="10" class="help" style="padding:10px">일자나 사유가 있는 줄을 찾지 못했습니다. 위 글을 고치거나 직접 적어 보세요.</td></tr>';
+  $('tb').innerHTML=cands.length?cands.map((c,i)=>`<tr data-i="${i}"${c.ok&&c.flags.some(f=>f.lv==='warn')?' class="need"':''}><td class="n">${c.n||''}</td><td><input type="checkbox" data-k="ok" ${c.ok?'checked':''}></td><td>${(()=>{const fx=c.flags.filter(f=>/^자동 보정/.test(f.m)),rest=c.flags.filter(f=>!/^자동 보정/.test(f.m));return rest.map(f=>`<span class="fl ${f.lv}">${f.lv==='warn'?'⚠ ':f.lv==='ok'?'✔ ':''}${esc(f.m)}</span>`).join('')+(fx.length?`<span class="fl info" title="${esc(fx.map(f=>f.m).join('\n'))}">자동 보정 ${fx.length}곳</span>`:'')||'<span class="fl ok">✔</span>'})()}</td>${['date','type','from','to','jimok','area'].map(k=>`<td><input data-k="${k}" value="${esc(c[k])}" ${k==='date'?'placeholder="YYYY-MM-DD"':''}></td>`).join('')}<td class="raw" title="${esc(c.raw)}${c.orig?`&#10;판독 원문: ${esc(c.orig)}`:''}">${esc(c.raw)}</td></tr>`).join(''):'<tr><td colspan="10" class="help" style="padding:10px">일자나 사유가 있는 줄을 찾지 못했습니다. 위 글을 고치거나 직접 적어 보세요.</td></tr>';
   $('send').disabled=$('copy').disabled=!cands.length;
   const f=$('flowp'),ok=cands.filter(c=>c.ok);f.hidden=!ok.length;if(ok.length){const js=new Set();ok.forEach(c=>{js.add(c.to);c.from.split(/,\s*/).forEach(x=>x&&js.add(x))});
     f.innerHTML=`<b>흐름도 미리보기</b> · ${ok.length}건 · 관련 지번 ${[...js].filter(Boolean).map(esc).join(', ')}<br>`+ok.map(c=>`${esc(c.date||'일자?')} <b>${esc(c.type)}</b> ${esc(c.from||'')}${c.from&&c.from!==c.to?' → ':''}${c.from===c.to?'':esc(c.to)}${c.jimok?' · '+esc(c.jimok):''}${c.area?' · '+esc(c.area):''}`).join('<br>')}}
 $('tb').addEventListener('input',e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const c=cands[+tr.dataset.i],k=e.target.dataset.k;c[k]=k==='ok'?e.target.checked:e.target.value;if(k!=='ok')c.conf=null;renderPrev()});/* 담당자가 고친 줄은 판독 신뢰도 경고를 끔 */
 const renderPrev=()=>{const a=document.activeElement,k=a&&a.dataset&&a.dataset.k,tr=a&&a.closest&&a.closest('tr[data-i]');const ii=tr?+tr.dataset.i:-1,pos=a&&a.selectionStart;renderC();if(ii>=0&&k){const el=document.querySelector(`#tb tr[data-i="${ii}"] [data-k="${k}"]`);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}};
 $('parse').onclick=()=>{makeC();toast(cands.length?`후보 ${cands.length}건을 만들었습니다`:'후보를 찾지 못했습니다')};
+$('jb').addEventListener('input',()=>{delete $('jb').dataset.auto;$('jb').classList.remove('need')});
 $('jb').addEventListener('change',()=>{if($('txt').value.trim())makeC()});
 const rowsOut=()=>cands.filter(c=>c.ok).map(c=>({date:c.date,type:c.type,from:c.from,to:c.to,jimok:c.jimok,area:c.area,owner:'',note:'대장 판독(확인 필요): '+c.raw.slice(0,60)+((c.flags||[]).some(f=>f.lv==='warn')?' · ⚠ '+(c.flags||[]).filter(f=>f.lv==='warn').map(f=>f.m).join(', ').slice(0,120):''),src:'수기'}));
 $('send').onclick=()=>{const r=rowsOut();if(!r.length)return toast('체크된 후보가 없습니다');LS.set('land-flow-ocr-inbox',{at:new Date().toISOString(),jibun:$('jb').value.trim(),rows:r});toast(`${r.length}건을 보냈습니다 · 흐름도 화면에서 ‘대장 판독 결과’를 넣으세요`)};

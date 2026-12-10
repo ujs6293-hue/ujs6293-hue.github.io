@@ -86,13 +86,14 @@ function check(cands,opt){opt=opt||{};const now=opt.year||new Date().getFullYear
     if(!c.date)F.push({lv:'warn',m:'일자를 읽지 못함'});
     else if(!validDate(c.date))F.push({lv:'warn',m:`있을 수 없는 일자(${c.date})`});
     else{const y=+c.date.slice(0,4);if(y<1905)F.push({lv:'warn',m:`${y}년 — 1905년 이전 · 연호 환산 확인`});else if(y>now)F.push({lv:'warn',m:`${y}년 — 미래 일자`});
-      if(/-01$/.test(c.date)&&!/\d\s*일|日/.test(raw))F.push({lv:'info',m:'‘일’을 읽지 못해 1일로 둠'})}
-    if(c._order)F.push({lv:'info',m:`원문 앞 줄(${c._order})보다 이른 일자 — 숫자 오판독 가능`});
+      if(/-01$/.test(c.date)&&!/\d\s*일|日/.test(raw))F.push({lv:'info',m:'‘일’ 미판독 → 1일'})}
+    if(c._order)F.push({lv:'info',m:`앞 줄(${c._order})보다 이른 일자 · 오판독?`});
     /* 사유 */
-    if(/면적\s*환산|평방\s*미터/.test(raw))F.push({lv:'info',m:'면적 단위 환산(평→㎡) 기록 — 흐름도에는 ‘기타’로 들어감'});
+    if(/면적\s*환산|평방\s*미터/.test(raw))F.push({lv:'info',m:'면적 단위 환산 기록(흐름도엔 ‘기타’)'});
     else if(c.type==='기타'&&!/카드|등급|정리\s*아니|작\s*성|전산\s*입력/.test(raw))F.push({lv:'warn',m:'이동 사유를 알아보지 못함'});
     /* 지번 */
     for(const j of String(c.from||'').split(/,\s*/).concat([c.to||''])){if(j&&!JBRE.test(j.trim()))F.push({lv:'warn',m:`지번 형식 확인(${j})`})}
+    if(!String(c.to||'').trim()&&c.type!=='등록말소')F.push({lv:'warn',m:'지번 없음'});
     /* 지목 */
     if(c.jimok&&!JIMOK28.includes(c.jimok))F.push({lv:'warn',m:`지목 ‘${c.jimok}’은 28개 지목에 없음`});
     /* 면적 */
@@ -101,7 +102,7 @@ function check(cands,opt){opt=opt||{};const now=opt.year||new Date().getFullYear
     /* 같은 줄의 두 수가 평↔㎡ 환산 관계인지 */
     const nums=[...raw.replace(/(\d{4})\s*[년.\-\/]\s*\d{1,2}\s*[월.\-\/]\s*\d{1,2}/g,' ').matchAll(/\d[\d,]*(?:\.\d+)?/g)].map(x=>+x[0].replace(/,/g,'')).filter(v=>v>=10);
     let pair=null;for(const a of nums)for(const b of nums)if(a!==b&&Math.abs(a-b*PY)<=Math.max(1,a*.005))pair=[b,a];
-    if(pair)F.push({lv:'ok',m:`평↔㎡ 환산 일치 (${pair[0].toLocaleString()}평 ≈ ${pair[1].toLocaleString()}㎡)`});
+    if(pair)F.push({lv:'ok',m:`환산 일치 ${pair[0].toLocaleString()}평≈${pair[1].toLocaleString()}㎡`});
     /* 판독 신뢰도 */
     if(c.conf!=null&&c.conf<70)F.push({lv:'warn',m:`판독 신뢰도 낮음(${Math.round(c.conf)})`});
     /* 자동 보정 기록 */
