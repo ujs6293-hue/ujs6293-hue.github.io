@@ -49,6 +49,9 @@ tr.need td{background:#fffaf2}#tb td:nth-child(2){min-width:170px;max-width:240p
 .modal .note{border-top:1px solid #2f3337;padding-top:10px;font-size:12.5px;color:#a9b0b6;margin:0 0 14px}
 .modal .yes{display:block;width:100%;min-height:48px;border-radius:12px;border:2px solid #cfe58f;background:#1a7f62;color:#fff;font-size:15px;font-weight:700;justify-content:center}
 .modal .later{display:block;margin:10px auto 0;background:none;border:0;color:#9aa3aa;font-size:13px;text-decoration:underline;min-height:auto}
+.pimg{max-height:52vh;overflow:auto;border:1px solid #2f3337;border-radius:8px;background:#fff;margin:0 0 12px}.pimg img{display:block;max-width:100%}
+.pick{display:grid;gap:6px;margin:0 0 12px;font-size:14.5px}.pick label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.pick input{margin-top:4px;width:18px;height:18px}
+.modal .yes:disabled{opacity:.4;border-color:#555}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:6px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}.toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -65,7 +68,7 @@ tr.need td{background:#fffaf2}#tb td:nth-child(2){min-width:170px;max-width:240p
     <div class="card"><h2><span>1</span>보낼 그림 (개인정보 지운 그림만)</h2>
       <div class="imgbox" id="imgBox"><div class="empty" id="imgEmpty">대장 판독 화면에서 개인정보를 잘라낸 뒤 「외부 AI로 연혁 정리」를 누르면 그림이 여기에 옵니다.<br>또는 「🖼 지운 쪽 저장」으로 받은 그림을 고르세요.</div><img id="img" alt="보낼 대장 그림" hidden></div>
       <div class="bar"><label class="btn">그림 고르기<input type="file" id="file" accept="image/*" hidden></label><span class="help" id="imgInfo" style="margin:0"></span></div>
-      <label style="font-size:14px;display:flex;gap:6px;align-items:flex-start;margin-top:6px"><input type="checkbox" id="noPI" style="margin-top:4px"> 위 그림에 소유자 <b>주소·성명·주민등록번호가 없음</b>을 눈으로 확인했습니다</label>
+      <p class="help" id="piState" style="margin-top:6px">🔒 보내기 전에 매번 <b>개인정보 확인 창</b>이 열립니다. 그림을 크게 보고 항목마다 체크해야 다음으로 넘어갑니다.</p>
     </div>
   </section>
   <section>
@@ -110,6 +113,19 @@ tr.need td{background:#fffaf2}#tb td:nth-child(2){min-width:170px;max-width:240p
   <button class="yes" id="mYes">위 내용을 확인했으며 동의합니다</button>
   <button class="later" id="mNo">취소</button>
 </div></div>
+<div class="modal" id="piModal" hidden role="dialog" aria-modal="true" aria-labelledby="piT"><div class="box">
+  <h3 id="piT">개인정보가 없는 것을 확인하셨습니까?</h3>
+  <p style="margin:0 0 10px;font-size:14px;color:#cfd5da">아래 그림이 외부 AI에 올라갑니다. 그림 전체를 확대해 보고, 남아 있는 개인정보가 없을 때만 모두 체크하세요.</p>
+  <div class="pimg"><img id="piImg" alt="보낼 그림 확인"></div>
+  <div class="pick">
+    <label><input type="checkbox" class="pic"> 소유자 <b>성명(이름)</b>이 보이지 않습니다</label>
+    <label><input type="checkbox" class="pic"> 소유자 <b>주소</b>가 보이지 않습니다</label>
+    <label><input type="checkbox" class="pic"> <b>주민등록번호·전화번호</b>가 보이지 않습니다</label>
+    <label><input type="checkbox" class="pic"> 도장·서명 등 <b>그 밖의 개인을 알 수 있는 정보</b>가 없습니다</label>
+  </div>
+  <button class="yes" id="piYes" disabled>개인정보가 없음을 확인했습니다</button>
+  <button class="later" id="piNo">아니요 · 대장 판독에서 다시 잘라내기</button>
+</div></div>
 <div class="toast" id="toast"></div>
 <script>
 {
@@ -125,18 +141,23 @@ function setProv(p){prov=p;$('pC').classList.toggle('on',p==='claude');$('pG').c
 $('pC').onclick=()=>setProv('claude');$('pG').onclick=()=>setProv('gpt');
 $('model').onchange=()=>{CFG.models=CFG.models||{};CFG.models[prov]=$('model').value.trim();LS.set('land-flow-extai',CFG)};
 $('keyDel').onclick=()=>{LS.del(keyK(prov));$('key').value='';$('keep').checked=false;toast('이 PC에 기억한 키를 지웠습니다')};
-const ready=()=>{$('go').disabled=!(imgURL&&$('noPI').checked&&$('key').value.trim()&&$('model').value.trim());$('fPrep').disabled=!(imgURL&&$('noPI').checked)};
+const ready=()=>{$('go').disabled=!(imgURL&&$('key').value.trim()&&$('model').value.trim());$('fPrep').disabled=!imgURL};
 let mode=LS.get('land-flow-extai-mode','free')==='api'?'api':'free';function setMode(m){mode=m;$('mFree').classList.toggle('on',m==='free');$('mApi').classList.toggle('on',m==='api');$('freeBox').hidden=m!=='free';$('apiBox').hidden=m!=='api';LS.set('land-flow-extai-mode',m);st('')}
 $('mFree').onclick=()=>setMode('free');$('mApi').onclick=()=>setMode('api');
-['key','model'].forEach(k=>$(k).addEventListener('input',ready));$('noPI').onchange=ready;
+['key','model'].forEach(k=>$(k).addEventListener('input',ready));
 /* 그림: 대장 판독 화면에서 넘겨받거나(같은 사이트 브라우저 저장소, 읽은 뒤 바로 지움) 직접 고름 */
-function showImg(url,info){imgURL=url;$('img').src=url;$('img').hidden=false;$('imgEmpty').hidden=true;$('imgInfo').textContent=info||'';$('noPI').checked=false;ready()}
+function showImg(url,info){imgURL=url;$('img').src=url;$('img').hidden=false;$('imgEmpty').hidden=true;$('imgInfo').textContent=info||'';ready()}
 const HO=LS.get('land-flow-ai-handoff',null);LS.del('land-flow-ai-handoff');
 if(HO&&HO.img&&/^data:image\//.test(HO.img)){showImg(HO.img,`대장 판독에서 넘겨받은 그림 (개인정보 ${HO.cuts||0}곳 지움 · ${HO.at?new Date(HO.at).toLocaleString('ko-KR',{hour12:false}):''})`);if(HO.jibun)$('jb').value=HO.jibun}
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!/^image\//.test(f.type))return toast('PNG·JPG 그림을 골라 주세요');
   try{const bm=await createImageBitmap(f),k=Math.min(1,2200/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);
     showImg(c.toDataURL('image/jpeg',.9),/개인정보삭제/.test(f.name)?'대장 판독에서 저장한 그림':'⚠ 대장 판독에서 지운 그림이 아닐 수 있습니다 · 개인정보가 남아 있지 않은지 꼭 확인하세요')}catch(err){toast('그림을 열지 못했습니다')}};
 setProv(prov);setMode(mode);
+/* 개인정보 확인 창(보낼 때마다): 그림을 크게 보고 항목을 모두 체크해야 통과 */
+const piCheck=()=>new Promise(res=>{const m=$('piModal');$('piImg').src=imgURL;const cs=[...document.querySelectorAll('.pic')];cs.forEach(c=>c.checked=false);$('piYes').disabled=true;
+  cs.forEach(c=>c.onchange=()=>{$('piYes').disabled=!cs.every(x=>x.checked)});m.hidden=false;
+  const done=v=>{m.hidden=true;$('piState').innerHTML=v?`✔ 개인정보 없음 확인 (${new Date().toLocaleTimeString('ko-KR',{hour12:false})}) · 다음에 보낼 때도 다시 확인합니다`:'⚠ 개인정보 확인을 마치지 않았습니다 · 남아 있으면 <a href="ocr.html">대장 판독</a>에서 다시 잘라내세요';res(v)};
+  $('piYes').onclick=()=>done(true);$('piNo').onclick=()=>done(false)});
 /* 유의사항 동의(보낼 때마다) */
 const ask=(free)=>new Promise(res=>{$('mWho').textContent=free?'사용자 본인의 Claude·ChatGPT 계정 채팅':PROV[prov].name;$('mAcct').innerHTML=free?'<b>사용자 본인 계정</b>에 직접 올립니다. 무료 계정은 하루 한도가 있으며, 설정에 따라 <b>대화 내용이 AI 개선(학습)에 쓰일 수 있으니</b> 계정 설정을 확인하세요.':'<b>사용자 본인 계정(API 키)</b>으로 실행되며, 사용 요금은 그 계정에 청구됩니다.';const m=$('modal');m.hidden=false;$('mYes').focus();const done=v=>{m.hidden=true;res(v)};$('mYes').onclick=()=>done(true);$('mNo').onclick=()=>done(false)});
 const TYPES='사정, 신규등록, 등록전환, 분할, 합병, 지목변경, 면적정정, 등록사항정정, 지번변경, 행정구역변경, 축척변경, 등록말소, 경계정정, 지적재조사, 토지개발사업, 기타';
@@ -160,7 +181,7 @@ async function callAI(key,model,text){const b64=imgURL.split(',')[1],mt=(imgURL.
 const parseJ=t=>{const m=String(t||'').match(/\{[\s\S]*\}/);if(!m)throw new Error('AI 답에서 표를 찾지 못했습니다');return JSON.parse(m[0])};
 /* 무료 방식: 그림 저장 + 지시문 복사 → 사용자가 본인 계정 채팅에 붙여넣기 → 답 붙여넣기 */
 async function copyPrompt(){const t=prompt($('jb').value.trim());try{await navigator.clipboard.writeText(t);return true}catch(e){$('ans').value=t;$('ans').select();return false}}
-$('fPrep').onclick=async()=>{if(!imgURL||!$('noPI').checked)return;if(!(await ask(true)))return st('동의하지 않았습니다');
+$('fPrep').onclick=async()=>{if(!imgURL)return;if(!(await piCheck()))return st('개인정보 확인을 마치지 않아 진행하지 않았습니다','bad');if(!(await ask(true)))return st('동의하지 않았습니다');
   const bin=atob(imgURL.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);const bu=URL.createObjectURL(new Blob([u8],{type:'image/jpeg'}));setTimeout(()=>URL.revokeObjectURL(bu),5000);const a=document.createElement('a');a.href=bu;a.download=`대장_개인정보삭제${$('jb').value.trim()?'_'+$('jb').value.trim():''}.jpg`;document.body.appendChild(a);a.click();a.remove();
   const ok=await copyPrompt();st(ok?'① 그림을 저장하고 지시문을 복사했습니다 · ② claude.ai나 ChatGPT를 열어 그림을 놓고 Ctrl+V로 붙여 보내세요':'그림은 저장했지만 복사가 막혀 지시문을 아래 칸에 넣었습니다 · 칸의 글을 복사(Ctrl+C)해 쓰고, 칸을 비운 뒤 AI 답을 붙여넣으세요','ok')};
 $('fCopy').onclick=async()=>{const ok=await copyPrompt();toast(ok?'지시문을 복사했습니다':'복사가 막혀 아래 칸에 넣었습니다')};
@@ -171,7 +192,7 @@ function showResult(v,label){if(!v||!Array.isArray(v.rows))throw new Error('rows
   $('resNote').textContent=`${label} · 지번 ${J||'?'}${v.region?' · '+v.region:''} · ${rows.length}건${v.notes?' · '+v.notes:''}`;render();$('resCard').hidden=false;$('resCard').scrollIntoView({behavior:'smooth',block:'start'});
   st(rows.length?`${rows.length}건을 읽었습니다 · 표를 확인·수정한 뒤 「흐름도로 보내기」를 누르세요`:'연혁을 찾지 못했습니다',rows.length?'ok':'bad')}
 let srcLabel='';
-$('go').onclick=async()=>{const key=$('key').value.trim(),model=$('model').value.trim();if(!imgURL||!$('noPI').checked||!key||!model)return;
+$('go').onclick=async()=>{const key=$('key').value.trim(),model=$('model').value.trim();if(!imgURL||!key||!model)return;if(!(await piCheck()))return st('개인정보 확인을 마치지 않아 보내지 않았습니다','bad');
   if(!(await ask(false)))return st('동의하지 않아 보내지 않았습니다');
   if($('keep').checked)LS.set(keyK(prov),key);else LS.del(keyK(prov));
   const b=$('go');b.disabled=true;st(`${PROV[prov].name}가 대장을 읽는 중… (20초~1분)`);
