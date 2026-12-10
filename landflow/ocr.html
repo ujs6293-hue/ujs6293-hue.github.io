@@ -305,7 +305,35 @@ async function aiReady(){if(AI)return AI;if(aiLoading)return aiLoading;aiLoading
 async function aiRec(c){const A=await aiReady(),h=48,w=Math.max(16,Math.min(3200,Math.round(c.width*h/c.height))),t=document.createElement('canvas');t.width=w;t.height=h;const x=t.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.imageSmoothingQuality='high';x.drawImage(c,0,0,w,h);
   const d=x.getImageData(0,0,w,h).data,n=h*w,f=new Float32Array(3*n);for(let i=0;i<n;i++){f[i]=d[i*4]/127.5-1;f[n+i]=d[i*4+1]/127.5-1;f[2*n+i]=d[i*4+2]/127.5-1}
   const o=(await A.sess.run({[A.sess.inputNames[0]]:new ort.Tensor('float32',f,[1,3,h,w])}))[A.sess.outputNames[0]],T=o.dims[1],C=o.dims[2],a=o.data;let s='',last=0,ps=0,k=0;
-  for(let i=0;i<T;i++){let bi=0,bv=-1;for(let j=0;j<C;j++){const v=a[i*C+j];if(v>bv){bv=v;bi=j}}if(bi!==0&&bi!==last){s+=A.dict[bi]||'';ps+=bv;k++}last=bi}return{text:s.trim(),conf:k?Math.round(ps/k*100):0}}
+  const alts=[];for(let i=0;i<T;i++){let bi=0,bv=-1;for(let j=0;j<C;j++){const v=a[i*C+j];if(v>bv){bv=v;bi=j}}if(bi!==0&&bi!==last){const ch=A.dict[bi]||'';
+      /* ② 숫자 글자는 두 번째로 높은 숫자 후보도 기록 */if(/\d/.test(ch)){let b2=-1,v2=-1;for(const d of DIGI()){if(d===bi)continue;const v=a[i*C+d];if(v>v2){v2=v;b2=d}}if(b2>0&&v2>=.08&&v2>=bv*.12)alts.push({pos:s.length,ch,alt:A.dict[b2],r:+(v2/bv).toFixed(2)})}
+      s+=ch;ps+=bv;k++}last=bi}
+  const lead=s.length-s.trimStart().length;return{text:s.trim(),conf:k?Math.round(ps/k*100):0,P:a,T,C,alts:alts.map(x=>({...x,pos:x.pos-lead})).filter(x=>x.pos>=0)}}
+/* ① 사전 제약 판독: AI 확률표(CTC)에서 '날짜 + 표준 문구' 후보의 확률을 계산해 가장 그럴듯한 것을 고름 (엉뚱한 글자 조합은 후보에 없음) */
+let CIDX=null,DIG=null;const cidx=()=>{if(!CIDX){CIDX=new Map();AI.dict.forEach((c,i)=>{if(i&&c&&!CIDX.has(c))CIDX.set(c,i)})}return CIDX};
+const DIGI=()=>DIG||(DIG=[...'0123456789'].map(d=>cidx().get(d)).filter(Boolean));
+const lse=(x,y)=>x===-Infinity?y:y===-Infinity?x:(x>y?x+Math.log1p(Math.exp(y-x)):y+Math.log1p(Math.exp(x-y)));
+function ctcScore(r,str){const idx=cidx(),L=[];for(const ch of str){const i=idx.get(ch);if(i==null)return -Infinity;L.push(i)}if(!L.length)return -Infinity;const {P,T,C}=r,S=2*L.length+1,lab=k=>k%2?L[(k-1)/2]:0,lp=(t,c)=>Math.log(P[t*C+c]+1e-12);
+  let a=new Float64Array(S).fill(-Infinity),b=new Float64Array(S);a[0]=lp(0,0);a[1]=lp(0,lab(1));
+  for(let t=1;t<T;t++){for(let k=0;k<S;k++){let v=a[k];if(k>0)v=lse(v,a[k-1]);if(k>1&&k%2&&lab(k)!==lab(k-2))v=lse(v,a[k-2]);b[k]=v+lp(t,lab(k))}const z=a;a=b;b=z}
+  return lse(a[S-1],a[S-2])}
+const LEXW=['대장작성','카드작성','작성','분할','합병','사정','등록전환','신규등록','지목변경','면적정정','등록사항정정','경계정정','지번변경','축척변경','지적재조사','등록말소','폐쇄','행정구역변경','행정구역명칭변경','평방미터로면적환산등록','면적환산등록','토지등급설정','토지등급수정','기준수확량등급설정','카드에이기','정리아니함','소유권이전','소유권보존','토지대장에등록','임야대장에등록'];
+function lexPick(r){const g=r.text.replace(/\s/g,'');if(!g||!r.P)return null;const f=(window.LF_RULES?LF_RULES.fixLine(g).text:g).replace(/\s/g,'');
+  /* 앞(날짜·번호)과 뒤(사유 문구) 나누기: 년·월·일이 아닌 첫 한글부터 사유 */
+  let i=-1;for(let k=0;k<f.length;k++){if(/[가-힣]/.test(f[k])&&!/[년월일]/.test(f[k])){i=k;break}}if(i<0)return null;
+  const pre=f.slice(0,i),tail=f.slice(i);if(/\d/.test(tail))return null;/* 사유 쪽에 지번 숫자가 있으면 건드리지 않음 */const rest=tail.replace(/[^가-힣]/g,'');if(rest.length<2)return null;
+  const sg=ctcScore(r,g),pick=list=>[...new Set(list)].map(c=>({c,v:ctcScore(r,c)})).filter(o=>o.v>-Infinity).sort((a,b)=>b.v-a.v);
+  const pres=/월\d{1,2}$/.test(pre)?[pre,pre+'일']:[pre];let C=pick(pres.flatMap(p0=>LEXW.map(w=>p0+w)));if(!C.length)return null;let best=C[0],how='문구';
+  /* 날짜가 깨졌으면(연도 자리 부족·월일 숫자 없음) 가능한 월·일을 모두 넣어 확률로 고름 */
+  const pre2=best.c.slice(0,best.c.length-LEXW.find(w=>best.c.endsWith(w)).length),dm=pre2.match(/^(.*?)(\d{0,4})[^\d]*년(.*?)월(.*?)일$/);
+  if(dm&&!/^\d{4}$/.test(dm[2])||dm&&!(/^\d{1,2}$/.test(dm[3])&&/^\d{1,2}$/.test(dm[4]))){const head=dm[1],y=dm[2],w=best.c.slice(pre2.length);
+    const ys=[...new Set([y.length===4?y:'',y.length===3?'1'+y:'',y.length===2?'19'+y:''].filter(Boolean))];
+    if(ys.length){const D=[];for(const Y of ys)for(let M=1;M<=12;M++)for(let d=1;d<=31;d++)D.push(head+Y+'년'+M+'월'+d+'일'+w);const C2=pick(D);if(C2.length&&(sg-C2[0].v)/Math.max(4,C2[0].c.length)<LEXMAX*1.6){best=C2[0];how='날짜 추정·문구'}}}
+  const gap=(sg-best.v)/Math.max(4,best.c.length);
+  return{text:best.c,how,changed:best.c!==g,gap:+gap.toFixed(2),ok:best.c!==g&&gap<(how==='날짜 추정·문구'?LEXMAX*1.6:LEXMAX),sg:+sg.toFixed(1),bv:+best.v.toFixed(1)}}
+/* ② 헷갈리는 숫자: 두 번째 후보 숫자로 바꾼 날짜들 */
+function altDates(r,main){const out=new Set();for(const a of (r.alts||[])){const t=r.text.slice(0,a.pos)+a.alt+r.text.slice(a.pos+1);const d=dateOf(norm(window.LF_RULES?LF_RULES.fixLine(t).text:t));if(d&&d!==main)out.add(d)}return[...out]}
+let LEXMAX=1.2;
 /* 원본(색) 그림에서 잘라내기 · 가린 칸은 흰색 */
 function colorCrop(bx){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bx.w));c.height=Math.max(1,Math.round(bx.h));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(work,bx.x,bx.y,bx.w,bx.h,0,0,bx.w,bx.h);x.fillStyle='#fff';for(const m of masks)x.fillRect(m.x-bx.x,m.y-bx.y,m.w,m.h);return c}
 /* 로컬 AI는 유의사항에 동의한 경우에만 사용 (동의 기록: 이 PC 브라우저, 내용이 바뀌면 다시 동의) */
@@ -336,7 +364,9 @@ function textLines(z){const c=colorCrop(z),W=c.width,H=c.height,d=c.getContext('
   const ls=[];for(const [a0,b0] of ls0){let a=a0;while(b0-a>Lh*1.45){const lo=Math.round(a+Lh*.6),hi=Math.min(b0-8,Math.round(a+Lh*1.35));let by=-1,bv=1e9;for(let y=lo;y<=hi;y++){const v=cnt[y]+(y>0?cnt[y-1]:0)+(y<H-1?cnt[y+1]:0);if(v<bv){bv=v;by=y}}if(by<0)break;ls.push([a,by]);a=by+1}ls.push([a,b0])}
   return ls.filter(([a,b])=>b-a>=9).map(([a,b])=>{let x0=W,x1=-1;for(let y=a;y<b;y++)for(let x=0;x<W;x++)if(t[y*W+x]){if(x<x0)x0=x;if(x>x1)x1=x}const hh=b-a,pad=Math.round(hh*.22);
     return{x:z.x+Math.max(0,x0-8),y:z.y+Math.max(0,a-pad),w:Math.min(W,x1+9)-Math.max(0,x0-8),h:Math.min(H,b+pad)-Math.max(0,a-pad)}}).filter(b=>b.w>12)}
-async function readCardAI(z){const ls=textLines(z),out=[];for(let i=0;i<ls.length;i++){st(`로컬 AI 판독 ${i+1}/${ls.length}줄…`);const b=ls[i],r=await aiRec(colorCrop(b));const k=r.text.replace(/[\s|.,'`·\-_~]/g,'');if(k.length>=2&&!/^(년월일|년월|월일|년일)$/.test(k))out.push({t:r.text,...b,conf:r.conf})}return out}/* 빈 양식 글자(년 월 일)는 뺌 */
+async function readCardAI(z){const ls=textLines(z),out=[];for(let i=0;i<ls.length;i++){st(`로컬 AI 판독 ${i+1}/${ls.length}줄…`);const b=ls[i],r=await aiRec(colorCrop(b));const k=r.text.replace(/[\s|.,'`·\-_~]/g,'');if(k.length>=2&&!/^(년월일|년월|월일|년일)$/.test(k)){
+    let t=r.text,lex=null;try{const L=lexPick(r);if(L&&L.ok){lex={from:r.text,to:L.text,how:L.how};t=L.text}}catch(e){}
+    const main=dateOf(norm(window.LF_RULES?LF_RULES.fixLine(t).text:t));out.push({t,...b,conf:r.conf,lex,alts:altDates(r,main)})}}return out}/* 빈 양식 글자(년 월 일)는 뺌 */
 async function readCard(z){if(useAI()){try{await aiReady();return await readCardAI(z)}catch(e){st('로컬 AI를 쓰지 못해 기본 판독으로 읽습니다: '+e.message,true);$('ai').checked=false}}
   const B=binOf(z),hs=rules(B,'h',.55),vs=rules(B,'v',.5);if($('lines').checked||hs.length)wipe(B,hs,$('lines').checked?vs:[]);
   let bands=cutsFrom(hs,B.H,B.H*.025+6).filter(([a,c])=>inkY(B,0,B.W,a,c));
@@ -483,7 +513,8 @@ $('read').onclick=async()=>{if(!gate)return toast('먼저 1번에서 개인정�
     $('txt').value=[`지번 ${info['지번']||'?'} | 동리 ${info['동리']||''} | 적요 ${info['적요']||''}`,...(info['사정']!=null?[`사정 ${info['사정']}`]:[]),...recs.map(r=>`지목 ${r['지목']} | 지적 ${r['지적']} | 연혁 ${r['연혁']}`)].join('\n');draw();
     st(`${recs.length}건의 기록을 읽었습니다 (지번 ${info['지번']||'?'}${info['적요']?' · 적요 '+info['적요']:''}) · 아래 연혁 정리를 확인하세요`,!recs.length);makeC();return}
   if(kind==='card'&&!ptext.length&&!useAI()&&!aiConsent())toast('손글씨 카드대장은 ‘로컬 AI 판독’을 켜면 더 잘 읽습니다 (유의사항 동의 필요)');
-  if(kind==='card'&&!ptext.length){const T=cardBox()||tableBox();if(T){await readCardHead(T)}}
+  if(kind==='card'&&!ptext.length){const T=cardBox()||tableBox();if(T){await readCardHead(T)}
+    st('고유번호로 지번 확인 중…');const gj=await findGoyu(T);if(gj){const cur=$('jb').value.trim();if(!cur||$('jb').dataset.auto==='1'){if(cur&&cur!==gj)toast(`판독한 지번 ‘${cur}’ 대신 고유번호 기준 ‘${gj}’로 바꿨습니다`);else toast(`고유번호로 지번 ‘${gj}’를 확인했습니다`);$('jb').value=gj;$('jb').dataset.auto='1';$('jb').title='고유번호에서 계산한 지번'}else if(cur!==gj)toast(`입력한 지번(${cur})과 고유번호 기준 지번(${gj})이 다릅니다 · 확인하세요`)}}
   if(!$('jb').value.trim()&&kind!=='han'){try{await findJibun()}catch(e){}}
   ents=[];for(const z of zones){const r=ptext.length>5&&!rot?readDigital(z):kind==='book'?await readBook(z):await readCard(z);ents.push(...r);draw()}
   if(!$('jb').value.trim()){const jm=ents.map(e=>e.t).join(' ').match(/지\s*번\s*[:：]?\s*(산\s*)?(\d{1,5}(?:\s*-\s*\d{1,4})?)/);if(jm){$('jb').value=(jm[1]?'산':'')+jm[2].replace(/\s/g,'');$('jb').dataset.auto='1'}}
@@ -528,6 +559,10 @@ async function findJibun(){const RE=/지\s*번\s*[:：|]?\s*(산|山)?\s*([1-9]\
   st('지번 찾는 중…');const top={x:0,y:0,w:work.width,h:Math.round(work.height*.3),lh:Math.max(24,Math.round(work.height*.035))};
   if(useAI()){const ls=textLines(top).slice(0,14);for(const b of ls){const r=await aiRec(colorCrop(b));const m=norm(r.text).match(RE);if(m)return put(m)}return false}
   const B=binOf(top),r=await ocrCanvas(toCanvas(B,0,0,B.W,B.H,Math.min(2,Math.max(1,1600/B.W))),'6');const m=norm(r.text.replace(/\n/g,' ')).match(RE);return m?put(m):false}
+/* ③ 고유번호로 지번 확인: 카드 왼쪽 위 고유번호(예: 16070213-1 0217-0000 → 일반 필지 217)를 읽어 지번을 계산 · 판독 지번과 다르면 고유번호를 따름 */
+function goyuJibun(t){const d=norm(String(t)).replace(/[oOㅇ]/g,'0').replace(/[lI|]/g,'1').replace(/[—–ー~_]/g,'-').replace(/[^\d-]/g,'');/* 글자(호·번)는 버리고 숫자·붙임표만 *//* 형식이 맞을 때만: 8(또는 10)자리 - 1자리(1 일반·2 산)+본번 4자리 - 부번 4자리 */let m=d.match(/(?<!\d)(\d{10})-?([12])(\d{4})-(\d{4})(?!\d{2})/)||d.match(/(?<!\d)(\d{8})-([12])(\d{4})-(\d{4})(?!\d{2})/);/* 끝의 표 선이 숫자 하나로 읽히는 것은 허용 */if(!m)return'';const bon=+m[3],bu=+m[4];if(!bon)return'';return(m[2]==='2'?'산':'')+bon+(bu?'-'+bu:'')}
+async function findGoyu(T){if(!useAI())return'';const boxes=[];if(T)boxes.push({x:Math.round(T.L+T.W*.05),y:Math.round(T.T),w:Math.round(T.W*.27),h:Math.round(T.H*.115)});boxes.push({x:Math.round(work.width*.04),y:Math.round(work.height*.06),w:Math.round(work.width*.31),h:Math.round(work.height*.16)});/* 위 눈금자 띠는 뺌 */
+  for(const bx of boxes){try{const ls=textLines({...bx,lh:Math.max(20,bx.h/2.6)}).slice(0,6);let t='';for(const L of ls)t+=(await aiRec(colorCrop(L))).text+' ';const j=goyuJibun(t);if(j)return j}catch(e){}}return''}
 let cardDong='';
 function afterOpen(){if(!work)return;let p=[];try{p=kind==='han'&&ptext.length?hanOwner():ownerTemplate()}catch(e){p=[]}
   pend=p;maskAsked=false;if(!p.length){$('ask').hidden=true;draw();return}
@@ -637,6 +672,7 @@ function parseHan(r,ctx,n){const me=ctx.me,out=[];const jm=jimokOf(r.지목),ar=
     cs.forEach(c=>{c.fixes=FX.fixes;if(c.type==='등록전환'){if(!c.jimok)c.jimok=jm}else if(c.type!=='등록말소'){if(!c.jimok)c.jimok=jm;if(!c.area&&!c.kid)c.area=ar}c.n=n;c.raw=(c.raw||raw)+(ctx.dong?` [${ctx.dong}]`:'');out.push(c)})}
   return out}
 /* 판독한 줄의 신뢰도: 화면의 글이 판독 결과 그대로인 줄만 (고친 줄은 담당자 확인으로 봄) */
+function entOf(x){const k=String(x).replace(/\s/g,'');return ents.find(e=>{const t=String(e.t||'').replace(/\s/g,'');return t&&k.includes(t)})||null}
 function confOf(x){const k=String(x).replace(/\s/g,'');let v=null;for(const e of ents){const t=String(e.t||'').replace(/\s/g,'');if(t&&k.includes(t)&&e.conf!=null)v=v==null?e.conf:Math.min(v,e.conf)}return v}
 function makeC(){if(kind==='han'||/^지번 .*\|/.test($('txt').value.trim())){const lines=$('txt').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);const ctx={me:($('jb').value||'').trim()};cands=[];let n=0;
     for(const l of lines){const f={};l.split('|').forEach(part=>{const m=part.trim().match(/^(\S+)\s*(.*)$/);if(m)f[m[1]]=m[2].trim()});
@@ -645,14 +681,15 @@ function makeC(){if(kind==='han'||/^지번 .*\|/.test($('txt').value.trim())){co
       if(f['연혁']!=null||f['지목']!=null){n++;cands.push(...parseHan(f,ctx,n))}}
     cands.sort((a,b)=>(a.date||'9999')<(b.date||'9999')?-1:(a.date||'9999')>(b.date||'9999')?1:0);renderC();return}
 const me=($('jb').value||'').trim(),L=[],hasT=s=>TYPEX.some(([re])=>re.test(s)||re.test(norm(s)));$('txt').value.split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{const P=L[L.length-1];if(P&&!dateOf(norm(x))&&((x.length<=12&&/^[가-힣]/.test(x))||(dateOf(norm(P))&&!hasT(P))))L[L.length-1]+=' '+x;else L.push(x)});
-  cands=[];L.forEach((x,i)=>{const FX=window.LF_RULES?LF_RULES.fixLine(x):{text:x,fixes:[]},cf=confOf(x);parseLine(FX.text,me).forEach(c=>cands.push({...c,n:i+1,raw:c.raw+(cardDong?` [${cardDong}]`:''),orig:FX.fixes.length?x:'',fixes:FX.fixes,conf:cf}))});cands.sort((a,b)=>(a.date||'9999')<(b.date||'9999')?-1:(a.date||'9999')>(b.date||'9999')?1:0);renderC()}
+  cands=[];L.forEach((x,i)=>{const FX=window.LF_RULES?LF_RULES.fixLine(x):{text:x,fixes:[]},cf=confOf(x),E=entOf(x),lx=E&&E.lex?[{from:E.lex.from,to:E.lex.to,why:'사전 판독('+E.lex.how+')'}]:[];parseLine(FX.text,me).forEach(c=>cands.push({...c,n:i+1,raw:c.raw+(cardDong?` [${cardDong}]`:''),orig:FX.fixes.length||lx.length?(E&&E.lex?E.lex.from:x):'',fixes:[...lx,...FX.fixes],conf:cf,alts:E&&E.alts&&E.alts.length?E.alts:null}))});cands.sort((a,b)=>(a.date||'9999')<(b.date||'9999')?-1:(a.date||'9999')>(b.date||'9999')?1:0);renderC()}
 function flagsOf(){try{return window.LF_RULES?LF_RULES.check(cands):cands.map(()=>[])}catch(e){return cands.map(()=>[])}}
 function renderC(){const FL=flagsOf();cands.forEach((c,i)=>c.flags=FL[i]||[]);const nW=cands.filter(c=>c.ok&&c.flags.some(f=>f.lv==='warn')).length,nF=cands.filter(c=>(c.fixes||[]).length).length,nOk=cands.filter(c=>c.flags.some(f=>f.lv==='ok')).length;
   $('chkSum').innerHTML=cands.length?(nW?`<b class="w">⚠ 확인 필요 ${nW}건</b> (주황색 줄)`:'✔ 규칙 점검에서 걸린 건이 없습니다 (그래도 원본 대조 필요)')+(nF?` · 자동 보정 ${nF}건`:'')+(nOk?` · 평↔㎡ 환산 일치 ${nOk}건`:''):'';
-  $('tb').innerHTML=cands.length?cands.map((c,i)=>`<tr data-i="${i}"${c.ok&&c.flags.some(f=>f.lv==='warn')?' class="need"':''}><td class="n">${c.n||''}</td><td><input type="checkbox" data-k="ok" ${c.ok?'checked':''}></td><td>${(()=>{const fx=c.flags.filter(f=>/^자동 보정/.test(f.m)),rest=c.flags.filter(f=>!/^자동 보정/.test(f.m));return rest.map(f=>`<span class="fl ${f.lv}">${f.lv==='warn'?'⚠ ':f.lv==='ok'?'✔ ':''}${esc(f.m)}</span>`).join('')+(fx.length?`<span class="fl info" title="${esc(fx.map(f=>f.m).join('\n'))}">자동 보정 ${fx.length}곳</span>`:'')||'<span class="fl ok">✔</span>'})()}</td>${['date','type','from','to','jimok','area'].map(k=>`<td><input data-k="${k}" value="${esc(c[k])}" ${k==='date'?'placeholder="YYYY-MM-DD"':''}></td>`).join('')}<td class="raw" title="${esc(c.raw)}${c.orig?`&#10;판독 원문: ${esc(c.orig)}`:''}">${esc(c.raw)}</td></tr>`).join(''):'<tr><td colspan="10" class="help" style="padding:10px">일자나 사유가 있는 줄을 찾지 못했습니다. 위 글을 고치거나 직접 적어 보세요.</td></tr>';
+  $('tb').innerHTML=cands.length?cands.map((c,i)=>`<tr data-i="${i}"${c.ok&&c.flags.some(f=>f.lv==='warn')?' class="need"':''}><td class="n">${c.n||''}</td><td><input type="checkbox" data-k="ok" ${c.ok?'checked':''}></td><td>${(()=>{const fx=c.flags.filter(f=>/^자동 보정/.test(f.m)),rest=c.flags.filter(f=>!/^자동 보정/.test(f.m));return rest.map(f=>`<span class="fl ${f.lv}">${f.lv==='warn'?'⚠ ':f.lv==='ok'?'✔ ':''}${esc(f.m)}</span>`).join('')+(fx.length?`<span class="fl info" title="${esc(fx.map(f=>f.m).join('\n'))}">자동 보정 ${fx.length}곳</span>`:'')+(c.alts||[]).map(d=>`<span class="fl warn" data-alt="${esc(d)}" title="눌러서 이 일자로 바꿉니다" style="cursor:pointer">숫자 후보 ${esc(d)} ↺</span>`).join('')||'<span class="fl ok">✔</span>'})()}</td>${['date','type','from','to','jimok','area'].map(k=>`<td><input data-k="${k}" value="${esc(c[k])}" ${k==='date'?'placeholder="YYYY-MM-DD"':''}></td>`).join('')}<td class="raw" title="${esc(c.raw)}${c.orig?`&#10;판독 원문: ${esc(c.orig)}`:''}">${esc(c.raw)}</td></tr>`).join(''):'<tr><td colspan="10" class="help" style="padding:10px">일자나 사유가 있는 줄을 찾지 못했습니다. 위 글을 고치거나 직접 적어 보세요.</td></tr>';
   $('send').disabled=$('copy').disabled=!cands.length;
   const f=$('flowp'),ok=cands.filter(c=>c.ok);f.hidden=!ok.length;if(ok.length){const js=new Set();ok.forEach(c=>{js.add(c.to);c.from.split(/,\s*/).forEach(x=>x&&js.add(x))});
     f.innerHTML=`<b>흐름도 미리보기</b> · ${ok.length}건 · 관련 지번 ${[...js].filter(Boolean).map(esc).join(', ')}<br>`+ok.map(c=>`${esc(c.date||'일자?')} <b>${esc(c.type)}</b> ${esc(c.from||'')}${c.from&&c.from!==c.to?' → ':''}${c.from===c.to?'':esc(c.to)}${c.jimok?' · '+esc(c.jimok):''}${c.area?' · '+esc(c.area):''}`).join('<br>')}}
+$('tb').addEventListener('click',e=>{const a=e.target.closest('[data-alt]');if(!a)return;const tr=a.closest('tr[data-i]');const c=cands[+tr.dataset.i],old=c.date;c.date=a.dataset.alt;c.alts=(c.alts||[]).filter(d=>d!==c.date).concat(old?[old]:[]);c.conf=null;renderC();toast(`일자를 ${c.date}로 바꿨습니다 · 원본과 대조하세요`)});
 $('tb').addEventListener('input',e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const c=cands[+tr.dataset.i],k=e.target.dataset.k;c[k]=k==='ok'?e.target.checked:e.target.value;if(k!=='ok')c.conf=null;renderPrev()});/* 담당자가 고친 줄은 판독 신뢰도 경고를 끔 */
 const renderPrev=()=>{const a=document.activeElement,k=a&&a.dataset&&a.dataset.k,tr=a&&a.closest&&a.closest('tr[data-i]');const ii=tr?+tr.dataset.i:-1,pos=a&&a.selectionStart;renderC();if(ii>=0&&k){const el=document.querySelector(`#tb tr[data-i="${ii}"] [data-k="${k}"]`);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}};
 $('parse').onclick=()=>{makeC();toast(cands.length?`후보 ${cands.length}건을 만들었습니다`:'후보를 찾지 못했습니다')};
@@ -668,7 +705,7 @@ $('gdExp').onclick=()=>{const blob=new Blob([JSON.stringify({kind:'토지이동�
 $('gdImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text()),arr=Array.isArray(o)?o:o.glyphs;if(!Array.isArray(arr))throw 0;const D=gdict();let n=0;arr.forEach(g=>{if(g&&typeof g.k==='string'&&g.k.length===GN*GN&&g.c&&!D.some(x=>x.k===g.k&&x.c===g.c)){D.push({k:g.k,ar:+g.ar||1,rel:+g.rel||0,c:String(g.c).slice(0,2)});n++}});gsave();renderUnknown();toast(`사전에 ${n}글자를 더했습니다`)}catch(err){toast('글자 사전 파일이 아닙니다')}};
 
 renderList();try{$('gdN').textContent=gdict().length}catch(e){}
-window.LF_DBG={textLines:z=>textLines(z),readCard:z=>readCard(z),aiRec:c=>aiRec(c),colorCrop:b=>colorCrop(b)};window.LF_GLYPH={glyphsOf,binCv,piecesAlong,groupGlyph,runs,get pimgs(){return pimgs}};
+window.LF_DBG={lexPick:r=>lexPick(r),ctcScore:(r,s)=>ctcScore(r,s),setLexMax:v=>LEXMAX=v,cardBox:()=>cardBox(),goyuJibun:t=>goyuJibun(t),textLines:z=>textLines(z),readCard:z=>readCard(z),aiRec:c=>aiRec(c),colorCrop:b=>colorCrop(b)};window.LF_GLYPH={glyphsOf,binCv,piecesAlong,groupGlyph,runs,get pimgs(){return pimgs}};
 }
 </script>
 </body></html>

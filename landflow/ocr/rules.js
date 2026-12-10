@@ -37,7 +37,7 @@ function fixDigits(s){const fixes=[];let t=String(s);
   /* 년·월·일 오판독 */
   rep(/(\d)(\s*)[넌녁녕넨](?=\s*\d)/g,(m,a,sp)=>a+sp+'년','년');
   rep(/(\d)(\s*)[윌웜원웥웰](?=\s*\d)/g,(m,a,sp)=>a+sp+'월','월');
-  rep(/(\d)(\s*)[잍잎닐인입](?=[^\d가-힣]|[가-힣]{2}|$)/g,(m,a,sp)=>a+sp+'일','일');
+  rep(/(\d)(\s*)[잍잎닐인입길릴읠](?=[^\d가-힣]|[가-힣]{2}|$)/g,(m,a,sp)=>a+sp+'일','일');
   return{text:t,fixes}}
 
 /* ---------- 문구 사전 보정 ---------- */
@@ -106,6 +106,7 @@ function check(cands,opt){opt=opt||{};const now=opt.year||new Date().getFullYear
     /* 판독 신뢰도 */
     if(c.conf!=null&&c.conf<70)F.push({lv:'warn',m:`판독 신뢰도 낮음(${Math.round(c.conf)})`});
     /* 자동 보정 기록 */
+    if((c.fixes||[]).some(f=>/날짜 추정/.test(f.why||'')))F.push({lv:'warn',m:'날짜를 확률로 추정함 — 원본 대조'});
     for(const f of (c.fixes||[]))F.push({lv:'info',m:`자동 보정: ‘${f.from}’→‘${f.to}’${f.sim?` (${f.sim}%)`:''}`});
     delete c._order;out.push(F)}
   return out}
