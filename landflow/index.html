@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://api.vworld.kr https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; connect-src 'self' https://api.vworld.kr; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://api.vworld.kr https://cdnjs.cloudflare.com; connect-src 'self' https://api.vworld.kr; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="지번 하나로 토지이동 연혁을 계보도로 — 전산 이력 자동 불러오기, 사정 이후 연혁 직접 기재, 엑셀·한글 보고서 내보내기">
 <link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
@@ -847,8 +847,8 @@ const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catc
 $('csvCopy').onclick=()=>copy(tsv(),'표를 복사했습니다 · 엑셀이나 한글 표에 붙여넣기');
 
 /* ---------- 변환 도구(필요할 때만 불러옴) ---------- */
-const LIBS={xlsx:['https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',()=>window.XLSX],pdf:['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',()=>window.jspdf&&window.jspdf.jsPDF],pptx:['https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js',()=>window.PptxGenJS]};
-const need=k=>{const [u,g]=LIBS[k];if(g())return Promise.resolve(g());return new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=()=>g()?res(g()):rej(new Error('net'));s.onerror=()=>rej(new Error('net'));document.head.appendChild(s)})};
+const LIBS={xlsx:['https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',()=>window.XLSX],pdf:['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',()=>window.jspdf&&window.jspdf.jsPDF],pptx:['lib/pptxgen.bundle.js',()=>window.PptxGenJS,'sha384-+NLFFts7PyRPosLljt9SZjw+JaBWTF7LC01LpUcJrdLWNrQoiYdSpbvKuR5VYlcF']};
+const need=k=>{const [u,g,sri]=LIBS[k];if(g())return Promise.resolve(g());return new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;if(sri){s.integrity=sri;s.crossOrigin='anonymous'}s.onload=()=>g()?res(g()):rej(new Error('net'));s.onerror=()=>rej(new Error('net'));document.head.appendChild(s)})};
 
 /* ---------- 양식 파일 올리기 ---------- */
 let pend2=null;
@@ -1429,4 +1429,5 @@ $('ocrDrop').onclick=()=>{try{localStorage.removeItem(OCRK)}catch(e){}ocrBox=nul
 }
 </script>
 
+<script src="../a11y.js" defer></script>
 </body></html>

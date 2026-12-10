@@ -89,6 +89,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 .svc .team{font-size:12px;color:var(--mute);font-weight:600}
 .svc .cnt{margin-left:auto;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
 .note2{background:light-dark(#fff8e8,#2f2614);border:1px solid light-dark(#f1d9a6,#5a4520);border-radius:12px;padding:12px 16px;font-size:13.5px;margin-top:22px}
+.note2.sec{background:#F3F7FB;border-color:#D5E2EE}
 </style>
 <script src="../counter.js" data-page="handbook" defer></script>
 </head>
@@ -128,6 +129,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
     <div><b>2. 질문하기</b>“토지거래허가 이용의무 기간은?”처럼 업무 상황을 문장으로 묻습니다. 답변의 번호를 누르면 근거 자료가 보입니다.</div>
     <div><b>3. 원문 확인</b>AI 답변은 참고용입니다. 법령·지침 원문과 기준일을 확인한 뒤 업무에 쓰십시오. 개인정보는 질문에 넣지 마십시오.</div>
   </div>
+  <div class="note2 sec" role="note"><b>🔒 외부 생성형 AI 이용 안내</b> 편람은 Google의 생성형 AI 서비스에서 답하므로 <b>질문 내용이 Google로 전송</b>됩니다. 주민등록번호·연락처·민원인 정보 등 <b>개인정보와 비공개·보안 자료는 질문에 넣지 마십시오.</b> 쓰기 전 Google 계정에서 ① Gemini 활동 기록 보관 ‘사용 안함’ ② 연결된 앱(Google Workspace 등) 해제 ③ 2단계 인증 사용을 확인하십시오(국가정보원 「AI보안 가이드북」 부록3). 업무 사용 범위는 기관 정보보안 규정과 승인된 AI 이용 범위를 따릅니다.</div>
   <div class="note2"><b>열리지 않을 때:</b> 편람은 Google 노트북으로 운영되어, 소유자가 공유한 계정이나 링크 공유가 허용된 경우에만 열립니다. ‘액세스 권한 필요’가 뜨면 소관팀에 공유를 요청하십시오. 행정망 PC에서는 외부 사이트 차단으로 열리지 않을 수 있습니다.</div>
   <footer>출처: 「충청남도 AI 업무편람」 개별업무 서비스 URL(2026. 12. 7.) · 충청남도 토지공간정책과</footer>
 </div>
@@ -147,5 +149,6 @@ function render(){const q=$('#q').value.trim().toLowerCase();
 $('#q').addEventListener('input',render);chips();render();
 }
 </script>
+<script src="../a11y.js" defer></script>
 </body>
 </html>

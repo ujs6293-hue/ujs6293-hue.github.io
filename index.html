@@ -84,6 +84,7 @@ h2{font-size:20px;margin:44px 0 2px}
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.room,.help,.sp{display:none}.room.ext{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;width:100%;margin:6px 0 0;padding:6px}.room.ext h4{flex:none;align-self:center;margin:0}.room.ext h4 span{display:none}.room.ext a{flex:none;min-height:32px;border:1px solid var(--line,#e3e7ef);white-space:nowrap}.room.ext a small,.room.ext a i,.room.ext a::after{display:none}.dept{position:static;display:block;margin-bottom:8px}}
 @media (prefers-reduced-motion:reduce){.svc{transition:none}.svc:hover{transform:none}}
+.rules .aiu{display:block;margin:4px 0 6px;padding:6px 8px;background:#F3F7FB;border-radius:6px;font-size:12.5px;line-height:1.6}
 </style>
 <script src="counter.js" data-page="home" defer></script>
 </head>
@@ -136,8 +137,12 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
   <p class="sub">모든 도구에 공통으로 적용됩니다.</p>
   <div class="rules">
     <div><b>설치 없이 실행</b>크롬·엣지 브라우저에서 주소만 열면 됩니다. 서버나 계정이 필요 없습니다.</div>
-    <div><b>자료는 내 기기 안에</b>입력한 자료는 쓰는 PC·휴대폰 안에만 저장되고 서버로 보내지 않습니다. 각 도구의 ‘백업 저장(파일 저장)’으로 주기적으로 보관하십시오.</div>
+    <div><b>자료는 내 기기 안에</b>입력한 자료는 쓰는 PC·휴대폰 브라우저에만 저장되고 실험실 서버로 보내지 않습니다. 다만 <strong>외부 서비스와 연결되는 기능</strong>(아래 ‘AI 이용 안내’, 흐름도의 브이월드 지번 조회)은 그 기능을 쓸 때만 해당 기관·회사로 전송됩니다. 각 도구의 ‘백업 저장(파일 저장)’으로 주기적으로 보관하십시오.</div>
     <div><b>결과는 검토 보조용</b>판정·산정·판독 결과는 업무 참고용이며, 최종 판단과 결재는 담당자가 합니다. 개인정보(주민번호·연락처)는 입력하지 마십시오.</div>
+    <div><b>AI 이용 안내</b><span class="aiu">AI 지적업무 편람 · Google 생성형 AI(질문이 Google로 전송)<br>AI 지적업무 이슈 브리핑 · AI가 공개 보도를 정리한 초안<br>대장 판독 · 동의 시 <strong>PC 안에서만</strong> 도는 로컬 AI(외부 전송 없음)<br>외부 AI 연혁 정리 · 사용자 본인 Claude·ChatGPT 계정(선택, 매번 동의)</span>AI 결과는 틀릴 수 있으니 원문·원본과 대조하십시오. AI 사용은 선택이며, 대장 판독은 AI 없이 기본 판독·직접 기재로도 쓸 수 있고 법령은 왼쪽 ‘관련 공공 사이트’의 국가법령정보센터 원문으로 확인할 수 있습니다.</div>
+    <div><b>AI 보안수칙</b>① 개인정보·비공개·보안 자료는 외부 AI에 넣지 않기 ② 외부 AI 계정은 모델 개선(학습)·기록 보관 끄기, 연결된 앱·커넥터 해제, 2단계 인증 ③ 업무 사용은 기관 정보보안 규정과 승인된 AI 이용 범위 안에서(국가정보원 「AI보안 가이드북」).</div>
+    <div><b>오류 신고·정정</b>도구의 오류나 틀린 결과는 <strong>충청남도 토지공간정책과 지적관리팀</strong>으로 알려 주십시오. 도구 결과는 법적 효력이 없으며, <strong>지적공부 등록사항의 정정</strong>은 관할 시·군 지적부서에 신청합니다(「공간정보의 구축 및 관리 등에 관한 법률」 제84조).</div>
+    <div><b>방문 집계</b>이용 현황 파악을 위해 화면을 열 때 외부 무료 집계 서비스(abacus.jasoncameron.dev)에 열람 횟수만 보냅니다. 쿠키·입력 자료는 보내지 않지만 접속 주소(IP)는 그 서비스에 전달될 수 있습니다.</div>
   </div>
 
   <footer>충청남도 토지공간정책과 지적관리팀 · 지적업무 AX실험실 · 각 도구는 시범 운영 중이며 개선 의견은 지적관리팀으로 전해 주십시오.</footer>
@@ -163,6 +168,7 @@ const SVC=[
  {id:'inspect',ic:'inspect',t:'AI 지적측량 표본검사',d:'측량결과도(PDF·이미지·ZIP)를 올리면 브라우저 안에서 글자를 인식하고 규칙에 따라 검토 후보를 뽑습니다. 담당자가 적합·지적을 확정합니다.',url:'https://ujs6293-hue.github.io/cadastral-inspection-web/',cat:'측량·성과검사',tags:['AI','시범 v0.4'],trial:true,kw:'표본검사 측량결과도 AI 판독 OCR 검토 지도점검',up:'2026-11-09'}
 ];
 const NEWS=[
+ {d:'2026-12-11',t:'AI 보안·이용 안내 보강',s:'국정원 AI보안 가이드북·행안부 공공 AI 서비스 UI/UX 가이드라인 반영(사용 원칙, 판독 구성요소 무결성 확인 등)',url:'#rules',cat:'안내'},
  {d:'2026-12-11',t:'관련 공공 사이트 메뉴 추가',s:'브이월드·토지이음·일사편리·충남 공간정보포털·내땅야호(LX)·국가법령정보센터·공공데이터포털',url:'#rel',cat:'바로가기'},
  {d:'2026-12-07',t:'AI 지적업무 이슈 브리핑 방 개설',s:'매일 아침 충남·직무 동향 자동 반영(12.4.부터)',id:'briefing'},
  {d:'2026-12-07',t:'AI 지적업무 편람 방 개설',s:'6개 팀 업무편람 10개(자료 230건)를 한곳에서',id:'handbook'},
@@ -184,5 +190,6 @@ chips();render();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
+<script src="a11y.js" defer></script>
 </body>
 </html>

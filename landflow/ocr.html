@@ -95,14 +95,15 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0
 .gl input{width:44px;text-align:center;font-size:15px;padding:2px}
 .flowp{font-size:13px;margin:8px 0 0;padding:8px 10px;background:var(--panel);border-radius:6px;line-height:1.7}
 .flowp b{color:var(--main)}
+.aiLbl{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:10px;background:#FFF3E0;color:#8A4B00;border:1px solid #F0C48A;font-size:11.5px;font-weight:600;vertical-align:middle}
 </style>
-<script src="ocr/pdf.min.js" defer></script>
-<script src="ocr/pdf.worker.min.js" defer></script>
-<script src="ocr/cmaps-ko.js" defer></script>
-<script src="ocr/glyphs-seed.js" defer></script>
-<script src="ocr/rules.js" defer></script>
-<script src="ocr/tesseract-core-lstm.wasm.js" defer></script>
-<script src="ocr/lang-kor.js" defer></script>
+<script src="ocr/pdf.min.js" defer integrity="sha384-8/T5C9q93sPPSQYE2EU+QtZaqZGcW3dcbxuwon11yPZgKF07ah71vKoE6a4v6OM9"></script>
+<script src="ocr/pdf.worker.min.js" defer integrity="sha384-wFKgV8ziCblwuQ4h2NvRLxpEazNB1dgis8HAYz5YaNbxpmMZ3kQDmDT9IPXPRD/o"></script>
+<script src="ocr/cmaps-ko.js" defer integrity="sha384-Mhor+LD1b2gYgAzT33QNcNzwplzrgQpqexJN/X2DcuzPgNUVlrHHridP9OG6z8sN"></script>
+<script src="ocr/glyphs-seed.js" defer integrity="sha384-STHyU322eLFRbAoAUB8czhYqgVEm+bXXkrZVKcXweEeCsp3KaUV/qfGNA9kz7OHm"></script>
+<script src="ocr/rules.js" defer integrity="sha384-QRQrXJeGTUltNa+K4r48QbJfUvZhjRfKYQoxwMrzx/Y/Eu/J6t7NLIbvcj2H6tAi"></script>
+<script src="ocr/tesseract-core-lstm.wasm.js" defer integrity="sha384-ljppwjVnA7rpAU/v9enQiR6pXDStaEAYw9I+7ddiEynJcmDNnjHCmcvizBeO3cSA"></script>
+<script src="ocr/lang-kor.js" defer integrity="sha384-bWxTzFNUh6bcH6vsoBLzadbbtHT2hwJmqeNhUiX90fAtR+sjhAU/MJKzDFckpgNg"></script>
 </head><body>
 <header>
   <div class="top"><a href="./" id="backLink">← 토지이동 흐름도로</a><span class="org"><a href="#" id="guideOpen" style="margin-right:14px">ⓘ 이용 안내</a>충청남도 토지공간정책과 지적관리팀</span></div>
@@ -155,7 +156,7 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0
       <div class="bar" style="font-size:12.5px;color:var(--mute)">글자 사전 <b id="gdN">0</b>자 · <button id="gdExp" style="min-height:26px;padding:1px 8px;font-size:12px">사전 내보내기</button><label class="btn" style="min-height:26px;padding:1px 8px;font-size:12px">사전 가져오기<input type="file" id="gdImp" accept=".json" hidden></label></div>
       <textarea id="txt" placeholder="읽은 연혁이 한 줄에 한 건씩 나옵니다. 틀린 글자는 바로 고치고 ‘후보 다시 만들기’를 누르세요."></textarea>
     </div>
-    <div class="card"><h2><span>3</span>연혁 정리 → 흐름도<i class="tip" tabindex="0">ⓘ 사용법<em class="pop">일자(단기·소화·대정·명치·광무·융희, 한자 숫자도 서기로)·사유·지번·지목·면적(정단무보·평)을 찾아 정리합니다. 분할로 다른 지번이 생긴 건은 <b>남는 필지</b>도 함께 만듭니다. <b>확인</b> 칸: 판독이 조금 틀린 연혁 문구는 표준 문구 사전으로 고치고(바꾼 내용 표시), 일자·지번·지목·면적(평↔㎡ 환산)·줄 순서·판독 신뢰도를 점검해 <span style="color:var(--warn);font-weight:600">주황색</span>으로 알립니다. 주황색 줄을 먼저 원본과 대조하세요.</em></i></h2>
+    <div class="card"><h2><span>3</span>연혁 정리 → 흐름도 <small class="aiLbl" title="자동 판독(AI 포함) 결과입니다. 원본 대장과 대조 후 사용하세요">AI 판독 결과 · 원본 대조 필요</small><i class="tip" tabindex="0">ⓘ 사용법<em class="pop">일자(단기·소화·대정·명치·광무·융희, 한자 숫자도 서기로)·사유·지번·지목·면적(정단무보·평)을 찾아 정리합니다. 분할로 다른 지번이 생긴 건은 <b>남는 필지</b>도 함께 만듭니다. <b>확인</b> 칸: 판독이 조금 틀린 연혁 문구는 표준 문구 사전으로 고치고(바꾼 내용 표시), 일자·지번·지목·면적(평↔㎡ 환산)·줄 순서·판독 신뢰도를 점검해 <span style="color:var(--warn);font-weight:600">주황색</span>으로 알립니다. 주황색 줄을 먼저 원본과 대조하세요.</em></i></h2>
       <div class="bar"><button id="parse">후보 다시 만들기</button><button class="pri" id="send" disabled>➜ 흐름도로 보내기</button><button id="copy" disabled>표 복사</button></div>
       
       <p class="chkSum" id="chkSum"></p><div class="tbl"><table><thead><tr><th>#</th><th>✓</th><th>확인</th><th>일자</th><th>사유</th><th>이전 지번</th><th>결과 지번</th><th>지목</th><th>면적</th><th>원문</th></tr></thead><tbody id="tb"><tr><td colspan="10" class="help" style="padding:10px">아직 후보가 없습니다</td></tr></tbody></table></div>
@@ -171,7 +172,8 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0
     <li>판독은 <b>이 PC 브라우저 안에서만</b> 이루어집니다. 화면이 외부 연결을 막고 있어 대장 그림과 판독 결과는 <b>외부로 전송되지 않습니다.</b></li>
     <li>순서: <b>① 개인정보 잘라내기</b>(소유자 주소·성명·주민등록번호 칸을 그림에서 지움) → <b>② 로컬 AI 자동 판독</b>(지운 것을 확인하면 연혁을 읽음) → <b>③ 연혁 정리</b>(주황색 ‘확인 필요’ 줄을 원본과 대조한 뒤 흐름도로 보냄)</li>
     <li>AI가 읽은 결과는 <b>틀릴 수 있습니다.</b> 손글씨 숫자·날짜·지번은 <b>반드시 원본 대장과 대조</b>하세요. 판독 결과와 흐름도는 <b>법적 효력이 없는 참고 자료</b>입니다.</li>
-    <li>업무용 PC에서는 <b>기관 정보보안 규정과 승인된 AI 이용 범위</b>에 따라 사용하세요.</li>
+    <li><b>이용 목적·보관</b>: 대장 연혁을 흐름도 연혁으로 정리하는 데만 씁니다. 연 파일과 판독 결과는 <b>저장되지 않고 화면을 닫으면 사라집니다</b>(사용자가 ‘흐름도로 보내기’한 연혁, 직접 만든 글자 사전·양식 틀, 동의 기록만 이 PC 브라우저에 남고 언제든 지울 수 있음). 판독 자료는 <b>AI 학습에 쓰지 않습니다.</b></li>
+    <li>업무용 PC에서는 <b>기관 정보보안 규정과 승인된 AI 이용 범위</b>에 따라 사용하세요. 개인정보·비공개 자료는 외부 AI 서비스에 넣지 마세요.</li>
   </ul>
   <p class="note">로컬 AI 판독이 기본입니다. 처음 한 번 판독 부품(약 33MB)을 이 사이트에서 내려받아 이 PC에서만 실행합니다. 동의 기록은 이 PC 브라우저에만 저장되며, 화면의 ‘동의 철회’로 언제든 끌 수 있습니다. 동의하지 않으면 기본 판독(Tesseract)으로 읽으며, 손글씨는 정확도가 많이 떨어집니다.</p>
   <button class="yes" id="aiOk">위 내용을 확인했으며 동의합니다 · 로컬 AI 판독 사용</button>
@@ -274,7 +276,11 @@ function setCutBtn(){$('read').disabled=!gate||!work||masks.length>0;$('doCut').
 $('mlist').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;masks.splice(+b.dataset.i,1);renderList();draw()};
 /* ---------- 판독 엔진 (이 사이트 파일만, 인터넷 연결 없음) ---------- */
 const b64=s=>{const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u};
-function loadScript(p){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=p;s.onload=res;s.onerror=()=>rej(new Error('파일 없음: '+p));document.head.appendChild(s)})}
+/* 구성요소 무결성(AI보안 가이드북 M12): 원본과 다른 파일은 실행하지 않음 · 값은 tools/update_integrity.py가 갱신 */
+const SRI={"ocr/pdf.min.js":"sha384-8/T5C9q93sPPSQYE2EU+QtZaqZGcW3dcbxuwon11yPZgKF07ah71vKoE6a4v6OM9","ocr/pdf.worker.min.js":"sha384-wFKgV8ziCblwuQ4h2NvRLxpEazNB1dgis8HAYz5YaNbxpmMZ3kQDmDT9IPXPRD/o","ocr/cmaps-ko.js":"sha384-Mhor+LD1b2gYgAzT33QNcNzwplzrgQpqexJN/X2DcuzPgNUVlrHHridP9OG6z8sN","ocr/tesseract-core-lstm.wasm.js":"sha384-ljppwjVnA7rpAU/v9enQiR6pXDStaEAYw9I+7ddiEynJcmDNnjHCmcvizBeO3cSA","ocr/lang-kor.js":"sha384-bWxTzFNUh6bcH6vsoBLzadbbtHT2hwJmqeNhUiX90fAtR+sjhAU/MJKzDFckpgNg","ocr/lang-chi_tra.js":"sha384-N/uaH2nD7z1qrn/EpN96zaYBxm2iVOP8IkiQfYSykqM8XUc0SPqVYG0EVONIa4PN","ocr/glyphs-seed.js":"sha384-STHyU322eLFRbAoAUB8czhYqgVEm+bXXkrZVKcXweEeCsp3KaUV/qfGNA9kz7OHm","ocr/rules.js":"sha384-QRQrXJeGTUltNa+K4r48QbJfUvZhjRfKYQoxwMrzx/Y/Eu/J6t7NLIbvcj2H6tAi","ocr/ai/ort.wasm.min.js":"sha384-6hgW9I+eQKl5CrHLstudPd4L3E2eTYHm+qNKvf4pI+RZnfBJILOHAiaalHV+trgG","ocr/ai/ort-wasm-simd-threaded.mjs":"sha384-SyfqCcawqO3udRV2twBwYuuR4Wh7Nj/yfAxyfN6UltDOh5VTrJH4aT9HfEvthS02","ocr/ai/ort-wasm.js":"sha384-SPx3W3bUCKdVkAD7eW8byAtNZr1rO79sVKEgxztmLzbHjKC/dGCVuSIilo0kTqEs","ocr/ai/kor-model.js":"sha384-399iDwZf+V9/okzHm1B6MsSQQBT9Hubmwf4RdKT4K28QiYqjewHeVeWSzP4MZRUv","ocr/ai/kor-dict.js":"sha384-VruJoeDh980Y68EkOF1cTbv8wMVeMQgCF1uKhIgb984lq3gAs8QOEWQobbrdD5dZ"};const MODEL_SHA256='322f140154c820fcb83c3d24cfe42c9ec70dd1a1834163306a7338136e4f1eaa',WASM_SHA256='207d02be4591c156b0a98f024f3d58005b5b04c92274d759fb390338c63559ea';
+async function sha256hex(u8){const d=await crypto.subtle.digest('SHA-256',u8);return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function verifyBytes(u8,want,what){if(!want)return;if(!(crypto&&crypto.subtle))throw new Error('이 브라우저는 무결성 확인을 지원하지 않아 '+what+'을(를) 쓸 수 없습니다');const got=await sha256hex(u8);if(got!==want)throw new Error(what+' 무결성 확인 실패 · 원본과 다른 파일이라 실행하지 않습니다(관리자에게 알려 주세요)')}
+function loadScript(p){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=p;if(SRI[p])s.integrity=SRI[p];s.onload=res;s.onerror=()=>rej(new Error('파일을 불러오지 못했거나 무결성 확인에 실패했습니다: '+p));document.head.appendChild(s)})}
 async function engine(){const want=$('han').checked?'kor+chi_tra':'kor';
   if(!M){if(typeof TesseractCore!=='function')throw new Error('판독 엔진 파일(ocr/)을 찾지 못했습니다');st('판독 엔진 준비 중… (처음 한 번, 몇 초)');M=await TesseractCore();M.FS.writeFile('/kor.traineddata',b64(TESS_LANG.kor))}
   if(want!==langs){if(want.includes('chi_tra')&&!(window.TESS_LANG||{}).chi_tra){st('한자 판독 자료 불러오는 중…');await loadScript('ocr/lang-chi_tra.js')}
@@ -301,8 +307,8 @@ let AI=null,aiLoading=null;
 const b64u=s=>{const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u};
 async function aiReady(){if(AI)return AI;if(aiLoading)return aiLoading;aiLoading=(async()=>{st('로컬 AI 준비 중… (처음 한 번만 · 약 33MB · 이 사이트 안의 파일만 씁니다)');
     for(const p of ['ocr/ai/ort.wasm.min.js','ocr/ai/ort-wasm.js','ocr/ai/kor-model.js','ocr/ai/kor-dict.js'])await loadScript(p);
-    ort.env.wasm.numThreads=1;ort.env.wasm.proxy=false;ort.env.wasm.wasmPaths={mjs:new URL('ocr/ai/ort-wasm-simd-threaded.mjs',location.href).href};ort.env.wasm.wasmBinary=b64u(window.ORT_WASM_B64);window.ORT_WASM_B64=null;
-    const sess=await ort.InferenceSession.create(b64u(window.KOR_REC_B64),{executionProviders:['wasm']});window.KOR_REC_B64=null;AI={sess,dict:['',...window.KOR_DICT,' ']};return AI})();
+    ort.env.wasm.numThreads=1;ort.env.wasm.proxy=false;ort.env.wasm.wasmPaths={mjs:new URL('ocr/ai/ort-wasm-simd-threaded.mjs',location.href).href};const wasmBin=b64u(window.ORT_WASM_B64);window.ORT_WASM_B64=null;await verifyBytes(wasmBin,WASM_SHA256,'로컬 AI 실행 엔진');ort.env.wasm.wasmBinary=wasmBin;
+    const modelBin=b64u(window.KOR_REC_B64);window.KOR_REC_B64=null;await verifyBytes(modelBin,MODEL_SHA256,'로컬 AI 판독 모델');const sess=await ort.InferenceSession.create(modelBin,{executionProviders:['wasm']});AI={sess,dict:['',...window.KOR_DICT,' ']};return AI})();
   try{return await aiLoading}catch(e){aiLoading=null;throw e}}
 /* 한 줄 그림 → 글자 (높이 48로 맞춰 넣고, 칸별 최댓값을 이어 붙이는 방식) */
 async function aiRec(c){const A=await aiReady(),h=48,w=Math.max(16,Math.min(3200,Math.round(c.width*h/c.height))),t=document.createElement('canvas');t.width=w;t.height=h;const x=t.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.imageSmoothingQuality='high';x.drawImage(c,0,0,w,h);
@@ -713,7 +719,8 @@ $('gdExp').onclick=()=>{const blob=new Blob([JSON.stringify({kind:'토지이동�
 $('gdImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text()),arr=Array.isArray(o)?o:o.glyphs;if(!Array.isArray(arr))throw 0;const D=gdict();let n=0;arr.forEach(g=>{if(g&&typeof g.k==='string'&&g.k.length===GN*GN&&g.c&&!D.some(x=>x.k===g.k&&x.c===g.c)){D.push({k:g.k,ar:+g.ar||1,rel:+g.rel||0,c:String(g.c).slice(0,2)});n++}});gsave();renderUnknown();toast(`사전에 ${n}글자를 더했습니다`)}catch(err){toast('글자 사전 파일이 아닙니다')}};
 
 renderList();try{$('gdN').textContent=gdict().length}catch(e){}
-window.LF_DBG={lexPick:r=>lexPick(r),ctcScore:(r,s)=>ctcScore(r,s),setLexMax:v=>LEXMAX=v,cardBox:()=>cardBox(),goyuJibun:t=>goyuJibun(t),textLines:z=>textLines(z),readCard:z=>readCard(z),aiRec:c=>aiRec(c),colorCrop:b=>colorCrop(b)};window.LF_GLYPH={glyphsOf,binCv,piecesAlong,groupGlyph,runs,get pimgs(){return pimgs}};
+window.LF_DBG={lexPick:r=>lexPick(r),ctcScore:(r,s)=>ctcScore(r,s),setLexMax:v=>LEXMAX=v,cardBox:()=>cardBox(),goyuJibun:t=>goyuJibun(t),textLines:z=>textLines(z),readCard:z=>readCard(z),aiRec:c=>aiRec(c),colorCrop:b=>colorCrop(b),aiReady:()=>aiReady()};window.LF_GLYPH={glyphsOf,binCv,piecesAlong,groupGlyph,runs,get pimgs(){return pimgs}};
 }
 </script>
+<script src="../a11y.js" defer></script>
 </body></html>

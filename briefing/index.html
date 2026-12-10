@@ -211,5 +211,6 @@ $('#btnPrint').onclick=()=>{const prev=sec;if(sec!=='전체'){sec='전체';chips
 fetch('data/index.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{IDX=j;if(!IDX.length){$('#dTitle').textContent='아직 브리핑이 없습니다';return}route()}).catch(()=>{$('#dTitle').textContent='브리핑 목록을 불러오지 못했습니다'});
 }
 </script>
+<script src="../a11y.js" defer></script>
 </body>
 </html>

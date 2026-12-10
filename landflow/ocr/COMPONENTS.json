@@ -1,0 +1,152 @@
+{
+ "title": "대장 판독 구성요소 명세서",
+ "updated": "2026-12-11",
+ "note": "파일을 바꾸면 tools/update_integrity.py 실행. 화면은 integrity(SRI)와 SHA-256으로 원본과 같은지 확인한 뒤에만 실행합니다.",
+ "components": [
+  {
+   "file": "landflow/ocr/pdf.min.js",
+   "name": "pdf.js",
+   "version": "3.2.146",
+   "source": "https://github.com/mozilla/pdf.js",
+   "license": "Apache-2.0",
+   "use": "PDF 열기",
+   "bytes": 282922,
+   "sha256": "7662af706ecbf4ae9ba0f4f4ea50636617646c31d6c67aeca2338b1805a11c07",
+   "sri": "sha384-8/T5C9q93sPPSQYE2EU+QtZaqZGcW3dcbxuwon11yPZgKF07ah71vKoE6a4v6OM9"
+  },
+  {
+   "file": "landflow/ocr/pdf.worker.min.js",
+   "name": "pdf.js worker",
+   "version": "3.2.146",
+   "source": "https://github.com/mozilla/pdf.js",
+   "license": "Apache-2.0",
+   "use": "PDF 열기(같은 화면 안에서 실행)",
+   "bytes": 1074897,
+   "sha256": "4efa4f25d5f14e309922fb568e3b653ebc53cdb0d60b85bdefd22b30cb0a7a22",
+   "sri": "sha384-wFKgV8ziCblwuQ4h2NvRLxpEazNB1dgis8HAYz5YaNbxpmMZ3kQDmDT9IPXPRD/o"
+  },
+  {
+   "file": "landflow/ocr/cmaps-ko.js",
+   "name": "pdf.js CMap(한국어)",
+   "version": "3.2.146",
+   "source": "https://github.com/mozilla/pdf.js",
+   "license": "Apache-2.0",
+   "use": "한글화 PDF 글자 해석",
+   "bytes": 214404,
+   "sha256": "a5fc28ce0ce257668092a033fd028a7a33d4fab276e4ea21d33b5a3842579355",
+   "sri": "sha384-Mhor+LD1b2gYgAzT33QNcNzwplzrgQpqexJN/X2DcuzPgNUVlrHHridP9OG6z8sN"
+  },
+  {
+   "file": "landflow/ocr/tesseract-core-lstm.wasm.js",
+   "name": "tesseract.js-core",
+   "version": "7.0.0",
+   "source": "https://github.com/naptha/tesseract.js-core",
+   "license": "Apache-2.0",
+   "use": "기본 판독 엔진",
+   "bytes": 3896484,
+   "sha256": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+   "sri": "sha384-ljppwjVnA7rpAU/v9enQiR6pXDStaEAYw9I+7ddiEynJcmDNnjHCmcvizBeO3cSA"
+  },
+  {
+   "file": "landflow/ocr/lang-kor.js",
+   "name": "tessdata_fast kor",
+   "version": "기록 없음(확인 필요)",
+   "source": "https://github.com/tesseract-ocr/tessdata_fast",
+   "license": "Apache-2.0",
+   "use": "한국어 판독 자료",
+   "bytes": 2236622,
+   "sha256": "41fae3c7b4b28a17d0cb7a1a315bab9f5027e085dbcfd974a196e79e5f704b8b",
+   "sri": "sha384-bWxTzFNUh6bcH6vsoBLzadbbtHT2hwJmqeNhUiX90fAtR+sjhAU/MJKzDFckpgNg"
+  },
+  {
+   "file": "landflow/ocr/lang-chi_tra.js",
+   "name": "tessdata_fast chi_tra",
+   "version": "기록 없음(확인 필요)",
+   "source": "https://github.com/tesseract-ocr/tessdata_fast",
+   "license": "Apache-2.0",
+   "use": "한자 판독 자료",
+   "bytes": 3155594,
+   "sha256": "40e5485018af2e5d8dbe336aa1003fe9f7225aceec7b85222de9585222721b31",
+   "sri": "sha384-N/uaH2nD7z1qrn/EpN96zaYBxm2iVOP8IkiQfYSykqM8XUc0SPqVYG0EVONIa4PN"
+  },
+  {
+   "file": "landflow/ocr/glyphs-seed.js",
+   "name": "글자 사전(자체)",
+   "version": "-",
+   "source": "자체 작성",
+   "license": "자체",
+   "use": "한글화 부책 글자 모양 사전",
+   "bytes": 86540,
+   "sha256": "1a72ed149039f20a40ba83939de73ef23e8da49d6b2019ce16f100ae8c6a181b",
+   "sri": "sha384-STHyU322eLFRbAoAUB8czhYqgVEm+bXXkrZVKcXweEeCsp3KaUV/qfGNA9kz7OHm"
+  },
+  {
+   "file": "landflow/ocr/rules.js",
+   "name": "판독 점검 규칙(자체)",
+   "version": "-",
+   "source": "자체 작성",
+   "license": "자체",
+   "use": "연혁 문구·일자·지번 점검",
+   "bytes": 10303,
+   "sha256": "dbb9d6c35a36a7d7a43e7ddee6d50d1fe6f501339a91148539cae1f97f673c0e",
+   "sri": "sha384-QRQrXJeGTUltNa+K4r48QbJfUvZhjRfKYQoxwMrzx/Y/Eu/J6t7NLIbvcj2H6tAi"
+  },
+  {
+   "file": "landflow/ocr/ai/ort.wasm.min.js",
+   "name": "ONNX Runtime Web",
+   "version": "1.20.1",
+   "source": "https://github.com/microsoft/onnxruntime (npm onnxruntime-web)",
+   "license": "MIT",
+   "use": "로컬 AI 실행 엔진",
+   "bytes": 49026,
+   "sha256": "e66568724f8848e57cc2a56e4bea3a5b86ce3ff81b2da11eac8ed7ab02b27bd4",
+   "sri": "sha384-6hgW9I+eQKl5CrHLstudPd4L3E2eTYHm+qNKvf4pI+RZnfBJILOHAiaalHV+trgG"
+  },
+  {
+   "file": "landflow/ocr/ai/ort-wasm-simd-threaded.mjs",
+   "name": "ONNX Runtime Web 로더",
+   "version": "1.20.1",
+   "source": "https://github.com/microsoft/onnxruntime (npm onnxruntime-web)",
+   "license": "MIT",
+   "use": "로컬 AI 실행 엔진",
+   "bytes": 24618,
+   "sha256": "745eb7c0ce6f18a6aa521971b2877babc7ffb27eecb58ab3bc6e5ef4692672e8",
+   "sri": "sha384-SyfqCcawqO3udRV2twBwYuuR4Wh7Nj/yfAxyfN6UltDOh5VTrJH4aT9HfEvthS02"
+  },
+  {
+   "file": "landflow/ocr/ai/ort-wasm.js",
+   "name": "ONNX Runtime Web WebAssembly",
+   "version": "1.20.1",
+   "source": "https://github.com/microsoft/onnxruntime (npm onnxruntime-web)",
+   "license": "MIT",
+   "use": "로컬 AI 실행 엔진(base64)",
+   "bytes": 14994736,
+   "sha256": "c5c562a3de733c3ee988ea39a4baf387ac6992920a81f232edc62127d895fc94",
+   "sri": "sha384-SPx3W3bUCKdVkAD7eW8byAtNZr1rO79sVKEgxztmLzbHjKC/dGCVuSIilo0kTqEs",
+   "decoded_sha256": "207d02be4591c156b0a98f024f3d58005b5b04c92274d759fb390338c63559ea"
+  },
+  {
+   "file": "landflow/ocr/ai/kor-model.js",
+   "name": "korean_PP-OCRv5_mobile_rec (ONNX 변환본)",
+   "version": "PP-OCRv5",
+   "source": "원본 PaddlePaddle/PaddleOCR(Hugging Face PaddlePaddle) · 변환본 제3자(Hugging Face monkt/paddleocr-onnx) — 원본 동일성 미검증, 공식 변환본 교체 예정",
+   "license": "Apache-2.0",
+   "use": "로컬 AI 한국어 줄 인식 모델(base64)",
+   "bytes": 17868359,
+   "sha256": "147c5717c98999c08776f16847b7d74eedbf1aef799cf2042e14f8c8a08f0a7c",
+   "sri": "sha384-399iDwZf+V9/okzHm1B6MsSQQBT9Hubmwf4RdKT4K28QiYqjewHeVeWSzP4MZRUv",
+   "decoded_sha256": "322f140154c820fcb83c3d24cfe42c9ec70dd1a1834163306a7338136e4f1eaa"
+  },
+  {
+   "file": "landflow/ocr/ai/kor-dict.js",
+   "name": "korean_PP-OCRv5 글자 목록",
+   "version": "PP-OCRv5",
+   "source": "PaddlePaddle/PaddleOCR",
+   "license": "Apache-2.0",
+   "use": "로컬 AI 글자 목록",
+   "bytes": 83306,
+   "sha256": "62cbf5ea1d7d5e58e162a7706c66dbdfbbe549f1943b4eaaffb13855a6acf3e0",
+   "sri": "sha384-VruJoeDh980Y68EkOF1cTbv8wMVeMQgCF1uKhIgb984lq3gAs8QOEWQobbrdD5dZ"
+  }
+ ]
+}
