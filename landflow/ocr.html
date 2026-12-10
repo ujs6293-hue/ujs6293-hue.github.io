@@ -61,6 +61,8 @@ textarea{width:100%;min-height:130px;font:13px/1.5 ui-monospace,Consolas,monospa
 .mlist li{display:flex;gap:6px;align-items:center;padding:3px 0;border-bottom:1px solid var(--rule)}
 .mlist li b{color:var(--red);font-weight:600}.mlist li button{margin-left:auto;min-height:24px;padding:0 7px;font-size:12px}
 .tbl{overflow:auto;border:1px solid var(--rule);border-radius:6px;margin-top:8px}
+.fl{display:block;font-size:11.5px;line-height:1.35;border-radius:4px;padding:1px 5px;margin:1px 0;white-space:normal;min-width:0}.fl.warn{background:var(--warnSoft);color:var(--warn);font-weight:600}.fl.info{background:#eef3fb;color:var(--blue)}.fl.ok{background:#eaf5ea;color:var(--green)}
+tr.need td{background:#fffaf2}#tb td:nth-child(3){min-width:170px;max-width:220px}#tb input[data-k=date]{min-width:104px}#tb input[data-k=type]{min-width:84px}#tb input[data-k=from],#tb input[data-k=to]{min-width:70px}.chkSum{font-size:13.5px;margin:8px 0 0;padding:6px 10px;border-radius:6px;background:var(--panel)}.chkSum:empty{display:none}.chkSum b.w{color:var(--warn)}
 table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
 th{background:var(--panel);color:var(--mute);font-weight:500;text-align:left;padding:5px;white-space:nowrap}
 td{border-top:1px solid var(--rule);padding:2px}
@@ -93,6 +95,7 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0
 <script src="ocr/pdf.worker.min.js" defer></script>
 <script src="ocr/cmaps-ko.js" defer></script>
 <script src="ocr/glyphs-seed.js" defer></script>
+<script src="ocr/rules.js" defer></script>
 <script src="ocr/tesseract-core-lstm.wasm.js" defer></script>
 <script src="ocr/lang-kor.js" defer></script>
 </head><body>
@@ -146,13 +149,13 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0
     </div>
     <div class="card"><h2><span>3</span>연혁 정리 → 흐름도</h2>
       <div class="bar"><button id="parse">후보 다시 만들기</button><button class="pri" id="send" disabled>➜ 흐름도로 보내기</button><button id="copy" disabled>표 복사</button></div>
-      <p class="help">일자(단기·소화·대정·명치·광무·융희, 한자 숫자도 서기로)·사유·지번·지목·면적(정단무보·평)을 찾아 정리합니다. 분할로 다른 지번이 생긴 건은 <b>남는 필지</b>도 함께 만듭니다.</p>
-      <div class="tbl"><table><thead><tr><th>#</th><th>✓</th><th>일자</th><th>사유</th><th>이전 지번</th><th>결과 지번</th><th>지목</th><th>면적</th><th>원문</th></tr></thead><tbody id="tb"><tr><td colspan="9" class="help" style="padding:10px">아직 후보가 없습니다</td></tr></tbody></table></div>
+      <p class="help">일자(단기·소화·대정·명치·광무·융희, 한자 숫자도 서기로)·사유·지번·지목·면적(정단무보·평)을 찾아 정리합니다. 분할로 다른 지번이 생긴 건은 <b>남는 필지</b>도 함께 만듭니다. <b>확인</b> 칸: 판독이 조금 틀린 연혁 문구는 표준 문구 사전으로 고치고(바꾼 내용 표시), 일자·지번·지목·면적(평↔㎡ 환산)·줄 순서·판독 신뢰도를 점검해 <span style="color:var(--warn);font-weight:600">주황색</span>으로 알립니다. 주황색 줄을 먼저 원본과 대조하세요.</p>
+      <p class="chkSum" id="chkSum"></p><div class="tbl"><table><thead><tr><th>#</th><th>✓</th><th>확인</th><th>일자</th><th>사유</th><th>이전 지번</th><th>결과 지번</th><th>지목</th><th>면적</th><th>원문</th></tr></thead><tbody id="tb"><tr><td colspan="10" class="help" style="padding:10px">아직 후보가 없습니다</td></tr></tbody></table></div>
       <div class="flowp" id="flowp" hidden></div>
     </div>
   </section>
 </main>
-<footer>시범 기능 · 자동 판독과 자동 가리기는 놓치거나 틀릴 수 있으니 반드시 원본 대장과 대조하세요. 가린 자료라도 외부 AI에 넣을 수 있는지는 기관 보안규정과 승인된 AI 범위를 확인해야 합니다. 글자 사전은 이 PC 브라우저에만 저장되며, ‘사전 내보내기’ 파일로 동료·시군과 나눌 수 있습니다(글자 모양만 들어 있고 대장 내용은 없음). 사용 부품: pdf.js(Apache-2.0), Tesseract 판독 엔진·언어 자료(Apache-2.0) — 모두 이 사이트에 함께 올린 파일을 씁니다.</footer>
+<footer>시범 기능 · 자동 판독과 자동 가리기는 놓치거나 틀릴 수 있으니 반드시 원본 대장과 대조하세요. 가린 자료라도 외부 AI에 넣을 수 있는지는 기관 보안규정과 승인된 AI 범위를 확인해야 합니다. 글자 사전은 이 PC 브라우저에만 저장되며, ‘사전 내보내기’ 파일로 동료·시군과 나눌 수 있습니다(글자 모양만 들어 있고 대장 내용은 없음). 판독 보정·검증 규칙(ocr/rules.js)은 표준 문구 사전과 점검 규칙으로 후보를 고치고 표시할 뿐, 원본 대조를 대신하지 않습니다. 사용 부품: pdf.js(Apache-2.0), Tesseract 판독 엔진·언어 자료(Apache-2.0) — 모두 이 사이트에 함께 올린 파일을 씁니다.</footer>
 <div class="toast" id="toast"></div>
 <div class="modal" id="aiModal" hidden role="dialog" aria-modal="true" aria-labelledby="aiMt"><div class="box">
   <h3 id="aiMt"><span class="ck" aria-hidden="true">✓</span>로컬 AI 판독 이용 안내</h3>
@@ -586,15 +589,17 @@ const normJ=t=>norm(String(t||'')).replace(/[^\d산\-]/g,'').replace(/^(\d)/,'$1
 const OLDJ={분묘지:'묘지',묘지:'묘지',지소:'유지',池沼:'유지',잡종지:'잡종지',대지:'대',垈地:'대',전:'전',답:'답',대:'대',임야:'임야',도로:'도로',구거:'구거',하천:'하천',제방:'제방',과수원:'과수원',철도용지:'철도용지',수도용지:'수도용지',공원지:'공원',사사지:'종교용지',사적지:'사적지',염전:'염전',광천지:'광천지',목장용지:'목장용지'};
 const jimokOf=t=>{t=String(t||'').replace(/\s/g,'');for(const [k,v] of JIM)if(t===k)return v;return OLDJ[t]||OLDJ[t.replace(/지$/,'')]||t};
 /* 한글화 부책 한 기록(지목·지적·연혁) → 연혁 후보 */
-function parseHan(r,ctx,n){const me=ctx.me,out=[];const jm=jimokOf(r.지목),ar=norm(r.지적||'').replace(/\s/g,'');
-  const fixed=norm(r.연혁||'').split(/(?=\d{4}\s*년\s*\d{1,2}\s*월)/).map(x=>x.trim()).filter(Boolean);
+function parseHan(r,ctx,n){const me=ctx.me,out=[];const jm=jimokOf(r.지목),ar=norm(r.지적||'').replace(/\s/g,'');const FX=window.LF_RULES?LF_RULES.fixLine(r.연혁||''):{text:r.연혁||'',fixes:[]};
+  const fixed=norm(FX.text).split(/(?=\d{4}\s*년\s*\d{1,2}\s*월)/).map(x=>x.trim()).filter(Boolean);
   /* 앞 건의 사유 뒤에 붙은 말(예: 분할 + '토지대장등록지')은 다음 날짜 건의 설명이므로 옮김 */
   for(let i=0;i<fixed.length-1;i++){const m=fixed[i].match(/(분할|합병|등록전환|지목변경|사정|말소|정정|변경)/);if(!m)continue;const cut=m.index+m[0].length,tail=fixed[i].slice(cut).trim();if(tail&&/(대장\s*등록|등록지)\s*$/.test(tail)){fixed[i]=fixed[i].slice(0,cut);fixed[i+1]=tail+' '+fixed[i+1]}}
   for(const sg of (fixed.length?fixed:[''])){const raw=sg;let cs=sg?parseLine(sg,me):[];
     if(/토지대장\s*등록|등록\s*전환|대장\s*등록/.test(sg)&&/말소|폐쇄|전환/.test(sg)){const to=ctx.jy&&/\d/.test(ctx.jy)?ctx.jy:'';cs=[{ok:true,date:dateOf(sg),type:to?'등록전환':'등록말소',from:me,to:to||'',jimok:'',area:'',raw}]}
     if(!cs.length&&(jm||ar))cs=[{ok:true,date:'',type:'기타',from:me,to:me,jimok:'',area:'',raw:raw||'(연혁 없음)'}];
-    cs.forEach(c=>{if(c.type==='등록전환'){if(!c.jimok)c.jimok=jm}else if(c.type!=='등록말소'){if(!c.jimok)c.jimok=jm;if(!c.area&&!c.kid)c.area=ar}c.n=n;c.raw=(c.raw||raw)+(ctx.dong?` [${ctx.dong}]`:'');out.push(c)})}
+    cs.forEach(c=>{c.fixes=FX.fixes;if(c.type==='등록전환'){if(!c.jimok)c.jimok=jm}else if(c.type!=='등록말소'){if(!c.jimok)c.jimok=jm;if(!c.area&&!c.kid)c.area=ar}c.n=n;c.raw=(c.raw||raw)+(ctx.dong?` [${ctx.dong}]`:'');out.push(c)})}
   return out}
+/* 판독한 줄의 신뢰도: 화면의 글이 판독 결과 그대로인 줄만 (고친 줄은 담당자 확인으로 봄) */
+function confOf(x){const k=String(x).replace(/\s/g,'');let v=null;for(const e of ents){const t=String(e.t||'').replace(/\s/g,'');if(t&&k.includes(t)&&e.conf!=null)v=v==null?e.conf:Math.min(v,e.conf)}return v}
 function makeC(){if(kind==='han'||/^지번 .*\|/.test($('txt').value.trim())){const lines=$('txt').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);const ctx={me:($('jb').value||'').trim()};cands=[];let n=0;
     for(const l of lines){const f={};l.split('|').forEach(part=>{const m=part.trim().match(/^(\S+)\s*(.*)$/);if(m)f[m[1]]=m[2].trim()});
       if(f['지번']!=null&&f['연혁']==null){if(f['지번']&&f['지번']!=='?')ctx.me=normJ(f['지번']);ctx.dong=f['동리']||'';ctx.jy=normJ(f['적요']||'');continue}
@@ -602,16 +607,19 @@ function makeC(){if(kind==='han'||/^지번 .*\|/.test($('txt').value.trim())){co
       if(f['연혁']!=null||f['지목']!=null){n++;cands.push(...parseHan(f,ctx,n))}}
     cands.sort((a,b)=>(a.date||'9999')<(b.date||'9999')?-1:(a.date||'9999')>(b.date||'9999')?1:0);renderC();return}
 const me=($('jb').value||'').trim(),L=[],hasT=s=>TYPEX.some(([re])=>re.test(s)||re.test(norm(s)));$('txt').value.split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{const P=L[L.length-1];if(P&&!dateOf(norm(x))&&((x.length<=12&&/^[가-힣]/.test(x))||(dateOf(norm(P))&&!hasT(P))))L[L.length-1]+=' '+x;else L.push(x)});
-  cands=[];L.forEach((x,i)=>parseLine(x,me).forEach(c=>cands.push({...c,n:i+1,raw:c.raw+(cardDong?` [${cardDong}]`:'')})));cands.sort((a,b)=>(a.date||'9999')<(b.date||'9999')?-1:(a.date||'9999')>(b.date||'9999')?1:0);renderC()}
-function renderC(){$('tb').innerHTML=cands.length?cands.map((c,i)=>`<tr data-i="${i}"><td class="n">${c.n||''}</td><td><input type="checkbox" data-k="ok" ${c.ok?'checked':''}></td>${['date','type','from','to','jimok','area'].map(k=>`<td><input data-k="${k}" value="${esc(c[k])}" ${k==='date'?'placeholder="YYYY-MM-DD"':''}></td>`).join('')}<td style="color:var(--mute);font-size:12px;max-width:220px">${esc(c.raw)}</td></tr>`).join(''):'<tr><td colspan="9" class="help" style="padding:10px">일자나 사유가 있는 줄을 찾지 못했습니다. 위 글을 고치거나 직접 적어 보세요.</td></tr>';
+  cands=[];L.forEach((x,i)=>{const FX=window.LF_RULES?LF_RULES.fixLine(x):{text:x,fixes:[]},cf=confOf(x);parseLine(FX.text,me).forEach(c=>cands.push({...c,n:i+1,raw:c.raw+(cardDong?` [${cardDong}]`:''),orig:FX.fixes.length?x:'',fixes:FX.fixes,conf:cf}))});cands.sort((a,b)=>(a.date||'9999')<(b.date||'9999')?-1:(a.date||'9999')>(b.date||'9999')?1:0);renderC()}
+function flagsOf(){try{return window.LF_RULES?LF_RULES.check(cands):cands.map(()=>[])}catch(e){return cands.map(()=>[])}}
+function renderC(){const FL=flagsOf();cands.forEach((c,i)=>c.flags=FL[i]||[]);const nW=cands.filter(c=>c.ok&&c.flags.some(f=>f.lv==='warn')).length,nF=cands.filter(c=>(c.fixes||[]).length).length,nOk=cands.filter(c=>c.flags.some(f=>f.lv==='ok')).length;
+  $('chkSum').innerHTML=cands.length?(nW?`<b class="w">⚠ 확인 필요 ${nW}건</b> (주황색 줄)`:'✔ 규칙 점검에서 걸린 건이 없습니다 (그래도 원본 대조 필요)')+(nF?` · 자동 보정 ${nF}건`:'')+(nOk?` · 평↔㎡ 환산 일치 ${nOk}건`:''):'';
+  $('tb').innerHTML=cands.length?cands.map((c,i)=>`<tr data-i="${i}"${c.ok&&c.flags.some(f=>f.lv==='warn')?' class="need"':''}><td class="n">${c.n||''}</td><td><input type="checkbox" data-k="ok" ${c.ok?'checked':''}></td><td>${c.flags.map(f=>`<span class="fl ${f.lv}">${f.lv==='warn'?'⚠ ':f.lv==='ok'?'✔ ':''}${esc(f.m)}</span>`).join('')||'<span class="fl ok">✔</span>'}</td>${['date','type','from','to','jimok','area'].map(k=>`<td><input data-k="${k}" value="${esc(c[k])}" ${k==='date'?'placeholder="YYYY-MM-DD"':''}></td>`).join('')}<td style="color:var(--mute);font-size:12px;max-width:220px"${c.orig?` title="판독 원문: ${esc(c.orig)}"`:''}>${esc(c.raw)}${c.orig?`<br><s style="opacity:.7">${esc(c.orig)}</s>`:''}</td></tr>`).join(''):'<tr><td colspan="10" class="help" style="padding:10px">일자나 사유가 있는 줄을 찾지 못했습니다. 위 글을 고치거나 직접 적어 보세요.</td></tr>';
   $('send').disabled=$('copy').disabled=!cands.length;
   const f=$('flowp'),ok=cands.filter(c=>c.ok);f.hidden=!ok.length;if(ok.length){const js=new Set();ok.forEach(c=>{js.add(c.to);c.from.split(/,\s*/).forEach(x=>x&&js.add(x))});
     f.innerHTML=`<b>흐름도 미리보기</b> · ${ok.length}건 · 관련 지번 ${[...js].filter(Boolean).map(esc).join(', ')}<br>`+ok.map(c=>`${esc(c.date||'일자?')} <b>${esc(c.type)}</b> ${esc(c.from||'')}${c.from&&c.from!==c.to?' → ':''}${c.from===c.to?'':esc(c.to)}${c.jimok?' · '+esc(c.jimok):''}${c.area?' · '+esc(c.area):''}`).join('<br>')}}
-$('tb').addEventListener('input',e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const c=cands[+tr.dataset.i],k=e.target.dataset.k;c[k]=k==='ok'?e.target.checked:e.target.value;renderPrev()});
+$('tb').addEventListener('input',e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const c=cands[+tr.dataset.i],k=e.target.dataset.k;c[k]=k==='ok'?e.target.checked:e.target.value;if(k!=='ok')c.conf=null;renderPrev()});/* 담당자가 고친 줄은 판독 신뢰도 경고를 끔 */
 const renderPrev=()=>{const a=document.activeElement,k=a&&a.dataset&&a.dataset.k,tr=a&&a.closest&&a.closest('tr[data-i]');const ii=tr?+tr.dataset.i:-1,pos=a&&a.selectionStart;renderC();if(ii>=0&&k){const el=document.querySelector(`#tb tr[data-i="${ii}"] [data-k="${k}"]`);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}};
 $('parse').onclick=()=>{makeC();toast(cands.length?`후보 ${cands.length}건을 만들었습니다`:'후보를 찾지 못했습니다')};
 $('jb').addEventListener('change',()=>{if($('txt').value.trim())makeC()});
-const rowsOut=()=>cands.filter(c=>c.ok).map(c=>({date:c.date,type:c.type,from:c.from,to:c.to,jimok:c.jimok,area:c.area,owner:'',note:'대장 판독(확인 필요): '+c.raw.slice(0,60),src:'수기'}));
+const rowsOut=()=>cands.filter(c=>c.ok).map(c=>({date:c.date,type:c.type,from:c.from,to:c.to,jimok:c.jimok,area:c.area,owner:'',note:'대장 판독(확인 필요): '+c.raw.slice(0,60)+((c.flags||[]).some(f=>f.lv==='warn')?' · ⚠ '+(c.flags||[]).filter(f=>f.lv==='warn').map(f=>f.m).join(', ').slice(0,120):''),src:'수기'}));
 $('send').onclick=()=>{const r=rowsOut();if(!r.length)return toast('체크된 후보가 없습니다');LS.set('land-flow-ocr-inbox',{at:new Date().toISOString(),jibun:$('jb').value.trim(),rows:r});toast(`${r.length}건을 보냈습니다 · 흐름도 화면에서 ‘대장 판독 결과’를 넣으세요`)};
 $('copy').onclick=async()=>{const t=rowsOut().map(r=>[r.date,r.type,r.from,r.to,r.jimok,r.area,'',r.note].join('\t')).join('\n');try{await navigator.clipboard.writeText(t);toast('표를 복사했습니다 · 흐름도의 「연혁표 → 붙여넣기」에 붙이세요')}catch(e){$('txt').value=t;toast('복사가 막혀 위 칸에 표를 넣었습니다 · 직접 복사하세요')}};
 window.addEventListener('resize',()=>{if(work)draw()});
