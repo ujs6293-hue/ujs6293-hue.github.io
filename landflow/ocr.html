@@ -34,6 +34,11 @@ button:disabled{opacity:.4;pointer-events:none}
 select,input[type=text],input:not([type]){font:inherit;font-size:14px;border:1px solid var(--rule);border-radius:6px;padding:5px 8px;background:var(--bg);color:var(--ink)}
 .stage{position:relative;border:1px solid var(--rule);border-radius:8px;background:var(--panel);height:min(74vh,900px);overflow:auto}
 .stage canvas{display:block;cursor:crosshair}
+.stage.pan,.stage.pan canvas{cursor:grab}
+#viewSec.full{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:12px 16px}
+#viewSec.full .stage{height:calc(100vh - 150px)}
+#viewSec.full .kind{display:none}
+.zp{font-size:12.5px;color:var(--mute);min-width:40px;display:inline-block;text-align:right}
 .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);padding:20px;border:2px dashed var(--rule);border-radius:8px;margin:10px;cursor:pointer}
 .empty.on{border-color:var(--main);background:var(--mainSoft)}
 .empty b{font-size:18px;color:var(--ink)}
@@ -89,7 +94,7 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0
     <span style="color:#9fc0de">직접 확인: <kbd>F12</kbd> → 네트워크 탭에서 판독 중 나가는 요청이 없는지 보세요</span></div>
 </header>
 <main>
-  <section>
+  <section id="viewSec">
     <div class="kind" role="group" aria-label="대장 종류">
       <button id="kCard" class="on" data-k="card">카드대장 · 가로형<small>연혁이 가로 줄로 · 줄마다 한 건</small></button>
       <button id="kHan" data-k="han">부책 한글화 PDF · 자동<small>칸 이름으로 구조 파악 · 글자 사전으로 정확히 읽기</small></button>
@@ -104,11 +109,13 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0
     <div class="bar">
       <div class="seg" role="group" aria-label="그리기 모드"><button id="mRead" class="on" title="끌어서 연혁이 적힌 범위를 지정합니다">▭ 연혁 범위</button><button id="mMask" title="끌어서 가릴 칸을 그립니다">■ 가리기 칸</button></div>
       <button id="rot" title="90도 회전">⟳ 회전</button>
-      <label style="font-size:13px;color:var(--mute)">배율 <input type="range" id="zoom" min="15" max="200" value="60" style="width:100px;vertical-align:middle"></label>
+      <label style="font-size:13px;color:var(--mute)">배율 <input type="range" id="zoom" min="10" max="300" value="60" style="width:100px;vertical-align:middle"></label><span class="zp" id="zp">60%</span>
+      <button id="fitBtn" title="화면 너비에 맞춥니다 (Ctrl+0)">↔ 맞춤</button>
+      <button id="fullBtn" title="판독 화면을 전체화면으로 크게 봅니다 (Esc로 닫기)">⛶ 전체화면</button>
       <button id="undo" title="마지막에 그린 칸 지우기">되돌리기</button>
     </div>
     <div class="stage" id="stage"><canvas id="cv" hidden></canvas><div class="empty" id="drop"><div><b>📄 대장 PDF를 여기에 끌어다 놓거나 눌러서 고르세요</b><br>스캔 PDF·전자 PDF 모두 됩니다 (사진 JPG·PNG도 가능)<br><small>파일은 업로드되지 않고 이 화면에서만 처리됩니다</small></div></div></div>
-    <div class="legend"><span><i style="border:2px dashed #1f5fbf;background:transparent"></i>연혁 범위</span><span><i style="border:2px solid #2e7d32;background:rgba(46,125,50,.08)"></i>읽은 한 건(번호)</span><span><i style="background:rgba(179,38,30,.45)"></i>가릴 칸</span><span>칸을 <b>클릭</b>하면 지워집니다</span></div>
+    <div class="legend"><span><i style="border:2px dashed #1f5fbf;background:transparent"></i>연혁 범위</span><span><i style="border:2px solid #2e7d32;background:rgba(46,125,50,.08)"></i>읽은 한 건(번호)</span><span><i style="background:rgba(179,38,30,.45)"></i>가릴 칸</span><span>칸을 <b>클릭</b>하면 지워집니다</span><span>휠: 확대·축소 · <b>Space+끌기</b>(또는 휠 버튼 끌기): 화면 이동 · Ctrl+0: 맞춤</span></div>
   </section>
   <section>
     <div class="card"><h2><span>1</span>개인정보 가리기</h2>
@@ -182,8 +189,30 @@ $('stage').addEventListener('dragleave',()=>$('drop').classList.remove('on'));
 $('stage').addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('on');openFile(e.dataTransfer.files[0])});
 function build(){const w=rot%180?src.height:src.width,h=rot%180?src.width:src.height;work=document.createElement('canvas');work.width=w;work.height=h;const c=work.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,w,h);c.translate(w/2,h/2);c.rotate(rot*Math.PI/180);c.drawImage(src,-src.width/2,-src.height/2)}
 $('rot').onclick=()=>{if(!src)return;rot=(rot+90)%360;masks=[];zones=[];ents=[];if(rot)ptext=[];badge(false);build();fit();renderList();toast(rot?'회전했습니다 · 회전한 쪽은 판독(OCR)으로 읽습니다':'원래 방향')};
-let Z=.6;function fit(){const s=$('stage');Z=Math.min(1,(s.clientWidth-20)/work.width);$('zoom').value=Math.round(Z*100);draw()}
-$('zoom').oninput=e=>{Z=e.target.value/100;draw()};
+let Z=.6;function zui(){$('zoom').value=Math.round(Z*100);$('zp').textContent=Math.round(Z*100)+'%'}
+function fit(){if(!work)return;const s=$('stage');Z=Math.min(1,(s.clientWidth-20)/work.width);zui();draw()}
+$('zoom').oninput=e=>{Z=e.target.value/100;zui();draw()};
+/* 마우스 휠 확대·축소(커서 위치 기준) · Shift+휠은 옆으로 이동 · 가운데 버튼이나 Space+끌기로 화면 이동 */
+function zoomAt(nz,cx,cy){const s=$('stage'),r=s.getBoundingClientRect(),mx=cx-r.left,my=cy-r.top,ix=(s.scrollLeft+mx)/Z,iy=(s.scrollTop+my)/Z;
+  Z=Math.max(.1,Math.min(3,nz));zui();draw();s.scrollLeft=ix*Z-mx;s.scrollTop=iy*Z-my}
+$('stage').addEventListener('wheel',e=>{if(!work||e.shiftKey)return;e.preventDefault();zoomAt(Z*(e.deltaY<0?1.12:1/1.12),e.clientX,e.clientY)},{passive:false});
+let spaceDown=false,pan=null;
+document.addEventListener('keydown',e=>{const t=e.target,typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable);
+  if(e.code==='Space'&&!typing&&work){spaceDown=true;$('stage').classList.add('pan');e.preventDefault()}
+  if(e.key==='Escape'&&$('viewSec').classList.contains('full'))setFull(false);
+  if((e.ctrlKey||e.metaKey)&&!typing&&work){if(e.key==='0'){e.preventDefault();fit()}else if(e.key==='='||e.key==='+'){e.preventDefault();const r=$('stage').getBoundingClientRect();zoomAt(Z*1.2,r.left+r.width/2,r.top+r.height/2)}else if(e.key==='-'){e.preventDefault();const r=$('stage').getBoundingClientRect();zoomAt(Z/1.2,r.left+r.width/2,r.top+r.height/2)}}});
+document.addEventListener('keyup',e=>{if(e.code==='Space'){spaceDown=false;$('stage').classList.remove('pan')}});
+$('stage').addEventListener('pointerdown',e=>{if(!work||!(e.button===1||spaceDown))return;e.preventDefault();e.stopPropagation();const s=$('stage');pan={x:e.clientX,y:e.clientY,l:s.scrollLeft,t:s.scrollTop};s.setPointerCapture(e.pointerId)},true);
+$('stage').addEventListener('pointermove',e=>{if(!pan)return;const s=$('stage');s.scrollLeft=pan.l-(e.clientX-pan.x);s.scrollTop=pan.t-(e.clientY-pan.y)});
+$('stage').addEventListener('pointerup',()=>{pan=null});
+$('stage').addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault()});
+/* 전체화면 */
+function setFull(on){const v=$('viewSec');v.classList.toggle('full',on);$('fullBtn').textContent=on?'✕ 전체화면 닫기':'⛶ 전체화면';document.body.style.overflow=on?'hidden':'';
+  try{if(on&&v.requestFullscreen&&!document.fullscreenElement)v.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
+  setTimeout(fit,150)}
+$('fullBtn').onclick=()=>setFull(!$('viewSec').classList.contains('full'));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('viewSec').classList.contains('full'))setFull(false)});
+$('fitBtn').onclick=fit;
 function draw(){if(!work)return;cv.width=Math.round(work.width*Z);cv.height=Math.round(work.height*Z);g.setTransform(Z,0,0,Z,0,0);g.drawImage(work,0,0);
   for(const m of masks){g.fillStyle=m.src==='auto'?'rgba(179,38,30,.45)':'rgba(179,38,30,.75)';g.fillRect(m.x,m.y,m.w,m.h);g.strokeStyle='#b3261e';g.lineWidth=2/Z;g.strokeRect(m.x,m.y,m.w,m.h)}
   ents.forEach((e,i)=>{g.fillStyle='rgba(46,125,50,.07)';g.fillRect(e.x,e.y,e.w,e.h);g.strokeStyle='#2e7d32';g.lineWidth=1.5/Z;g.strokeRect(e.x,e.y,e.w,e.h);g.fillStyle='#2e7d32';g.font=`bold ${Math.round(14/Z)}px sans-serif`;g.fillText(String(i+1),e.x+3/Z,e.y+15/Z)});
