@@ -76,6 +76,8 @@ def main():
             sec['items'] = [['N', '※ 전일·전전일 관련 보도 없음']]
     if dropped:
         print('기간 초과로 제외:', ' / '.join(dropped))
+    # 담당자 요청(2026. 12. 11.): 직무 동향을 충남 주요이슈보다 먼저 싣는다
+    secs.sort(key=lambda s: 0 if s['name'].startswith('직무') else 1)
     sources = [l for s in secs for it in s['items'] if it[0] == 'R' for l in it[2]]
     out = {'date': date, 'sections': secs, 'sources': sources}
     ddir = os.path.join(repo, 'briefing', 'data')

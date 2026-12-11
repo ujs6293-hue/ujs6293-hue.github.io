@@ -4,7 +4,7 @@
    - 캐시 이름은 'axlab-portal-' 로 시작하며, 업데이트 때 이 이름의 옛 캐시만 지웁니다.
    - 화면(HTML)은 인터넷 우선 → 실패하면 저장본. 정상 응답(200)만 저장합니다.
    - 파일을 고치면 VER 값을 올리세요(화면 아래 버전 표시와 맞춤). */
-const VER='axlab-portal-2026.12.11';
+const VER='axlab-portal-2026.12.11.2';
 const PREFIX='axlab-portal-';
 const LEGACY=/^jijeok-axlab-v\d+$/;          // 예전 포털 캐시 이름(정리 대상)
 const BASE=new URL('./',self.registration.scope).pathname;   // 보통 '/'
