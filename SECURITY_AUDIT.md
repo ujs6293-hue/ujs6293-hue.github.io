@@ -25,7 +25,7 @@
 | 개발부담금 | `/chungnam-devcharge/` | IndexedDB `cn-devcharge`, localStorage `dc.*` | cdnjs(xlsx) | 있음 |
 | 확정측량 내역 | `/hwakjeong-survey-manager-web2/` | localStorage `hwakjeong_v1` | cdnjs(xlsx) | 없음(포털 SW 범위 안이었음) |
 | 현장지원 | `/jijeok-field/` | IndexedDB `hjfield` | jsDelivr(proj4·pptxgenjs·geotiff), Google Fonts, 브이월드 항공사진 | 있음 |
-| 표본검사 | `/cadastral-inspection-web/` | IndexedDB | 없음(모두 자체 보관, CSP 엄격) | 있음 |
+| 표본검사 | `/cadastral-inspection-web/` | IndexedDB | 자동 연결 없음(모두 자체 보관, CSP 엄격). 단, 사용자가 '지도에서 보기'를 누르면 판독한 주소가 네이버·카카오 지도로 전달됨 | 있음 |
 
 **서비스 간 데이터 전달**
 - 대장 판독 → 흐름도: `land-flow-ocr-inbox`(localStorage)
@@ -80,6 +80,8 @@
   - 연구용: `research/external-ai` 브랜치에 그대로 보존했습니다. 기관 승인 후 다시 반영할지 결정합니다.
 
 ## 4. 남은 위험 요약
+
+0. (독립 검증 추가) 흐름도는 브이월드 JSONP·cdnjs 스크립트를 같은 출처에서 실행합니다. 이 스크립트가 악성으로 바뀌면 같은 주소의 브라우저 저장자료를 읽을 수 있습니다 → [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md) 4장
 
 1. 외부 CDN 의존(xlsx·jsPDF·proj4·pptxgenjs 3.12·geotiff·Google Fonts): 무결성 검증이 없고, CDN이 차단되면 일부 기능을 쓸 수 없습니다.
 2. 같은 웹 출처 공유: 서비스별 출처 분리는 기관 도메인 등이 필요합니다.

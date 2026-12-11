@@ -504,6 +504,8 @@ const CW=226,LH=134,PADL=24,PADT=40,RHd=46;let BW=168,BH=96,FS=1;
 let SW=BW+56,RH=BH+70,RPT=false;const GUT=104;
 let view={mode:'v',base:''};
 try{Object.assign(view,JSON.parse(localStorage.getItem('land-flow-view')||'{}'))}catch(e){}
+/* 기준지번은 현재 흐름도 탭의 값을 우선(다른 탭·창에서 저장한 화면 설정과 어긋나 출력 제목이 다른 지번으로 나오는 문제 방지) */
+try{if(charts&&charts[ci]&&charts[ci].base&&charts[ci].base!==view.base)view.base=charts[ci].base}catch(e){}
 if(view.autoFit==null)view.autoFit=true;if(view.autoGap==null)view.autoGap=true;view.fs=view.fs||1;view.gH=view.gH??56;view.gV=view.gV??70;view.cut=view.cut||'1975-12-31';
 if(FRESH&&!view.base)view.base=SAMPLE_BASE;
 const applyGap=()=>{FS=view.fs||1;BW=Math.round(168*FS);BH=Math.round(96*FS);SW=BW+(+view.gH)*FS;RH=BH+(+view.gV)*FS};
@@ -923,7 +925,9 @@ function wsSave(){save();const nm=(view.base||charts[ci].base||'').replace(/[^\w
   toast('작업 파일에는 소유자 이름이 가리지 않고 들어갑니다 · 보관·전달에 주의하세요')}
 function wsLoad(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(t);let list;
     if(Array.isArray(o.charts))list=o.charts;else if(Array.isArray(o.rows))list=[{base:'',rows:o.rows}];else throw 0;
-    list=list.filter(c=>Array.isArray(c.rows)).map((c,k)=>({id:Date.now()+k,name:c.name||'',base:c.base||'',rows:c.rows.map(r=>({...mk([]),...r}))}));if(!list.length)throw 0;
+    /* 손상·다른 형식 파일 거르기: 연혁 줄은 객체여야 하고 날짜·사유·지번 중 하나는 있어야 함 */
+    const okRow=r=>r&&typeof r==='object'&&!Array.isArray(r)&&['date','type','from','to'].some(k=>typeof r[k]==='string');
+    list=list.filter(c=>c&&Array.isArray(c.rows)&&c.rows.every(okRow)&&(c.rows.length||Array.isArray(o.charts))).map((c,k)=>({id:Date.now()+k,name:c.name||'',base:c.base||'',rows:c.rows.map(r=>({...mk([]),...r}))}));if(!list.length)throw 0;
     save();const blank=charts.length===1&&(!charts[0].rows.length||isSample());const at=blank?0:charts.length;
     if(blank)charts=list;else charts.push(...list);ci=at;rows=charts[at].rows;view.base=charts[at].base||'';$('baseJ').value=view.base;saveView();hist=[];edRow=-1;$('ed').hidden=true;hit=-1;$('loadBand').hidden=true;refresh();
     toast(`작업 파일을 불러왔습니다 · 흐름도 ${list.length}개${blank?'':' (새 탭으로 추가)'}`)}).catch(()=>toast('흐름도 작업 파일(.json) 형식이 아닙니다'));e.target.value=''}

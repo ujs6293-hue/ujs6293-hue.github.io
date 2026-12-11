@@ -44,6 +44,7 @@
 | [SECURITY.md](SECURITY.md) | 보안정책, 오류·취약점 신고 |
 | [SECURITY_AUDIT.md](SECURITY_AUDIT.md) | 보안 점검 결과 |
 | [TEST_REPORT.md](TEST_REPORT.md) | 시험 결과 |
+| [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md) | 독립 검증 결과(서비스별 배포 판단) |
 | [OPERATIONS.md](OPERATIONS.md) | 운영·백업·복구·인수인계 |
 | [DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md) | 배포 전 점검표 |
 | [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | 외부 라이브러리·AI 모델 라이선스 |

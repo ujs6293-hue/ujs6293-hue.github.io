@@ -184,7 +184,7 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0
 const $=id=>document.getElementById(id);
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 let srcUrl='',src=null,work=null,rot=0,fname='',masks=[],zones=[],ents=[],mode='read',kind='card',drag=null,M=null,api=null,langs='',cands=[];
 let pend=[],maskAsked=false,cuts=[],gate=false;
 let pdf=null,pno=1,ptext=[],pimgs=[],lastGlyphs=[];/* ptext: 전자 PDF의 글자 조각 [{t,x,y,w,h}] (작업 그림 좌표) */
@@ -478,7 +478,7 @@ function norm1(b,W,x0,y0,x1,y1,em){const w=x1-x0,h=y1-y0,bits=new Uint8Array(GN*
   /* 작은 미리보기 */const c=document.createElement('canvas');c.width=w+4;c.height=h+4;const g2=c.getContext('2d');g2.fillStyle='#fff';g2.fillRect(0,0,c.width,c.height);g2.fillStyle='#000';for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++)if(b[y*W+x])g2.fillRect(x-x0+2,y-y0+2,1,1);
   return{k:Array.from(bits).join(''),ar:w/h,rel:h/Math.max(1,em),rw:w/Math.max(1,em),img:c.toDataURL()}}
 let GD=null;function gdict(){if(GD&&(GD._s||!window.GLYPH_SEED))return GD;GD=[];GD._s=!!window.GLYPH_SEED;const seen=new Set();const add=e=>{const key=e.k+'|'+e.c;if(seen.has(key))return;seen.add(key);GD.push(e)};(window.GLYPH_SEED||[]).forEach(add);LS.get(GK,[]).forEach(add);return GD}
-function gsave(){LS.set(GK,gdict().filter(e=>!e.seed))}
+function gsave(){if(!LS.set(GK,gdict().filter(e=>!e.seed)))toast('브라우저 저장이 막혀 글자 사전을 저장하지 못했습니다 · 「사전 내보내기」로 파일 보관하세요')}
 function gmatch(g){const D=gdict();let best=null,bs=1e9;for(const e of D){if(Math.abs(Math.log((e.ar||1)/(g.ar||1)))>.45)continue;if(e.rel&&g.rel&&Math.abs(Math.log(e.rel/g.rel))>.5)continue;let m=0;for(let i=0;i<e.k.length;i++)if(e.k.charCodeAt(i)!==g.k.charCodeAt(i))m++;
     const sc=m/(GN*GN)+.25*Math.abs(Math.log((e.ar||1)/(g.ar||1)));if(sc<bs){bs=sc;best=e}}return best&&bs<.1?{c:best.c,s:bs}:null}
 /* 칸 그림 읽기: 모르는 글자는 □로 두고 목록에 모음 */
@@ -617,7 +617,7 @@ $('auto').onclick=async()=>{const b=$('auto');b.disabled=true;try{await autoMask
 const TK='land-flow-ocr-tpl';
 function tpls(){const o=LS.get(TK,{});$('tplSel').innerHTML='<option value="">양식 틀 고르기</option>'+Object.keys(o).map(k=>`<option>${esc(k)}</option>`).join('');return o}tpls();
 $('tplSave').onclick=()=>{if(!masks.length&&!cuts.length&&!zones.length)return toast('저장할 칸이 없습니다');const nm=(prompt('틀 이름 (예: 카드대장, 부책)',kind==='book'?'부책':'카드대장')||'').trim();if(!nm)return;
-  const o=LS.get(TK,{}),rel=r=>({x:r.x/work.width,y:r.y/work.height,w:r.w/work.width,h:r.h/work.height});o[nm]={kind,masks:masks.concat(cuts).map(m=>({...rel(m),why:m.why})),zones:zones.map(rel)};LS.set(TK,o);tpls();$('tplSel').value=nm;toast(`‘${nm}’ 틀을 저장했습니다 (가리기 칸·연혁 범위·대장 종류, 이 PC에만)`)};
+  const o=LS.get(TK,{}),rel=r=>({x:r.x/work.width,y:r.y/work.height,w:r.w/work.width,h:r.h/work.height});o[nm]={kind,masks:masks.concat(cuts).map(m=>({...rel(m),why:m.why})),zones:zones.map(rel)};if(!LS.set(TK,o))return toast('브라우저 저장이 막혀 틀을 저장하지 못했습니다');tpls();$('tplSel').value=nm;toast(`‘${nm}’ 틀을 저장했습니다 (가리기 칸·연혁 범위·대장 종류, 이 PC에만)`)};
 $('tplApply').onclick=()=>{const o=LS.get(TK,{}),t=o[$('tplSel').value];if(!t)return toast('틀을 먼저 고르세요');const ab=r=>({x:Math.round(r.x*work.width),y:Math.round(r.y*work.height),w:Math.round(r.w*work.width),h:Math.round(r.h*work.height)});
   const T=Array.isArray(t)?{masks:t,zones:[]}:t;if(T.kind)setKind(T.kind);T.masks.forEach(r=>masks.push({...ab(r),src:'tpl',why:'틀: '+(r.why||$('tplSel').value)}));if(T.zones&&T.zones.length){zones=T.zones.map(ab);ents=[]}
   renderList();draw();toast('틀을 적용했습니다 · 빨간 칸 위치가 맞는지 확인하고 ‘✂ 잘라내기’를 누르세요')};
@@ -718,7 +718,7 @@ $('parse').onclick=()=>{makeC();toast(cands.length?`후보 ${cands.length}건을
 $('jb').addEventListener('input',()=>{delete $('jb').dataset.auto;$('jb').classList.remove('need')});
 $('jb').addEventListener('change',()=>{if($('txt').value.trim())makeC()});
 const rowsOut=()=>cands.filter(c=>c.ok).map(c=>({date:c.date,type:c.type,from:c.from,to:c.to,jimok:c.jimok,area:c.area,owner:'',note:'대장 판독(확인 필요): '+c.raw.slice(0,60)+((c.flags||[]).some(f=>f.lv==='warn')?' · ⚠ '+(c.flags||[]).filter(f=>f.lv==='warn').map(f=>f.m).join(', ').slice(0,120):''),src:'수기'}));
-$('send').onclick=()=>{const r=rowsOut();if(!r.length)return toast('체크된 후보가 없습니다');LS.set('land-flow-ocr-inbox',{at:new Date().toISOString(),jibun:$('jb').value.trim(),rows:r});toast(`${r.length}건을 보냈습니다 · 흐름도 화면에서 ‘대장 판독 결과’를 넣으세요`)};
+$('send').onclick=()=>{const r=rowsOut();if(!r.length)return toast('체크된 후보가 없습니다');if(!LS.set('land-flow-ocr-inbox',{at:new Date().toISOString(),jibun:$('jb').value.trim(),rows:r}))return toast('브라우저 저장이 막혀 흐름도로 보내지 못했습니다 · 「표 복사」로 옮기세요');toast(`${r.length}건을 보냈습니다 · 흐름도 화면에서 ‘대장 판독 결과’를 넣으세요`)};
 $('copy').onclick=async()=>{const t=rowsOut().map(r=>[r.date,r.type,r.from,r.to,r.jimok,r.area,'',r.note].join('\t')).join('\n');try{await navigator.clipboard.writeText(t);toast('표를 복사했습니다 · 흐름도의 「연혁표 → 붙여넣기」에 붙이세요')}catch(e){$('txt').value=t;toast('복사가 막혀 위 칸에 표를 넣었습니다 · 직접 복사하세요')}};
 window.addEventListener('resize',()=>{if(work)draw()});
 $('teach').onclick=teach;$('showAll').onchange=renderUnknown;
