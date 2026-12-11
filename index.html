@@ -35,15 +35,17 @@ aside{background:var(--side);padding:14px 12px;display:flex;flex-direction:colum
 .room a:hover{background:var(--soft)}
 .room a.on{background:var(--hl);font-weight:700;color:var(--blue)}
 .room a i{font-style:normal;width:22px;text-align:center}
-.app{grid-template-columns:260px minmax(0,1fr) 168px}
-.rside{position:sticky;top:0;align-self:start;height:auto;background:none;padding:18px 12px 18px 0;display:flex;flex-direction:column;gap:2px}
-.rside h4{margin:0 0 4px;font-size:12px;color:var(--mute);font-weight:600;padding:2px 8px}.rside h4 span{font-weight:400;font-size:11px;margin-left:2px}
-.rside a{display:flex;align-items:center;gap:6px;font-size:12.5px;padding:5px 8px;border-radius:7px;text-decoration:none;min-height:30px;color:var(--ink)}
-.rside a:hover{background:var(--soft)}.rside a i{font-style:normal;width:16px;text-align:center;font-size:12px;color:var(--mute)}.rside a::after{content:'↗';margin-left:auto;color:var(--mute);font-size:11px}
-@media(max-width:1180px){.app{grid-template-columns:260px minmax(0,1fr)}aside:not(.rside){grid-row:1/span 2}.rside{grid-column:2;grid-row:1;position:static;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;padding:10px clamp(16px,4vw,48px) 0}.rside h4{margin:0}.rside a{border:1px solid var(--line,#e3e7ef);min-height:30px}.rside a::after{display:none}main{grid-column:2;grid-row:2}}
 .sp{flex:1}
 .help{display:block;border:1px solid light-dark(#d9cdfb,#3b3166);background:light-dark(#f4f0ff,#1f1a33);color:var(--vio);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;text-decoration:none}
 .help small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+.qbar{position:fixed;right:14px;top:50%;transform:translateY(-50%);width:84px;background:var(--card);border:1px solid var(--line,#e3e7ef);border-radius:12px;box-shadow:0 6px 22px rgba(15,23,42,.10);z-index:40;display:flex;flex-direction:column;overflow:hidden}
+.qbar .qa{border:0;background:#6b7280;color:#fff;height:24px;cursor:pointer;font-size:12px;line-height:24px}.qbar .qa:hover{background:#4b5563}
+.qbar .qh{font-size:11px;text-align:center;padding:7px 4px;color:var(--mute);font-weight:700;border-bottom:1px solid var(--line,#e3e7ef);line-height:1.3}.qbar .qh small{display:block;font-weight:400;font-size:10.5px}
+.qbar .ql{max-height:calc(100vh - 190px);overflow-y:auto;scrollbar-width:none}.qbar .ql::-webkit-scrollbar{display:none}
+.qbar .ql a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px 9px;text-decoration:none;border-bottom:1px solid var(--line,#e3e7ef);color:var(--ink);font-size:11px;font-weight:600;text-align:center;line-height:1.25;word-break:keep-all}
+.qbar .ql a:last-child{border-bottom:0}.qbar .ql a:hover{background:var(--soft)}
+.qbar .qi{width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12.5px;letter-spacing:-.03em;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+@media(min-width:861px){main{padding-right:max(clamp(16px,4vw,48px),112px)}}
 main{overflow-x:clip;padding:clamp(24px,5vw,64px) clamp(16px,4vw,48px) 60px}
 .wrap{max-width:980px;margin:0 auto}
 .dept{position:absolute;right:24px;top:18px;font-size:12px;color:var(--mute)}
@@ -88,7 +90,7 @@ h2{font-size:20px;margin:44px 0 2px}
 .rules div{background:var(--side);border-radius:12px;padding:14px 16px;font-size:14px}
 .rules b{display:block;margin-bottom:2px}
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px}
-@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.room,.help,.sp{display:none}.rside{grid-column:1;grid-row:auto;order:1;padding:8px 16px 0;overflow-x:auto;flex-wrap:nowrap}.rside a{flex:none;white-space:nowrap}.rside a i{display:none}.rside h4{flex:none;white-space:nowrap}.rside h4 span{display:none}main{grid-column:1;grid-row:auto;order:2}aside:not(.rside){grid-row:auto;order:0}.dept{position:static;display:block;margin-bottom:8px}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.room,.help,.sp{display:none}.qbar{position:static;transform:none;width:auto;flex-direction:row;margin:8px 16px 0;order:1;box-shadow:none}.qbar .qa{display:none}.qbar .qh{flex:none;padding:6px 10px;border:0;border-right:1px solid var(--line,#e3e7ef);display:flex;align-items:center;white-space:nowrap}.qbar .qh small{display:none}.qbar .ql{display:flex;max-height:none;overflow-x:auto}.qbar .ql a{flex:none;flex-direction:row;padding:6px 10px;border:0;border-right:1px solid var(--line,#e3e7ef);white-space:nowrap}.qbar .qi{width:22px;height:22px;font-size:9.5px;box-shadow:none}main{grid-column:1;grid-row:auto;order:2}aside:not(.rside){grid-row:auto;order:0}.dept{position:static;display:block;margin-bottom:8px}}
 @media (prefers-reduced-motion:reduce){.svc{transition:none}.svc:hover{transform:none}}
 .rules .aiu{display:block;margin:4px 0 6px;padding:6px 8px;background:#F3F7FB;border-radius:6px;font-size:12.5px;line-height:1.6}
 .upd{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#14324A;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;z-index:50;box-shadow:0 4px 14px rgba(0,0,0,.2)}.upd button{margin-left:8px;border:0;border-radius:6px;padding:4px 10px;font:inherit;cursor:pointer}
@@ -142,20 +144,25 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
     <div><b>방문 집계</b>외부 방문자 집계는 <strong>기관 승인 전까지 사용하지 않습니다.</strong> 이 사이트는 쿠키를 쓰지 않으며 입력 자료를 서버로 보내지 않습니다.</div>
   </div>
 
-  <footer>충청남도 토지공간정책과 지적관리팀 · 지적업무 AX실험실 · <b>시범 운영 업무지원 도구</b>(결과는 담당자 확인 후 사용) · 개선 의견은 지적관리팀으로 전해 주십시오. · <span id="ver">버전 2026.12.11.2</span></footer>
+  <footer>충청남도 토지공간정책과 지적관리팀 · 지적업무 AX실험실 · <b>시범 운영 업무지원 도구</b>(결과는 담당자 확인 후 사용) · 개선 의견은 지적관리팀으로 전해 주십시오. · <span id="ver">버전 2026.12.11.3</span></footer>
   <div id="upd" class="upd" role="status" hidden>새 버전이 적용되었습니다. <button type="button" onclick="location.reload()">새로고침</button></div>
 </div>
 </main>
-<aside class="rside" id="rel" aria-label="관련 공공 사이트(새 창)">
-  <h4>관련 공공 사이트 <span>새 창</span></h4>
-    <a href="https://www.vworld.kr" target="_blank" rel="noopener" title="브이월드 · 국토교통부 공간정보 (새 창)"><i aria-hidden="true">🗺</i>브이월드</a>
-    <a href="https://www.eum.go.kr" target="_blank" rel="noopener" title="토지이음 · 토지이용계획·고시 (새 창)"><i aria-hidden="true">▣</i>토지이음</a>
-    <a href="https://kras.go.kr" target="_blank" rel="noopener" title="일사편리 · 부동산종합공부 (새 창)"><i aria-hidden="true">▤</i>일사편리</a>
-    <a href="https://cngis.chungnam.go.kr/public/main.do" target="_blank" rel="noopener" title="충남 공간정보포털 · 충청남도 (새 창)"><i aria-hidden="true">◈</i>충남 공간정보포털</a>
-    <a href="https://land.lx.or.kr/myland" target="_blank" rel="noopener" title="내땅야호 · LX · AI 토지활용 안내 (새 창)"><i aria-hidden="true">⌂</i>내땅야호</a>
-    <a href="https://www.law.go.kr" target="_blank" rel="noopener" title="국가법령정보센터 · 법제처 (새 창)"><i aria-hidden="true">§</i>국가법령정보센터</a>
-    <a href="https://www.data.go.kr" target="_blank" rel="noopener" title="공공데이터포털 · 행정안전부 (새 창)"><i aria-hidden="true">◫</i>공공데이터포털</a>
-</aside>
+<nav class="qbar" id="rel" aria-label="관련 공공 사이트(새 창)">
+  <button type="button" class="qa" data-d="-1" aria-label="목록 위로">▲</button>
+  <div class="qh">공공 사이트<small>새 창으로 열림</small></div>
+  <div class="ql">
+    <a href="https://www.vworld.kr" target="_blank" rel="noopener" title="브이월드 · 국토교통부 공간정보 (새 창)"><span class="qi" style="--c:#2f9e44" aria-hidden="true">V</span>브이월드</a>
+    <a href="https://www.eum.go.kr" target="_blank" rel="noopener" title="토지이음 · 토지이용계획·고시 (새 창)"><span class="qi" style="--c:#1c7ed6" aria-hidden="true">이음</span>토지이음</a>
+    <a href="https://kras.go.kr" target="_blank" rel="noopener" title="일사편리 · 부동산종합공부 (새 창)"><span class="qi" style="--c:#0c8599" aria-hidden="true">일사</span>일사편리</a>
+    <a href="https://cngis.chungnam.go.kr/public/main.do" target="_blank" rel="noopener" title="충남 공간정보포털 · 충청남도 (새 창)"><span class="qi" style="--c:#3b5bdb" aria-hidden="true">충남</span>충남 공간정보</a>
+    <a href="https://land.lx.or.kr/myland" target="_blank" rel="noopener" title="내땅야호 · LX · AI 토지활용 안내 (새 창)"><span class="qi" style="--c:#f08c00" aria-hidden="true">AI</span>내땅야호</a>
+    <a href="https://www.law.go.kr" target="_blank" rel="noopener" title="국가법령정보센터 · 법제처 (새 창)"><span class="qi" style="--c:#7048e8" aria-hidden="true">§</span>국가법령정보</a>
+    <a href="https://www.data.go.kr" target="_blank" rel="noopener" title="공공데이터포털 · 행정안전부 (새 창)"><span class="qi" style="--c:#e8590c" aria-hidden="true">DATA</span>공공데이터포털</a>
+  </div>
+  <button type="button" class="qa" data-d="1" aria-label="목록 아래로">▼</button>
+</nav>
+<script>document.querySelectorAll('.qbar .qa').forEach(b=>b.onclick=()=>{const l=document.querySelector('.qbar .ql');if(l.scrollHeight>l.clientHeight+2)l.scrollBy({top:+b.dataset.d*140,behavior:'smooth'});else window.scrollTo({top:+b.dataset.d>0?document.body.scrollHeight:0,behavior:'smooth'})})</script>
 </div>
 
 <template id="ic-handbook"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="e1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f5b42a"/></linearGradient><linearGradient id="e2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb0ff"/><stop offset="1" stop-color="#3a6fe0"/></linearGradient></defs><rect x="12" y="8" width="30" height="40" rx="4" fill="url(#e2)"/><rect x="9" y="10" width="30" height="40" rx="4" fill="url(#e1)"/><rect x="9" y="10" width="6" height="40" rx="3" fill="#e39b14"/><g stroke="#a86800" stroke-width="1.6" stroke-linecap="round"><path d="M18 20h15M18 26h12M18 32h14"/></g><circle cx="40" cy="40" r="9" fill="#fff" stroke="#8b5cf6" stroke-width="2.5"/><path d="M36.5 40.5l2.5 2.5 4.5-5" fill="none" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></template>
@@ -176,7 +183,7 @@ const SVC=[
  {id:'inspect',ic:'inspect',t:'AI 지적측량 표본검사',d:'측량결과도(PDF·이미지·ZIP)를 올리면 브라우저 안에서 글자를 인식하고 규칙에 따라 검토 후보를 뽑습니다. 담당자가 적합·지적을 확정합니다.',url:'https://ujs6293-hue.github.io/cadastral-inspection-web/',cat:'측량·성과검사',tags:['AI','시범 v0.4'],trial:true,kw:'표본검사 측량결과도 AI 판독 OCR 검토 지도점검',up:'2026-11-09'}
 ];
 const NEWS=[
- {d:'2026-12-11',t:'관련 공공 사이트 오른쪽으로 이동',s:'화면 오른쪽에 간단히 표시(좁은 화면에서는 위쪽 한 줄)',url:'#rel',cat:'바로가기'},
+ {d:'2026-12-11',t:'관련 공공 사이트 퀵메뉴',s:'화면 오른쪽 끝 아이콘 퀵메뉴로 바로가기(좁은 화면에서는 위쪽 한 줄)',url:'#rel',cat:'바로가기'},
  {d:'2026-12-11',t:'AI 보안·이용 안내 보강',s:'국정원 AI보안 가이드북·행안부 공공 AI 서비스 UI/UX 가이드라인 반영(사용 원칙, 판독 구성요소 무결성 확인 등)',url:'#rules',cat:'안내'},
  {d:'2026-12-11',t:'관련 공공 사이트 메뉴 추가',s:'브이월드·토지이음·일사편리·충남 공간정보포털·내땅야호(LX)·국가법령정보센터·공공데이터포털',url:'#rel',cat:'바로가기'},
  {d:'2026-12-07',t:'AI 지적업무 이슈 브리핑 방 개설',s:'매일 아침 충남·직무 동향 자동 반영(12.4.부터)',id:'briefing'},
@@ -196,7 +203,7 @@ function render(){const q=$('#q').value.trim().toLowerCase();
 $('#q').addEventListener('input',render);
 $('#newsList').innerHTML=NEWS.map(n=>{const s=SVC.find(x=>x.id===n.id)||{url:n.url||'#',cat:n.cat||'바로가기',inner:true};return `<a href="${esc(s.url)}"${s.inner?'':' target="_blank" rel="noopener"'}><span class="tag${s.trial?' t':''}">${esc(s.cat)}</span><span><b>${esc(n.t)}</b><br><span style="color:var(--mute);font-size:13px">${esc(n.s)}</span></span><span class="d">${esc(n.d.slice(5).replace('-','.'))}</span></a>`}).join('');
 chips();render();
-const APP_VER='2026.12.11.2';
+const APP_VER='2026.12.11.3';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
   const hadCtl=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{});
