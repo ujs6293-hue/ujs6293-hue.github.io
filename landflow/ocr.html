@@ -541,9 +541,10 @@ $('read').onclick=async()=>{if(!gate)return toast('먼저 1번에서 개인정�
 const EXT_AI=false;
 function showAlt(poor){if(!EXT_AI||!work)return;$('extAlt').hidden=false;$('extAlt').classList.toggle('poor',!!poor);$('altT').textContent=poor?'⚠ 로컬 판독 결과가 좋지 않습니다.':'로컬 판독이 잘 안 되나요?'}
 /* 외부 AI 화면으로 넘기기: 개인정보를 지운 그림만(같은 사이트 브라우저 저장소 · 새 화면이 읽자마자 지움) */
-$('extGo').onclick=()=>{if(!EXT_AI)return toast('외부 AI 연계는 기관 승인 전까지 사용할 수 없습니다');if(!gate)return toast('먼저 1번에서 개인정보를 잘라내고 확인하세요');if(masks.length)return toast('아직 잘라내지 않은 빨간 칸이 있습니다');
-  const k=Math.min(1,2200/Math.max(work.width,work.height)),c=document.createElement('canvas');c.width=Math.round(work.width*k);c.height=Math.round(work.height*k);c.getContext('2d').drawImage(work,0,0,c.width,c.height);
-  LS.set('land-flow-ai-handoff',{at:new Date().toISOString(),img:c.toDataURL('image/jpeg',.9),jibun:$('jb').value.trim(),cuts:cuts.length,kind});const w=window.open('ai.html','_blank');if(w){try{w.opener=null}catch(e){}}else toast('새 창이 막혔습니다 · 브라우저에서 팝업을 허용하거나 ai.html을 직접 여세요')};
+$('extGo').onclick=()=>toast('외부 AI 연계는 기관 승인 전까지 사용할 수 없습니다');
+/* 배포판에는 외부 AI로 그림을 넘기는 코드가 없음(연구용 원본: research/external-ai 브랜치).
+   이전 버전이 남긴 그림 전달 자료·외부 AI 키·설정은 열 때마다 이 브라우저에서 지움 */
+try{['land-flow-ai-handoff','land-flow-extai','land-flow-extai-mode'].forEach(k=>localStorage.removeItem(k));for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith('land-flow-extai-key-'))localStorage.removeItem(k)}}catch(e){}
 /* ---------- 양식 위치(고정 배치)로 표·소유자 칸 찾기 ---------- */
 function looksHan(){const t=ptext.map(p=>p.t).join('').replace(/\s/g,'');return /연혁/.test(t)&&/지목/.test(t)&&/지번/.test(t)&&/(년월일|사고|적요|동리)/.test(t)}
 /* 끊긴 표 선(스캔·사진)을 같은 높이·같은 x끼리 이어 붙임 */
@@ -655,13 +656,15 @@ const pad=n=>String(n).padStart(2,'0');
 function dateOf(s){let m;const E={소화:1925,昭和:1925,대정:1911,大正:1911,명치:1867,明治:1867,광무:1896,光武:1896,융희:1906,隆熙:1906};
   if(m=s.match(/(소화|昭和|대정|大正|명치|明治|광무|光武|융희|隆熙)\s*(\d{1,2})\s*[년.\s]\s*(\d{1,2})\s*[월.\s]\s*(\d{1,2})/))return`${E[m[1]]+ +m[2]}-${pad(m[3])}-${pad(m[4])}`;
   if(m=s.match(/(\d{4})\s*[년.\-\/]\s*(\d{1,2})\s*[월.\-\/]\s*(\d{1,2})/)){let y=+m[1];if(y>=4240&&y<=4340)y-=2333;if(y<1890||y>2100)return'';return`${y}-${pad(m[2])}-${pad(m[3])}`}
-  /* 일이 흐리게 읽힌 경우: 연·월만이라도 (일은 01, 확인 필요) */
-  if(m=s.match(/(소화|昭和|대정|大正|명치|明治|광무|光武|융희|隆熙)\s*(\d{1,2})\s*년\s*(\d{1,2})\s*월/))return`${E[m[1]]+ +m[2]}-${pad(m[3])}-01`;
-  if(m=s.match(/(\d{4})\s*년\s*(\d{1,2})\s*월/)){let y=+m[1];if(y>=4240&&y<=4340)y-=2333;if(y>=1890&&y<=2100)return`${y}-${pad(m[2])}-01`}
+  /* 일이 흐리게 읽힌 경우: 연·월만 (없는 일을 01로 지어내지 않음 → 1957-04) */
+  if(m=s.match(/(소화|昭和|대정|大正|명치|明治|광무|光武|융희|隆熙)\s*(\d{1,2})\s*년\s*(\d{1,2})\s*월/))return`${E[m[1]]+ +m[2]}-${pad(m[3])}`;
+  if(m=s.match(/(\d{4})\s*년\s*(\d{1,2})\s*월/)){let y=+m[1];if(y>=4240&&y<=4340)y-=2333;if(y>=1890&&y<=2100)return`${y}-${pad(m[2])}`}
   return''}
 const JB=/(산\s*)?(\d{1,4})(?:\s*-\s*(\d{1,4}))?/;
 const jn=m=>(m[1]?'산':'')+m[2]+(m[3]?'-'+m[3]:'');
-function parseLine(l,me){const raw=l.trim();if(!raw)return[];const s0=norm(raw),date=dateOf(s0);let type='';for(const [re,t] of TYPEX)if(re.test(raw)||re.test(s0)){type=t;break}
+function parseLine(l,me){const raw=l.trim();if(!raw)return[];const s0=norm(raw);let date=dateOf(s0);let type='';for(const [re,t] of TYPEX)if(re.test(raw)||re.test(s0)){type=t;break}
+  /* 연도만 적힌 줄(예: 1919년 사정): 토지이동 사유가 함께 있을 때만 연도만 기록(월·일을 지어내지 않음) */
+  if(!date&&type){const y=s0.match(/(?<!\d)(1[89]\d\d|20\d\d)\s*년(?!\s*\d)/);if(y)date=y[1]}
   if(!date&&!type)return[];const s=s0.replace(/(\d{4})\s*[년.\-\/]\s*\d{1,2}\s*[월.\-\/]\s*\d{1,2}\s*일?/,' ').replace(/(소화|昭和|대정|大正|명치|明治|광무|光武|융희|隆熙|단기|檀紀)\s*\d*\s*[년.]?\s*\d*\s*[월.]?\s*\d*\s*일?/,' ');
   let from='',to=me,m;
   if(m=s.match(new RegExp(JB.source+'\\s*번?\\s*에서')))from=jn(m);

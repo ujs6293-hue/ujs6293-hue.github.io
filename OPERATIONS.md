@@ -84,5 +84,7 @@
 
 ## 8. 중지 기능 다시 켜기 (기관 승인 후)
 
+- 배포판은 판독·흐름도·ai.html을 열 때 이전 버전의 외부 AI 자료(`land-flow-ai-handoff`, `land-flow-extai*`)를 자동으로 지웁니다(`landflow/purge-legacy.js`와 각 화면). 다시 켤 때는 이 정리 코드도 함께 조정해야 합니다.
+
 - **방문 집계**: `backup/main-20261211` 브랜치의 `counter.js`와 각 화면의 `<script src="counter.js" …>`, `admin/index.html` 스크립트를 복원하고, 사용 원칙 문구를 고칩니다.
 - **외부 AI 연혁 정리**: `research/external-ai` 브랜치의 `landflow/ai.html`을 복원하고, `ocr.html`에서 `EXT_AI=true`로 바꿉니다. 승인 범위(서비스·자료 등급)를 화면 문구에 반영합니다.

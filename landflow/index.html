@@ -1,9 +1,10 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://api.vworld.kr https://cdnjs.cloudflare.com; connect-src 'self' https://api.vworld.kr; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://api.vworld.kr; connect-src 'self' https://api.vworld.kr; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="지번 하나로 토지이동 연혁을 계보도로 — 전산 이력 자동 불러오기, 사정 이후 연혁 직접 기재, 엑셀·한글 보고서 내보내기">
 <link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
-<style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}button.src{border:0;cursor:pointer;font:inherit;font-size:inherit}
+</style>
 <title>토지이동 흐름도</title>
 </head><body>
 
@@ -453,7 +454,8 @@ const save=()=>{charts[ci].rows=rows;try{charts[ci].base=view.base}catch(e){}try
 let SAVE_FAIL=false;function saveFail(e){if(SAVE_FAIL)return;SAVE_FAIL=true;const q=e&&(e.name==='QuotaExceededError'||e.code===22);const m=(q?'브라우저 저장 공간이 가득 차':'이 브라우저에서 저장이 막혀')+' 자동 저장에 실패했습니다. 지금 「💾 작업 저장」으로 파일 백업하세요(화면의 내용은 그대로 있습니다).';
   try{let w=document.getElementById('saveWarn');if(!w){w=document.createElement('div');w.id='saveWarn';w.setAttribute('role','alert');w.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;max-width:min(680px,94vw);background:#FDECEA;color:#8B1D12;border:1px solid #F5C2BC;border-radius:10px;padding:10px 14px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.15)';const t=document.createElement('span');t.id='saveWarnT';const x=document.createElement('button');x.type='button';x.textContent='닫기';x.style.cssText='margin-left:10px;border:1px solid #E8A39A;background:#fff;border-radius:6px;padding:2px 8px;cursor:pointer';x.onclick=()=>{w.remove();SAVE_FAIL=false};w.append(t,x);document.body.appendChild(w)}document.getElementById('saveWarnT').textContent='⚠ '+m}catch(_){try{toast(m)}catch(__){}}}
 const snap=()=>{hist.push(JSON.stringify(rows));if(hist.length>60)hist.shift()};
-const normDate=d=>{const m=String(d).trim().match(/(\d{4})\D*(\d{1,2})?\D*(\d{1,2})?/);return m?m[1]+'-'+String(m[2]||1).padStart(2,'0')+'-'+String(m[3]||1).padStart(2,'0'):'9999-99-99'};
+/* 날짜 정렬 키: 원본에 없는 월·일은 00으로 둠(1919 → 1919-00-00, 1919.5 → 1919-05-00) — 실제 1월 1일 기록과 구분, 원본 값(r.date)은 그대로 보존 */
+const normDate=d=>{const m=String(d).trim().match(/(\d{4})\D*(\d{1,2})?\D*(\d{1,2})?/);return m?m[1]+'-'+String(m[2]||0).padStart(2,'0')+'-'+String(m[3]||0).padStart(2,'0'):'9999-99-99'};
 const splitJ=s=>String(s).split(/[,，、]/).map(x=>x.trim()).filter(Boolean);
 const num=v=>{const n=parseFloat(String(v).replace(/[^\d.]/g,''));return isNaN(n)?null:n};
 const maskName=n=>{n=String(n||'');if(!$('mask').checked||!n)return n;if(/○/.test(n)||(/^\(|주식회사|국|도|시|군|읍|면|청$/.test(n)&&n.length>=3))return n;if(n.length<=2)return n[0]+'*';return n[0]+'*'.repeat(n.length-2)+n[n.length-1]};
@@ -467,6 +469,8 @@ function build(){
   for(const o of order){const k=o.d+'|'+o.r.type+'|'+splitJ(o.r.from).join(',');const g=groups.find(x=>x.k===k);g?g.items.push(o):groups.push({k,d:o.d,type:o.r.type,items:[o]})}
   groups.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:TP(a.type)-TP(b.type)||a.items[0].i-b.items[0].i);
   const nodes=[],edges=[],warns=[],latest={},lanes=[],lp={},laneOf=(j,par)=>{let l=lanes.indexOf(j);if(l<0){lanes.push(j);lp[j]=par&&par!==j?par:null;l=lanes.length-1}return l};
+  /* 같은 날 A→B와 B→A가 함께 있는 순환 관계 알림(원본 대조 필요) */
+  {const seen=new Set();for(const o of order){const d=o.d,t=o.r.to;for(const f of splitJ(o.r.from)){if(!f||!t||f===t)continue;if(seen.has(d+'|'+t+'>'+f))warns.push(`${f}↔${t}: ${fmtD(d)}에 서로를 향한 이동이 함께 있습니다(순환). 원본을 대조하세요.`);seen.add(d+'|'+f+'>'+t)}}}
   let curD=null,curCol=0,maxCol=-1;
   for(const g of groups){
     if(g.d!==curD){curD=g.d;curCol=maxCol+1}
@@ -481,7 +485,7 @@ function build(){
     const targets=[];
     for(const o of g.items){
       const r=o.r,closing=!r.to;const j=r.to||srcs[0]||'(지번 없음)';
-      const n={id:nodes.length,row:o.i,jibun:j,date:g.d,lbl:r.type==='전산 초기'&&!r.date?'전산 초기':'',pend:!!(r.sk&&!r.date&&r.type!=='전산 초기'),type:r.type,jimok:r.jimok,area:r.area,owner:r.owner,note:r.note,src:r.src,partial:!!String(r.date||'').trim()&&!/^\d{4}\D+\d{1,2}\D+\d{1,2}/.test(String(r.date).trim()),col,lane:laneOf(j,srcs[0]),closed:closing};
+      const n={id:nodes.length,row:o.i,jibun:j,date:g.d,lbl:r.type==='전산 초기'&&!r.date?'전산 초기':'',pend:!!(r.sk&&!r.date&&r.type!=='전산 초기'),type:r.type,jimok:r.jimok,area:r.area,owner:r.owner,note:r.note,src:r.src,ocr:!!r.ocr,partial:!!String(r.date||'').trim()&&!/^\d{4}\D+\d{1,2}\D+\d{1,2}/.test(String(r.date).trim()),col,lane:laneOf(j,srcs[0]),closed:closing};
       nodes.push(n);targets.push(n);
       for(const p of preds)edges.push({a:p,b:n,type:r.type})}
     for(const p of preds)if(!targets.some(t=>t.jibun===p.jibun)){p.closed=true;p.endBy=g.type}
@@ -510,7 +514,7 @@ if(view.autoFit==null)view.autoFit=true;if(view.autoGap==null)view.autoGap=true;
 if(FRESH&&!view.base)view.base=SAMPLE_BASE;
 const applyGap=()=>{FS=view.fs||1;BW=Math.round(168*FS);BH=Math.round(96*FS);SW=BW+(+view.gH)*FS;RH=BH+(+view.gV)*FS};
 const saveView=()=>{try{localStorage.setItem('land-flow-view',JSON.stringify(view))}catch(e){}};
-const fmtD=d=>!d||d.startsWith('9999')?'일자 미상':/~$/.test(d)?'일자 입력 필요':d.startsWith('0000')?'일자 입력 필요':/^\d{4}-01-01$/.test(d)?d.slice(0,4)+'년':d.replace(/-/g,'.');
+const fmtD=d=>!d||d.startsWith('9999')?'일자 미상':/~$/.test(d)?'일자 입력 필요':d.startsWith('0000')?'일자 입력 필요':/^\d{4}-00-00/.test(d)?d.slice(0,4)+'년':/^\d{4}-\d{2}-00/.test(d)?d.slice(0,4)+'.'+d.slice(5,7)+'.':d.replace(/-/g,'.');
 const KEYHEX={t0:'5B6470',t1:'0B5D63',t2:'B4541A',t3:'6A3FA0',t4:'1F5FBF',t5:'B3261E',t6:'4F6B2A',t7:'8A6D00',L0:'1D4ED8',L1:'C62828',L2:'7B3FB0',L3:'0E7A3E',ink:'14161A',mute:'5D6670'};
 /* 면적 표기: 옛 단위 시기(기본 1975.12.31까지)는 평·정단무보, 그 뒤는 ㎡ */
 function areaParts(n){const v=num(n.area),m2=v!=null?Number(v).toLocaleString('ko-KR')+'㎡':(n.area||'');const r=rows[n.row];
@@ -611,7 +615,7 @@ function svgMarkup(L,z,h){
       <text x="${cx}" y="${y+(own?24:30)*k}" text-anchor="middle" font-size="${16*k}" font-weight="700" fill="${n.base!=null?c:'var(--ink)'}">${esc(n.jibun)}${sj?' (사정)':''}</text>
       <text x="${cx}" y="${y+(own?42:50)*k}" text-anchor="middle" font-size="${12.5*k}" fill="var(--ink)">${esc([n.jimok,ap.sub].filter(Boolean).join(' · '))}</text>
       <text x="${cx}" y="${y+(own?61:72)*k}" text-anchor="middle" font-size="${(ar.length>11?12:ar.length>8?13.5:15)*k}" font-weight="700" fill="var(--ink)">${esc(ar)}</text>
-      ${n.partial||n.pend?`<rect x="${x+4}" y="${y+4}" width="${62*k}" height="${15*k}" rx="3" fill="var(--warnSoft)"/><text x="${x+8}" y="${y+15*k}" font-size="${10*k}" font-weight="600" fill="var(--warn)">${n.pend?'일자 입력':'일자 미확정'}</text>`:n.src==='수기'?`<text x="${x+6}" y="${y+13*k}" font-size="${10*k}" fill="var(--warn)">수기</text>`:''}</g>`}
+      ${n.partial||n.pend?`<rect x="${x+4}" y="${y+4}" width="${62*k}" height="${15*k}" rx="3" fill="var(--warnSoft)"/><text x="${x+8}" y="${y+15*k}" font-size="${10*k}" font-weight="600" fill="var(--warn)">${n.pend?'일자 입력':'일자 미확정'}</text>`:n.src==='수기'?`<text x="${x+6}" y="${y+13*k}" font-size="${10*k}" fill="var(--warn)">${n.ocr?'판독·확인 전':'수기'}</text>`:''}</g>`}
   if(h!==-2&&sel.size)for(const n of nodes)if(!n.ghost&&sel.has(n.row))s+=`<rect x="${n.x-5}" y="${n.y-5}" width="${BW+10}" height="${BH+10}" rx="6" fill="none" stroke="var(--main)" stroke-width="2.5" stroke-dasharray="6 4" pointer-events="none"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W*z}" height="${H*z}" viewBox="0 0 ${W} ${H}" font-family="IBM Plex Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif">${s}</svg>`}
 let lastL=null;
@@ -646,7 +650,7 @@ const LEG=[['사정·신규·전산 초기',0],['분할',1],['합병',2],['지�
 /* ---------- 표 ---------- */
 const typeOpts=TYPES.map(([t])=>t);
 function renderTable(){
-  $('tbody').innerHTML=rows.map((r,i)=>`<tr data-i="${i}" class="${i===hit?'hit':''}"><td class="n">${i+1}${r.src==="API"?'<span class="src api">API</span>':r.src==="수기"?'<span class="src man">수기</span>':""}</td>
+  $('tbody').innerHTML=rows.map((r,i)=>`<tr data-i="${i}" class="${i===hit?'hit':''}"><td class="n">${i+1}${r.src==="API"?'<span class="src api">API</span>':r.ocr?`<button type="button" class="src man" data-ocrok="${i}" title="대장 판독 결과(담당자 확인 전) · 원본과 대조한 뒤 누르면 확인 완료로 바뀝니다">판독</button>`:r.src==="수기"?'<span class="src man">수기</span>':""}</td>
   <td><input data-k="date" value="${esc(r.date)}" placeholder="YYYY-MM-DD" style="min-width:108px"></td>
   <td><select data-k="type" style="min-width:118px">${typeOpts.map(t=>`<option${t===r.type?' selected':''}>${t}</option>`).join('')}</select></td>
   <td><input data-k="from" value="${esc(r.from)}" placeholder="예: 512, 513"></td>
@@ -854,7 +858,7 @@ const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catc
 $('csvCopy').onclick=()=>copy(tsv(),'표를 복사했습니다 · 엑셀이나 한글 표에 붙여넣기');
 
 /* ---------- 변환 도구(필요할 때만 불러옴) ---------- */
-const LIBS={xlsx:['https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',()=>window.XLSX],pdf:['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',()=>window.jspdf&&window.jspdf.jsPDF],pptx:['lib/pptxgen.bundle.js',()=>window.PptxGenJS,'sha384-+NLFFts7PyRPosLljt9SZjw+JaBWTF7LC01LpUcJrdLWNrQoiYdSpbvKuR5VYlcF']};
+const LIBS={xlsx:['lib/xlsx.full.min.js',()=>window.XLSX,'sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw'],pdf:['lib/jspdf.umd.min.js',()=>window.jspdf&&window.jspdf.jsPDF,'sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk'],pptx:['lib/pptxgen.bundle.js',()=>window.PptxGenJS,'sha384-+NLFFts7PyRPosLljt9SZjw+JaBWTF7LC01LpUcJrdLWNrQoiYdSpbvKuR5VYlcF']};
 const need=k=>{const [u,g,sri]=LIBS[k];if(g())return Promise.resolve(g());return new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;if(sri){s.integrity=sri;s.crossOrigin='anonymous'}s.onload=()=>g()?res(g()):rej(new Error('net'));s.onerror=()=>rej(new Error('net'));document.head.appendChild(s)})};
 
 /* ---------- 양식 파일 올리기 ---------- */
@@ -896,7 +900,7 @@ $('mapPanel').addEventListener('click',e=>{const b=e.target.closest('[data-mp]')
   if(k!=='only'){const a=mapRows();snap();rows=k==='replace'?(a.length?a:rows):rows.filter(r=>Object.values(r).some(v=>v&&v!=='기타')).concat(a);refresh();toast(`'${name}' 저장 · 자료 ${a.length}행 ${k==='replace'?'불러옴':'추가'}`)}else toast(`'${name}' 양식을 저장했습니다`);
   $('mapPanel').hidden=true;pend2=null});
 $('formFile').onchange=e=>{const f=e.target.files[0];if(f)openForm(f);e.target.value=''};
-$('xlsxLoad').onchange=e=>{const f=e.target.files[0];if(f){openForm(f);$('formBand').scrollIntoView({behavior:'smooth'})}e.target.value=''};
+$('xlsxLoad').onchange=e=>{const f=e.target.files[0];if(f){$('formBand').open=true;openForm(f);$('formBand').scrollIntoView({behavior:'smooth'})}e.target.value=''};/* 접힌 '시군 양식 맞춤' 안에 대응표가 열려 아무 반응이 없는 것처럼 보이던 문제 수정 */
 $('profSel').onchange=e=>{active=e.target.value;saveProfs();renderProfs();toast(`'${active}' 양식을 사용합니다`)};
 let delArm=0;
 $('profDel').onclick=e=>{if(prof().name===DEF.name)return;if(Date.now()-delArm>3000){delArm=Date.now();e.target.textContent='한 번 더 누르면 삭제';setTimeout(()=>e.target.textContent='선택 양식 삭제',3000);return}
@@ -1093,7 +1097,9 @@ const HWPX_T={"header": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"y
 /* ---------- 보고서(한글 HWPX): 1쪽 보고용 흐름도 · 2쪽 연혁표·확인 필요 ---------- */
 const RPT_MINOR=/^(지목변경|경계정정|면적정정|등록사항정정|행정구역변경|지번변경|축척변경|지적재조사|소유권변동|기타)$/;
 const RPT_BAND=/경계정정|면적정정|등록사항정정|지적재조사|축척변경/;
-const rptD=d=>{const m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m&&!d.startsWith('0000')&&!d.startsWith('9999')?`${m[1]}.${+m[2]}.${+m[3]}`:fmtD(d)};
+const rptD=d=>{const m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m&&m[2]!=='00'&&m[3]!=='00'&&!d.startsWith('0000')&&!d.startsWith('9999')?`${m[1]}.${+m[2]}.${+m[3]}`:fmtD(d)};
+/* 정답 기반 자동 시험용 연결(화면 동작에는 영향 없음) */
+try{window.LF_TEST={normDate,fmtD,rptD,apiRows,kidsOf,convArea}}catch(e){}
 const m2=v=>{const n=num(v);return n==null?String(v||''):Number(n).toLocaleString('ko-KR')+'㎡'};
 const oldOf=r=>{const m=String(r&&r.note||'').match(/원 면적 ([^·]+)/);return r&&r.py?r.py:m?m[1].trim():''};
 const cleanNote=t=>String(t||'').replace(/^API:\s*/,'').replace(/\s*·?\s*원 면적 [^·]+/g,'').replace(/^\s*·\s*/,'').trim();
@@ -1158,7 +1164,7 @@ function rptPng(sc){const L=rptLayout(),{svg,W,H}=rptSVG(L);return new Promise((
 function rptTables(){const L=layout(),pre=new Map(L.nodes.map(n=>[n,[]]));L.edges.forEach(e=>pre.get(e.b).push(e.a));
   const outs=new Set(L.edges.map(e=>e.a));let tg=splitJ(view.base).map(j=>L.nodes.filter(n=>n.jibun===j&&!n.ghost).reduce((a,c)=>!a||c.col>a.col?c:a,null)).filter(Boolean);
   if(!tg.length)tg=L.nodes.filter(n=>!n.ghost&&!outs.has(n)&&!n.closed).slice(0,4);
-  const src=n=>n.src==='API'?'토지이동이력 API':n.src==='수기'||!n.src?'대장 조사(수기)':n.src;
+  const src=n=>n.src==='API'?'토지이동이력 API':n.ocr?'대장 판독(담당자 확인 전)':n.src==='수기'||!n.src?'대장 조사(수기)':n.src;
   return{L,list:tg.map(t=>{const seen=new Set(),q=[t];while(q.length){const n=q.pop();if(seen.has(n))continue;seen.add(n);pre.get(n).forEach(p=>q.push(p))}
     const ns=[...seen].filter(n=>!n.ghost).sort((a,b)=>a.col-b.col||a.id-b.id);
     const mv=ns.map(n=>{const r=rows[n.row]||{},f=splitJ(r.from).filter(x=>x!==n.jibun),nt=cleanNote(n.note);
@@ -1201,7 +1207,9 @@ try{Object.assign(apiCfg,JSON.parse(localStorage.getItem(AKEY)||'{}'))}catch(e){
 if(!/^https:\/\/[^/]*vworld\.kr\//i.test(apiCfg.url||'')){if(!apiCfg.dom&&apiCfg.url)apiCfg.dom=apiCfg.url;apiCfg.url='https://api.vworld.kr/ned/data/getLandMoveAttr'}
 apiCfg.regions=apiCfg.regions||{};
 /* 인증키 보관: 기본은 이 탭(세션)에만, ‘이 PC에 기억’을 켠 경우에만 브라우저에 계속 보관. 예전에 저장한 키는 그대로 기억 상태로 유지 */
-if(apiCfg.keep===undefined)apiCfg.keep=!!apiCfg.key;if(!apiCfg.key){try{apiCfg.key=sessionStorage.getItem('land-flow-api-key')||''}catch(e){}}
+if(apiCfg.keep===undefined){apiCfg.keep=!!apiCfg.key;if(apiCfg.key)setTimeout(()=>{try{toast('이전 버전에서 이 브라우저에 저장한 브이월드 인증키가 있습니다 · 공용 PC라면 ‘API 연결 설정 → 키 지우기’로 지우세요')}catch(e){}},1500)}
+/* 시·군 배포판: 이전 버전의 외부 AI 자료(그림 전달·API 키·설정)를 이 브라우저에서 삭제 */
+try{['land-flow-ai-handoff','land-flow-extai','land-flow-extai-mode','land-flow-extai-key-claude','land-flow-extai-key-openai','land-flow-extai-key-anthropic'].forEach(k=>localStorage.removeItem(k));for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith('land-flow-extai-key-'))localStorage.removeItem(k)}}catch(e){}if(!apiCfg.key){try{apiCfg.key=sessionStorage.getItem('land-flow-api-key')||''}catch(e){}}
 const saveApi=()=>{try{const o={...apiCfg};if(!o.keep){try{o.key?sessionStorage.setItem('land-flow-api-key',o.key):sessionStorage.removeItem('land-flow-api-key')}catch(e){}o.key=''}else{try{sessionStorage.removeItem('land-flow-api-key')}catch(e){}}localStorage.setItem(AKEY,JSON.stringify(o))}catch(e){toast('설정을 저장하지 못했습니다(브라우저 저장 차단)')}};
 $('apiKey').value=apiCfg.key;$('apiUrl').value=apiCfg.url;$('apiDom').value=apiCfg.dom||'';
 const inClaude=!!(window.claude&&window.claude.use);
@@ -1245,7 +1253,7 @@ const jsonp=(url,cbName)=>new Promise((res,rej)=>{const s=document.createElement
 async function vget(url){try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),9000);const r=await fetch(url,{signal:ctl.signal});clearTimeout(t);return await r.text()}
   catch(e){const cb='lfcb'+Date.now()+Math.floor(Math.random()*1e4);return jsonp(url+(url.includes('?')?'&':'?')+'callback='+cb,cb)}}
 const vq=o=>{const u=new URL(o.base);Object.entries(o.q).forEach(([k,v])=>v&&u.searchParams.set(k,v));const dm=apiCfg.dom||(location.origin.startsWith('http')?location.origin:'');if(dm)u.searchParams.set('domain',dm);return u.toString()};
-const moveUrl=pnu=>vq({base:apiCfg.url,q:{key:apiCfg.key,pnu,format:'json',numOfRows:'1000',pageNo:'1'}});
+const moveUrl=(pnu,page)=>vq({base:apiCfg.url,q:{key:apiCfg.key,pnu,format:'json',numOfRows:'1000',pageNo:String(page||1)}});
 const payloadText=r=>{const p=r&&r.payload;return typeof p==='string'?p:JSON.stringify(p??'')};
 /* 입력 해석: "예산군 고덕면 석곡리 380-5" / "4481038032 380-5" / PNU 19자리 */
 const REG_DATA={'충청남도 홍성군':'44800|256:홍북읍:25신경리','충청남도 예산군':'44810|250:예산읍:21예산리,22향천리,23대회리,24주교리,25산성리,26발연리,27석양리,28관작리,29창소리,30신례원리,31간양리,32궁평리,33수철리|253:삽교읍:21두리,22삽교리,23평촌리,24수촌리,25이리,26목리,27신리,28안치리,29송산리,30역리,31상하리,32창정리,33가리,34상성리,35용동리,36하포리,37성리,38신가리,39방아리,40효림리,41월산리|310:대술면:21화천리,22농리,23상항리,24방산리,25장복리,26송석리,27화산리,28궐곡리,29시산리,30산정리,31마전리,32이티리|320:신양면:21신양리,22황계리,23무봉리,24녹문리,25서계양리,26불원리,27시왕리,28연리,29귀곡리,30하천리,31죽천리,32가지리,33만사리,34여래미리,35대덕리,36차동리|330:광시면:21광시리,22노전리,23운산리,24하장대리,25은사리,26구례리,27마사리,28신대리,29관음리,30동산리,31장전리,32월송리,33서초정리,34신흥리,35장신리,36용두리,37미곡리,38시목리,39가덕리,40대리|340:대흥면:21동서리,22상중리,23교촌리,24송지리,25대야리,26신속리,27노동리,28지곡리,29하탄방리,30탄방리,31금곡리,32대률리,33갈신리,34손지리|350:응봉면:21노화리,22지석리,23건지화리,24신리,25평촌리,26등촌리,27후사리,28입침리,29운곡리,30증곡리,31송석리,32주령리,33계정리|360:덕산면:21읍내리,22북문리,23옥계리,24상가리,25사동리,26신평리,27시량리,28둔리,29대치리,30광천리,31사천리,32외라리,33내라리,34복당리,35낙상리,36대동리|370:봉산면:21고도리,22구암리,23봉림리,24사석리,25하평리,26옥전리,27당곡리,28시동리,29효교리,30대지리,31화전리,32궁평리,33금치리,34옹안리,35마교리|380:고덕면:21대천리,22몽곡리,23상몽리,24호음리,25오추리,26지곡리,27상장리,28상궁리,29구만리,30용리,31사리,32석곡리|390:신암면:21종경리,22계촌리,23두곡리,24신종리,25하평리,26신택리,27용궁리,28예림리,29중예리,30조곡리,31별리,32오산리,33탄중리|400:오가면:21역탑리,22원평리,23신장리,24신석리,25월곡리,26좌방리,27분천리,28양막리,29내량리,30원천리,31신원리,32오촌리'};
@@ -1270,9 +1278,15 @@ async function resolve(q0){const q=normQ(q0);
     const ids=(String(t).match(/"id"\s*:\s*"(\d{19})"/g)||[]).map(x=>x.match(/\d{19}/)[0]);if(!ids.length)throw new Error(`'${region}'을 법정동코드로 바꾸지 못했습니다(브이월드 주소 검색 접속 불가). 법정동코드 10자리와 지번으로 넣어 주세요. 예) 4481038032 380-5`);code=ids[0].slice(0,10)}
   if(!code)throw new Error('조회 연결이 없어 법정동코드를 찾을 수 없습니다. 법정동코드 10자리와 지번으로 입력하거나 API 연결 설정을 해 주세요');
   apiCfg.regions[region]=code;saveApi();return{code,jibun:Jn(jb),pnu:pnuOf(code,jb),region}}
-async function fetchMoves(pnu){
+let loadShort='';/* 전체 페이지 조회에서 일부 쪽을 받지 못한 경우의 안내(불러오기 결과 띠에 계속 표시) */
+async function fetchMoves(pnu){loadShort='';
   if(conn==='pc'){const r=await mcpNs.callTool('host:land-register','get_land_move_history',{pnu});return payloadText(r)}
-  if(conn==='vworld')return vget(moveUrl(pnu));
+  if(conn==='vworld'){/* 전체 페이지 조회: totalCount가 한 쪽(1,000건)을 넘으면 나머지 쪽도 받아 합치고, 받은 건수가 모자라면 알림 */
+    const t1=await vget(moveUrl(pnu,1));const tm=String(t1).match(/"totalCount"\s*:\s*"?(\d+)/);const tot=tm?+tm[1]:0;let all=findRecords(t1).recs;
+    if(!tot||tot<=all.length)return t1;
+    const pages=Math.min(Math.ceil(tot/1000),20);for(let p=2;p<=pages;p++){try{all=all.concat(findRecords(await vget(moveUrl(pnu,p))).recs)}catch(e){break}}
+    if(all.length<tot)loadShort=`전산 이력 ${tot.toLocaleString()}건 중 ${all.length.toLocaleString()}건만 받았습니다 · 누락 가능, 다시 불러오거나 대장과 대조하세요`;
+    return JSON.stringify({landMoves:{field:all,totalCount:String(tot),pageNo:'1-'+pages}})}
   throw new Error('조회 연결이 없습니다')}
 /* 응답에서 기록 목록 찾기 (JSON·XML, 앞뒤 안내문 포함 가능) */
 function findRecords(text){text=String(text||'').trim();if(!text)return{recs:[],msg:'응답이 비어 있습니다'};
@@ -1317,7 +1331,7 @@ async function loadOne(q,opts={}){const r=await resolve(q);const text=await fetc
   if(!opts.quiet){snap();freshIfNew(r.jibun)}
   mergeApi(r.jibun,nr);qcur={code:r.code,jibun:r.jibun,region:r.region||qcur.region};charts[ci].region=qcur.region||r.code;return{r,n:recs.length,first:nr.map(x=>x.date).filter(Boolean).sort()[0]||''}}
 function showLoaded(res){const b=$('loadBand');b.hidden=false;const rel=relatedOf();
-  $('ldTitle').textContent=`${res.r.jibun} · 전산 이력 ${res.n}건을 불러왔습니다`;
+  $('ldTitle').textContent=`${res.r.jibun} · 전산 이력 ${res.n}건을 불러왔습니다`+(loadShort?` ⚠ ${loadShort}`:'');
   $('ldFirst').textContent=res.first?fmtD(res.first):'전산 초기 현황';
   $('ldRelated').hidden=!rel.length;$('ldRelated').textContent=`관련 지번 ${rel.length}곳도 이어 불러오기`;
   $('ldRelInfo').textContent=rel.length?`사유에 나온 지번: ${rel.slice(0,12).join(', ')}${rel.length>12?' 외':''}`:'사유에 나온 다른 지번은 모두 불러왔습니다.';
@@ -1327,7 +1341,7 @@ $('qForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('a
   try{await checkConn();if(conn==='none')throw new Error('조회 연결이 없습니다. 아래 API 연결 설정에서 브이월드 인증키를 넣거나, 결과를 붙여넣어 주세요');
     const res=await loadOne(q);if(!res.n){$('qMsg').textContent=`${res.r.jibun}: ${res.msg}`;return}
     if(!view.base){view.base=res.r.jibun;$('baseJ').value=view.base;saveView()}
-    refresh();showLoaded(res);toast(`${res.r.jibun} 전산 이력 ${res.n}건`);$('loadBand').scrollIntoView({behavior:'smooth',block:'start'})}
+    refresh();showLoaded(res);toast(loadShort?`⚠ ${loadShort}`:`${res.r.jibun} 전산 이력 ${res.n}건`);$('loadBand').scrollIntoView({behavior:'smooth',block:'start'})}
   catch(err){const c=err&&err.code,netFail=!c&&/timeout|net|fetch|abort/i.test(String(err&&err.message||err));
     if(isRoad(q)){$('qMsg').textContent='';showAddrFb(q,'road');return}
     if(netFail||/법정동코드|여러 곳/.test(String(err&&err.message))){$('qMsg').textContent='';try{const r=await resolve(q);showHistFb(r.pnu)}
@@ -1437,8 +1451,10 @@ function ocrCheck(){try{ocrBox=JSON.parse(localStorage.getItem(OCRK)||'null')}ca
 ocrCheck();window.addEventListener('storage',e=>{if(e.key===OCRK)ocrCheck()});window.addEventListener('focus',ocrCheck);
 $('ocrNew').onclick=()=>{if(!ocrBox)return;const box=ocrBox;$('tabAdd').click();if(box.jibun){view.base=box.jibun;$('baseJ').value=box.jibun;charts[ci].base=box.jibun;saveView()}ocrBox=box;ocrAdd(true)};
 $('ocrPut').onclick=()=>ocrAdd(false);
-function ocrAdd(fresh){if(!ocrBox)return;if(!fresh)snap();const n0=rows.length;ocrBox.rows.forEach(r=>rows.push({...mk([r.date,r.type,r.from,r.to,r.jimok,'',r.owner||'',r.note||'대장 판독(확인 필요)','수기']),area:r.area||''}));rows.slice(n0).forEach(r=>convArea(r));
+function ocrAdd(fresh){if(!ocrBox)return;if(!fresh)snap();const n0=rows.length;ocrBox.rows.forEach(r=>rows.push({...mk([r.date,r.type,r.from,r.to,r.jimok,'',r.owner||'',r.note?'대장 판독(확인 필요) · '+r.note:'대장 판독(확인 필요)','수기']),area:r.area||'',ocr:1}));rows.slice(n0).forEach(r=>convArea(r));
   try{localStorage.removeItem(OCRK)}catch(e){}ocrBox=null;$('ocrIn').hidden=true;refresh();toast(fresh?'판독 결과로 새 흐름도를 만들었습니다 · 상자마다 원본 대장과 대조하세요':'판독 결과를 지금 흐름도에 더했습니다 · 상자마다 원본 대장과 대조하세요')}
+/* 판독 결과 줄: 담당자가 원본과 대조한 뒤 '판독' 표시를 눌러 확인 완료로 바꿈(AI·자동 판독과 담당자 확인을 구분) */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ocrok]');if(!b)return;const r=rows[+b.dataset.ocrok];if(!r)return;snap();delete r.ocr;r.note=String(r.note||'').replace(/대장 판독\(확인 필요\)/,'대장 판독(담당자 확인)');save();refresh();toast('담당자 확인 완료로 표시했습니다')});
 $('ocrDrop').onclick=()=>{try{localStorage.removeItem(OCRK)}catch(e){}ocrBox=null;$('ocrIn').hidden=true;toast('판독 결과를 버렸습니다')};
 }
 </script>
