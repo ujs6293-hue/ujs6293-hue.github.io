@@ -85,8 +85,8 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.room,.help,.sp{display:none}.room.ext{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;width:100%;margin:6px 0 0;padding:6px}.room.ext h4{flex:none;align-self:center;margin:0}.room.ext h4 span{display:none}.room.ext a{flex:none;min-height:32px;border:1px solid var(--line,#e3e7ef);white-space:nowrap}.room.ext a small,.room.ext a i,.room.ext a::after{display:none}.dept{position:static;display:block;margin-bottom:8px}}
 @media (prefers-reduced-motion:reduce){.svc{transition:none}.svc:hover{transform:none}}
 .rules .aiu{display:block;margin:4px 0 6px;padding:6px 8px;background:#F3F7FB;border-radius:6px;font-size:12.5px;line-height:1.6}
+.upd{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#14324A;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;z-index:50;box-shadow:0 4px 14px rgba(0,0,0,.2)}.upd button{margin-left:8px;border:0;border-radius:6px;padding:4px 10px;font:inherit;cursor:pointer}
 </style>
-<script src="counter.js" data-page="home" defer></script>
 </head>
 <body>
 <div class="app">
@@ -139,13 +139,14 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
     <div><b>설치 없이 실행</b>크롬·엣지 브라우저에서 주소만 열면 됩니다. 서버나 계정이 필요 없습니다.</div>
     <div><b>자료는 내 기기 안에</b>입력한 자료는 쓰는 PC·휴대폰 브라우저에만 저장되고 실험실 서버로 보내지 않습니다. 다만 <strong>외부 서비스와 연결되는 기능</strong>(아래 ‘AI 이용 안내’, 흐름도의 브이월드 지번 조회)은 그 기능을 쓸 때만 해당 기관·회사로 전송됩니다. 각 도구의 ‘백업 저장(파일 저장)’으로 주기적으로 보관하십시오.</div>
     <div><b>결과는 검토 보조용</b>판정·산정·판독 결과는 업무 참고용이며, 최종 판단과 결재는 담당자가 합니다. 개인정보(주민번호·연락처)는 입력하지 마십시오.</div>
-    <div><b>AI 이용 안내</b><span class="aiu">AI 지적업무 편람 · Google 생성형 AI(질문이 Google로 전송)<br>AI 지적업무 이슈 브리핑 · AI가 공개 보도를 정리한 초안<br>대장 판독 · 동의 시 <strong>PC 안에서만</strong> 도는 로컬 AI(외부 전송 없음)<br>외부 AI 연혁 정리 · 사용자 본인 Claude·ChatGPT 계정(선택, 매번 동의)</span>AI 결과는 틀릴 수 있으니 원문·원본과 대조하십시오. AI 사용은 선택이며, 대장 판독은 AI 없이 기본 판독·직접 기재로도 쓸 수 있고 법령은 왼쪽 ‘관련 공공 사이트’의 국가법령정보센터 원문으로 확인할 수 있습니다.</div>
+    <div><b>AI 이용 안내</b><span class="aiu">AI 지적업무 편람 · Google 생성형 AI(질문이 Google로 전송)<br>AI 지적업무 이슈 브리핑 · AI가 공개 보도를 정리한 초안<br>대장 판독 · 동의 시 <strong>PC 안에서만</strong> 도는 로컬 AI(외부 전송 없음)<br>외부 AI 연혁 정리 · <strong>기관 승인 전까지 사용 중지</strong></span>AI 결과는 틀릴 수 있으니 원문·원본과 대조하십시오. AI 사용은 선택이며, 대장 판독은 AI 없이 기본 판독·직접 기재로도 쓸 수 있고 법령은 왼쪽 ‘관련 공공 사이트’의 국가법령정보센터 원문으로 확인할 수 있습니다.</div>
     <div><b>AI 보안수칙</b>① 개인정보·비공개·보안 자료는 외부 AI에 넣지 않기 ② 외부 AI 계정은 모델 개선(학습)·기록 보관 끄기, 연결된 앱·커넥터 해제, 2단계 인증 ③ 업무 사용은 기관 정보보안 규정과 승인된 AI 이용 범위 안에서(국가정보원 「AI보안 가이드북」).</div>
     <div><b>오류 신고·정정</b>도구의 오류나 틀린 결과는 <strong>충청남도 토지공간정책과 지적관리팀</strong>으로 알려 주십시오. 도구 결과는 법적 효력이 없으며, <strong>지적공부 등록사항의 정정</strong>은 관할 시·군 지적부서에 신청합니다(「공간정보의 구축 및 관리 등에 관한 법률」 제84조).</div>
-    <div><b>방문 집계</b>이용 현황 파악을 위해 화면을 열 때 외부 무료 집계 서비스(abacus.jasoncameron.dev)에 열람 횟수만 보냅니다. 쿠키·입력 자료는 보내지 않지만 접속 주소(IP)는 그 서비스에 전달될 수 있습니다.</div>
+    <div><b>방문 집계</b>외부 방문자 집계는 <strong>기관 승인 전까지 사용하지 않습니다.</strong> 이 사이트는 쿠키를 쓰지 않으며 입력 자료를 서버로 보내지 않습니다.</div>
   </div>
 
-  <footer>충청남도 토지공간정책과 지적관리팀 · 지적업무 AX실험실 · 각 도구는 시범 운영 중이며 개선 의견은 지적관리팀으로 전해 주십시오.</footer>
+  <footer>충청남도 토지공간정책과 지적관리팀 · 지적업무 AX실험실 · <b>시범 운영 업무지원 도구</b>(결과는 담당자 확인 후 사용) · 개선 의견은 지적관리팀으로 전해 주십시오. · <span id="ver">버전 2026.12.11</span></footer>
+  <div id="upd" class="upd" role="status" hidden>새 버전이 적용되었습니다. <button type="button" onclick="location.reload()">새로고침</button></div>
 </div>
 </main>
 </div>
@@ -187,7 +188,12 @@ function render(){const q=$('#q').value.trim().toLowerCase();
 $('#q').addEventListener('input',render);
 $('#newsList').innerHTML=NEWS.map(n=>{const s=SVC.find(x=>x.id===n.id)||{url:n.url||'#',cat:n.cat||'바로가기',inner:true};return `<a href="${esc(s.url)}"${s.inner?'':' target="_blank" rel="noopener"'}><span class="tag${s.trial?' t':''}">${esc(s.cat)}</span><span><b>${esc(n.t)}</b><br><span style="color:var(--mute);font-size:13px">${esc(n.s)}</span></span><span class="d">${esc(n.d.slice(5).replace('-','.'))}</span></a>`}).join('');
 chips();render();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+const APP_VER='2026.12.11';
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  const hadCtl=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl)return;const n=document.getElementById('upd');if(n)n.hidden=false});
+}
 }
 </script>
 <script src="a11y.js" defer></script>

@@ -70,46 +70,8 @@ a{color:var(--blue)}
   </p>
 </main>
 <script>
-(function(){
-  var API='https://abacus.jasoncameron.dev', NS='jijeok_axlab_ujs6293';
-  var PAGES=[['home','첫 화면'],['briefing','AI 지적업무 이슈 브리핑'],['handbook','AI 지적업무 편람']];
-  function ymd(off){return new Date(Date.now()+9*3600e3-off*864e5).toISOString().slice(0,10).replace(/-/g,'');}
-  function get(k){
-    return fetch(API+'/get/'+NS+'/'+k,{mode:'cors',credentials:'omit',cache:'no-store'})
-      .then(function(r){if(r.status===404)return {value:0};if(!r.ok)throw new Error(r.status);return r.json();})
-      .then(function(j){return Number(j.value)||0;});
-  }
-  function fmt(n){return n.toLocaleString('ko-KR');}
-  function $(id){return document.getElementById(id);}
-
-  var ls=null;try{ls=window.localStorage;}catch(e){}
-  function selfOff(){try{return !!ls&&ls.getItem('axlab_count_off')==='1';}catch(e){return false;}}
-  function paintSelf(){var b=$('self'),on=selfOff();b.textContent=on?'켜짐':'꺼짐';b.className=on?'on':'';}
-  $('self').onclick=function(){try{if(selfOff())ls.removeItem('axlab_count_off');else ls.setItem('axlab_count_off','1');}catch(e){}paintSelf();};
-  paintSelf();
-
-  function load(){
-    $('err').style.display='none';
-    var d=new Date(Date.now()+9*3600e3);
-    $('now').textContent=d.getUTCFullYear()+'. '+(d.getUTCMonth()+1)+'. '+d.getUTCDate()+'. '+String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0');
-    var days=[0,1,2,3,4,5,6].map(ymd);
-    var jobs=days.map(function(k){return get('d'+k);});
-    jobs.push(get('total'));
-    PAGES.forEach(function(p){jobs.push(get('pv_'+p[0]));});
-    Promise.all(jobs).then(function(v){
-      var week=v.slice(0,7), total=v[7], pv=v.slice(8);
-      $('today').textContent=fmt(week[0]);$('yday').textContent=fmt(week[1]);$('total').textContent=fmt(total);
-      var max=Math.max.apply(null,week.concat([1]));
-      $('week').innerHTML=days.map(function(k,i){
-        var lab=Number(k.slice(4,6))+'. '+Number(k.slice(6))+'.';
-        return '<div class="row"><span>'+lab+(i===0?' (오늘)':'')+'</span><div class="bar"><i style="width:'+(week[i]/max*100)+'%"></i></div><span class="num">'+fmt(week[i])+'</span></div>';
-      }).join('');
-      $('pv').innerHTML=PAGES.map(function(p,i){return '<tr><td>'+p[1]+'</td><td>'+fmt(pv[i])+'회</td></tr>';}).join('');
-    }).catch(function(){$('err').style.display='block';});
-  }
-  $('reload').onclick=load;
-  load();
-})();
+/* 시·군 배포판: 외부 방문자 집계(Abacus)는 기관 승인 전까지 중지 — 이 화면도 외부에 연결하지 않음 */
+(function(){var m=document.querySelector('main');if(!m)return;var d=document.createElement('p');d.setAttribute('role','status');d.style.cssText='background:#FFF6E5;border:1px solid #F0D3A0;border-radius:8px;padding:10px 12px;margin:12px 0';d.textContent='방문자 집계는 기관 승인 전까지 중지되어 있습니다. (외부 무료 집계 서비스로 접속 정보가 전달되는 문제) 승인 후 OPERATIONS.md의 절차에 따라 다시 켤 수 있습니다.';m.insertBefore(d,m.firstChild.nextSibling);document.querySelectorAll('[id]').forEach(function(e){if(/^(today|yday|total|week|pv|err)/i.test(e.id))e.textContent='-'});})();
 </script>
 <script src="../a11y.js" defer></script>
 </body>

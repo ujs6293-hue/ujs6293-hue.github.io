@@ -1,18 +1,3 @@
-/* 지적업무 AX실험실 방문자 집계 (Abacus 무료 카운터, 쿠키·개인정보 저장 없음)
-   - 방문자: 브라우저 1개당 하루 1회만 셈(한국시간 기준) → 오늘 키 d+YYYYMMDD, 누적 키 total
-   - 조회수: 화면을 열 때마다 pv_<화면> 1 증가
-   - 관리자 페이지에서 '이 브라우저 집계 제외'를 켜면 세지 않음 */
-(function(){
-  var API='https://abacus.jasoncameron.dev', NS='jijeok_axlab_ujs6293';
-  var page=(document.currentScript&&document.currentScript.getAttribute('data-page'))||'home';
-  function kst(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,10).replace(/-/g,'');}
-  function hit(k){try{fetch(API+'/hit/'+NS+'/'+k,{mode:'cors',credentials:'omit',keepalive:true}).catch(function(){});}catch(e){}}
-  var ls=null;try{ls=window.localStorage;}catch(e){}
-  try{if(ls&&ls.getItem('axlab_count_off')==='1')return;}catch(e){}
-  hit('pv_'+page);
-  var today=kst(),seen=false;
-  try{seen=!!ls&&ls.getItem('axlab_visit_day')===today;}catch(e){}
-  if(seen)return;
-  try{ls&&ls.setItem('axlab_visit_day',today);}catch(e){}
-  hit('total');hit('d'+today);
-})();
+/* 방문자 집계 — 시·군 배포판에서는 기관 승인 전까지 사용 중지(외부 무료 집계 서비스로 접속 정보가 전달되기 때문).
+   다시 켜려면 기관 승인 후 research/external-ai 이전 버전(backup/main-20261211 브랜치)의 counter.js와 화면별 <script> 태그를 되살립니다.
+   이 파일은 예전 화면이 캐시에 남아 불러가더라도 아무 전송도 하지 않도록 비워 둔 것입니다. */

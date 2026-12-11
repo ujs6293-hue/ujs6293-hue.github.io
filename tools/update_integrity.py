@@ -12,7 +12,7 @@ META={
  'ocr/pdf.min.js':('pdf.js','3.2.146','https://github.com/mozilla/pdf.js','Apache-2.0','PDF 열기'),
  'ocr/pdf.worker.min.js':('pdf.js worker','3.2.146','https://github.com/mozilla/pdf.js','Apache-2.0','PDF 열기(같은 화면 안에서 실행)'),
  'ocr/cmaps-ko.js':('pdf.js CMap(한국어)','3.2.146','https://github.com/mozilla/pdf.js','Apache-2.0','한글화 PDF 글자 해석'),
- 'ocr/tesseract-core-lstm.wasm.js':('tesseract.js-core','7.0.0','https://github.com/naptha/tesseract.js-core','Apache-2.0','기본 판독 엔진'),
+ 'ocr/tesseract-core-lstm.wasm.js':('tesseract.js-core','기록 없음(확인 필요)','https://github.com/naptha/tesseract.js-core','Apache-2.0','기본 판독 엔진'),
  'ocr/lang-kor.js':('tessdata_fast kor','기록 없음(확인 필요)','https://github.com/tesseract-ocr/tessdata_fast','Apache-2.0','한국어 판독 자료'),
  'ocr/lang-chi_tra.js':('tessdata_fast chi_tra','기록 없음(확인 필요)','https://github.com/tesseract-ocr/tessdata_fast','Apache-2.0','한자 판독 자료'),
  'ocr/glyphs-seed.js':('글자 사전(자체)','-','자체 작성','자체','한글화 부책 글자 모양 사전'),

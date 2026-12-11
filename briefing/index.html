@@ -135,7 +135,6 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
   .sec{margin-top:12px}
 }
 </style>
-<script src="../counter.js" data-page="briefing" defer></script>
 </head>
 <body>
 <div class="app">
@@ -193,7 +192,7 @@ function itemsHTML(items){const out=[];let c=null;const flush=()=>{if(c){out.pus
     else{if(!c)c=[];
       if(k==='O')c.push(`<p class="o">${md(v)}</p>`);else if(k==='D')c.push(`<p class="d">${md(v)}</p>`);else if(k==='S')c.push(`<p class="s">${md(v)}</p>`);
       else if(k==='I')c.push(`<div class="imp"><b class="k">⇨ 시사점</b>${md(v)} <span class="note">(AI 초안)</span></div>`);
-      else if(k==='R')c.push(`<div class="src"><span>출처</span>${(links&&links.length?links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(l.title)}">${esc(l.media)}(${esc(l.md)}) ${esc(l.title)}</a>`).join(''):`<span>${esc(v)}</span>`)}</div>`);
+      else if(k==='R')c.push(`<div class="src"><span>출처</span>${(links&&links.length?links.map(l=>`<a href="${esc(/^https:\/\//i.test(String(l.url||''))?l.url:'#')}" target="_blank" rel="noopener noreferrer" title="${esc(l.title)}">${esc(l.media)}(${esc(l.md)}) ${esc(l.title)}</a>`).join(''):`<span>${esc(v)}</span>`)}</div>`);
       else c.push(`<p>${md(v)}</p>`)}}
   flush();return out.join('')}
 async function show(d){if(!d)return;cur=d;dates();$('#dTitle').textContent=fmt(d)+' 브리핑';$('#pDate').textContent=d.replace(/-/g,'. ').replace(/^(\d+)\. (\d+)\. (\d+)$/,(m,a,b,c)=>`${a}. ${+b}. ${+c}.`)+'('+DOW[new Date(d+'T00:00:00').getDay()]+')';const e=IDX.find(x=>x.date===d),pl=$('#pdfLink'),fn=d.replace(/-/g,'');if(e&&e.pdf){pl.href='pdf/'+fn+'_주요동향_충남·직무.pdf';pl.setAttribute('download',fn+'_주요동향_충남·직무.pdf');pl.removeAttribute('aria-disabled');pl.title=''}else{pl.removeAttribute('href');pl.setAttribute('aria-disabled','true');pl.title='PDF 준비 중 — 인쇄 버튼으로 PDF 저장 가능'}$('#body').innerHTML='<p class="note">불러오는 중…</p>';

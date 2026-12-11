@@ -39,7 +39,7 @@
   {
    "file": "landflow/ocr/tesseract-core-lstm.wasm.js",
    "name": "tesseract.js-core",
-   "version": "7.0.0",
+   "version": "기록 없음(확인 필요)",
    "source": "https://github.com/naptha/tesseract.js-core",
    "license": "Apache-2.0",
    "use": "기본 판독 엔진",
