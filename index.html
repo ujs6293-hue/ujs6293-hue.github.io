@@ -144,7 +144,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
     <div><b>방문 집계</b>외부 방문자 집계는 <strong>기관 승인 전까지 사용하지 않습니다.</strong> 이 사이트는 쿠키를 쓰지 않으며 입력 자료를 서버로 보내지 않습니다.</div>
   </div>
 
-  <footer>충청남도 토지공간정책과 지적관리팀 · 지적업무 AX실험실 · <b>시범 운영 업무지원 도구</b>(결과는 담당자 확인 후 사용) · 개선 의견은 지적관리팀으로 전해 주십시오. · <span id="ver">버전 2026.12.11.3</span></footer>
+  <footer>충청남도 토지공간정책과 지적관리팀 · 지적업무 AX실험실 · <b>시범 운영 업무지원 도구</b>(결과는 담당자 확인 후 사용) · 개선 의견은 지적관리팀으로 전해 주십시오. · <span id="ver">버전 2026.12.11.4</span></footer>
   <div id="upd" class="upd" role="status" hidden>새 버전이 적용되었습니다. <button type="button" onclick="location.reload()">새로고침</button></div>
 </div>
 </main>
@@ -155,7 +155,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
     <a href="https://www.vworld.kr" target="_blank" rel="noopener" title="브이월드 · 국토교통부 공간정보 (새 창)"><span class="qi" style="--c:#2f9e44" aria-hidden="true">V</span>브이월드</a>
     <a href="https://www.eum.go.kr" target="_blank" rel="noopener" title="토지이음 · 토지이용계획·고시 (새 창)"><span class="qi" style="--c:#1c7ed6" aria-hidden="true">이음</span>토지이음</a>
     <a href="https://kras.go.kr" target="_blank" rel="noopener" title="일사편리 · 부동산종합공부 (새 창)"><span class="qi" style="--c:#0c8599" aria-hidden="true">일사</span>일사편리</a>
-    <a href="https://cngis.chungnam.go.kr/public/main.do" target="_blank" rel="noopener" title="충남 공간정보포털 · 충청남도 (새 창)"><span class="qi" style="--c:#3b5bdb" aria-hidden="true">충남</span>충남 공간정보</a>
+    <a href="https://cngis.chungnam.go.kr/public/main.do" target="_blank" rel="noopener" title="충남 공간정보 · 충청남도 (새 창)"><span class="qi" style="--c:#3b5bdb" aria-hidden="true">충남</span>충남 공간정보</a>
     <a href="https://land.lx.or.kr/myland" target="_blank" rel="noopener" title="내땅야호 · LX · AI 토지활용 안내 (새 창)"><span class="qi" style="--c:#f08c00" aria-hidden="true">AI</span>내땅야호</a>
     <a href="https://www.law.go.kr" target="_blank" rel="noopener" title="국가법령정보센터 · 법제처 (새 창)"><span class="qi" style="--c:#7048e8" aria-hidden="true">§</span>국가법령정보</a>
     <a href="https://www.data.go.kr" target="_blank" rel="noopener" title="공공데이터포털 · 행정안전부 (새 창)"><span class="qi" style="--c:#e8590c" aria-hidden="true">DATA</span>공공데이터포털</a>
@@ -185,7 +185,7 @@ const SVC=[
 const NEWS=[
  {d:'2026-12-11',t:'관련 공공 사이트 퀵메뉴',s:'화면 오른쪽 끝 아이콘 퀵메뉴로 바로가기(좁은 화면에서는 위쪽 한 줄)',url:'#rel',cat:'바로가기'},
  {d:'2026-12-11',t:'AI 보안·이용 안내 보강',s:'국정원 AI보안 가이드북·행안부 공공 AI 서비스 UI/UX 가이드라인 반영(사용 원칙, 판독 구성요소 무결성 확인 등)',url:'#rules',cat:'안내'},
- {d:'2026-12-11',t:'관련 공공 사이트 메뉴 추가',s:'브이월드·토지이음·일사편리·충남 공간정보포털·내땅야호(LX)·국가법령정보센터·공공데이터포털',url:'#rel',cat:'바로가기'},
+ {d:'2026-12-11',t:'관련 공공 사이트 메뉴 추가',s:'브이월드·토지이음·일사편리·충남 공간정보·내땅야호(LX)·국가법령정보센터·공공데이터포털',url:'#rel',cat:'바로가기'},
  {d:'2026-12-07',t:'AI 지적업무 이슈 브리핑 방 개설',s:'매일 아침 충남·직무 동향 자동 반영(12.4.부터)',id:'briefing'},
  {d:'2026-12-07',t:'AI 지적업무 편람 방 개설',s:'6개 팀 업무편람 10개(자료 230건)를 한곳에서',id:'handbook'},
  {d:'2026-12-04',t:'개발부담금 산정관리 프로그램 공개',s:'시·군 관리대장 서식 반영, 휴대폰 앱 설치 지원',id:'devcharge'},
@@ -203,7 +203,7 @@ function render(){const q=$('#q').value.trim().toLowerCase();
 $('#q').addEventListener('input',render);
 $('#newsList').innerHTML=NEWS.map(n=>{const s=SVC.find(x=>x.id===n.id)||{url:n.url||'#',cat:n.cat||'바로가기',inner:true};return `<a href="${esc(s.url)}"${s.inner?'':' target="_blank" rel="noopener"'}><span class="tag${s.trial?' t':''}">${esc(s.cat)}</span><span><b>${esc(n.t)}</b><br><span style="color:var(--mute);font-size:13px">${esc(n.s)}</span></span><span class="d">${esc(n.d.slice(5).replace('-','.'))}</span></a>`}).join('');
 chips();render();
-const APP_VER='2026.12.11.3';
+const APP_VER='2026.12.11.4';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
   const hadCtl=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{});
