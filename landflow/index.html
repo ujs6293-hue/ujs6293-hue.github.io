@@ -287,6 +287,9 @@ details.dd{position:relative}details.dd>summary{list-style:none;cursor:pointer;d
 .wl td{padding:3px}.wl td.n{white-space:nowrap}
 details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padding:8px 12px}details.imgv summary{cursor:pointer;font-weight:500}details.imgv summary span{font-weight:400;color:var(--mute);font-size:12px}
 @media (max-width:1100px){.ws{grid-template-columns:1fr}.wr{position:static}.wr .canvas{height:min(72vh,900px)}}
+
+/* 작업 화면 넓게: 흐름도 영역은 화면 양옆 끝 가까이까지 */
+#chartBand:not(.full){max-width:none;padding-left:max(1.5vw,12px,env(safe-area-inset-left,0px));padding-right:max(1.5vw,12px,env(safe-area-inset-right,0px))}
 </style>
 
 <section class="hero">
