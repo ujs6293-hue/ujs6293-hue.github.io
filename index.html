@@ -28,6 +28,7 @@ a{color:inherit}
 aside{background:var(--side);padding:14px 12px;display:flex;flex-direction:column;gap:10px;position:sticky;top:0;height:100vh}
 .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:4px 6px 10px;text-decoration:none}
 .logo svg{flex:none}.logo b{color:var(--blue)}
+.logo .lt{display:flex;flex-direction:column;line-height:1.25;min-width:0}.logo .lt b{font-size:12.5px;font-weight:700}.logo .lt em{font-style:normal;white-space:nowrap;letter-spacing:-.2px}
 .room{background:var(--card);border-radius:10px;padding:8px}
 .room h4{margin:0 0 4px;font-size:13px;color:var(--mute);padding:4px 8px;font-weight:600}
 .room a{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;text-decoration:none;font-size:14px;min-height:40px}
@@ -91,7 +92,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 <body>
 <div class="app">
 <aside>
-  <a class="logo" href="#"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f6fe0"/><stop offset="1" stop-color="#9b6cf6"/></linearGradient></defs><rect x="1" y="1" width="24" height="24" rx="7" fill="url(#lg)"/><path d="M6 18 L13 6 L20 18 Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="13" cy="14" r="2" fill="#ffd27a"/></svg><span><b>충청남도</b> 지적업무 AX실험실</span></a>
+  <a class="logo" href="#"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f6fe0"/><stop offset="1" stop-color="#9b6cf6"/></linearGradient></defs><rect x="1" y="1" width="24" height="24" rx="7" fill="url(#lg)"/><path d="M6 18 L13 6 L20 18 Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="13" cy="14" r="2" fill="#ffd27a"/></svg><span class="lt"><b>충청남도</b><em>지적업무 AX실험실</em></span></a>
   <div class="room"><h4>실험실</h4>
     <a class="on" href="#svc"><i>▦</i>서비스 바로가기</a>
     <a href="./handbook/"><i>▤</i>AI 지적업무 편람</a>
