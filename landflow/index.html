@@ -231,7 +231,7 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--rule)}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 
 /* 화면 단순화(2026.12): 흐름도 직접 작성 중심 */
-.hero{padding-bottom:18px}.hero .hero-top{margin-bottom:10px}
+.hero{padding-bottom:12px}.hero .hero-top{margin-bottom:10px}
 .hero h1{font-size:clamp(22px,2.6vw,30px)}.hero .lead{font-size:15px;margin:6px 0 0}.hero .lead a{color:#5eead4}
 .qa{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:end;background:var(--mainSoft);border:1px solid color-mix(in srgb,var(--main) 35%,var(--rule));border-radius:10px;padding:10px 12px;margin:4px 0 6px}
 .qa .qah{align-self:center;color:var(--main);font-size:15px;margin-right:4px}
@@ -257,6 +257,24 @@ details.tip{margin:-2px 0 8px;font-size:13px}details.tip summary{cursor:pointer;
 .auxc details.opt{margin:10px 0 0}
 .auxbtn{display:inline-flex;gap:8px;align-items:center;text-decoration:none;margin-top:4px}.auxbtn span{font-size:12px;font-weight:400;opacity:.9}
 @media (max-width:900px){.auxg{grid-template-columns:1fr}.qa input{width:8em}}
+
+/* 좌: 연혁 입력·연혁표 / 우: 흐름도 (2026.12 설계안 참고) */
+.tb{flex-wrap:wrap}.tb .tools{gap:6px}
+details.dd{position:relative}details.dd>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:36px}details.dd>summary::-webkit-details-marker{display:none}
+.ddp{position:absolute;right:0;top:calc(100% + 6px);z-index:40;background:var(--bg);border:1px solid var(--rule);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:10px;display:flex;flex-direction:column;gap:6px;min-width:230px}
+.ddp>button{text-align:left}.ddw{min-width:330px}.ddr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ws{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start;margin-top:6px}
+.wl{min-width:0}.wr{min-width:0;position:sticky;top:8px}
+.wr .canvas{height:calc(100vh - 120px);min-height:420px}
+.wl .qa{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 8px;margin-top:0}
+.wl .qa .qah{grid-column:1/-1;display:flex;gap:8px;align-items:baseline;color:var(--main)}.qas{font-size:12px;color:var(--mute);font-weight:400}
+.wl .qa input,.wl .qa select{width:100%!important;box-sizing:border-box}
+.wl .qa label{grid-column:span 2}.wl .qa label:nth-of-type(4){grid-column:span 3}.wl .qa label:nth-of-type(5){grid-column:span 1}.wl .qa label:nth-of-type(6){grid-column:span 2}.wl .qa label:nth-of-type(7){grid-column:1/-1}.wl .qa button{grid-column:1/-1}
+.wl .qahelp{font-size:12px}
+.wl #tableBox{margin-top:8px}.wl #tableBox .work{display:block}.wl #tableBox .bar{margin:0 0 6px}
+.wl table{font-size:13px}.wl td{padding:3px}.wl td.n{white-space:nowrap}
+details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padding:8px 12px}details.imgv summary{cursor:pointer;font-weight:500}details.imgv summary span{font-weight:400;color:var(--mute);font-size:12px}
+@media (max-width:1100px){.ws{grid-template-columns:1fr}.wr{position:static}.wr .canvas{height:min(72vh,900px)}}
 </style>
 
 <section class="hero">
@@ -303,36 +321,24 @@ details.tip{margin:-2px 0 8px;font-size:13px}details.tip summary{cursor:pointer;
 <section class="band" id="chartBand">
   <div class="tabs" id="tabs"></div>
   <div class="ocrin" id="ocrIn" hidden>📄 대장 판독 결과 <b id="ocrN"></b>이 도착했습니다 <span id="ocrJ" class="mute"></span><button class="pri" id="ocrNew" title="빈 흐름도를 새 탭으로 만들어 판독 결과로 그립니다">새 흐름도로 만들기</button><button id="ocrPut" title="지금 열린 흐름도에 판독 결과를 더합니다">지금 흐름도에 더하기</button><button id="ocrDrop">버리기</button></div>
-  <div class="bar">
+  <div class="bar tb">
     <h2 id="chartTitle">흐름도</h2>
     <div class="tools">
       <button id="newTab" class="pri" title="빈 흐름도를 새 탭으로 엽니다 · 지금 작업은 그대로 둡니다">＋ 새 흐름도</button>
       <button id="undo">되돌리기</button>
-      <div class="seg" role="group" aria-label="흐름도 방향"><button id="mV" class="on">세로형</button><button id="mH">가로형</button></div>
-      <label class="chk">기준지번 <input id="baseJ" placeholder="예: 538, 412-1" style="width:150px;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)"></label>
-      <label class="chk"><input type="checkbox" id="mask" checked> 소유자 가리기</label>
-      <label class="chk" title="흐름도와 그림 출력에서 소유권 변동을 빼고 토지이동만 봅니다 · 연혁표·엑셀 연혁표에는 그대로 남습니다"><input type="checkbox" id="hideOwn"> 소유권 변동 숨기기</label>
-      <button id="calcBtn" title="정·단·무·보·평 ↔ ㎡">면적 환산</button>
-      <button id="verifyBtn" title="분할·합병 면적 합계 검증">면적 검증</button>
-      <button id="sampleTab" title="예시(가상 자료)를 새 탭으로 엽니다 · 지금 작업은 그대로 둡니다">📘 예시 보기</button>
-      <button id="newChart" title="지금 탭의 흐름도를 모두 지웁니다 (두 번 누름)">비우기</button>
-      <button id="resetPos" title="끌어서 옮긴 위치를 모두 되돌립니다">배치 초기화</button>
-      <button id="zoomOut" aria-label="축소">－</button>
-      <button id="zoomIn" aria-label="확대">＋</button>
-    </div>
-  </div>
-  <div class="bar exp">
-    <span class="expl">저장·출력</span>
-    <div class="tools">
-      <button id="wsSave" class="pri" title="모든 흐름도 탭을 상자 위치까지 파일(.json)로 저장합니다. 다른 PC에서 이어서 작업하거나 동료에게 넘길 때 씁니다.">💾 작업 저장</button>
+      <button id="wsSave" title="모든 흐름도 탭을 상자 위치까지 파일(.json)로 저장합니다. 다른 PC에서 이어서 작업하거나 동료에게 넘길 때 씁니다.">💾 작업 저장</button>
       <label class="btn" title="저장해 둔 작업 파일(.json)을 새 탭으로 불러옵니다">📂 작업 열기<input type="file" id="wsLoad" accept=".json,application/json" hidden></label>
-      <span class="sep" aria-hidden="true"></span>
-      <button data-exp="xlsx" class="pri">⬇ 엑셀로 받기 (.xlsx)</button>
-      <button data-exp="hwpx" class="pri" title="1쪽 보고용 흐름도(제목·범례·주석) + 2쪽 토지이동·소유권변동 연혁표와 확인 필요 사항 · A3 가로">📄 한글 보고서 (.hwpx)</button>
-      <input id="rptTitle" placeholder="보고서 제목 (비우면 자동: 지역·기준지번)" style="width:250px;font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)">
-      <button data-exp="png">이미지(PNG)</button>
-      <button data-exp="pdf">PDF</button>
-      <button data-exp="pptx">PPT(도형 편집 가능)</button>
+      <details class="dd"><summary class="btn pri">⬇ 내려받기</summary><div class="ddp">
+        <input id="rptTitle" placeholder="보고서 제목 (비우면 자동: 지역·기준지번)" style="width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)">
+        <button data-exp="xlsx">⬇ 엑셀로 받기 (.xlsx)</button><button data-exp="hwpx" title="1쪽 보고용 흐름도(제목·범례·주석) + 2쪽 토지이동·소유권변동 연혁표와 확인 필요 사항 · A3 가로">📄 한글 보고서 (.hwpx)</button><button data-exp="png">이미지(PNG)</button><button data-exp="pdf">PDF</button><button data-exp="pptx">PPT(도형 편집 가능)</button>
+      </div></details>
+      <details class="dd"><summary class="btn">보기·도구 ▾</summary><div class="ddp ddw">
+        <div class="ddr"><div class="seg" role="group" aria-label="흐름도 방향"><button id="mV" class="on">세로형</button><button id="mH">가로형</button></div><button id="zoomOut" aria-label="축소">－</button><button id="zoomIn" aria-label="확대">＋</button></div>
+        <div class="ddr"><label class="chk">기준지번 <input id="baseJ" placeholder="예: 538, 412-1" style="width:150px;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)"></label></div>
+        <div class="ddr"><label class="chk"><input type="checkbox" id="mask" checked> 소유자 가리기</label><label class="chk" title="흐름도와 그림 출력에서 소유권 변동을 빼고 토지이동만 봅니다 · 연혁표·엑셀 연혁표에는 그대로 남습니다"><input type="checkbox" id="hideOwn"> 소유권 변동 숨기기</label></div>
+        <div class="ddr"><button id="calcBtn" title="정·단·무·보·평 ↔ ㎡">면적 환산</button><button id="verifyBtn" title="분할·합병 면적 합계 검증">면적 검증</button><button id="resetPos" title="끌어서 옮긴 위치를 모두 되돌립니다">배치 초기화</button></div>
+        <div class="ddr"><button id="sampleTab" title="예시(가상 자료)를 새 탭으로 엽니다 · 지금 작업은 그대로 둡니다">📘 예시 보기</button><button id="newChart" title="지금 탭의 흐름도를 모두 지웁니다 (두 번 누름)">비우기</button></div>
+      </div></details>
     </div>
   </div>
   <div class="tpanel" id="calc" hidden>
@@ -347,8 +353,13 @@ details.tip{margin:-2px 0 8px;font-size:13px}details.tip summary{cursor:pointer;
     <p id="v_sum" style="margin:0 0 6px"></p><ul class="vlist" id="v_list"></ul>
     <p class="help" style="margin:6px 0 0">분할은 분할 전 면적과 분할 후 합계, 합병은 합병 전 합계와 합병 후 면적을 비교합니다. 줄을 누르면 그 상자로 갑니다.</p>
   </div>
+  
+
+  
+  <div class="ws">
+   <div class="wl">
   <form class="qa" id="qa" autocomplete="off" aria-label="연혁 한 줄 입력">
-    <b class="qah">연혁 입력</b>
+    <div class="qah"><b>연혁 입력</b><span class="qas">입력하면 오른쪽 흐름도에 바로 그려집니다</span></div>
     <label>일자<input id="qaD" placeholder="1957.4.2"></label>
     <label>사유<select id="qaT"><option>사정</option><option>신규등록</option><option>등록전환</option><option>분할</option><option>합병</option><option>지목변경</option><option>면적정정</option><option>등록사항정정</option><option>지번변경</option><option>행정구역변경</option><option>축척변경</option><option>등록말소</option><option>경계정정</option><option>지적재조사</option><option>소유권변동</option><option>토지개발사업</option><option>기타</option></select></label>
     <label>이전 지번<input id="qaF" placeholder="산45"></label>
@@ -358,17 +369,13 @@ details.tip{margin:-2px 0 8px;font-size:13px}details.tip summary{cursor:pointer;
     <label>비고<input id="qaN" placeholder="근거·메모"></label>
     <button class="pri" id="qaGo" type="submit">＋ 추가(바로 그려짐)</button>
   </form>
-  <p class="help qahelp">분할은 결과 지번을, 합병은 이전 지번을 쉼표로 여러 개 적으면 한 번에 들어갑니다. 연도만 알면 연도만 적어도 됩니다(‘1919년’으로 표시). 입력한 내용은 이 브라우저에만 저장되니 <b>💾 작업 저장</b>으로 파일 보관하세요.</p>
-    <div class="legend" id="legend"></div>
-  <details class="tip"><summary>그림에서 바로 고치는 방법</summary><p class="help" style="margin:4px 0 0">상자를 누르면 칸 안에서 바로 고칩니다(Tab 다음 칸 · Enter 확정). <b>분할→ (Ctrl+→)</b> 같은 분할에 옆 필지 추가 · <b>이동↓ (Ctrl+↓)</b> 사유를 골라 아래로 다음 이동(지목변경·분할·등록전환·합병 등) · <b>✕ 또는 Ctrl+Delete</b> 지우기 · <b>가로줄은 위아래, 세로줄은 좌우로 끌어</b> 줄 위치 조정 · <b>빈 곳을 끌면 범위 선택</b>(Shift+클릭 추가) → 붙이기·간격 같게 · 선택 후 ←→ 미세 이동 · 마우스 휠 확대·축소 · 화면 이동은 스페이스+끌기 또는 휠 버튼 끌기</p></details>
-  <div class="stage" id="stage"><div class="ovl"><button id="addRoot" title="새 지번 상자를 추가합니다">＋ 지번</button><button id="fsDn" title="상자 글자 작게">가−</button><button id="fsUp" title="상자 글자 크게">가＋</button><button id="gapBtn" title="상자 사이 가로·세로 간격">간격</button><button id="fit" title="켜 두면 상자가 늘어날 때 자동으로 한 화면에 맞춥니다">자동 맞춤</button><button id="fullBtn" title="흐름도를 화면 가득 크게 봅니다">⛶ 전체화면</button></div><div class="gap" id="gapPanel" hidden><label>가로 간격<input type="range" id="gH" min="12" max="200" step="4"><span id="gHv"></span></label><label>세로 간격<input type="range" id="gV" min="30" max="220" step="5"><span id="gVv"></span></label><label style="grid-template-columns:auto 1fr"><input type="checkbox" id="autoGap"> 상자를 더하면 간격 자동 맞춤</label><button id="gapReset">기본값</button></div><div class="canvas" id="canvas"></div><div id="mqBox" class="mq" hidden></div><div class="selbar" id="selBar" hidden><b><span id="selN">0</span>개 선택</b><button data-sop="pack" title="고른 상자를 왼쪽 상자 옆으로 바짝 붙입니다">⇤ 붙이기</button><button data-sop="even" title="줄마다 양끝 상자는 두고 사이 간격을 같게">↔ 간격 같게</button><label>간격<input id="selGap" type="number" min="0" max="300" step="2" value="16">px</label><button data-sop="gap" title="입력한 간격으로 나란히">맞추기</button><button data-sop="line" title="맨 위 상자에 맞춰 세로로 일직선">⇕ 세로 일직선</button><button data-sop="reset" title="고른 상자만 처음 위치로">처음 위치</button><button data-sop="clear" title="선택 해제 (Esc)">✕</button></div><div class="ed" id="ed" hidden></div></div>
-  <div class="warns" id="warns" hidden></div>
+  <p class="help qahelp">분할은 결과 지번, 합병은 이전 지번을 쉼표로 여러 개 · 연도만 알면 연도만 · 자료는 이 브라우저에만 저장되니 <b>💾 작업 저장</b>으로 보관하세요.</p>
   <details class="opt" id="tableBox" open>
-    <summary><b>연혁표</b><span>입력한 연혁 전체 · 표에서 바로 고치기 · 엑셀·한글 표 붙여넣기 · 대장 이미지를 옆에 띄워 보기</span></summary>
+    <summary><b>연혁표</b><span>표에서 바로 고치기 · 줄 끝 ⋯ 로 넣기·지우기</span></summary>
     <div class="work">
   <div>
     <div class="bar">
-      <h2>연혁표</h2>
+      <span></span>
       <div class="tools">
         <button class="pri" id="addRow">＋ 행 추가</button>
         <button id="clear">새로 작성</button>
@@ -396,9 +403,11 @@ details.tip{margin:-2px 0 8px;font-size:13px}details.tip summary{cursor:pointer;
       </div>
     </details>
   </div>
-  <div>
+    </div>
+  </details>
+    <details class="imgv"><summary>대장 이미지 옆에 띄워 보기 <span>(이 화면에서만 보임)</span></summary><div>
     <div class="bar">
-      <h2>대장 이미지 보기</h2>
+      <h3 style="margin:0">대장 이미지</h3>
       <div class="tools">
         <input type="range" id="imgZoom" min="20" max="300" value="100" aria-label="이미지 배율">
         <button id="rotate">회전</button>
@@ -408,9 +417,16 @@ details.tip{margin:-2px 0 8px;font-size:13px}details.tip summary{cursor:pointer;
     <div class="drop" id="drop">부책대장·카드대장 이미지를 끌어다 놓거나 눌러서 선택<input type="file" id="imgFile" accept="image/*" multiple hidden></div>
     <div class="thumbs" id="thumbs"></div>
     <div class="viewer" id="viewer"><div class="empty">이미지를 옆에 띄워 놓고 보면서 연혁을 옮겨 적습니다.<br>이미지는 업로드되지 않고 이 화면에서만 보입니다.</div></div>
+  </div></details>
+
+   </div>
+   <div class="wr">
+    <div class="legend" id="legend"></div>
+    <details class="tip"><summary>그림에서 바로 고치는 방법</summary><p class="help" style="margin:4px 0 0">상자를 누르면 칸 안에서 바로 고칩니다(Tab 다음 칸 · Enter 확정). <b>분할→ (Ctrl+→)</b> 같은 분할에 옆 필지 추가 · <b>이동↓ (Ctrl+↓)</b> 사유를 골라 아래로 다음 이동(지목변경·분할·등록전환·합병 등) · <b>✕ 또는 Ctrl+Delete</b> 지우기 · <b>가로줄은 위아래, 세로줄은 좌우로 끌어</b> 줄 위치 조정 · <b>빈 곳을 끌면 범위 선택</b>(Shift+클릭 추가) → 붙이기·간격 같게 · 선택 후 ←→ 미세 이동 · 마우스 휠 확대·축소 · 화면 이동은 스페이스+끌기 또는 휠 버튼 끌기</p></details>
+    <div class="stage" id="stage"><div class="ovl"><button id="addRoot" title="새 지번 상자를 추가합니다">＋ 지번</button><button id="fsDn" title="상자 글자 작게">가−</button><button id="fsUp" title="상자 글자 크게">가＋</button><button id="gapBtn" title="상자 사이 가로·세로 간격">간격</button><button id="fit" title="켜 두면 상자가 늘어날 때 자동으로 한 화면에 맞춥니다">자동 맞춤</button><button id="fullBtn" title="흐름도를 화면 가득 크게 봅니다">⛶ 전체화면</button></div><div class="gap" id="gapPanel" hidden><label>가로 간격<input type="range" id="gH" min="12" max="200" step="4"><span id="gHv"></span></label><label>세로 간격<input type="range" id="gV" min="30" max="220" step="5"><span id="gVv"></span></label><label style="grid-template-columns:auto 1fr"><input type="checkbox" id="autoGap"> 상자를 더하면 간격 자동 맞춤</label><button id="gapReset">기본값</button></div><div class="canvas" id="canvas"></div><div id="mqBox" class="mq" hidden></div><div class="selbar" id="selBar" hidden><b><span id="selN">0</span>개 선택</b><button data-sop="pack" title="고른 상자를 왼쪽 상자 옆으로 바짝 붙입니다">⇤ 붙이기</button><button data-sop="even" title="줄마다 양끝 상자는 두고 사이 간격을 같게">↔ 간격 같게</button><label>간격<input id="selGap" type="number" min="0" max="300" step="2" value="16">px</label><button data-sop="gap" title="입력한 간격으로 나란히">맞추기</button><button data-sop="line" title="맨 위 상자에 맞춰 세로로 일직선">⇕ 세로 일직선</button><button data-sop="reset" title="고른 상자만 처음 위치로">처음 위치</button><button data-sop="clear" title="선택 해제 (Esc)">✕</button></div><div class="ed" id="ed" hidden></div></div>
+  <div class="warns" id="warns" hidden></div>
+   </div>
   </div>
-    </div>
-  </details>
 </section>
 
 <section class="band aux" id="auxBand">
@@ -486,7 +502,7 @@ details.tip{margin:-2px 0 8px;font-size:13px}details.tip summary{cursor:pointer;
 
 </section>
 
-<footer class="band"><b>시범 운영판 v1.0</b> (2026. 12. 8.) · 충청남도 토지공간정책과 지적관리팀 · 예시 파일(검색창 아래 「예시 파일 불러오기」)은 실제 보고서의 틀만 살리고 지번·지역·소유자를 임의로 바꾼 가상 자료입니다. 기재한 연혁은 이 브라우저에만 임시 보관되니 작업파일이나 엑셀로 내려받아 보관하세요. 전산 이력 제공 범위와 사유 문구에서 읽어 낸 관련 지번은 대장과 대조해 확인이 필요합니다.</footer>
+<footer class="band"><b>시범 운영판 v1.0</b> (2026. 12. 8.) · 충청남도 토지공간정책과 지적관리팀 · 예시 파일(「보기·도구 → 예시 보기」)은 실제 보고서의 틀만 살리고 지번·지역·소유자를 임의로 바꾼 가상 자료입니다. 기재한 연혁은 이 브라우저에만 임시 보관되니 작업파일이나 엑셀로 내려받아 보관하세요. 전산 이력 제공 범위와 사유 문구에서 읽어 낸 관련 지번은 대장과 대조해 확인이 필요합니다.</footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -695,7 +711,7 @@ function selBar(){const b=$('selBar');if(!b)return;b.hidden=sel.size<1;$('selN')
 function draw(){applyGap();renderTabs();
   const L=layout(),{nodes,warns,lanes}=L;
   const cv=$('canvas');
-  if(!nodes.length){cv.innerHTML='<div style="padding:60px 20px;text-align:center;color:var(--mute)">빈 흐름도입니다. 맨 위 검색창에 지번을 넣어 전산 이력을 불러오거나, 오른쪽 위 ＋ 지번으로 사정부터 직접 그리세요.</div>';$('warns').hidden=true;lastL=null;$('chartTitle').textContent='흐름도';return}
+  if(!nodes.length){cv.innerHTML='<div style="padding:60px 20px;text-align:center;color:var(--mute)">빈 흐름도입니다. 왼쪽 <b>연혁 입력</b>에 첫 연혁(사정 등)을 넣으면 바로 그려집니다. 전산 이력은 아래 보조 기능에서 불러올 수 있습니다.</div>';$('warns').hidden=true;lastL=null;$('chartTitle').textContent='흐름도';return}
   if(view.autoFit){const zw=(cv.clientWidth-24)/L.W,zh=(cv.clientHeight-24)/L.H;const z=Math.min(zw,Math.max(zh,.72),1);zoom=Math.max(.5,Math.round(z*100)/100)}
   cv.innerHTML=svgMarkup(L,zoom,hit);lastL=L;placeEd();$('fit').classList.toggle('on',!!view.autoFit);
   const wb=$('warns');wb.hidden=!warns.length;
@@ -880,7 +896,7 @@ $('gapReset').onclick=()=>{view.gH=56;view.gV=70;$('gH').value=56;$('gV').value=
 function renderTabs(){const t=$('tabs');if(!t)return;t.innerHTML=charts.map((c,i)=>{const nm=(i===ci?view.base:c.base)||c.name||`흐름도 ${i+1}`;return `<div class="tab${i===ci?' on':''}" data-tab="${i}"><span>${esc(nm)}</span>${charts.length>1?`<button class="tx" data-tdel="${i}" title="이 흐름도 지우기">✕</button>`:''}</div>`}).join('')+'<button class="tab add" id="tabAdd">＋ 흐름도 추가</button>'}
 function switchTab(i){if(i===ci)return;sel.clear();selBar();save();ci=i;rows=charts[i].rows||[];view.base=charts[i].base||'';$('baseJ').value=view.base;saveView();hist=[];edRow=-1;$('ed').hidden=true;hit=-1;$('loadBand').hidden=true;refresh()}
 let tdArm=-1,tdT=0;
-$('tabs').addEventListener('click',e=>{if(e.target.closest('#tabAdd')){save();charts.push({id:Date.now(),rows:[],base:''});switchTab(charts.length-1);toast('새 흐름도를 만들었습니다 · 맨 위 검색창에 지번을 넣거나 ＋ 지번으로 시작하세요');$('q').value='';$('q').focus();window.scrollTo({top:0,behavior:'smooth'});return}
+$('tabs').addEventListener('click',e=>{if(e.target.closest('#tabAdd')){save();charts.push({id:Date.now(),rows:[],base:''});switchTab(charts.length-1);toast('새 흐름도를 만들었습니다 · 왼쪽 연혁 입력에 첫 연혁을 넣으세요');$('q').value='';$('qaD').focus();window.scrollTo({top:0,behavior:'smooth'});return}
   const d=e.target.closest('[data-tdel]');if(d){const i=+d.dataset.tdel;if(tdArm!==i||Date.now()-tdT>3000){tdArm=i;tdT=Date.now();toast('한 번 더 누르면 이 흐름도를 지웁니다');return}charts.splice(i,1);tdArm=-1;const n=Math.min(ci>i?ci-1:ci,charts.length-1);ci=-1;switchTab(n);return}
   const tb=e.target.closest('[data-tab]');if(tb)switchTab(+tb.dataset.tab)});
 let ncArm=0;
@@ -1532,6 +1548,7 @@ function ocrAdd(fresh){if(!ocrBox)return;if(!fresh)snap();const n0=rows.length;o
 /* 판독 결과 줄: 담당자가 원본과 대조한 뒤 '판독' 표시를 눌러 확인 완료로 바꿈(AI·자동 판독과 담당자 확인을 구분) */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ocrok]');if(!b)return;const r=rows[+b.dataset.ocrok];if(!r)return;snap();delete r.ocr;r.note=String(r.note||'').replace(/대장 판독\(확인 필요\)/,'대장 판독(담당자 확인)');save();refresh();toast('담당자 확인 완료로 표시했습니다')});
 /* 연혁 한 줄 입력 → 바로 그리기(직접 작성이 기본 기능) */
+document.addEventListener('click',e=>{document.querySelectorAll('details.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
 $('qa').addEventListener('submit',e=>{e.preventDefault();
   const v=id=>$(id).value.trim(),d=v('qaD'),t=$('qaT').value,f=v('qaF'),to=v('qaTo'),j=v('qaJ'),a=v('qaA'),n=v('qaN');
   if(!to&&!f){toast('결과 지번을 적어 주세요');$('qaTo').focus();return}
