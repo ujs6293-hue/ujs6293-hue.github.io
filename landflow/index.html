@@ -372,7 +372,7 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
    <div class="wl">
   <form class="qa" id="qa" autocomplete="off" aria-label="연혁 한 줄 입력">
     <div class="qah"><b>연혁 입력</b><span class="qas">입력하면 오른쪽 흐름도에 바로 그려집니다</span></div>
-    <label>일자<input id="qaD" placeholder="1957.4.2"></label>
+    <label>일자<input id="qaD" value="1910.1.1." placeholder="1910.1.1."></label>
     <label>사유<select id="qaT"><option>사정</option><option>신규등록</option><option>등록전환</option><option>분할</option><option>합병</option><option>지목변경</option><option>면적정정</option><option>등록사항정정</option><option>지번변경</option><option>행정구역변경</option><option>축척변경</option><option>등록말소</option><option>경계정정</option><option>지적재조사</option><option>소유권변동</option><option>토지개발사업</option><option>기타</option></select></label>
     <label>이전 지번<input id="qaF" placeholder="산45"></label>
     <label>결과 지번<input id="qaTo" placeholder="산45-1, 산45-2"></label>
@@ -532,7 +532,8 @@ const mk=a=>{const r={date:a[0]||'',type:a[1]||'기타',from:a[2]||'',to:a[3]||'
 const KEY='land-flow-v1';
 let rows,hist=[],zoom=1,hit=-1;
 try{rows=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-let FRESH=false;if(!Array.isArray(rows)||!rows.length){rows=SAMPLE.map(mk);FRESH=true}
+/* 처음 열면 빈 흐름도(예시는 '예시 보기'를 눌렀을 때만) */
+let FRESH=false;if(!Array.isArray(rows)||!rows.length){rows=[]}
 let charts=null,ci=0;
 try{const o=JSON.parse(localStorage.getItem('land-flow-charts')||'null');if(o&&Array.isArray(o.list)&&o.list.length){charts=o.list;ci=Math.min(o.ci||0,charts.length-1);rows=charts[ci].rows||[]}}catch(e){}
 if(!charts)charts=[{id:Date.now(),rows,base:FRESH?SAMPLE_BASE:'',region:FRESH?SAMPLE_REG:''}];
@@ -724,7 +725,7 @@ function selBar(){const b=$('selBar');if(!b)return;b.hidden=sel.size<1;$('selN')
 function draw(){applyGap();renderTabs();
   const L=layout(),{nodes,warns,lanes}=L;
   const cv=$('canvas');
-  if(!nodes.length){cv.innerHTML='<div style="padding:60px 20px;text-align:center;color:var(--mute)">빈 흐름도입니다. 왼쪽 <b>연혁 입력</b>에 첫 연혁(사정 등)을 넣으면 바로 그려집니다. 전산 이력은 아래 보조 기능에서 불러올 수 있습니다.</div>';$('warns').hidden=true;lastL=null;$('chartTitle').textContent='흐름도';return}
+  if(!nodes.length){cv.innerHTML='<div style="padding:60px 20px;text-align:center;color:var(--mute)">빈 흐름도입니다. 왼쪽 <b>연혁 입력</b>에 첫 연혁(사정 등)을 넣으면 바로 그려집니다.<br>전산 이력은 아래 보조 기능에서 불러올 수 있습니다.<br><button type="button" class="btn" style="margin-top:14px" onclick="document.getElementById(\'sampleTab\').click()">📘 예시 흐름도 보기(가상 자료)</button></div>';$('warns').hidden=true;lastL=null;$('chartTitle').textContent='흐름도';return}
   if(view.autoFit){const zw=(cv.clientWidth-24)/L.W,zh=(cv.clientHeight-24)/L.H;const z=Math.min(zw,Math.max(zh,.72),1);zoom=Math.max(.5,Math.round(z*100)/100)}
   cv.innerHTML=svgMarkup(L,zoom,hit);lastL=L;placeEd();$('fit').classList.toggle('on',!!view.autoFit);
   const wb=$('warns');wb.hidden=!warns.length;
@@ -922,7 +923,7 @@ let clearArm=0;
 $('clear').onclick=e=>{if(Date.now()-clearArm>3000){clearArm=Date.now();e.target.textContent='한 번 더 누르면 비움';setTimeout(()=>e.target.textContent='새로 작성',3000);return}snap();rows=[mk([])];hit=-1;e.target.textContent='새로 작성';refresh();toast('표를 비웠습니다 · 되돌리기 가능')};
 $('newTab').onclick=()=>{$('tabAdd').click()};$('heroNew').onclick=()=>{$('tabAdd').click();setTimeout(()=>$('chartBand').scrollIntoView({behavior:'smooth'}),60)};
 $('heroSample').onclick=()=>{$('sampleTab').click();setTimeout(()=>$('chartBand').scrollIntoView({behavior:'smooth'}),60)};
-$('sampleTab').onclick=()=>{save();charts.push({id:Date.now(),rows:SAMPLE.map(mk),base:SAMPLE_BASE,region:SAMPLE_REG});ci=charts.length-1;rows=charts[ci].rows;view.base=SAMPLE_BASE;$('baseJ').value=SAMPLE_BASE;saveView();hist=[];edRow=-1;$('ed').hidden=true;hit=-1;$('loadBand').hidden=true;refresh();toast('예시(가상 자료)를 새 탭으로 열었습니다 · 작업하던 흐름도는 옆 탭에 그대로 있습니다')};
+$('sampleTab').onclick=()=>{save();/* 지금 탭이 비어 있으면 그 자리에 예시를 엶 */if(!rows.length&&charts[ci]&&!(charts[ci].rows||[]).length){charts.splice(ci,1)}charts.push({id:Date.now(),rows:SAMPLE.map(mk),base:SAMPLE_BASE,region:SAMPLE_REG});ci=charts.length-1;rows=charts[ci].rows;view.base=SAMPLE_BASE;$('baseJ').value=SAMPLE_BASE;saveView();hist=[];edRow=-1;$('ed').hidden=true;hit=-1;$('loadBand').hidden=true;refresh();toast('예시(가상 자료)를 새 탭으로 열었습니다 · 작업하던 흐름도는 옆 탭에 그대로 있습니다')};
 $('sample').onclick=()=>{snap();rows=SAMPLE.map(mk);charts[ci].region=SAMPLE_REG;view.base=SAMPLE_BASE;$('baseJ').value=SAMPLE_BASE;saveView();refresh();toast('예시 자료를 불러왔습니다')};
 $('mask').onchange=draw;
 $('mV').onclick=()=>{view.mode='v';saveView();draw()};$('mH').onclick=()=>{view.mode='h';saveView();draw()};
@@ -1564,6 +1565,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 $('colAll').addEventListener('click',e=>{const on=$('tableBox').classList.toggle('full');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'간단히':'모든 열';try{localStorage.setItem('land-flow-cols',on?'full':'')}catch(_){}});
 try{if(localStorage.getItem('land-flow-cols')==='full'){$('tableBox').classList.add('full');$('colAll').textContent='간단히';$('colAll').setAttribute('aria-pressed','true')}}catch(_){}
 document.addEventListener('click',e=>{document.querySelectorAll('details.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
+$('qaD').addEventListener('focus',e=>e.target.select());
 $('qa').addEventListener('submit',e=>{e.preventDefault();
   const v=id=>$(id).value.trim(),d=v('qaD'),t=$('qaT').value,f=v('qaF'),to=v('qaTo'),j=v('qaJ'),a=v('qaA'),n=v('qaN');
   if(!to&&!f){toast('결과 지번을 적어 주세요');$('qaTo').focus();return}
