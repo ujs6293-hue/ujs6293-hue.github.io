@@ -290,6 +290,8 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
 
 /* 작업 화면 넓게: 흐름도 영역은 화면 양옆 끝 가까이까지 */
 #chartBand:not(.full){max-width:none;padding-left:max(1.5vw,12px,env(safe-area-inset-left,0px));padding-right:max(1.5vw,12px,env(safe-area-inset-right,0px))}
+
+.legacy{background:#FFF6E5;border:1px solid #F0C48A;color:#6b3d00;border-radius:10px;padding:10px 14px;margin:0 0 10px;font-size:14px;line-height:1.6}.legacy .lgb{display:inline-flex;gap:6px;margin-left:8px;flex-wrap:wrap}.legacy button{min-height:32px;padding:4px 10px;font-size:13px}
 </style>
 
 <section class="hero">
@@ -341,7 +343,7 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
     <div class="tools">
       <button id="newTab" class="pri" title="빈 흐름도를 새 탭으로 엽니다 · 지금 작업은 그대로 둡니다">＋ 새 흐름도</button>
       <button id="undo">되돌리기</button>
-      <button id="wsSave" title="모든 흐름도 탭을 상자 위치까지 파일(.json)로 저장합니다. 다른 PC에서 이어서 작업하거나 동료에게 넘길 때 씁니다.">💾 작업 저장</button>
+      <button id="wsSave" title="자동 저장되지 않으니 이 단추로 모든 흐름도 탭을 상자 위치까지 파일(.json)로 담당자 PC에 저장하세요. 다음에 「작업 열기」로 이어서 작업합니다.">💾 작업 저장</button>
       <label class="btn" title="저장해 둔 작업 파일(.json)을 새 탭으로 불러옵니다">📂 작업 열기<input type="file" id="wsLoad" accept=".json,application/json" hidden></label>
       <details class="dd"><summary class="btn pri">⬇ 내려받기</summary><div class="ddp">
         <input id="rptTitle" placeholder="보고서 제목 (비우면 자동: 지역·기준지번)" style="width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)">
@@ -384,7 +386,7 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
     <label>비고<input id="qaN" placeholder="근거·메모"></label>
     <button class="pri" id="qaGo" type="submit">＋ 추가(바로 그려짐)</button>
   </form>
-  <p class="help qahelp">분할은 결과 지번, 합병은 이전 지번을 쉼표로 여러 개 · 연도만 알면 연도만 · 자료는 이 브라우저에만 저장되니 <b>💾 작업 저장</b>으로 보관하세요.</p>
+  <p class="help qahelp">분할은 결과 지번, 합병은 이전 지번을 쉼표로 여러 개 · 연도만 알면 연도만 · <b>자동 저장되지 않습니다.</b> 다 만든 흐름도는 <b>💾 작업 저장</b>으로 담당자 PC에 파일로 보관하세요.</p>
   <details class="opt" id="tableBox" open>
     <summary><b>연혁표</b><span>표에서 바로 고치기 · 줄 끝 ⋯ 로 넣기·지우기</span></summary>
     <div class="work">
@@ -518,7 +520,7 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
 
 </section>
 
-<footer class="band"><b>시범 운영판 v1.0</b> (2026. 12. 8.) · 충청남도 토지공간정책과 지적관리팀 · 예시 파일(「보기·도구 → 예시 보기」)은 실제 보고서의 틀만 살리고 지번·지역·소유자를 임의로 바꾼 가상 자료입니다. 기재한 연혁은 이 브라우저에만 임시 보관되니 작업파일이나 엑셀로 내려받아 보관하세요. 전산 이력 제공 범위와 사유 문구에서 읽어 낸 관련 지번은 대장과 대조해 확인이 필요합니다.</footer>
+<footer class="band"><b>시범 운영판 v1.0</b> (2026. 12. 8.) · 충청남도 토지공간정책과 지적관리팀 · 예시 파일(「보기·도구 → 예시 보기」)은 실제 보고서의 틀만 살리고 지번·지역·소유자를 임의로 바꾼 가상 자료입니다. 기재한 연혁은 <b>자동 저장되지 않습니다</b>. 화면을 닫기 전에 「💾 작업 저장」으로 담당자 PC에 파일로 보관하고, 다음에 「작업 열기」로 이어서 작업하세요. 전산 이력 제공 범위와 사유 문구에서 읽어 낸 관련 지번은 대장과 대조해 확인이 필요합니다.</footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -534,14 +536,16 @@ const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clear
 const mk=a=>{const r={date:a[0]||'',type:a[1]||'기타',from:a[2]||'',to:a[3]||'',jimok:a[4]||'',area:a[5]||'',owner:a[6]||'',note:a[7]||'',src:a[8]||''};if(a[9])r.py=a[9];return r};
 const KEY='land-flow-v1';
 let rows,hist=[],zoom=1,hit=-1;
-try{rows=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-/* 처음 열면 빈 흐름도(예시는 '예시 보기'를 눌렀을 때만) */
-let FRESH=false;if(!Array.isArray(rows)||!rows.length){rows=[]}
+/* 자동 저장 없음(2026.12.11~): 흐름도는 화면을 닫으면 사라지고, 보관은 「💾 작업 저장」 파일로 담당자 PC에.
+   예전 판이 브라우저에 남긴 자동 저장 자료는 바로 열지 않고, 처음 한 번 내려받기·이어 작업·지우기를 고르게 함 */
+let LEGACY=null;try{const o=JSON.parse(localStorage.getItem('land-flow-charts')||'null');if(o&&Array.isArray(o.list)&&o.list.some(c=>(c.rows||[]).length))LEGACY=o;else{const r0=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(r0)&&r0.length)LEGACY={list:[{id:Date.now(),rows:r0,base:'',region:''}],ci:0}}}catch(e){}
+if(!LEGACY){try{localStorage.removeItem(KEY);localStorage.removeItem('land-flow-charts')}catch(e){}}
+rows=[];let FRESH=false;
 let charts=null,ci=0;
-try{const o=JSON.parse(localStorage.getItem('land-flow-charts')||'null');if(o&&Array.isArray(o.list)&&o.list.length){charts=o.list;ci=Math.min(o.ci||0,charts.length-1);rows=charts[ci].rows||[]}}catch(e){}
 if(!charts)charts=[{id:Date.now(),rows,base:FRESH?SAMPLE_BASE:'',region:FRESH?SAMPLE_REG:''}];
 const migrate=a=>a.forEach(r=>{if(r.type==='최초등록')r.type='사정'});charts.forEach(c=>migrate(c.rows||[]));
-const save=()=>{charts[ci].rows=rows;try{charts[ci].base=view.base}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(rows));localStorage.setItem('land-flow-charts',JSON.stringify({list:charts,ci}));SAVE_FAIL=false}catch(e){saveFail(e)}};
+let DIRTY=false;/* 화면 안(메모리)에서만 유지 · 브라우저에 자동 저장하지 않음 */
+const save=()=>{charts[ci].rows=rows;try{charts[ci].base=view.base}catch(e){}if(charts.some(c=>(c.rows||[]).length))DIRTY=true};
 /* 저장 실패를 숨기지 않음: 저장 공간 부족·저장 차단 시 알림(작업 내용은 화면에 그대로 있으니 파일로 백업) */
 let SAVE_FAIL=false;function saveFail(e){if(SAVE_FAIL)return;SAVE_FAIL=true;const q=e&&(e.name==='QuotaExceededError'||e.code===22);const m=(q?'브라우저 저장 공간이 가득 차':'이 브라우저에서 저장이 막혀')+' 자동 저장에 실패했습니다. 지금 「💾 작업 저장」으로 파일 백업하세요(화면의 내용은 그대로 있습니다).';
   try{let w=document.getElementById('saveWarn');if(!w){w=document.createElement('div');w.id='saveWarn';w.setAttribute('role','alert');w.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;max-width:min(680px,94vw);background:#FDECEA;color:#8B1D12;border:1px solid #F5C2BC;border-radius:10px;padding:10px 14px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.15)';const t=document.createElement('span');t.id='saveWarnT';const x=document.createElement('button');x.type='button';x.textContent='닫기';x.style.cssText='margin-left:10px;border:1px solid #E8A39A;background:#fff;border-radius:6px;padding:2px 8px;cursor:pointer';x.onclick=()=>{w.remove();SAVE_FAIL=false};w.append(t,x);document.body.appendChild(w)}document.getElementById('saveWarnT').textContent='⚠ '+m}catch(_){try{toast(m)}catch(__){}}}
@@ -601,7 +605,7 @@ let SW=BW+56,RH=BH+70,RPT=false;const GUT=104;
 let view={mode:'v',base:''};
 try{Object.assign(view,JSON.parse(localStorage.getItem('land-flow-view')||'{}'))}catch(e){}
 /* 기준지번은 현재 흐름도 탭의 값을 우선(다른 탭·창에서 저장한 화면 설정과 어긋나 출력 제목이 다른 지번으로 나오는 문제 방지) */
-try{if(charts&&charts[ci]&&charts[ci].base&&charts[ci].base!==view.base)view.base=charts[ci].base}catch(e){}
+try{view.base=(charts&&charts[ci]&&charts[ci].base)||''}catch(e){}
 if(view.autoFit==null)view.autoFit=true;if(view.autoGap==null)view.autoGap=true;view.fs=view.fs||1;view.gH=view.gH??56;view.gV=view.gV??70;view.cut=view.cut||'1975-12-31';
 if(FRESH&&!view.base)view.base=SAMPLE_BASE;
 const applyGap=()=>{FS=view.fs||1;BW=Math.round(168*FS);BH=Math.round(96*FS);SW=BW+(+view.gH)*FS;RH=BH+(+view.gV)*FS};
@@ -1032,7 +1036,7 @@ async function saveFile(name,blob){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast(name+' 내려받기')}
 const stamp=()=>{const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
 const today=()=>{const d=new Date();return `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`};
-function wsSave(){save();const nm=(view.base||charts[ci].base||'').replace(/[^\w가-힣.-]+/g,'_').slice(0,30);
+function wsSave(){save();DIRTY=false;const nm=(view.base||charts[ci].base||'').replace(/[^\w가-힣.-]+/g,'_').slice(0,30);
   const o={kind:'토지이동흐름도',ver:2,saved:new Date().toISOString(),org:'충청남도 토지공간정책과 지적관리팀',ci,charts:charts.map(c=>({name:c.name||'',base:c.base||'',rows:c.rows||[]}))};
   saveFile(`토지이동흐름도_작업_${nm?nm+'_':''}${stamp()}.json`,new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));
   toast('작업 파일에는 소유자 이름이 가리지 않고 들어갑니다 · 보관·전달에 주의하세요')}
@@ -1044,6 +1048,17 @@ function wsLoad(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{cons
     save();const blank=charts.length===1&&(!charts[0].rows.length||isSample());const at=blank?0:charts.length;
     if(blank)charts=list;else charts.push(...list);ci=at;rows=charts[at].rows;view.base=charts[at].base||'';$('baseJ').value=view.base;saveView();hist=[];edRow=-1;$('ed').hidden=true;hit=-1;$('loadBand').hidden=true;refresh();
     toast(`작업 파일을 불러왔습니다 · 흐름도 ${list.length}개${blank?'':' (새 탭으로 추가)'}`)}).catch(()=>toast('흐름도 작업 파일(.json) 형식이 아닙니다'));e.target.value=''}
+window.addEventListener('beforeunload',e=>{if(DIRTY){e.preventDefault();e.returnValue='';return ''}});
+if(LEGACY){const n=LEGACY.list.filter(c=>(c.rows||[]).length).length;const B=document.createElement('div');B.className='legacy';B.setAttribute('role','alert');
+  B.innerHTML='<b>예전에 이 브라우저에 자동 저장된 흐름도 '+n+'개가 있습니다.</b> 이제 자동 저장은 하지 않습니다. 필요하면 파일로 내려받아 담당자 PC에 보관하세요. <span class="lgb"><button type="button" class="pri" data-lg="dl">💾 파일로 내려받기</button><button type="button" data-lg="open">열어서 이어 작업</button><button type="button" data-lg="del">지우기</button></span>';
+  const host=$('chartBand');host.insertBefore(B,host.querySelector('.tabs')||host.firstChild);
+  const done=()=>{try{localStorage.removeItem(KEY);localStorage.removeItem('land-flow-charts')}catch(_){}B.remove();LEGACY=null};
+  B.addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(!b)return;const k=b.dataset.lg;
+    if(k==='dl'){const o={kind:'토지이동흐름도',ver:2,saved:new Date().toISOString(),org:'충청남도 토지공간정책과 지적관리팀',ci:0,charts:LEGACY.list.map(c=>({name:c.name||'',base:c.base||'',rows:c.rows||[]}))};
+      saveFile(`토지이동흐름도_예전자동저장_${stamp()}.json`,new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));toast('파일로 내려받았습니다 · 브라우저의 예전 자료는 지웠습니다');done()}
+    else if(k==='open'){charts=LEGACY.list.map(c=>({id:c.id||Date.now()+Math.random(),rows:c.rows||[],base:c.base||'',region:c.region||'',name:c.name||''}));ci=0;rows=charts[0].rows;view.base=charts[0].base||'';$('baseJ').value=view.base;hist=[];hit=-1;refresh();DIRTY=true;toast('예전 흐름도를 열었습니다 · 다 쓴 뒤 「💾 작업 저장」으로 보관하세요');done()}
+    else if(k==='del'){if(!confirm('예전에 자동 저장된 흐름도를 지울까요? 되돌릴 수 없습니다.'))return;toast('예전 자동 저장 자료를 지웠습니다');done()}});
+}
 $('wsSave').onclick=wsSave;$('jsonSave').onclick=wsSave;$('wsLoad').onchange=wsLoad;$('jsonLoad').onchange=wsLoad;
 
 /* ---------- 내려받기: 이미지·PDF·PPT·엑셀 ---------- */
@@ -1208,7 +1223,7 @@ const RPT_MINOR=/^(지목변경|경계정정|면적정정|등록사항정정|행
 const RPT_BAND=/경계정정|면적정정|등록사항정정|지적재조사|축척변경/;
 const rptD=d=>{const m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m&&m[2]!=='00'&&m[3]!=='00'&&!d.startsWith('0000')&&!d.startsWith('9999')?`${m[1]}.${+m[2]}.${+m[3]}`:fmtD(d)};
 /* 정답 기반 자동 시험용 연결(화면 동작에는 영향 없음) */
-try{window.LF_TEST={normDate,fmtD,rptD,apiRows,kidsOf,convArea}}catch(e){}
+try{window.LF_TEST={normDate,fmtD,rptD,apiRows,kidsOf,convArea,rows:()=>rows,charts:()=>({list:charts,ci})}}catch(e){}
 const m2=v=>{const n=num(v);return n==null?String(v||''):Number(n).toLocaleString('ko-KR')+'㎡'};
 const oldOf=r=>{const m=String(r&&r.note||'').match(/원 면적 ([^·]+)/);return r&&r.py?r.py:m?m[1].trim():''};
 const cleanNote=t=>String(t||'').replace(/^API:\s*/,'').replace(/\s*·?\s*원 면적 [^·]+/g,'').replace(/^\s*·\s*/,'').trim();
