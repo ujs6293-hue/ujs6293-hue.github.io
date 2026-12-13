@@ -9,7 +9,7 @@ body{margin:0;font-family:'Malgun Gothic',sans-serif;background:#0b1f33;height:1
 .note{background:#fff7ed;color:#9a3412;font-size:13px;padding:7px 16px;border-bottom:1px solid #fed7aa}
 iframe{flex:1;border:0;background:#fff;width:100%}
 </style></head><body>
-<div class="top"><b>✏ 그림 다듬기</b><span class="tag">예시 화면 · 가상 자료</span><span class="tag">🔒 AI 그리기 꺼짐 · 소유자 가림</span><span class="sp"></span><button class="cancel">취소</button><button class="save">💾 저장하고 흐름도로 돌아가기</button></div>
+<div class="top"><b>✏ 그림 다듬기</b><span class="tag">예시 화면 · 가상 자료</span><span class="tag">🔒 AI 그리기 꺼짐 · 소유자 가림</span><span class="sp"></span><button class="cancel">취소</button><button class="save" onclick="document.getElementById('ed').contentWindow.postMessage(JSON.stringify({action:'export',format:'xmlpng',spinKey:'saving',scale:2,border:16,background:'#ffffff'}),'*')">💾 저장하고 흐름도로 돌아가기</button></div>
 <div class="note">여기서 고친 상자 위치·메모·색은 <b>그림에만</b> 반영되고 연혁표는 바뀌지 않습니다. 연혁을 고치려면 취소 후 연혁표에서 수정하세요.</div>
 <iframe id="ed" src="https://embed.diagrams.net/?embed=1&proto=json&spin=1&configure=1&lang=ko&noExitBtn=1&noSaveBtn=1&saveAndExit=0&ui=kennedy"></iframe>
 <script>
@@ -17,6 +17,8 @@ const XML=JSON.parse(decodeURIComponent(escape(atob("IjxteGZpbGUgaG9zdD1cInVqczY
 const f=document.getElementById('ed');
 addEventListener('message',e=>{if(e.source!==f.contentWindow)return;let m;try{m=JSON.parse(e.data)}catch(_){return}
  if(m.event==='configure')f.contentWindow.postMessage(JSON.stringify({action:'configure',config:{enableAi:false,defaultFonts:['Malgun Gothic']}}),'*');
- if(m.event==='init')f.contentWindow.postMessage(JSON.stringify({action:'load',xml:XML,autosave:0,title:'토지이동 흐름도(예시)'}),'*');
+ if(m.event==='init')f.contentWindow.postMessage(JSON.stringify({action:'load',xml:XML,autosave:1,title:'토지이동 흐름도(예시)'}),'*');
+ if(m.event==='export'){window.__exp={fmt:m.format,dataHead:String(m.data||'').slice(0,30),dataLen:String(m.data||'').length,xmlHead:String(m.xml||'').slice(0,20),xmlLen:String(m.xml||'').length}}
+ if(m.event==='autosave'){window.__auto=(window.__auto||0)+1}
  document.title='그림 다듬기 · '+m.event});
 </script></body></html>
