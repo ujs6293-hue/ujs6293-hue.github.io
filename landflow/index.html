@@ -1589,6 +1589,8 @@ function verifyAreas(){const L=layout(),tol=Math.max(0,parseFloat($('v_tol').val
 function renderVerify(){const v=verifyAreas(),bad=v.filter(x=>x.st==='bad').length,na=v.filter(x=>x.st==='na').length,ok=v.filter(x=>x.st==='ok').length;
   $('v_sum').innerHTML=`<b>${v.length}건</b> 중 <span class="vok">맞음 ${ok}</span> · <span class="vbad">불일치 ${bad}</span> · <span class="vinfo">정정 등 변동 ${v.filter(x=>x.st==='info').length}</span> · <span class="vna">면적 없음 ${na}</span>`;
   $('v_list').innerHTML=v.sort((a,b)=>({bad:0,na:1,info:2,ok:3}[a.st]-{bad:0,na:1,info:2,ok:3}[b.st])).map(x=>`<li class="v-${x.st}" data-vr="${x.row}"><span class="vic">${{ok:'✓',bad:'✕',info:'ℹ',na:'?'}[x.st]}</span><b>${esc(x.t)}</b><span>${esc(x.m)}</span></li>`).join('')||'<li>검증할 이동이 없습니다</li>'}
+/* 좁은 화면에서 내려받기·보기 메뉴가 화면 밖으로 잘리지 않게 위치 보정 */
+document.querySelectorAll('details.dd').forEach(d=>d.addEventListener('toggle',()=>{const p=d.querySelector('.ddp');if(!p)return;p.style.left='';p.style.right='';if(!d.open)return;const r=p.getBoundingClientRect();if(r.left<8){p.style.left='0';p.style.right='auto'}const r2=p.getBoundingClientRect();if(r2.right>innerWidth-8){p.style.left='auto';p.style.right='0';const r3=p.getBoundingClientRect();if(r3.left<8){p.style.left=(8-d.getBoundingClientRect().left)+'px';p.style.right='auto'}}}));
 $('layBtn').onclick=()=>{renderLay();const d=$('layBtn').closest('details');if(d)d.open=false};
 $('verifyBtn').onclick=()=>{const p=$('verify');p.hidden=!p.hidden;$('calc').hidden=true;if(!p.hidden)renderVerify()};
 $('v_tol').addEventListener('input',renderVerify);
