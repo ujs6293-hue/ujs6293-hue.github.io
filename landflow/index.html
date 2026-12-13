@@ -265,6 +265,7 @@ details.dd{position:relative}details.dd>summary{list-style:none;cursor:pointer;d
 .pbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px;padding:8px 10px;border:1px solid var(--main);border-radius:8px;background:color-mix(in srgb,var(--main) 8%,var(--bg));font-size:13px}.pbar small{color:var(--mute);flex-basis:100%}
 .emb-bg{position:fixed;inset:0;z-index:9000;background:rgba(10,26,47,.55);display:flex;align-items:center;justify-content:center}.emb-dlg{background:var(--bg);color:var(--ink);max-width:560px;width:calc(100% - 32px);border-radius:12px;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.3);font-size:14px;line-height:1.6}.emb-dlg h3{margin:0 0 8px;font-size:17px}.emb-dlg ol{margin:8px 0 12px;padding-left:20px}.emb-dlg .act{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 .emb-full{position:fixed;inset:0;z-index:9000;background:#0b1f33;display:flex;flex-direction:column}.emb-top{display:flex;align-items:center;gap:8px;padding:8px 14px;color:#fff;flex-wrap:wrap}.emb-top b{font-size:15px}.emb-top .tag{font-size:12px;background:#134e4a;color:#99f6e4;border-radius:999px;padding:2px 10px}.emb-top .sp{flex:1}.emb-top button{font:inherit;font-size:14px;border-radius:8px;padding:6px 14px;cursor:pointer;border:1px solid #64748b;background:transparent;color:#e2e8f0}.emb-top button.pri{background:#0f766e;border-color:#5eead4;color:#fff}.emb-note{background:#fff7ed;color:#9a3412;font-size:13px;padding:6px 14px}.emb-full iframe{flex:1;border:0;width:100%;background:#fff}.emb-msg{padding:40px;color:#fff;text-align:center;font-size:15px;line-height:1.7}
+.keyguide{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--main);border-radius:8px;background:color-mix(in srgb,var(--main) 6%,var(--bg))}.keyguide>summary{cursor:pointer;font-weight:700}.keyguide>summary small{font-weight:400;color:var(--mute)}.keyguide ol{margin:8px 0;padding-left:22px;line-height:1.7;font-size:14px}.kg{border-collapse:collapse;margin:6px 0;font-size:13px;width:100%}.kg th{text-align:left;white-space:nowrap;padding:4px 8px;background:color-mix(in srgb,var(--rule) 40%,var(--bg));border:1px solid var(--rule);vertical-align:top}.kg td{padding:4px 8px;border:1px solid var(--rule)}.kg code{font-size:13px;background:var(--bg);padding:1px 4px;border-radius:4px}
 .ddp>button{text-align:left}.ddaux{display:flex;flex-direction:column;gap:4px;margin-top:4px;padding-top:8px;border-top:1px dashed var(--rule)}.ddaux>span{font-size:12px;color:var(--mute)}.ddaux>button{text-align:left;font-size:13px}.ddaux>small{font-size:11.5px;line-height:1.45;color:var(--mute);max-width:260px}.ddw{min-width:330px}.ddr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .ws{display:grid;grid-template-columns:minmax(400px,1fr) minmax(0,2.1fr);gap:14px;align-items:start;margin-top:6px}
 .wl{min-width:0}.wr{min-width:0;position:sticky;top:8px}
@@ -386,7 +387,7 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
     <label>사유<select id="qaT"><option>사정</option><option>신규등록</option><option>등록전환</option><option>분할</option><option>합병</option><option>지목변경</option><option>면적정정</option><option>등록사항정정</option><option>지번변경</option><option>행정구역변경</option><option>축척변경</option><option>등록말소</option><option>경계정정</option><option>지적재조사</option><option>소유권변동</option><option>토지개발사업</option><option>기타</option></select></label>
     <label>이전 지번<input id="qaF" placeholder="산45"></label>
     <label>결과 지번<input id="qaTo" placeholder="산45-1, 산45-2"></label>
-    <label>지목<input id="qaJ" placeholder="임야" style="width:5.5em"></label>
+    <label>지목<input id="qaJ" list="jimokList" placeholder="지목" title="산번지(임야대장)는 결과 지번을 넣으면 임야가 자동으로 들어갑니다 · 다르면 목록에서 고르세요" style="width:5.5em"></label>
     <label>면적(㎡)<input id="qaA" inputmode="decimal" placeholder="1234" style="width:6.5em"></label>
     <label>비고<input id="qaN" placeholder="근거·메모"></label>
     <button class="pri" id="qaGo" type="submit">＋ 추가(바로 그려짐)</button>
@@ -474,7 +475,21 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
   </div>
     <p class="conn" id="conn"><i class="dot"></i>연결을 확인하는 중…</p>
     <details class="opt" id="apiSetBox">
-    <summary><b>API 연결 설정</b><span>브이월드 인증키 · 연결이 막힐 때 결과 붙여넣기</span></summary>
+    <summary><b>API 연결 설정</b><span>브이월드 인증키 · 처음이면 아래 「인증키 발급 따라하기」부터</span></summary>
+    <details class="keyguide" id="keyGuide" open><summary>📝 처음 쓰시나요? 브이월드 인증키 발급 따라하기 <small>(무료 · 한 사람당 한 번 · 약 5분)</small></summary>
+      <ol>
+        <li><a href="https://www.vworld.kr" target="_blank" rel="noopener noreferrer">브이월드(www.vworld.kr)</a>에 접속해 <b>회원가입 후 로그인</b>합니다.</li>
+        <li>상단 메뉴 <b>오픈API → 인증키 발급</b>(또는 인증키 신청)으로 가서 이용약관에 동의합니다.</li>
+        <li>신청 칸을 아래처럼 채웁니다.
+          <table class="kg"><tr><th>서비스명</th><td>예) 토지이동 흐름도(○○군 지적팀)</td></tr>
+          <tr><th>서비스 URL</th><td><code id="kgUrl"></code> <button type="button" id="kgCopy">복사</button><br><small>이 주소를 <b>그대로</b> 넣어야 합니다. 다른 주소로 등록하면 이 화면에서 키가 동작하지 않습니다.</small></td></tr>
+          <tr><th>활용 API</th><td><b>국가중점데이터(NED) API</b>(토지이동이력 속성조회 포함)와 <b>검색 API</b>(도로명 주소 검색용)를 체크합니다.</td></tr>
+          <tr><th>활용 목적</th><td>예) 지적업무(토지이동 연혁 확인) 내부 업무용</td></tr></table></li>
+        <li>신청하면 인증키가 발급됩니다. 메일 인증을 요구하면 회원가입 때 적은 메일에서 승인합니다.</li>
+        <li><b>오픈API → 인증키 관리</b>에서 키(영문·숫자 8-4-4-4-12자리)를 복사해 아래 <b>브이월드 인증키</b> 칸에 붙여넣고 <b>[저장하고 연결 시험]</b>을 누릅니다.</li>
+      </ol>
+      <p class="help">· 인증키는 <b>각자 본인 명의로</b> 발급받아 쓰세요. 다른 사람의 키를 빌려 쓰지 마세요.<br>· 처음 발급되는 키에는 <b>사용 기간</b>이 있어 기간이 끝나기 전에 브이월드 인증키 관리에서 연장해야 합니다(기간·연장 횟수는 브이월드 화면에서 확인).<br>· 브이월드 메뉴 이름은 사이트 개편으로 조금 다를 수 있습니다. 찾기 어려우면 브이월드 고객센터 안내를 참고하세요.</p>
+    </details>
     <div class="tools" style="margin-top:12px">
       <label class="fld" style="flex:1 1 260px">브이월드 인증키<input id="apiKey" type="password" autocomplete="off" placeholder="발급받은 인증키"></label>
       <label class="fld" style="flex:1 1 220px">서비스 URL(도메인)<input id="apiDom" placeholder="브이월드에 등록한 주소 그대로"></label>
@@ -619,8 +634,9 @@ const saveView=()=>{try{localStorage.setItem('land-flow-view',JSON.stringify(vie
 const fmtD=d=>!d||d.startsWith('9999')?'일자 미상':/~$/.test(d)?'일자 입력 필요':d.startsWith('0000')?'일자 입력 필요':/^\d{4}-00-00/.test(d)?d.slice(0,4)+'년':/^\d{4}-\d{2}-00/.test(d)?d.slice(0,4)+'.'+d.slice(5,7)+'.':d.replace(/-/g,'.');
 const KEYHEX={t0:'5B6470',t1:'0B5D63',t2:'B4541A',t3:'6A3FA0',t4:'1F5FBF',t5:'B3261E',t6:'4F6B2A',t7:'8A6D00',L0:'1D4ED8',L1:'C62828',L2:'7B3FB0',L3:'0E7A3E',ink:'14161A',mute:'5D6670'};
 /* 면적 표기: 옛 단위 시기(기본 1975.12.31까지)는 평·정단무보, 그 뒤는 ㎡ */
+function jdmOf(r){if(!r)return'';const m=String(r.note||'').match(/원 면적 ([^·]+)/),raw=m?m[1].trim():'';if(!raw||!/[정반단무보]/.test(raw)||/평/.test(raw))return'';const py=pyOf(raw);return py?fmtJ4(py):''}
 function areaParts(n){const v=num(n.area),m2=v!=null?Number(v).toLocaleString('ko-KR')+'㎡':(n.area||'');const r=rows[n.row];
-  if(r&&r.py&&v!=null)return{main:`${r.py} (${m2})`,sub:''};return{main:m2,sub:''}}
+  if(r&&r.py&&v!=null)return{main:`${r.py} (${m2})`,sub:''};const jd=v!=null?jdmOf(r):'';if(jd)return{main:`${jd}(${m2})`,sub:''};return{main:m2,sub:''}}
 const tk=t=>'t'+(TI[t]??0);
 const applyOff=(nodes,m)=>nodes.forEach(n=>{const o=n.row!=null&&rows[n.row]&&rows[n.row].pos&&rows[n.row].pos[m];if(o){n.x=Math.max(0,n.x+o[0]);n.y=Math.max(PADT-10,n.y+o[1]);n.moved=true}});
 /* 보고서용 가로 압축: 행(연도 줄)이 겹치지 않는 곳은 같은 가로 자리를 함께 씀 */
@@ -764,7 +780,7 @@ function renderTable(){
   <td class="del"><button data-more="${i}" aria-label="${i+1}행 메뉴" title="위·아래에 줄 넣기">⋯</button><button data-del="${i}" aria-label="${i+1}행 삭제">✕</button></td></tr>`).join('')+`<datalist id="jimokList">${JIMOK.map(j=>`<option value="${j}">`).join('')}</datalist>`}
 let pend=null,tm;
 $('tbody').addEventListener('focusin',()=>{pend=JSON.stringify(rows)});
-$('tbody').addEventListener('input',e=>{const tr=e.target.closest('tr'),k=e.target.dataset.k;if(!tr||!k)return;rows[+tr.dataset.i][k]=e.target.value;save();clearTimeout(tm);tm=setTimeout(draw,250)});
+$('tbody').addEventListener('input',e=>{const tr=e.target.closest('tr'),k=e.target.dataset.k;if(!tr||!k)return;rows[+tr.dataset.i][k]=e.target.value;if(k==='to'&&autoForest(rows[+tr.dataset.i])){const jm=tr.querySelector('[data-k=jimok]');if(jm)jm.value='임야'}save();clearTimeout(tm);tm=setTimeout(draw,250)});
 $('tbody').addEventListener('change',e=>{const tr=e.target.closest('tr');if(e.target.dataset.k==='area'&&tr&&convArea(rows[+tr.dataset.i])){save();renderTable()}if(pend&&pend!==JSON.stringify(rows)){hist.push(pend);pend=JSON.stringify(rows)}draw()});
 $('tbody').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;snap();rows.splice(+d.dataset.del,1);hit=-1;refresh()});
 const refresh=()=>{save();renderTable();draw();renderPre()};
@@ -817,7 +833,7 @@ document.addEventListener('pointerdown',e=>{if(edRow<0)return;if(e.target.closes
 $('canvas').addEventListener('scroll',placeEd);window.addEventListener('resize',placeEd);
 $('ed').addEventListener('focusin',()=>{edPend=JSON.stringify(rows)});
 $('ed').addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey){const m={ArrowRight:'split',ArrowDown:'next',Delete:'del',Backspace:'del'}[e.key];if(m){e.preventDefault();e.target.dispatchEvent(new Event('change',{bubbles:true}));$('ed').querySelector(`[data-ea=${m}]`).click();return}}if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.dispatchEvent(new Event('change',{bubbles:true}));closeEd()}});
-$('ed').addEventListener('input',e=>{const k=e.target.dataset.ek;if(!k||edRow<0)return;rows[edRow][k]=e.target.value;if(k==='date'){const me=rows[edRow];if(e.target.value.trim())delete me.sk;if(me.grp)rows.forEach(x=>{if(x!==me&&x.grp===me.grp){x.date=me.date;if(me.date.trim())delete x.sk}})}save();clearTimeout(edTm);edTm=setTimeout(()=>{renderTable();draw()},300)});
+$('ed').addEventListener('input',e=>{const k=e.target.dataset.ek;if(!k||edRow<0)return;rows[edRow][k]=e.target.value;if(k==='to'&&autoForest(rows[edRow])){const jm=$('ed').querySelector('[data-ek=jimok]');if(jm)jm.value='임야'}if(k==='date'){const me=rows[edRow];if(e.target.value.trim())delete me.sk;if(me.grp)rows.forEach(x=>{if(x!==me&&x.grp===me.grp){x.date=me.date;if(me.date.trim())delete x.sk}})}save();clearTimeout(edTm);edTm=setTimeout(()=>{renderTable();draw()},300)});
 $('ed').addEventListener('change',e=>{if(e.target.dataset.ek==='date'&&edRow>=0){const y=+String(e.target.value).slice(0,4);if(y&&y<1910){rows[edRow].date='1910'+String(e.target.value).slice(4);e.target.value=rows[edRow].date;toast('토지조사 사정(1910년대)보다 앞선 일자는 넣을 수 없어 1910년으로 맞췄습니다')}}if(e.target.dataset.ek==='area'&&edRow>=0&&convArea(rows[edRow])){save();e.target.value=rows[edRow].area}if(e.target.dataset.ek&&edPend&&edPend!==JSON.stringify(rows)){hist.push(edPend);edPend=JSON.stringify(rows)}renderTable();draw()});
 let edDel=0;
 $('ed').addEventListener('click',e=>{const b=e.target.closest('[data-ea]');if(!b||edRow<0)return;const a=b.dataset.ea,r=rows[edRow],j=r.to||splitJ(r.from)[0]||'';
@@ -1232,7 +1248,7 @@ const rptD=d=>{const m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m
 /* 정답 기반 자동 시험용 연결(화면 동작에는 영향 없음) */
 try{window.LF_TEST={normDate,fmtD,rptD,apiRows,kidsOf,convArea,rows:()=>rows,charts:()=>({list:charts,ci}),layout:()=>layout(),layCheck:L=>layCheck(L||layout()),drawio:m=>{DRAWIO_MASK=!!m;return exportDrawio(layout())},setMode:m=>{view.mode=m;draw()},BW:()=>BW}}catch(e){}
 const m2=v=>{const n=num(v);return n==null?String(v||''):Number(n).toLocaleString('ko-KR')+'㎡'};
-const oldOf=r=>{const m=String(r&&r.note||'').match(/원 면적 ([^·]+)/);return r&&r.py?r.py:m?m[1].trim():''};
+const oldOf=r=>{const m=String(r&&r.note||'').match(/원 면적 ([^·]+)/);return r&&r.py?r.py:jdmOf(r)||(m?m[1].trim():'')};
 const cleanNote=t=>String(t||'').replace(/^API:\s*/,'').replace(/\s*·?\s*원 면적 [^·]+/g,'').replace(/^\s*·\s*/,'').trim();
 /* 같은 지번이 이어지는 작은 변동(지목변경·경계정정 등)은 앞 상자에 접어 넣음 */
 function rptRows(src){const ord=src.map((r,i)=>({r,i,d:r.sk&&!r.date?r.sk:(!String(r.date).trim()&&r.src==='수기'?'0000-00-00':normDate(r.date))}));
@@ -1372,6 +1388,9 @@ async function openPolish(fromSaved){const L=layout();if(!L.nodes.length)return 
     else if(b.dataset.e==='s'){saveB.disabled=true;saveB.textContent='저장하는 중…';post({action:'export',format:'xmlpng',spinKey:'saving',scale:2,border:16,background:'#ffffff'});setTimeout(()=>{if(EMB&&saveB.disabled){saveB.disabled=false;saveB.textContent='💾 저장하고 흐름도로 돌아가기';toast('저장 응답이 없습니다 · 다시 눌러 주세요')}},15000)}});
   EMB={box,fr}}
 $('polishBtn').onclick=()=>openPolish(false);
+(()=>{const u=location.origin&&location.origin.startsWith('http')?location.origin:'https://ujs6293-hue.github.io';$('kgUrl').textContent=u;
+  $('kgCopy').onclick=async()=>{try{await navigator.clipboard.writeText(u);toast('서비스 URL을 복사했습니다')}catch(e){toast('복사하지 못했습니다 · 주소를 직접 선택해 복사하세요')}};
+  try{if(apiCfg.key)$('keyGuide').open=false}catch(e){}})();
 /* ---------- draw.io(.drawio) 편집용 파일: 상자=꼭짓점, 이동=연결된 직각 선 (브라우저 안에서만 만듦) ---------- */
 let DRAWIO_MASK=false;
 const xa=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\n/g,'&#xa;');
@@ -1559,7 +1578,7 @@ function showLoaded(res){const b=$('loadBand');b.hidden=false;const rel=relatedO
   $('pf_to').value=$('pf_to').value||res.r.jibun;renderPre()}
 $('qForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('apiGo'),q=$('q').value.trim();$('qMsg').textContent='';if(!q)return $('q').focus();
   btn.classList.add('busy');btn.textContent='불러오는 중…';
-  try{await checkConn();if(conn==='none')throw new Error('조회 연결이 없습니다. 아래 API 연결 설정에서 브이월드 인증키를 넣거나, 결과를 붙여넣어 주세요');
+  try{await checkConn();if(conn==='none'){$('apiSetBox').open=true;$('keyGuide').open=true;setTimeout(()=>$('apiSetBox').scrollIntoView({behavior:'smooth',block:'start'}),50)}if(conn==='none')throw new Error('조회 연결이 없습니다. 아래 API 연결 설정에서 브이월드 인증키를 넣거나, 결과를 붙여넣어 주세요');
     const res=await loadOne(q);if(!res.n){$('qMsg').textContent=`${res.r.jibun}: ${res.msg}`;return}
     if(!view.base){view.base=res.r.jibun;$('baseJ').value=view.base;saveView()}
     refresh();showLoaded(res);$('loadBand').scrollIntoView({behavior:'smooth',block:'start'});
@@ -1574,9 +1593,9 @@ $('qForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('a
     if(conn==='vworld'){$('apiLink').href=(()=>{try{const r=$('q').value.trim();const m=r.match(/^\d{19}$/);return m?moveUrl(r):'#'}catch(e){return'#'}})()}}
   finally{btn.classList.remove('busy');btn.textContent='이력 불러오기'}});
 /* 전체 계통 자동 불러오기: 사유에 나온 모지번·자지번·합병 상대를 끝까지 따라감(폐쇄 지번 포함) */
-let LMISS=new Set(),LSTOP=false;const LMAX=60;
-async function loadLineage(){const base={...qcur},btn=$('ldRelated');LSTOP=false;let ok=0,n=0;$('ldStop').hidden=false;btn.hidden=true;
-  try{while(!LSTOP){const rel=relatedOf().filter(j=>!LMISS.has(j));if(!rel.length||loadedSet().size>=LMAX)break;const j=rel[0];n++;
+let LMISS=new Set(),LSTOP=false,LBIG=false;const LMAX=60,LROWS=800;
+async function loadLineage(){const base={...qcur},btn=$('ldRelated');LSTOP=false;LBIG=false;let ok=0,n=0;$('ldStop').hidden=false;btn.hidden=true;
+  try{while(!LSTOP){const rel=relatedOf().filter(j=>!LMISS.has(j));if(!rel.length||loadedSet().size>=LMAX)break;if(rows.length>LROWS){LBIG=true;break}const j=rel[0];n++;
       $('ldTitle').textContent=`계통 따라 불러오는 중… ${j} (${n}곳째 · 불러온 지번 ${loadedSet().size}곳)`;
       try{const r=await loadOne(`${base.code} ${j}`,{quiet:true});if(r.n)ok++;else LMISS.add(j)}catch(e){LMISS.add(j)}
       qcur={...base};if(n%3===0)refresh()}}
@@ -1584,7 +1603,7 @@ async function loadLineage(){const base={...qcur},btn=$('ldRelated');LSTOP=false
   const left=relatedOf().filter(j=>!LMISS.has(j));return{ok,miss:[...LMISS],left:left.length,capped:loadedSet().size>=LMAX}}
 function lineageMsg(r){const parts=[`지번 ${loadedSet().size}곳의 전산 이력을 이었습니다`];
   if(r.miss.length)parts.push(`${r.miss.length}곳은 전산 이력을 받지 못함(${r.miss.slice(0,8).join(', ')}${r.miss.length>8?' 외':''}) · 폐쇄·다른 리 지번이면 대장으로 확인하세요`);
-  if(r.capped&&r.left)parts.push(`한 번에 ${LMAX}곳까지만 불러옵니다 · [관련 지번 이어 불러오기]로 계속`);else if(LSTOP&&r.left)parts.push(`멈춤 · 남은 ${r.left}곳은 [관련 지번 이어 불러오기]로 계속`);
+  if(LBIG&&r.left)parts.push(`연혁이 ${LROWS}줄을 넘어 자동 이어 불러오기를 멈췄습니다(화면 속도) · 필요한 지번만 [관련 지번 이어 불러오기]로 계속`);else if(r.capped&&r.left)parts.push(`한 번에 ${LMAX}곳까지만 불러옵니다 · [관련 지번 이어 불러오기]로 계속`);else if(LSTOP&&r.left)parts.push(`멈춤 · 남은 ${r.left}곳은 [관련 지번 이어 불러오기]로 계속`);
   return parts.join(' · ')}
 $('ldStop').onclick=()=>{LSTOP=true;$('ldStop').textContent='멈추는 중…'};
 $('ldRelated').onclick=async()=>{const btn0=$('ldRelated');btn0.classList.add('busy');snap();const r=await loadLineage();btn0.classList.remove('busy');$('ldStop').textContent='■ 멈추기';
@@ -1615,13 +1634,13 @@ $('apiLinkMake').onclick=async()=>{try{const r=await resolve($('apiPasteJ').valu
 /* 옛 면적 단위 환산: 정·반·무(보)·평 → ㎡ */
 function convArea(r){const raw=String(r.area||'').trim();
   if(/^[\d.,]+\s*평$/.test(raw)){const py=parseFloat(raw.replace(/[^\d.]/g,''));const v=Math.round(py*400/121);r.py=py.toLocaleString('ko-KR')+'평';r.area=String(v);toast(`${r.py} (${v.toLocaleString('ko-KR')}㎡)로 표기합니다`);return true}
-  const v=oldArea(raw);if(v==null){if(/^[\d.,]+\s*(㎡|m2)?$/.test(raw)&&r.py)delete r.py;return false}delete r.py;r.area=String(v);r.note=[String(r.note||'').replace(/\s*·?\s*원 면적 [^·]+/g,''),`원 면적 ${raw}`].filter(Boolean).join(' · ');toast(`${raw} → ${v.toLocaleString('ko-KR')}㎡로 환산했습니다`);return true}
+  const v=oldArea(raw);if(v==null){if(/^[\d.,]+\s*(㎡|m2)?$/.test(raw)){if(r.py)delete r.py;if(/원 면적 [^·]*[정반단무보]/.test(String(r.note||'')))r.note=String(r.note||'').replace(/\s*·?\s*원 면적 [^·]+/g,'').replace(/^\s*·\s*/,'')}return false}delete r.py;r.area=String(v);r.note=[String(r.note||'').replace(/\s*·?\s*원 면적 [^·]+/g,''),`원 면적 ${raw}`].filter(Boolean).join(' · ');toast(`${fmtJ4(pyOf(raw))}(${v.toLocaleString('ko-KR')}㎡)로 표기합니다`);return true}
 /* 전산화 이전 연혁 기재 */
 $('pf_type').innerHTML=typeOpts.map(t=>`<option${t==='사정'?' selected':''}>${t}</option>`).join('');
 function renderPre(){const man=rows.map((r,i)=>({r,i})).filter(o=>o.r.src==='수기'||(!o.r.src&&!isSample())).sort((a,b)=>normDate(a.r.date)<normDate(b.r.date)?-1:normDate(a.r.date)>normDate(b.r.date)?1:(/최초|신규/.test(a.r.type)?0:a.r.type==='분할'?1:2)-(/최초|신규/.test(b.r.type)?0:b.r.type==='분할'?1:2));
   $('preList').innerHTML=man.length?man.map(({r,i})=>`<li><b>${esc(r.date?fmtD(normDate(r.date)):'일자 미상')}</b> ${esc(r.type)} · ${esc(r.from?r.from+' → ':'')}${esc(r.to)} · ${esc([r.jimok,r.area?Number(num(r.area)||0).toLocaleString('ko-KR')+'㎡':''].filter(Boolean).join(' '))}${r.note?` <span class="mute">${esc(r.note)}</span>`:''}<button data-pe="${i}">고치기</button><button data-pd="${i}" aria-label="삭제">✕</button></li>`).join(''):'<li class="mute">아직 기재한 이전 연혁이 없습니다. 토지조사부·임야대장·부책·카드대장에서 확인한 내용을 오래된 것부터 넣어 주세요.</li>'}
 $('preForm').addEventListener('submit',e=>{e.preventDefault();const v=id=>$(id).value.trim();if(!v('pf_to')&&!v('pf_from'))return toast('결과 지번을 입력하세요');
-  const r=mk([v('pf_date'),v('pf_type'),v('pf_from'),v('pf_to'),v('pf_jimok'),v('pf_area'),'',v('pf_note'),'수기']);convArea(r);snap();rows.unshift(r);refresh();
+  const r=mk([v('pf_date'),v('pf_type'),v('pf_from'),v('pf_to'),v('pf_jimok'),v('pf_area'),'',v('pf_note'),'수기']);autoForest(r);convArea(r);snap();rows.unshift(r);refresh();
   ['pf_date','pf_area','pf_note','pf_from'].forEach(id=>$(id).value='');$('pf_from').value=r.to;$('pf_type').value='분할';$('pf_date').focus();toast('이전 연혁을 더했습니다 · 흐름도 위쪽에 이어집니다')});
 $('preList').addEventListener('click',e=>{const d=e.target.closest('[data-pd]'),g=e.target.closest('[data-pe]');
   if(d){snap();rows.splice(+d.dataset.pd,1);refresh()}else if(g){openEd(+g.dataset.pe);$('stage').scrollIntoView({behavior:'smooth',block:'center'})}});
@@ -1632,6 +1651,7 @@ const PY2M=400/121;
 function pyOf(s){s=String(s||'').replace(/반/g,'단');const g=re=>{const m=s.match(re);return m?parseFloat(m[1]):0};
   return g(/(\d+(?:\.\d+)?)\s*정/)*3000+g(/(\d+(?:\.\d+)?)\s*단/)*300+g(/(\d+(?:\.\d+)?)\s*무/)*30+g(/(\d+(?:\.\d+)?)\s*(?:보|평)/)+g(/(\d+(?:\.\d+)?)\s*홉/)*0.1}
 function oldArea(s){s=String(s||'');if(!/[정반단무보평홉]/.test(s))return null;const py=pyOf(s);return py?Math.round(py*PY2M):null}
+const fmtJ4=py=>{let r=Math.round(py*10)/10;const j=Math.floor(r/3000);r-=j*3000;const d=Math.floor(r/300);r-=d*300;const m=Math.floor(r/30);r=Math.round((r-m*30)*10)/10;return `${j}정${d}단${m}무${r}보`};
 const fmtJ=py=>{let r=Math.round(py*10)/10;const j=Math.floor(r/3000);r-=j*3000;const d=Math.floor(r/300);r-=d*300;const m=Math.floor(r/30);r=Math.round((r-m*30)*10)/10;return(j?j+'정':'')+(d?d+'단':'')+(m?m+'무':'')+(r?r+'보':(j||d||m?'보':'0보'))};
 $('calcBtn').onclick=()=>{const c=$('calc');c.hidden=!c.hidden;$('verify').hidden=true;if(!c.hidden)$('c_txt').focus()};
 function calcRun(src){const nf=v=>Number(v).toLocaleString('ko-KR',{maximumFractionDigits:2});
@@ -1698,6 +1718,11 @@ $('colAll').addEventListener('click',e=>{const on=$('tableBox').classList.toggle
 try{if(localStorage.getItem('land-flow-cols')==='full'){$('tableBox').classList.add('full');$('colAll').textContent='간단히';$('colAll').setAttribute('aria-pressed','true')}}catch(_){}
 document.addEventListener('click',e=>{document.querySelectorAll('details.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
 $('qaD').addEventListener('focus',e=>e.target.select());
+/* 산번지(임야대장)는 지목 임야를 자동으로 넣고, 다르면 목록에서 바꿈 */
+const SANJ=j=>/^\s*산/.test(String(j||''));
+$('qaTo').addEventListener('input',()=>{const J=$('qaJ'),to=$('qaTo').value;if(SANJ(to)){if(!J.value.trim()||J.dataset.auto==='1'){J.value='임야';J.dataset.auto='1'}}else if(J.dataset.auto==='1'){J.value='';J.dataset.auto=''}});
+$('qaJ').addEventListener('input',()=>{$('qaJ').dataset.auto=''});
+function autoForest(r){if(r&&SANJ(r.to)&&!String(r.jimok||'').trim()){r.jimok='임야';return true}return false}
 $('qa').addEventListener('submit',e=>{e.preventDefault();
   const v=id=>$(id).value.trim(),d=v('qaD'),t=$('qaT').value,f=v('qaF'),to=v('qaTo'),j=v('qaJ'),a=v('qaA'),n=v('qaN');
   if(!to&&!f){toast('결과 지번을 적어 주세요');$('qaTo').focus();return}
@@ -1705,11 +1730,11 @@ $('qa').addEventListener('submit',e=>{e.preventDefault();
   if(a&&!/^[\d.,\s]+$/.test(a)&&!/[정단반무보평]/.test(a)){toast('면적은 숫자(㎡) 또는 정·단·무·보·평으로 적어 주세요');$('qaA').focus();return}
   const tos=t==='합병'?(to?[to]:[]):splitJ(to),from=splitJ(f).join(', ');
   snap();const list=tos.length?tos:[from];
-  list.forEach(x=>rows.push(mk([d,t,from,x,j,list.length>1?'':a,'',n,'수기'])));
+  list.forEach(x=>{const r=mk([d,t,from,x,j||(SANJ(x)?'임야':''),list.length>1?'':a,'',n,'수기']);convArea(r);rows.push(r)});
   if(!view.base){view.base=list[0];$('baseJ').value=view.base;saveView()}
   save();refresh();
   toast(`${list.length}줄을 넣고 흐름도에 그렸습니다`+(list.length>1&&a?' · 면적은 연혁표에서 줄마다 적어 주세요':''));
-  ['qaTo','qaA','qaN','qaJ'].forEach(id=>$(id).value='');$('qaF').value=list.length===1?list[0]:'';$('qaD').focus()});
+  ['qaTo','qaA','qaN','qaJ'].forEach(id=>$(id).value='');$('qaJ').dataset.auto='';$('qaF').value=list.length===1?list[0]:'';$('qaD').focus()});
 $('ocrDrop').onclick=()=>{try{localStorage.removeItem(OCRK)}catch(e){}ocrBox=null;$('ocrIn').hidden=true;toast('판독 결과를 버렸습니다')};
 }
 </script>
