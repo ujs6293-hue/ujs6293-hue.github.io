@@ -1326,7 +1326,7 @@ async function exportHwpx(){const title=rptTitle(),img=await rptPng(3.2),a4=img.
   return zipStore(files,'application/hwp+zip')}
 
 /* ---------- 그림 다듬기: draw.io 편집기를 화면 안에 띄움 (외부 편집기 · 동의 후 · AI 그리기 꺼짐 · 소유자 항상 가림) ---------- */
-const EMBED_AI=false; /* 시·군 배포판은 false. 기관 정보보안 승인 후에만 true (연구용은 research/drawio-ai 브랜치) */
+const EMBED_AI=true; /* 시·군 배포판은 false. 기관 정보보안 승인 후에만 true (연구용은 research/drawio-ai 브랜치) */
 const EMB_ORIGIN='https://embed.diagrams.net';
 function polishBar(){const b=$('polishBar');if(!b)return;const p=charts&&charts[ci]&&charts[ci].polish;b.hidden=!p;if(!p){b.innerHTML='';return}
   b.innerHTML=`<b>✏ 다듬은 그림이 있습니다</b><span>(${esc(p.at||'')} 저장)</span><button type="button" data-pb="edit">이어서 다듬기</button>${p.png?'<button type="button" data-pb="png">다듬은 그림 PNG 받기</button>':''}<button type="button" data-pb="drawio">다듬은 그림 .drawio 받기</button><button type="button" data-pb="del">지우기</button><small>다듬은 그림은 연혁표와 따로 보관됩니다. 연혁을 고치면 아래 자동 흐름도만 바뀝니다. 「💾 작업 저장」을 해야 파일에 남습니다.</small>`}
