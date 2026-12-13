@@ -347,13 +347,13 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
       <label class="btn" title="저장해 둔 작업 파일(.json)을 새 탭으로 불러옵니다">📂 작업 열기<input type="file" id="wsLoad" accept=".json,application/json" hidden></label>
       <details class="dd"><summary class="btn pri">⬇ 내려받기</summary><div class="ddp">
         <input id="rptTitle" placeholder="보고서 제목 (비우면 자동: 지역·기준지번)" style="width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)">
-        <button data-exp="xlsx">⬇ 엑셀로 받기 (.xlsx)</button><button data-exp="hwpx" title="1쪽 보고용 흐름도(제목·범례·주석) + 2쪽 토지이동·소유권변동 연혁표와 확인 필요 사항 · A3 가로">📄 한글 보고서 (.hwpx)</button><button data-exp="png">이미지(PNG)</button><button data-exp="pdf">PDF</button><button data-exp="pptx">PPT(도형 편집 가능)</button>
+        <button data-exp="xlsx">⬇ 엑셀로 받기 (.xlsx)</button><button data-exp="hwpx" title="1쪽 보고용 흐름도(제목·범례·주석) + 2쪽 토지이동·소유권변동 연혁표와 확인 필요 사항 · A3 가로">📄 한글 보고서 (.hwpx)</button><button data-exp="png">이미지(PNG)</button><button data-exp="pdf">PDF</button><button data-exp="pptx">PPT(도형 편집 가능)</button><button data-exp="drawio" title="상자를 옮기면 연결선이 따라오는 편집용 파일 · draw.io 또는 diagrams.net에서 엽니다">draw.io(선 연결 편집)</button>
       </div></details>
       <details class="dd"><summary class="btn">보기·도구 ▾</summary><div class="ddp ddw">
         <div class="ddr"><div class="seg" role="group" aria-label="흐름도 방향"><button id="mV" class="on">세로형</button><button id="mH">가로형</button></div><button id="zoomOut" aria-label="축소">－</button><button id="zoomIn" aria-label="확대">＋</button></div>
         <div class="ddr"><label class="chk">기준지번 <input id="baseJ" placeholder="예: 538, 412-1" style="width:150px;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)"></label></div>
         <div class="ddr"><label class="chk"><input type="checkbox" id="mask" checked> 소유자 가리기</label><label class="chk" title="흐름도와 그림 출력에서 소유권 변동을 빼고 토지이동만 봅니다 · 연혁표·엑셀 연혁표에는 그대로 남습니다"><input type="checkbox" id="hideOwn"> 소유권 변동 숨기기</label></div>
-        <div class="ddr"><button id="calcBtn" title="정·단·무·보·평 ↔ ㎡">면적 환산</button><button id="verifyBtn" title="분할·합병 면적 합계 검증">면적 검증</button><button id="resetPos" title="끌어서 옮긴 위치를 모두 되돌립니다">배치 초기화</button></div>
+        <div class="ddr"><button id="calcBtn" title="정·단·무·보·평 ↔ ㎡">면적 환산</button><button id="verifyBtn" title="분할·합병 면적 합계 검증">면적 검증</button><button id="layBtn" title="상자 겹침, 상자를 가로지르는 선을 찾습니다">배치 점검</button><button id="resetPos" title="끌어서 옮긴 위치를 모두 되돌립니다">배치 초기화</button></div>
         <div class="ddr"><button id="sampleTab" title="예시(가상 자료)를 새 탭으로 엽니다 · 지금 작업은 그대로 둡니다">📘 예시 보기</button><button id="newChart" title="지금 탭의 흐름도를 모두 지웁니다 (두 번 누름)">비우기</button></div>
       </div></details>
     </div>
@@ -554,7 +554,7 @@ const snap=()=>{hist.push(JSON.stringify(rows));if(hist.length>60)hist.shift()};
 const normDate=d=>{const m=String(d).trim().match(/(\d{4})\D*(\d{1,2})?\D*(\d{1,2})?/);return m?m[1]+'-'+String(m[2]||0).padStart(2,'0')+'-'+String(m[3]||0).padStart(2,'0'):'9999-99-99'};
 const splitJ=s=>String(s).split(/[,，、]/).map(x=>x.trim()).filter(Boolean);
 const num=v=>{const n=parseFloat(String(v).replace(/[^\d.]/g,''));return isNaN(n)?null:n};
-const maskName=n=>{n=String(n||'');if(!$('mask').checked||!n)return n;if(/○/.test(n)||(/^\(|주식회사|국|도|시|군|읍|면|청$/.test(n)&&n.length>=3))return n;if(n.length<=2)return n[0]+'*';return n[0]+'*'.repeat(n.length-2)+n[n.length-1]};
+const maskName=(n,force)=>{n=String(n||'');if(!(force||$('mask').checked)||!n)return n;if(/○/.test(n)||(/^\(|주식회사|국|도|시|군|읍|면|청$/.test(n)&&n.length>=3))return n;if(n.length<=2)return n[0]+'*';return n[0]+'*'.repeat(n.length-2)+n[n.length-1]};
 
 /* ---------- 흐름 구조화 ---------- */
 function build(){
@@ -713,7 +713,7 @@ function svgMarkup(L,z,h){
       <text x="${cx}" y="${y+(own?61:72)*k}" text-anchor="middle" font-size="${(ar.length>11?12:ar.length>8?13.5:15)*k}" font-weight="700" fill="var(--ink)">${esc(ar)}</text>
       ${n.partial||n.pend?`<rect x="${x+4}" y="${y+4}" width="${62*k}" height="${15*k}" rx="3" fill="var(--warnSoft)"/><text x="${x+8}" y="${y+15*k}" font-size="${10*k}" font-weight="600" fill="var(--warn)">${n.pend?'일자 입력':'일자 미확정'}</text>`:n.src==='수기'?`<text x="${x+6}" y="${y+13*k}" font-size="${10*k}" fill="var(--warn)">${n.ocr?'판독·확인 전':'수기'}</text>`:''}</g>`}
   if(h!==-2&&sel.size)for(const n of nodes)if(!n.ghost&&sel.has(n.row))s+=`<rect x="${n.x-5}" y="${n.y-5}" width="${BW+10}" height="${BH+10}" rx="6" fill="none" stroke="var(--main)" stroke-width="2.5" stroke-dasharray="6 4" pointer-events="none"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W*z}" height="${H*z}" viewBox="0 0 ${W} ${H}" font-family="IBM Plex Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif">${s}</svg>`}
+  return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(flowSummary(L))}" width="${W*z}" height="${H*z}" viewBox="0 0 ${W} ${H}" font-family="IBM Plex Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif">${s}</svg>`}
 let lastL=null;
 let sel=new Set(),mq=null;
 /* 선택한 상자: 붙이기·간격 같게·세로 일직선 (PPT 맞춤처럼) */
@@ -1025,7 +1025,7 @@ $('profImport').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().the
 
 /* ---------- 파일 저장 ---------- */
 const dlP=(()=>{try{return window.claude&&window.claude.use?Promise.resolve(window.claude.use('downloads')).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}})();
-const MIME={hwpx:'application/hwp+zip',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',pdf:'application/pdf',png:'image/png',json:'application/json'};
+const MIME={hwpx:'application/hwp+zip',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',pdf:'application/pdf',png:'image/png',json:'application/json',drawio:'application/vnd.jgraph.mxfile'};
 async function saveFile(name,blob){
   const ext=name.split('.').pop().toLowerCase();
   if(!(window.claude&&window.claude.use)&&window.showSaveFilePicker){try{const h=await window.showSaveFilePicker({suggestedName:name,types:[{description:ext.toUpperCase()+' 파일',accept:{[MIME[ext]||'application/octet-stream']:['.'+ext]}}]});const w=await h.createWritable();await w.write(blob);await w.close();toast(name+' 저장했습니다');return}catch(e){if(e&&e.name==='AbortError')return toast('저장을 취소했습니다')}}
@@ -1223,7 +1223,7 @@ const RPT_MINOR=/^(지목변경|경계정정|면적정정|등록사항정정|행
 const RPT_BAND=/경계정정|면적정정|등록사항정정|지적재조사|축척변경/;
 const rptD=d=>{const m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m&&m[2]!=='00'&&m[3]!=='00'&&!d.startsWith('0000')&&!d.startsWith('9999')?`${m[1]}.${+m[2]}.${+m[3]}`:fmtD(d)};
 /* 정답 기반 자동 시험용 연결(화면 동작에는 영향 없음) */
-try{window.LF_TEST={normDate,fmtD,rptD,apiRows,kidsOf,convArea,rows:()=>rows,charts:()=>({list:charts,ci})}}catch(e){}
+try{window.LF_TEST={normDate,fmtD,rptD,apiRows,kidsOf,convArea,rows:()=>rows,charts:()=>({list:charts,ci}),layout:()=>layout(),layCheck:L=>layCheck(L||layout()),drawio:m=>{DRAWIO_MASK=!!m;return exportDrawio(layout())},setMode:m=>{view.mode=m;draw()},BW:()=>BW}}catch(e){}
 const m2=v=>{const n=num(v);return n==null?String(v||''):Number(n).toLocaleString('ko-KR')+'㎡'};
 const oldOf=r=>{const m=String(r&&r.note||'').match(/원 면적 ([^·]+)/);return r&&r.py?r.py:m?m[1].trim():''};
 const cleanNote=t=>String(t||'').replace(/^API:\s*/,'').replace(/\s*·?\s*원 면적 [^·]+/g,'').replace(/^\s*·\s*/,'').trim();
@@ -1318,9 +1318,51 @@ async function exportHwpx(){const title=rptTitle(),img=await rptPng(3.2),a4=img.
     ['Contents/content.hpf',HWPX_T.hpf.replace('@@TITLE@@',xe(title)).replace(/@@DATE@@/g,now)]];
   return zipStore(files,'application/hwp+zip')}
 
+/* ---------- draw.io(.drawio) 편집용 파일: 상자=꼭짓점, 이동=연결된 직각 선 (브라우저 안에서만 만듦) ---------- */
+let DRAWIO_MASK=false;
+const xa=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\n/g,'&#xa;');
+function flowSummary(L){const ns=L.nodes.filter(n=>!n.ghost),cnt={};ns.forEach(n=>{if(n.type&&n.type!=='사정')cnt[n.type]=(cnt[n.type]||0)+1});
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([t,c])=>`${t} ${c}회`).join(', ');
+  const b=view.base||(ns[0]&&ns[0].jibun)||'';return `${b?b+' ':''}토지이동 흐름도: 지번 상자 ${ns.length}개${top?', '+top:''}`}
+async function exportDrawio(L){const g=4,sn=v=>Math.round(v/g)*g,id=n=>'n'+L.nodes.indexOf(n),hex=k=>'#'+(KEYHEX[k]||'14161A');
+  const v=[],e=[];let k=0;const F='fontFamily=Malgun Gothic;html=0;';
+  /* 바탕 안내선과 연도 글자: 잠가서 실수로 끌리지 않게 */
+  for(const r of L.routes)if(r.bg){const [a,b]=[r.pts[0],r.pts[r.pts.length-1]];e.push(`<mxCell id="g${k++}" style="endArrow=none;html=0;strokeColor=#C9CED4;dashed=1;dashPattern=2 6;locked=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="${a[0]}" y="${a[1]}" as="sourcePoint"/><mxPoint x="${b[0]}" y="${b[1]}" as="targetPoint"/></mxGeometry></mxCell>`)}
+  for(const t of L.texts)if(t.x<GUT-20){v.push(`<mxCell id="t${k++}" value="${xa(t.t)}" style="text;${F}align=left;verticalAlign=middle;fontSize=${t.s};fontColor=#5D6670;locked=1;${t.b?'fontStyle=1;':''}" vertex="1" parent="1"><mxGeometry x="${t.x}" y="${t.y-t.s}" width="${Math.ceil(([...String(t.t)].reduce((w,ch)=>w+(/[\u1100-\u11ff\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/.test(ch)?1:.62),0)*t.s+12)/4)*4}" height="${t.s+6}" as="geometry"/></mxCell>`)}
+  for(const n of L.nodes){const x=sn(n.x),y=sn(n.y);
+    if(n.ghost){v.push(`<mxCell id="${id(n)}" value="${xa(n.jibun+'\n이전 기록 없음')}" style="rounded=1;arcSize=6;whiteSpace=nowrap;${F}fillColor=#FFFFFF;strokeColor=#9AA3AD;dashed=1;fontSize=13;fontColor=#5D6670;" vertex="1" parent="1"><mxGeometry x="${x}" y="${y}" width="${BW}" height="${BH}" as="geometry"/></mxCell>`);continue}
+    const ap=areaParts(n),own=maskName(n.owner,DRAWIO_MASK),lines=[n.jibun+(n.type==='사정'?' (사정)':'')+(n.closed?(n.endBy?' · 폐쇄':' · 말소'):''),[n.jimok,ap.sub].filter(Boolean).join(' · '),ap.main,own].filter(Boolean);
+    const sw=n.base!=null?3:n.lin!=null?2.2:1.4;
+    v.push(`<mxCell id="${id(n)}" value="${xa(lines.join('\n'))}" style="rounded=1;arcSize=6;whiteSpace=nowrap;${F}fillColor=#FFFFFF;strokeColor=${hex(n.k)};strokeWidth=${sw};fontSize=12;fontColor=#14161A;spacing=2;" vertex="1" parent="1"><mxGeometry x="${x}" y="${y}" width="${BW}" height="${BH}" as="geometry"/></mxCell>`)}
+  /* 연결선: 세로 보기는 아래→위, 가로 보기는 오른쪽→왼쪽. 같은 부모·같은 날 이동은 한 줄기로 모이고 사유 글자는 첫 선에만 */
+  const seen=new Set(),ek=ed=>ed.lin!=null?'L'+ed.lin:'ink';
+  for(const ed of L.edges){const a=ed.a,b=ed.b,ax=sn(a.x),ay=sn(a.y),bx=sn(b.x),by=sn(b.y),key=a.jibun+'|'+a.date+'|'+b.date+'|'+b.type,first=!seen.has(key);seen.add(key);
+    const lbl=first&&!a.ghost?(b.lbl?'전산 초기 현황':`${fmtD(b.date)} ${b.type}`):'';let st,pts='',lg='';
+    if(L.vertical){const sx=ax+BW/2,tx=Math.min(bx+BW-6,Math.max(bx+6,b.jibun===a.jibun||ed===L.edges.find(q=>q.b===b)?bx+BW/2:bx+BW*.8)),my=by>ay+BH+16?Math.max(ay+BH+8,by-22):null;
+      st=`exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=${((tx-bx)/BW).toFixed(3)};entryY=0;entryDx=0;entryDy=0;`;if(my!=null)pts=`<Array as="points"><mxPoint x="${sx}" y="${my}"/><mxPoint x="${tx}" y="${my}"/></Array>`;
+      const lw=lbl.length*6.6/2+8;if(lbl)lg=`<mxGeometry x="-1" y="0" relative="1" as="geometry">${pts}<mxPoint x="${lw}" y="${my!=null?Math.max(10,my-(ay+BH)-11):14}" as="offset"/></mxGeometry>`}
+    else{const y1=ay+BH/2,y2=by+BH/2,xm=bx-20;st='exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;';if(y1!==y2)pts=`<Array as="points"><mxPoint x="${xm}" y="${y1}"/><mxPoint x="${xm}" y="${y2}"/></Array>`;
+      if(lbl)lg=`<mxGeometry x="0.6" y="0" relative="1" as="geometry">${pts}<mxPoint x="0" y="-12" as="offset"/></mxGeometry>`}
+    const c=hex(ek(ed));
+    e.push(`<mxCell id="e${k++}" value="${xa(lbl)}" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=16;html=0;${F}strokeColor=${c};strokeWidth=${ed.lin!=null?2.6:1.3};endArrow=block;endFill=1;endSize=6;fontSize=11;fontColor=${c};labelBackgroundColor=#FFFFFF;${st}${ed.dash?'dashed=1;':''}" edge="1" parent="1" source="${id(a)}" target="${id(b)}">${lg||`<mxGeometry relative="1" as="geometry">${pts}</mxGeometry>`}</mxCell>`)}
+  const W=sn(L.W+40),H=sn(L.H+40),title=xa((typeof rptTitle==='function'?rptTitle():'')||'토지이동 흐름도'),alt=xa(flowSummary(L));
+  const xml=`<?xml version="1.0" encoding="UTF-8"?>\n<!-- 충청남도 지적업무 AX실험실 토지이동 흐름도에서 만든 편집용 파일 · ${today()} · 소유자 ${DRAWIO_MASK||$('mask').checked?'가림':'표시'} -->\n<mxfile host="ujs6293-hue.github.io" type="device"><diagram id="landflow" name="${title}"><mxGraphModel dx="${W}" dy="${H}" grid="1" gridSize="4" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="${W}" pageHeight="${H}" math="0" shadow="0"><root><mxCell id="0"><object label="" tooltip="${alt}" as="value"/></mxCell><mxCell id="1" parent="0"/>${v.join('')}${e.join('')}</root></mxGraphModel></diagram></mxfile>\n`;
+  return new Blob([xml],{type:'application/vnd.jgraph.mxfile'})}
+/* ---------- 배치 점검: 상자 겹침, 남의 상자를 가로지르는 선 ---------- */
+function layCheck(L){const ns=L.nodes,out=[],nm=n=>n.jibun+(n.date&&!n.ghost?` (${fmtD(n.date)})`:'');
+  for(let i=0;i<ns.length;i++)for(let j=i+1;j<ns.length;j++){const a=ns[i],b=ns[j],ix=Math.min(a.x,b.x)+BW-Math.max(a.x,b.x),iy=Math.min(a.y,b.y)+BH-Math.max(a.y,b.y);if(ix>2&&iy>2)out.push({t:'상자 겹침',m:`${nm(a)} · ${nm(b)}`,row:a.row})}
+  const inB=(p,n,d)=>p[0]>=n.x-d&&p[0]<=n.x+BW+d&&p[1]>=n.y-d&&p[1]<=n.y+BH+d,hit=new Set();
+  for(const r of L.routes){if(r.bg)continue;const P=r.pts;for(let s=0;s+1<P.length;s++){const p=P[s],q=P[s+1],x0=Math.min(p[0],q[0]),x1=Math.max(p[0],q[0]),y0=Math.min(p[1],q[1]),y1=Math.max(p[1],q[1]);
+    for(const n of ns){if(inB(P[0],n,3)||inB(P[P.length-1],n,3))continue;if(x1>n.x+3&&x0<n.x+BW-3&&y1>n.y+3&&y0<n.y+BH-3){const k=n.row+'|'+P[0]+'|'+P[P.length-1];if(!hit.has(n.row)){hit.add(n.row);out.push({t:'선이 상자를 지나감',m:nm(n),row:n.row})}}}}}
+  return out}
+function renderLay(){const L=layout();if(!L.nodes.length)return toast('먼저 연혁을 입력하세요');const v=layCheck(L),wb=$('warns');
+  if(!v.length){toast('배치 점검: 겹치거나 가로지르는 곳이 없습니다');return}
+  wb.hidden=false;wb.innerHTML=`<strong>배치 점검 ${v.length}건</strong> <span style="color:var(--mute);font-size:13px">상자를 끌어 옮기거나 [배치 초기화]를 눌러 보세요</span><ul>${v.map(x=>`<li><b>${esc(x.t)}</b> ${esc(x.m)}${x.row!=null?` <button type="button" class="lnk" data-lay="${x.row}">위치 보기</button>`:''}</li>`).join('')}</ul>`;
+  wb.querySelectorAll('[data-lay]').forEach(b=>b.onclick=()=>{showNode(+b.dataset.lay);markRow&&markRow(+b.dataset.lay)});toast(`배치 점검: ${v.length}건 찾았습니다`)}
 document.querySelectorAll('[data-exp]').forEach(b=>b.onclick=async()=>{const k=b.dataset.exp,L=layout();if(!L.nodes.length)return toast('먼저 연혁을 입력하세요');
+  if(k==='drawio'){DRAWIO_MASK=false;if(!$('mask').checked&&L.nodes.some(n=>!n.ghost&&n.owner)){DRAWIO_MASK=confirm('소유자 이름이 가리지 않은 채로 들어갑니다.\n편집용 파일은 다른 사람에게 전달되기 쉬우니 가린 채로 받는 것을 권합니다.\n\n[확인] 소유자 가려서 받기   [취소] 그대로 받기')}}
   b.classList.add('busy');toast('파일을 만드는 중입니다…');
-  try{const blob=k==='png'?await toBlob(await sheetCanvas(L)):k==='pdf'?await exportPdf(L):k==='pptx'?await exportPptx(L):k==='hwpx'?await exportHwpx():await exportXlsx();await saveFile(`토지이동흐름도_${(view.base||qcur.jibun||'').replace(/\s*[,，、]\s*/g,'_').replace(/[^0-9A-Za-z가-힣_-]/g,'')||'작업'}_${stamp()}.${k}`,blob)}
+  try{const blob=k==='png'?await toBlob(await sheetCanvas(L)):k==='pdf'?await exportPdf(L):k==='pptx'?await exportPptx(L):k==='drawio'?await exportDrawio(L):k==='hwpx'?await exportHwpx():await exportXlsx();await saveFile(`토지이동흐름도_${(view.base||qcur.jibun||'').replace(/\s*[,，、]\s*/g,'_').replace(/[^0-9A-Za-z가-힣_-]/g,'')||'작업'}_${stamp()}.${k}`,blob)}
   catch(e){console.error(e);toast(e&&e.message==='net'?'변환 도구를 불러오지 못했습니다 · 인터넷 연결을 확인하세요':'파일을 만들지 못했습니다')}
   finally{b.classList.remove('busy')}});
 
@@ -1546,6 +1588,7 @@ function verifyAreas(){const L=layout(),tol=Math.max(0,parseFloat($('v_tol').val
 function renderVerify(){const v=verifyAreas(),bad=v.filter(x=>x.st==='bad').length,na=v.filter(x=>x.st==='na').length,ok=v.filter(x=>x.st==='ok').length;
   $('v_sum').innerHTML=`<b>${v.length}건</b> 중 <span class="vok">맞음 ${ok}</span> · <span class="vbad">불일치 ${bad}</span> · <span class="vinfo">정정 등 변동 ${v.filter(x=>x.st==='info').length}</span> · <span class="vna">면적 없음 ${na}</span>`;
   $('v_list').innerHTML=v.sort((a,b)=>({bad:0,na:1,info:2,ok:3}[a.st]-{bad:0,na:1,info:2,ok:3}[b.st])).map(x=>`<li class="v-${x.st}" data-vr="${x.row}"><span class="vic">${{ok:'✓',bad:'✕',info:'ℹ',na:'?'}[x.st]}</span><b>${esc(x.t)}</b><span>${esc(x.m)}</span></li>`).join('')||'<li>검증할 이동이 없습니다</li>'}
+$('layBtn').onclick=()=>{renderLay();const d=$('layBtn').closest('details');if(d)d.open=false};
 $('verifyBtn').onclick=()=>{const p=$('verify');p.hidden=!p.hidden;$('calc').hidden=true;if(!p.hidden)renderVerify()};
 $('v_tol').addEventListener('input',renderVerify);
 $('v_list').addEventListener('click',e=>{const li=e.target.closest('[data-vr]');if(!li)return;const i=+li.dataset.vr;if(rows[i]){openEd(i,'area');const n=lastL&&lastL.nodes.find(n=>n.row===i);if(n){const cv=$('canvas');cv.scrollTo({left:n.x*zoom-80,top:n.y*zoom-120,behavior:'smooth'});setTimeout(placeEd,350)}}});
