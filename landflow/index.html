@@ -482,7 +482,7 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
         <li>상단 메뉴 <b>오픈API → 인증키 발급</b>(또는 인증키 신청)으로 가서 신청합니다. 활용 API에서 <b>국가중점데이터</b>(토지이동이력)는 꼭 체크하세요.</li>
 
         <li>신청하면 인증키가 발급됩니다. 메일 인증을 요구하면 회원가입 때 적은 메일에서 승인합니다.</li>
-        <li><b>오픈API → 인증키 관리</b>에서 키(영문·숫자 8-4-4-4-12자리)를 복사해 아래 <b>브이월드 인증키</b> 칸에 붙여넣고 <b>[저장하고 연결 시험]</b>을 누릅니다.</li>
+        <li><b>오픈API → 인증키 관리</b>에서 키(영문·숫자 8-4-4-4-12자리)를 복사해 아래 <b>브이월드 인증키</b> 칸에 붙여넣고 <b>연결 시험 버튼</b>을 누릅니다.</li>
       </ol>
       <p class="help"><b>서비스 URL(도메인)이란?</b> 인증키를 쓸 사이트 주소입니다. 이 화면의 주소는 <code id="kgUrl"></code> <button type="button" id="kgCopy">복사</button> 입니다. 신청할 때 이 주소를 적었다면 아래 칸은 비워 두면 되고, 다른 주소로 발급받았다면 아래 <b>서비스 URL(도메인)</b> 칸에 그때 적은 주소를 그대로 넣으세요.</p>
       <p class="help">· 인증키는 <b>각자 본인 명의로</b> 발급받아 쓰세요. 다른 사람의 키를 빌려 쓰지 마세요.<br>· 처음 발급되는 키에는 <b>사용 기간</b>이 있어 기간이 끝나기 전에 브이월드 인증키 관리에서 연장해야 합니다(기간·연장 횟수는 브이월드 화면에서 확인).<br>· 브이월드 메뉴 이름은 사이트 개편으로 조금 다를 수 있습니다. 찾기 어려우면 브이월드 고객센터 안내를 참고하세요.</p>
@@ -492,9 +492,9 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
       <label class="fld" style="flex:1 1 220px">서비스 URL(도메인)<input id="apiDom" placeholder="브이월드에 등록한 주소 그대로"></label>
       <label class="fld" style="flex:2 1 320px">토지이동이력 요청 주소<input id="apiUrl"></label>
     </div>
-    <div class="tools" style="margin-top:8px"><button class="pri" id="keySave">저장하고 연결 시험</button><button id="keyShow">키 보기</button><button id="keyDel">키 지우기</button><label style="display:inline-flex;gap:5px;align-items:center;font-size:13px;margin-left:6px"><input type="checkbox" id="apiKeep"> 이 PC 브라우저에 기억</label></div>
+    <div class="tools" style="margin-top:8px"><button class="pri" id="keySave">연결 시험</button><button id="keyShow">키 보기</button><button id="keyDel">키 지우기</button><span id="keyPolicy" class="help"></span></div>
     <p class="keystat" id="keyStat"></p>
-    <p class="help">Claude 데스크톱 앱에서 열면 이 PC에 설치된 토지대장 도구로 먼저 조회합니다. 그 밖의 곳(AX실험실, 휴대폰 브라우저)에서는 브이월드 인증키로 조회하며, 인증키를 발급받을 때 그 사이트 주소를 서비스 URL로 등록해야 합니다(등록한 주소에서만 쓰이도록 제한됨). 인증키는 기본적으로 <b>이 탭을 닫으면 지워지고</b>, ‘이 PC 브라우저에 기억’을 켠 경우에만 이 브라우저에 보관됩니다. 공용 PC에서는 켜지 마세요.</p>
+    <p class="help">Claude 데스크톱 앱에서 열면 이 PC에 설치된 토지대장 도구로 먼저 조회합니다. 그 밖의 곳(AX실험실, 휴대폰 브라우저)에서는 브이월드 인증키로 조회하며, 인증키를 발급받을 때 그 사이트 주소를 서비스 URL로 등록해야 합니다(등록한 주소에서만 쓰이도록 제한됨).</p>
     <details class="paste"><summary>직접 접속이 안 될 때: 결과 붙여넣기</summary>
       <div class="tools" style="margin-top:8px;align-items:end"><label class="fld">법정동코드 10자리 + 지번 (또는 PNU)<input id="apiPasteJ" placeholder="4480025625 538"></label><button id="apiLinkMake">요청 주소 만들기</button><a class="help" href="https://www.code.go.kr/stdcode/regCodeL.do" target="_blank" rel="noopener" style="margin:0 0 8px">법정동코드 찾기</a><a id="apiLink" href="#" target="_blank" rel="noopener" class="help" style="margin:0 0 8px">—</a></div>
       <textarea id="apiPasteBox" placeholder="새 탭에 나온 결과 전체를 붙여넣으세요 ({ ... } 또는 <response> ...)"></textarea>
@@ -538,7 +538,7 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
 
 </section>
 
-<footer class="band"><b>시범 운영판 v1.0 · 엑셀 가로형·세로형·전체 개선판 4</b> (2026. 12. 14.) · 충청남도 토지공간정책과 지적관리팀 · 예시 파일(「보기·도구 → 예시 보기」)은 실제 보고서의 틀만 살리고 지번·지역·소유자를 임의로 바꾼 가상 자료입니다. 기재한 연혁은 <b>자동 저장되지 않습니다</b>. 화면을 닫기 전에 「💾 작업 저장」으로 담당자 PC에 파일로 보관하고, 다음에 「작업 열기」로 이어서 작업하세요. 전산 이력 제공 범위와 사유 문구에서 읽어 낸 관련 지번은 대장과 대조해 확인이 필요합니다.</footer>
+<footer class="band"><b>시범 운영판 v1.0 · 전체 연혁·인증키 보호 개선판 5</b> (2026. 12. 14.) · 충청남도 토지공간정책과 지적관리팀 · 예시 파일(「보기·도구 → 예시 보기」)은 실제 보고서의 틀만 살리고 지번·지역·소유자를 임의로 바꾼 가상 자료입니다. 기재한 연혁은 <b>자동 저장되지 않습니다</b>. 화면을 닫기 전에 「💾 작업 저장」으로 담당자 PC에 파일로 보관하고, 다음에 「작업 열기」로 이어서 작업하세요. 전산 이력 제공 범위와 사유 문구에서 읽어 낸 관련 지번은 대장과 대조해 확인이 필요합니다.</footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1219,7 +1219,7 @@ function makeXlsx(sheets){
     const cols=ws.length?'<cols>'+ws.map(i=>`<col min="${i}" max="${i}" width="${sh.colW[i]}" customWidth="1"/>`).join('')+'</cols>':'';
     const view=`<sheetViews><sheetView${sh.noGrid?' showGridLines="0" zoomScale="75"':''} workbookViewId="0">${sh.freeze?`<pane ySplit="${sh.freeze}" topLeftCell="A${sh.freeze+1}" activePane="bottomLeft" state="frozen"/>`:''}</sheetView></sheetViews>`;
     const mg=sh.merges.length?`<mergeCells count="${sh.merges.length}">${sh.merges.map(m=>`<mergeCell ref="${colName(m[1])}${m[0]}:${colName(m[3])}${m[2]}"/>`).join('')}</mergeCells>`:'';
-    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">${sh.fit?'<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>':''}<dimension ref="A1:${colName(maxC)}${maxR}"/>${view}<sheetFormatPr defaultRowHeight="${sh.defH||15.95}"${sh.defH?' customHeight="1"':''}/>${cols}<sheetData>${rowsX}</sheetData>${mg}${sh.report?'<printOptions horizontalCentered="1"/>':''}<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>${sh.report?'<pageSetup paperSize="9" orientation="'+(sh.landscape?'landscape':'portrait')+'" fitToWidth="1" fitToHeight="1"/>':sh.fit?'<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>':''}</worksheet>`});
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">${sh.fit?'<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>':''}<dimension ref="A1:${colName(maxC)}${maxR}"/>${view}<sheetFormatPr defaultRowHeight="${sh.defH||15.95}"${sh.defH?' customHeight="1"':''}/>${cols}<sheetData>${rowsX}</sheetData>${mg}${sh.report?'<printOptions horizontalCentered="1"/>':''}<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>${sh.report?'<pageSetup paperSize="9" orientation="'+(sh.landscape?'landscape':'portrait')+'" scale="'+sh.scale+'"/>':sh.fit?'<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>':''}</worksheet>`});
   const files=[
    ['[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
@@ -1236,170 +1236,98 @@ function tableSheet(name,rowsA,head,widths){const sh=new XSheet(name);sh.freeze=
   (widths||[]).forEach((w,i)=>sh.colW[i+1]=w);return sh}
 /* 흐름도 시트: 화면 세로형 배치를 셀로 옮김 */
 const HEX=k=>KEYHEX[k]||'14161A';
-function flowSheet(focus=false){
-  const keep=view.mode;let L;try{view.mode='v';L=layout()}finally{view.mode=keep}
-  if(focus){
-    const keep=new Set(L.nodes.filter(n=>n.type==='등록사항회복'));
-    if(!keep.size)return null;
-    const ids=new Set([...keep].map(n=>n.jibun));
-    for(const e of L.edges)if(ids.has(e.a.jibun))keep.add(e.b);
-    for(const n of L.nodes)if(ids.has(n.jibun))keep.add(n);
-    let size;do{size=keep.size;for(const e of L.edges)if(keep.has(e.b))keep.add(e.a)}while(size!==keep.size);
-    for(const e of L.edges)if(keep.has(e.a)&&e.b.jibun===e.a.jibun&&e.b.type==='분할'&&L.edges.some(z=>z.a===e.a&&keep.has(z.b)&&z.b.date===e.b.date))keep.add(e.b);
-    const survivors=new Set([...keep].filter(n=>n.type==='합병').map(n=>n.jibun));
-    for(const e of L.edges)if(survivors.has(e.a.jibun)&&keep.has(e.a)&&e.a.jibun===e.b.jibun)keep.add(e.b);
-    L.nodes=L.nodes.filter(n=>keep.has(n));L.edges=L.edges.filter(e=>keep.has(e.a)&&keep.has(e.b));
-    for(const key of ['slot','col']){
-      const ranks=[...new Set(L.nodes.map(n=>n[key]))].sort((a,b)=>a-b);
-      for(const n of L.nodes)n[key]=ranks.indexOf(n[key])
+function flowSheet(){
+  const old=view.hideOwn;let L;
+  try{view.hideOwn=false;L=build()}finally{view.hideOwn=old}
+  const parents=new Map(),kids=new Map(),groups=new Map(),at=new Map();
+  for(const n of L.nodes){parents.set(n,[]);kids.set(n,[])}
+  for(const {a,b} of L.edges){parents.get(b).push(a);kids.get(a).push(b)}
+  for(const n of L.nodes){
+    const k=JSON.stringify([n.col,n.date,n.type,parents.get(n).map(p=>p.id)]);
+    if(!groups.has(k))groups.set(k,[]);
+    groups.get(k).push(n)
+  }
+  const bands=[...groups.values()].sort((a,b)=>a[0].col-b[0].col||a[0].id-b[0].id);
+  bands.forEach((ns,i)=>ns.forEach(n=>at.set(n,i)));
+  const lanes=[],place=new Map(),previous=new Map();
+  for(const [i,ns] of bands.entries()){
+    const same=n=>parents.get(n).find(p=>p.jibun===n.jibun);
+    ns.sort((a,b)=>Number(!!same(b))-Number(!!same(a)));
+    for(const n of ns){
+      const parent=same(n)||parents.get(n)[0],home=place.get(parent),prior=previous.get(n.jibun);
+      const free=l=>l&&l.end<i;
+      let lane=free(prior)?prior:free(home)?home:null;
+      if(!lane){
+        const a=home?lanes.indexOf(home):0;
+        lane=lanes.find((l,j)=>j>a&&free(l))||(home&&n.type==='분할'&&lanes.length<8?null:lanes.slice().reverse().find(free));
+        if(!lane){lane={};lanes.splice(home?a+1:lanes.length,0,lane)}
+      }
+      lane.end=Math.max(i,...kids.get(n).map(c=>at.get(c)-1));
+      place.set(n,lane);previous.set(n.jibun,lane)
     }
   }
-
-
-  const sh=new XSheet(focus?'합병회복 요약':'흐름도');sh.noGrid=true;sh.fit=true;sh.defH=16.5;
-  const h=L.nodes.some(n=>n.owner)?4:3;
-  const C=n=>1+3*Math.round(n.slot),R=n=>4+(h+2)*n.col;
-  const last=Math.max(8,...L.nodes.map(n=>C(n)+1));
-  for(let c=1;c<=last;c++)sh.colW[c]=c%3?11:2.5;
-  for(let i=1;i<=2;i++){
-    sh.merges.push([i,1,i,Math.min(last,14)]);
-    sh.put(i,1,i===1?(view.base||'')+(focus?'  합병·회복 관련 연혁 발췌':'  토지이동 연혁 흐름도'):'(추정)은 대장 확인 필요  ·  상세 사유와 출처는 연혁표 참조',{font:{sz:i===1?14:9,b:i===1,color:'16446C'}})
+  const data=new Map();
+  for(const n of L.nodes){
+    const row=rows[n.row],date=n.ghost?'이전 기록 없음':n.lbl||fmtD(row?.date?normDate(row.date):'');
+    const reason=n.type==='등록사항회복'&&parents.get(n).some(p=>p.type==='합병')?'등록사항 회복(합병말소)':n.type;
+    data.set(n,[date,reason,n.jibun,[n.jimok,areaParts(n).main].filter(Boolean).join(' '),n.owner?maskName(n.owner):''].map(x=>x||''))
   }
-  sh.rowH[1]=26;
+  L.grid={bands,at,lanes,place,data};
+  return {sh:printFlow(L,null),L}
+}
+function printFlow(L,wide){
+  const detail=wide===null,{bands,at,lanes,place,data}=L.grid;
+  const sh=new XSheet(detail?'세부형 전체':wide?'축약형 가로':'축약형 세로');
+  sh.noGrid=true;sh.report=true;sh.landscape=wide!==false;sh.scale=detail?90:wide?80:75;
+  sh.defH=detail?10:wide?6:4;
+  const stride=detail?3:2,width=detail?13:wide?11:10;
+  const C=n=>2+stride*lanes.indexOf(place.get(n)),last=Math.max(5,3+stride*(lanes.length-1));
+  sh.colW[1]=11;
+  for(let c=2;c<=last;c++)sh.colW[c]=(c-2)%stride===2?3:width;
+  const cell=(r,c,end,t,fill,color,sz,b=false)=>{
+    if(c<end)sh.merges.push([r,c,r,end]);
+    sh.put(r,c,t,{fill,font:{color,sz,b},al:{h:'center',v:'center',wrap:true}})
+  };
+  const span=Math.min(last,wide===false?7:9);
+  cell(1,1,span,(view.base||'')+'  토지이동 연혁 흐름도','173C59','FFFFFF',14,true);sh.rowH[1]=28;
+  cell(2,1,span,'전체 연혁  ·  (추정)은 대장 확인 필요  ·  상세 비고는 연혁표 참조','E5EFF7','294967',9);sh.rowH[2]=25;
+  cell(3,1,1,'연도','315875','FFFFFF',10,true);sh.rowH[3]=18;
+  cell(3,2,span,'이동일자 · 이동사유 · 지번 · 지목 · 면적','315875','FFFFFF',9,true);
+  const top=[],bottom=[],fields=[];let next=4;
+  for(const [i,ns] of bands.entries()){
+    const keys=[0,1,2,3,4].filter(k=>ns.some(n=>data.get(n)[k]));
+    fields.push(keys);top.push(next);
+    for(const k of keys){
+      const len=Math.max(...ns.map(n=>Array.from(data.get(n)[k]).reduce((s,c)=>s+(c.charCodeAt(0)>255?2:1),0)));
+      sh.rowH[next++]=(detail?18:wide?15:14)*Math.max(1,Math.ceil(len/(2*width-2)))
+    }
+    bottom.push(next-1);next+=2
+  }
   for(const {a,b} of L.edges){
-    const x=C(a)+1,y=C(b)+1,t=R(b)-2,col=b.type==='등록사항회복'?'008578':'547594';
-    for(let r=R(a)+h;r<=t;r++)sh.border(r,x,'l','thin',col);
+    const x=C(a)+1,y=C(b)+1,t=top[at.get(b)]-2,col=b.type==='등록사항회복'?'00796B':'486780';
+    for(let r=bottom[at.get(a)]+1;r<=t;r++)sh.border(r,x,'l','thin',col);
     for(let c=Math.min(x,y);c<Math.max(x,y);c++)sh.border(t,c,'b','thin',col);
     sh.border(t+1,y,'l','thin',col)
   }
-  for(const n of L.nodes){
-    const c=C(n),r=R(n),rec=n.type==='등록사항회복',col=rec?'00796B':n.type==='합병'?'984C15':'254E78';
-    const vals=[[n.date,rec?'등록사항회복':n.type].filter(Boolean).join(' '),n.jibun,[n.jimok,areaParts(n).main].filter(Boolean).join(' '),n.owner?maskName(n.owner):''];
-    for(let k=0;k<h;k++){
-      sh.merges.push([r+k,c,r+k,c+1]);
-      sh.put(r+k,c,vals[k]||'',{font:{sz:k===1?10:String(vals[k]).length>18?8:9,b:k===1,color:k===0?'FFFFFF':col},fill:k===0?col:rec?'E4F5EF':'F1F6FB',al:{h:'center',v:'center'}});
-      sh.border(r+k,c,'l','thin',col);sh.border(r+k,c+1,'r','thin',col)
-    }
-    for(let j=c;j<=c+1;j++){sh.border(r,j,'t','thin',col);sh.border(r+h-1,j,'b','thin',col)}
-  }
-  return{sh,L}
-}
-function printFlow(full,wide=false){
-  const hasRecovery=full.nodes.some(n=>n.type==='등록사항회복');
-  const L=hasRecovery?flowSheet(true).L:full;
-  let nodes=L.nodes.filter(n=>!n.ghost);
-  const chosen=new Set(nodes);
-  if(!hasRecovery&&nodes.length>24&&view.base){
-    const bases=new Set(splitJ(view.base)),main=new Set(nodes.filter(n=>bases.has(n.jibun)));
-    if(main.size){
-      for(const e of L.edges)if(bases.has(e.a.jibun))main.add(e.b);
-      let k;do{k=main.size;for(const e of L.edges)if(main.has(e.b))main.add(e.a)}while(k!==main.size);
-      nodes=nodes.filter(n=>main.has(n))
-    }
-  }
-  const set=new Set(nodes),edges=L.edges.filter(e=>set.has(e.a)&&set.has(e.b));
-  const groups=new Map(),idx=new Map(),pos=new Map(),ends=[];
-  for(const n of nodes.slice().sort((a,b)=>a.col-b.col||a.id-b.id)){
-    const key=[n.col,n.date,n.type,edges.filter(e=>e.b===n).map(e=>e.a.id).join()].join('|');
-    if(!groups.has(key))groups.set(key,[]);
-    groups.get(key).push(n)
-  }
-  const bands=[...groups.values()];
-  bands.forEach((ns,i)=>ns.forEach(n=>idx.set(n,i)));
+  const seen=new Set();
   for(const [i,ns] of bands.entries()){
-    const same=n=>edges.find(e=>e.b===n&&e.a.jibun===n.jibun)?.a;
-    ns.sort((a,b)=>Number(!!same(b))-Number(!!same(a)));
+    const r=top[i],end=bottom[i],date=ns[0].date||'';
+    const yr=ns[0].lbl||!date||/^(0000|9999)/.test(date)?'미상':date.slice(0,4)+'년';
+    cell(r,1,1,yr,'E5EFF7','234D6F',9,true);
     for(const n of ns){
-      const par=same(n)||edges.find(e=>e.b===n)?.a;
-      let p=pos.get(par);
-      if(p==null||ends[p]>=i){
-        p=ends.findIndex(x=>x<i);if(p<0)p=ends.length
-      }
-      pos.set(n,p);ends[p]=Math.max(i,...edges.filter(e=>e.a===n).map(e=>idx.get(e.b)-1))
+      const c=C(n),key=r+'/'+c;
+      if(seen.has(key))throw Error('지번 배치 중복');seen.add(key);
+      const rec=n.type==='등록사항회복',merge=n.type==='합병',ink=n.ghost?'687684':rec?'006956':merge?'944718':'194B70',fill=rec?'DBF4EA':merge?'FFE8CD':'E5F0FA';
+      fields[i].forEach((k,j)=>{
+        cell(r+j,c,c+1,data.get(n)[k],k===0?ink:fill,k===0?'FFFFFF':ink,k===2?10:9,k===2||k===1);
+        sh.border(r+j,c,'l','thin',ink);sh.border(r+j,c+1,'r','thin',ink)
+      });
+      for(const j of [c,c+1]){sh.border(r,j,'t','thin',ink);sh.border(end,j,'b','thin',ink)}
     }
   }
-  // 배치 순서를 바꿔 다른 필지의 세로선과 연결선이 교차하는 횟수를 줄인다.
-  if(!wide&&ends.length<=12&&nodes.length<300){
-    const lanes=ends.map((_,i)=>i);
-    const arcs=edges.map(e=>[pos.get(e.a),pos.get(e.b),idx.get(e.b)]);
-    const score=()=>{
-      let total=0;
-      for(const [a,b,t] of arcs){
-        const l=Math.min(lanes[a],lanes[b]),r=Math.max(lanes[a],lanes[b]);
-        total+=r-l;
-        if(r-l>1)for(let j=0;j<lanes.length;j++)if(lanes[j]>l&&lanes[j]<r&&nodes.some(n=>pos.get(n)===j&&idx.get(n)<t&&edges.some(e=>e.a===n&&idx.get(e.b)>t)))total+=100
-      }
-      return total
-    };
-    let best=score();
-    for(let k=0;k<3;k++)for(let a=0;a<lanes.length;a++)for(let b=0;b<a;b++){
-      [lanes[a],lanes[b]]=[lanes[b],lanes[a]];
-      const cost=score();if(cost<best)best=cost;else [lanes[a],lanes[b]]=[lanes[b],lanes[a]]
-    }
-    for(const n of nodes)pos.set(n,lanes[pos.get(n)])
-  }
-
-  if(wide){
-    const first=new Map(),lanes=[];
-    for(const ns of bands)for(const n of ns){
-      if(first.has(n.jibun))continue;
-      first.set(n.jibun,n);
-      const origin=edges.find(e=>e.b===n)?.a;
-      if(origin&&lanes.includes(origin.jibun))lanes.splice(lanes.indexOf(origin.jibun)+1,0,n.jibun);
-      else lanes.push(n.jibun)
-    }
-    // 같은 지번은 회복 이후에도 같은 열을 쓴다. 장기간 존치하는 첫 분할지는 왼쪽에 배치한다.
-    if(lanes.length>3){
-      const tail=first.get(lanes.at(-1));
-      if(edges.some(e=>e.a===tail&&e.b.type==='합병'&&idx.get(e.b)-idx.get(tail)>3))lanes.unshift(lanes.pop())
-    }
-    ends.length=lanes.length;
-    const occupied=new Set();
-    for(const ns of bands)for(const n of ns){
-      let p=lanes.indexOf(n.jibun);
-      while(occupied.has(idx.get(n)+'/'+p))p++;
-      occupied.add(idx.get(n)+'/'+p);pos.set(n,p);ends.length=Math.max(ends.length,p+1)
-    }
-  }
-
-  const sh=new XSheet(wide?'축약형 가로':'축약형 세로'),last=2+2*Math.max(2,ends.length);
-  sh.fit=true;sh.report=true;sh.landscape=wide;sh.noGrid=true;sh.defH=wide?5:7;
-  sh.colW[1]=15;sh.colW[2]=17;for(let c=3;c<=last;c++)sh.colW[c]=wide?10.5:10;
-  const box=(r,c,end,v,bg,fg,size,b=true)=>{
-    if(end>c)sh.merges.push([r,c,r,end]);
-    sh.put(r,c,v,{fill:bg,font:{sz:size,color:fg,b},al:{h:'center',v:'center',wrap:true}})
-  };
-  box(1,1,last,(view.base||'')+'   토지이동 연혁 흐름도','143855','FFFFFF',15);sh.rowH[1]=30;
-  box(2,1,last,(hasRecovery?'합병·회복 관련 계통 발췌':nodes.length<chosen.size?'기준 필지 중심 발췌':'전체 계통')+'   ｜   면적 단위 ㎡   ·   (추정)은 대장 확인 필요','EAF1F7','37556C',9,false);sh.rowH[2]=21;
-  box(3,1,1,'이동일자','315875','FFFFFF',10);
-  box(3,2,2,'이동사유','315875','FFFFFF',10);
-  box(3,3,last,'지번  ·  지목  ·  이동 후 면적','315875','FFFFFF',10);sh.rowH[3]=20;
-  const C=n=>3+2*pos.get(n),R=n=>5+3*idx.get(n);
-  for(const {a,b} of edges){
-    const x=C(a)+1,y=C(b)+1,t=R(b)-2,ink=b.type==='등록사항회복'?'00796B':'486780';
-    for(let r=R(a)+1;r<=t;r++)sh.border(r,x,'l','thin',ink);
-    for(let c=Math.min(x,y);c<Math.max(x,y);c++)sh.border(t,c,'b','thin',ink);
-    sh.border(t+1,y,'l','thin',ink)
-  }
-  for(const ns of bands){
-    const n=ns[0],r=R(n),rec=n.type==='등록사항회복',merge=n.type==='합병';
-    const ink=rec?'006956':merge?'944718':'194B70',fill=rec?'DBF4EA':merge?'FFE8CD':'E5F0FA';
-    sh.rowH[r]=wide?32:35;
-    box(r,1,1,n.date||'일자 미상','F3F6F9','29465C',9,false);
-    box(r,2,2,rec&&edges.some(e=>e.b===n&&e.a.type==='합병')?'등록사항 회복\n(합병말소)':n.type||'',fill,ink,9);
-    for(const m of ns){
-      const c=C(m),v=[m.jimok,areaParts(m).main||'면적 미상'].filter(Boolean).join(' ');
-      box(r,c,c+1,m.jibun+'\n'+v,fill,ink,v.length>13?8:10);
-      sh.border(r,c,'l','thin',ink);sh.border(r,c+1,'r','thin',ink);
-      for(const j of [c,c+1])for(const side of ['b','t'])sh.border(r,j,side,'thin',ink)
-    }
-  }
-  if(!bands.length)box(4,1,last,'표시할 연혁이 없습니다','FFFFFF','37556C',10);
+  if(seen.size!==L.nodes.length)throw Error('연혁 수 불일치');
   return sh
 }
-
-
-
 async function exportXlsx(format="wide"){const p=prof(),{sh,L}=flowSheet();
   const pre=(p.pre&&p.pre.length)?p.pre:[[`토지이동 연혁 · ${view.base||''} · 작성일 ${today()}`],[]];
   const body=rowsToAoa(p).map(r=>r.map((v,i)=>p.cols[i]&&p.cols[i].f==='owner'&&$('mask').checked?maskName(v):v));
@@ -1609,38 +1537,89 @@ document.querySelectorAll('[data-exp]').forEach(b=>b.onclick=async()=>{const k=b
   finally{b.classList.remove('busy')}});
 
 /* ---------- 지번으로 전산 이력 불러오기 ---------- */
-const AKEY='land-flow-api';
-let apiCfg={key:'',url:'https://api.vworld.kr/ned/data/getLandMoveAttr',regions:{}};
-try{Object.assign(apiCfg,JSON.parse(localStorage.getItem(AKEY)||'{}'))}catch(e){}
-if(!/^https:\/\/[^/]*vworld\.kr\//i.test(apiCfg.url||'')){if(!apiCfg.dom&&apiCfg.url)apiCfg.dom=apiCfg.url;apiCfg.url='https://api.vworld.kr/ned/data/getLandMoveAttr'}
-apiCfg.regions=apiCfg.regions||{};
-/* 인증키 보관: 기본은 이 탭(세션)에만, ‘이 PC에 기억’을 켠 경우에만 브라우저에 계속 보관. 예전에 저장한 키는 그대로 기억 상태로 유지 */
-if(apiCfg.keep===undefined){apiCfg.keep=!!apiCfg.key;if(apiCfg.key)setTimeout(()=>{try{toast('이전 버전에서 이 브라우저에 저장한 브이월드 인증키가 있습니다 · 공용 PC라면 ‘API 연결 설정 → 키 지우기’로 지우세요')}catch(e){}},1500)}
-/* 시·군 배포판: 이전 버전의 외부 AI 자료(그림 전달·API 키·설정)를 이 브라우저에서 삭제 */
-try{['land-flow-ai-handoff','land-flow-extai','land-flow-extai-mode','land-flow-extai-key-claude','land-flow-extai-key-openai','land-flow-extai-key-anthropic'].forEach(k=>localStorage.removeItem(k));for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith('land-flow-extai-key-'))localStorage.removeItem(k)}}catch(e){}if(!apiCfg.key){try{apiCfg.key=sessionStorage.getItem('land-flow-api-key')||''}catch(e){}}
-const saveApi=()=>{try{const o={...apiCfg};if(!o.keep){try{o.key?sessionStorage.setItem('land-flow-api-key',o.key):sessionStorage.removeItem('land-flow-api-key')}catch(e){}o.key=''}else{try{sessionStorage.removeItem('land-flow-api-key')}catch(e){}}localStorage.setItem(AKEY,JSON.stringify(o))}catch(e){toast('설정을 저장하지 못했습니다(브라우저 저장 차단)')}};
+const AKEY='land-flow-api',vault=window.landflowVault,DEFAPI='https://api.vworld.kr/ned/data/getLandMoveAttr';
+const apiCfg={key:'',url:DEFAPI,regions:{},dom:''};
+function vaultOp(op,value){try{return vault?.[op](value)?.ok===true}catch{return false}}
+function saveApi(){
+  try{localStorage.setItem(AKEY,JSON.stringify({url:DEFAPI,dom:apiCfg.dom,regions:apiCfg.regions}));return true}catch{return false}
+}
+let vaultWarning='';
+(()=>{
+  let old={};
+  try{old=JSON.parse(localStorage.getItem(AKEY)||'{}')||{}}catch{}
+  apiCfg.regions=old.regions||{};
+  if(typeof old.dom==='string'&&!/[?#@]/.test(old.dom))apiCfg.dom=old.dom;
+  if(vault){
+    try{
+      const result=vault.read();
+      if(!result.ok)throw Error();
+      apiCfg.key=result.key||'';
+      if(!apiCfg.key&&old.key&&old.keep!==false){
+        if(!vaultOp('write',old.key))throw Error();
+        apiCfg.key=old.key
+      }
+    }catch{vaultWarning='저장된 인증키를 복원하지 못했습니다. 키를 다시 등록해 주세요.'}
+  }
+  try{sessionStorage.removeItem('land-flow-api-key')}catch{}
+  if(!saveApi()&&old.key){
+    try{localStorage.removeItem(AKEY)}catch{vaultWarning='이전 키 삭제를 확인할 수 없습니다. 사이트 데이터를 확인하세요.'}
+  }
+})();
+const keyLabel=vault?'암호화 저장 및 연결 시험':'연결 시험';
+$('keySave').textContent=keyLabel;
+$('keyPolicy').textContent=vault?'Windows 계정에 암호화 저장합니다. 다음 실행부터 자동 연결합니다. 공용 계정에서는 사용 후 키를 지우세요.':'인증키를 디스크에 저장하지 않습니다. 새로고침하거나 다시 접속하면 재입력하세요.';
+$('apiUrl').readOnly=true;
+function forgetForm(){
+  apiCfg.key='';$('apiKey').value='';$('apiKey').type='password';$('keyShow').textContent='키 보기';
+  for(const id of ['apiLink','fbLink'])if($(id))$(id).href='#'
+}
+if(!vault){
+  window.addEventListener('pagehide',forgetForm);
+  window.addEventListener('pageshow',e=>{if(e.persisted){forgetForm();keyStat('다시 접속했습니다. 인증키를 입력하세요.','');checkConn()}})
+}
+try{['land-flow-ai-handoff','land-flow-extai','land-flow-extai-mode','land-flow-extai-key-claude','land-flow-extai-key-openai','land-flow-extai-key-anthropic'].forEach(k=>localStorage.removeItem(k));for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith('land-flow-extai-key-'))localStorage.removeItem(k)}}catch(e){}
 $('apiKey').value=apiCfg.key;$('apiUrl').value=apiCfg.url;$('apiDom').value=apiCfg.dom||'';
 const inClaude=!!(window.claude&&window.claude.use);
-const BLOCKED='Claude 화면 안에서는 보안상 브이월드 같은 외부 사이트 접속이 막혀 있어 여기서는 조회되지 않습니다. 인증키는 저장돼 있습니다. 받아 두신 HTML 파일을 PC에서 크롬으로 열거나 AX실험실 주소에서 쓰시면 키로 조회됩니다. 지금 이 화면에서는 아래 "결과 붙여넣기"를 쓰세요.';
+const BLOCKED='Claude 화면 안에서는 보안상 브이월드 같은 외부 사이트 접속이 막혀 있어 여기서는 조회되지 않습니다. 인증키가 입력되었습니다. 받아 두신 HTML 파일을 PC에서 크롬으로 열거나 AX실험실 주소에서 쓰시면 키로 조회됩니다. 지금 이 화면에서는 아래 "결과 붙여넣기"를 쓰세요.';
 const keyTail=()=>apiCfg.key?'…'+apiCfg.key.slice(-4):'';
 function keyStat(t,cls){const e=$('keyStat');e.textContent=t;e.className='keystat'+(cls?' '+cls:'')}
-function storeKey(){const DEF_URL='https://api.vworld.kr/ned/data/getLandMoveAttr';let u=$('apiUrl').value.trim();
-  if(u&&!/^https:\/\/[^/]*vworld\.kr\//i.test(u)){if(!$('apiDom').value.trim())$('apiDom').value=u;u=DEF_URL;$('apiUrl').value=u;toast('요청 주소 칸에는 브이월드 주소만 들어갑니다 · 넣으신 값은 서비스 URL 칸으로 옮겼습니다')}
-  apiCfg.dom=$('apiDom').value.trim();apiCfg.key=$('apiKey').value.trim();apiCfg.url=u||DEF_URL;saveApi()}
-$('apiKeep').checked=!!apiCfg.keep;$('apiKeep').addEventListener('change',()=>{apiCfg.keep=$('apiKeep').checked;saveApi();keyStat(apiCfg.key?(apiCfg.keep?`끝자리 ${keyTail()} · 이 브라우저에 기억`:`끝자리 ${keyTail()} · 탭을 닫으면 지워짐`):'인증키가 비어 있습니다','ok')});
-['apiKey','apiUrl','apiDom'].forEach(id=>$(id).addEventListener('input',()=>{storeKey();keyStat(apiCfg.key?`끝자리 ${keyTail()} · `+(apiCfg.keep?'이 브라우저에 기억':'탭을 닫으면 지워짐'):'인증키가 비어 있습니다','ok')}));
-['apiKey','apiUrl'].forEach(id=>$(id).addEventListener('change',()=>{storeKey();checkConn()}));
-if(apiCfg.key)keyStat(`저장된 인증키가 있습니다 · 끝자리 ${keyTail()}`,'ok');
+function storeKey(){
+  const dm=$('apiDom').value.trim();
+  apiCfg.dom=/[?#@]/.test(dm)?'':dm;
+  apiCfg.key=$('apiKey').value.trim();
+  apiCfg.url=DEFAPI;saveApi();
+  for(const id of ['apiLink','fbLink'])if($(id))$(id).href='#'
+}
+let testId=0;
+for(const id of ['apiKey','apiDom'])$(id).addEventListener('input',()=>{
+  testId++;storeKey();checkConn();
+  keyStat(apiCfg.key?(vault?'입력 중 · 저장하려면 암호화 저장 및 연결 시험을 누르세요.':'현재 화면에서만 사용합니다.'):'인증키가 비어 있습니다','')
+});
+if(vaultWarning)keyStat(vaultWarning,'bad');
+else if(apiCfg.key)keyStat('Windows 계정에서 인증키를 불러왔습니다.','ok');
 $('keyShow').onclick=()=>{const i=$('apiKey');i.type=i.type==='password'?'text':'password';$('keyShow').textContent=i.type==='password'?'키 보기':'키 가리기'};
-$('keyDel').onclick=()=>{$('apiKey').value='';storeKey();checkConn();keyStat('인증키를 지웠습니다','')};
-$('keySave').onclick=async()=>{storeKey();await checkConn();if(!apiCfg.key)return keyStat('인증키를 먼저 붙여넣어 주세요','bad');
-  const btn=$('keySave');btn.classList.add('busy');btn.textContent='시험하는 중…';keyStat(`저장됨 · 끝자리 ${keyTail()} · 브이월드에 시험 조회 중…`,'ok');
-  try{const t=await vget(moveUrl(qcur.code&&qcur.jibun?pnuOf(qcur.code,qcur.jibun):'4480025625105380000'));const {recs,msg}=findRecords(t);
-    if(recs.length)keyStat(`✓ 인증키 정상 · 끝자리 ${keyTail()} · 시험 조회 ${recs.length}건을 받았습니다`,'ok');
-    else{const m=String(t).match(/(?:resultMsg|message|text|errorMessage)"?\s*[:>]\s*"?([^"<]+)/);keyStat(vErr(t)||`브이월드가 응답했지만 결과가 없습니다: ${m?m[1]:msg} · 인증키 값이나 서비스 URL(이 사이트 주소) 등록을 확인해 주세요`,'bad')}}
-  catch(e){const tu=moveUrl(qcur.code&&qcur.jibun?pnuOf(qcur.code,qcur.jibun):'4480025625105380000');const el=$('keyStat');el.className='keystat';
-    el.innerHTML='인증키는 저장됐습니다. 이 화면(브라우저)에서는 보안 규칙 때문에 브이월드에 직접 시험할 수 없어서, 새 탭으로 확인합니다. <a target="_blank" rel="noopener" id="keyTestLink">→ 새 탭에서 키 확인하기</a><br>새 탭에 <b>landMoves</b>와 이력(ladMvmnDe 등)이 보이면 키 정상, <b>INVALID_KEY</b>가 보이면 키가 틀린 것입니다.';$('keyTestLink').href=tu}
-  finally{btn.classList.remove('busy');btn.textContent='저장하고 연결 시험'}};
+$('keyDel').onclick=()=>{
+  testId++;forgetForm();const ok=!vault||vaultOp('clear');saveApi();checkConn();
+  keyStat(ok?'인증키를 지웠습니다.':'현재 화면은 비웠지만 저장된 키 삭제에 실패했습니다. 다시 시도하세요.',ok?'':'bad')
+};
+$('keySave').onclick=async()=>{
+  storeKey();const seq=++testId;
+  if(!apiCfg.key)return keyStat('인증키를 먼저 입력하세요.','bad');
+  const saved=!vault||vaultOp('write',apiCfg.key);
+  const status=!vault?'현재 화면에서만 사용':saved?'Windows 계정에 암호화 저장됨':'암호화 저장 실패 · 이전 키가 남아 있을 수 있습니다';
+  const btn=$('keySave');btn.disabled=true;btn.textContent='시험하는 중…';
+  try{
+    await checkConn();if(seq!==testId)return;
+    const t=await vget(moveUrl(qcur.code&&qcur.jibun?pnuOf(qcur.code,qcur.jibun):'4480025625105380000'));
+    if(seq!==testId)return;
+    const {recs}=findRecords(t);
+    keyStat(status+' · '+(recs.length?'시험 조회 성공':vErr(t)||'조회 결과가 없습니다. 인증키와 도메인을 확인하세요.'),saved&&recs.length?'ok':'bad')
+  }catch{if(seq===testId)keyStat(status+' · 연결 시험 실패. 네트워크와 도메인 등록을 확인하세요.','bad')}
+  finally{btn.disabled=false;btn.textContent=keyLabel}
+};
+for(const id of ['apiLink','fbLink'])if($(id))$(id).addEventListener('click',e=>{
+  if($(id).href.includes('key=')&&!confirm('새 탭 주소와 방문 기록에 인증키가 남을 수 있습니다. 계속하시겠습니까?'))e.preventDefault()
+});
 /* 브이월드 오류 코드 → 쉬운 안내(인증키 값은 화면·로그에 표시하지 않음) */
 function vErr(t){t=String(t||'');if(/INVALID_KEY|INCORRECT_KEY/i.test(t))return '인증키가 틀렸거나, 이 사이트 주소가 브이월드에 서비스 URL로 등록되어 있지 않습니다. 브이월드 마이페이지에서 키와 등록 주소를 확인하세요.';if(/UNAVAILABLE_KEY|EXPIRED|만료/i.test(t))return '인증키 사용기간이 끝났거나 사용이 중지되었습니다. 브이월드 마이페이지에서 기간 연장(재발급)하세요.';if(/OVER_REQUEST_LIMIT|LIMIT|초과/i.test(t))return '오늘 쓸 수 있는 조회 횟수를 넘었습니다. 내일 다시 하거나 아래 ‘결과 붙여넣기’를 쓰세요.';return ''}
 const pad4=n=>String(parseInt(n,10)||0).padStart(4,'0');
@@ -1654,11 +1633,11 @@ async function checkConn(){
   mcpNs=await useMcp;let pc=false;
   if(mcpNs){try{const r=await mcpNs.listTools('host:land-register');pc=!!(r&&r.servers&&r.servers.some(s=>s.tools&&s.tools.length))}catch(e){pc=false}}
   conn=pc?'pc':apiCfg.key?'vworld':'none';
-  $('conn').innerHTML=conn==='pc'?'<i class="dot on"></i>이 PC의 토지대장 도구로 조회합니다':conn==='vworld'?(inClaude?'<i class="dot"></i>인증키 저장됨 · Claude 화면 안에서는 외부 접속이 막혀 조회되지 않습니다 (PC 크롬·AX실험실에서 사용)':'<i class="dot on"></i>브이월드 오픈API로 조회합니다'):'<i class="dot"></i>조회 연결이 아직 없습니다 · 아래 <a href="#apiSetBox">API 연결 설정</a>에서 인증키를 넣어 주세요';
+  $('conn').innerHTML=conn==='pc'?'<i class="dot on"></i>이 PC의 토지대장 도구로 조회합니다':conn==='vworld'?(inClaude?'<i class="dot"></i>인증키 입력됨 · Claude 화면 안에서는 외부 접속이 막혀 조회되지 않습니다 (PC 크롬·AX실험실에서 사용)':'<i class="dot on"></i>브이월드 오픈API로 조회합니다'):'<i class="dot"></i>조회 연결이 아직 없습니다 · 아래 <a href="#apiSetBox">API 연결 설정</a>에서 인증키를 넣어 주세요';
   return conn}
 const jsonp=(url,cbName)=>new Promise((res,rej)=>{const s=document.createElement('script');const t=setTimeout(()=>{clean();rej(new Error('timeout'))},9000);
   const clean=()=>{clearTimeout(t);delete window[cbName];s.remove()};window[cbName]=d=>{clean();res(JSON.stringify(d))};s.onerror=()=>{clean();rej(new Error('net'))};s.src=url;document.head.appendChild(s)});
-async function vget(url){try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),9000);const r=await fetch(url,{signal:ctl.signal});clearTimeout(t);return await r.text()}
+async function vget(url){try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),9000);const r=await fetch(url,{signal:ctl.signal,cache:'no-store',redirect:'error'});clearTimeout(t);return await r.text()}
   catch(e){const cb='lfcb'+Date.now()+Math.floor(Math.random()*1e4);return jsonp(url+(url.includes('?')?'&':'?')+'callback='+cb,cb)}}
 const vq=o=>{const u=new URL(o.base);Object.entries(o.q).forEach(([k,v])=>v&&u.searchParams.set(k,v));const dm=apiCfg.dom||(location.origin.startsWith('http')?location.origin:'');if(dm)u.searchParams.set('domain',dm);return u.toString()};
 const moveUrl=(pnu,page)=>vq({base:apiCfg.url,q:{key:apiCfg.key,pnu,format:'json',numOfRows:'1000',pageNo:String(page||1)}});
