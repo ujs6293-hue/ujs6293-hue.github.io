@@ -106,6 +106,22 @@ function createWindow(url = START) {
     if (!isAppUrl(target)) { e.preventDefault(); openExternal(target); }
   });
 
+  // 창 닫기(✕)·새로 고침·끝내기: 화면에 저장하지 않은 작업이 있으면 웹 브라우저처럼 물어봅니다.
+  // (Electron은 이 확인 창을 스스로 띄우지 않고 닫기를 조용히 막아 버리므로 직접 띄움)
+  win.webContents.on('will-prevent-unload', (event) => {
+    const choice = dialog.showMessageBoxSync(win, {
+      type: 'warning',
+      title: '토지이동 흐름도',
+      message: '저장하지 않은 작업이 있습니다. 그래도 닫을까요?',
+      detail: '닫으면 지금 화면에서 고친 내용이 사라집니다. 보관하려면 [취소]를 누른 뒤 「💾 작업 저장」을 하세요.',
+      buttons: ['닫기', '취소'],
+      defaultId: 1,
+      cancelId: 1,
+      noLink: true
+    });
+    if (choice === 0) event.preventDefault(); // 확인 → 닫기 진행
+  });
+
   win.loadURL(url);
   return win;
 }

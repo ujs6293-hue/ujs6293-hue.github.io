@@ -1,7 +1,7 @@
 {
   "name": "landflow-desktop",
   "productName": "토지이동 흐름도",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "토지이동 흐름도 시범 운영판 v1.0 설치형(윈도우) - 충청남도 토지공간정책과 지적관리팀",
   "author": "충청남도 토지공간정책과 지적관리팀",
   "license": "UNLICENSED",
