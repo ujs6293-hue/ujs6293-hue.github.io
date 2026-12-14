@@ -1,3 +1,14 @@
+if(process.type==='renderer'){
+  const {contextBridge,ipcRenderer}=require('electron');
+  if(process.isMainFrame&&location.origin==='https://ujs6293-hue.github.io'&&['/landflow/','/landflow/index.html'].includes(location.pathname)){
+    contextBridge.exposeInMainWorld('landflowVault',{
+      read:()=>ipcRenderer.sendSync('landflow-key','read'),
+      write:value=>ipcRenderer.sendSync('landflow-key','write',value),
+      clear:()=>ipcRenderer.sendSync('landflow-key','clear')
+    })
+  }
+}else{
+
 /*
  * 토지이동 흐름도 — 윈도우 설치판(Electron)
  *
@@ -73,6 +84,7 @@ function openExternal(u) {
 }
 
 const WEB_PREFS = {
+  preload: __filename,
   contextIsolation: true,
   nodeIntegration: false,
   sandbox: true,
@@ -179,6 +191,34 @@ app.on('second-instance', () => {
 });
 
 app.whenReady().then(() => {
+  const {safeStorage,ipcMain}=require('electron');
+  const vaultFile=path.join(app.getPath('userData'),'vworld-key.bin');
+  ipcMain.on('landflow-key',(event,op,value)=>{
+    let result={ok:false};
+    try{
+      const frame=event.senderFrame;
+      if(!frame||frame!==event.sender.mainFrame||!BrowserWindow.fromWebContents(event.sender))throw Error();
+      const u=new URL(frame.url);
+      if(u.origin!==ORIGIN||!['/landflow/index.html','/landflow/'].includes(u.pathname))throw Error();
+      if(op==='clear'){
+        fs.rmSync(vaultFile,{force:true});result={ok:true}
+      }else if(process.platform==='win32'&&safeStorage.isEncryptionAvailable()){
+        if(op==='read'){
+          const key=fs.existsSync(vaultFile)?safeStorage.decryptString(fs.readFileSync(vaultFile)):'';
+          result={ok:true,key}
+        }else if(op==='write'&&typeof value==='string'&&/^[A-Za-z0-9_-]{8,128}$/.test(value)){
+          const enc=safeStorage.encryptString(value);
+          if(safeStorage.decryptString(enc)!==value)throw Error();
+          const temp=vaultFile+'.tmp';
+          fs.writeFileSync(temp,enc,{mode:0o600});fs.renameSync(temp,vaultFile);
+          result={ok:true}
+        }
+      }
+    }catch{}
+    event.returnValue=result
+  });
+
+
   // 웹판 주소 요청을 프로그램 안의 파일로 응답(오프라인 동작), 나머지는 그대로 통과
   protocol.handle('https', (request) => {
     const url = new URL(request.url);
@@ -210,3 +250,5 @@ app.whenReady().then(() => {
 });
 
 app.on('window-all-closed', () => { app.quit(); });
+
+}
