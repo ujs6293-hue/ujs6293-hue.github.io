@@ -1,0 +1,53 @@
+# 지적업무 AX실험실(포털 + 자체 서비스 4개)을 윈도우 설치 파일(exe)로 만듭니다.
+# 웹판(GitHub Pages)은 그대로 두고, 같은 화면을 PC 프로그램으로도 쓰기 위한 것입니다.
+# 결과물은 실행 기록의 Artifacts(AXLab-Setup-windows)에서 내려받습니다.
+name: 지적업무 AX실험실 설치판(윈도우) 만들기
+
+on:
+  push:
+    branches: [axlab-desktop]
+    paths:
+      - 'desktop-axlab/**'
+      - 'index.html'
+      - 'handbook/**'
+      - 'briefing/**'
+      - 'icons/**'
+      - 'a11y.js'
+      - '.github/workflows/axlab-desktop.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # 같은 주소(ujs6293-hue.github.io) 아래에 게시되는 서비스 저장소(공개, main)
+      - uses: actions/checkout@v4
+        with: { repository: ujs6293-hue/chungnam-devcharge, path: _services/chungnam-devcharge }
+      - uses: actions/checkout@v4
+        with: { repository: ujs6293-hue/hwakjeong-survey-manager-web2, path: _services/hwakjeong-survey-manager-web2 }
+      - uses: actions/checkout@v4
+        with: { repository: ujs6293-hue/jijeok-field, path: _services/jijeok-field }
+      - uses: actions/checkout@v4
+        with: { repository: ujs6293-hue/cadastral-inspection-web, path: _services/cadastral-inspection-web }
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop-axlab/package-lock.json
+      - run: npm ci
+        working-directory: desktop-axlab
+      - run: npm run dist:win
+        working-directory: desktop-axlab
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AXLab-Setup-windows
+          path: desktop-axlab/dist/*.exe
+          retention-days: 30

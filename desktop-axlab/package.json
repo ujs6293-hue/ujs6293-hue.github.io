@@ -1,0 +1,43 @@
+{
+  "name": "axlab-desktop",
+  "productName": "지적업무 AX실험실",
+  "version": "1.0.0",
+  "description": "충청남도 지적업무 AX실험실 설치형(윈도우) - 충청남도 토지공간정책과 지적관리팀",
+  "author": "충청남도 토지공간정책과 지적관리팀",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "copy-web": "node scripts/copy-web.js",
+    "start": "npm run copy-web && electron .",
+    "dist:win": "npm run copy-web && electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "kr.go.chungnam.axlab",
+    "productName": "지적업무 AX실험실",
+    "artifactName": "AXLab-Setup-${version}.${ext}",
+    "copyright": "충청남도 토지공간정책과 지적관리팀",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "offline.html", "package.json", "web/**/*"],
+    "asar": true,
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "지적업무 AX실험실",
+      "uninstallDisplayName": "지적업무 AX실험실",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
