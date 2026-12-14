@@ -1,0 +1,39 @@
+# 토지이동 흐름도 웹판(landflow/)을 윈도우 설치 파일(exe)로 만듭니다.
+# 결과물은 실행 기록의 Artifacts(LandFlow-Setup-windows)에서 내려받습니다.
+name: 토지이동 흐름도 설치판(윈도우) 만들기
+
+on:
+  push:
+    branches: [landflow-desktop]
+    paths:
+      - 'landflow/**'
+      - 'desktop/**'
+      - 'a11y.js'
+      - '.github/workflows/landflow-desktop.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - run: npm ci
+      - run: npm run dist:win
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LandFlow-Setup-windows
+          path: desktop/dist/*.exe
+          retention-days: 30
