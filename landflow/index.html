@@ -538,7 +538,7 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
 
 </section>
 
-<footer class="band"><b>시범 운영판 v1.0</b> (2026. 12. 8.) · 충청남도 토지공간정책과 지적관리팀 · 예시 파일(「보기·도구 → 예시 보기」)은 실제 보고서의 틀만 살리고 지번·지역·소유자를 임의로 바꾼 가상 자료입니다. 기재한 연혁은 <b>자동 저장되지 않습니다</b>. 화면을 닫기 전에 「💾 작업 저장」으로 담당자 PC에 파일로 보관하고, 다음에 「작업 열기」로 이어서 작업하세요. 전산 이력 제공 범위와 사유 문구에서 읽어 낸 관련 지번은 대장과 대조해 확인이 필요합니다.</footer>
+<footer class="band"><b>시범 운영판 v1.0 · 연혁 연결 수정본</b> (2026. 12. 14.) · 충청남도 토지공간정책과 지적관리팀 · 예시 파일(「보기·도구 → 예시 보기」)은 실제 보고서의 틀만 살리고 지번·지역·소유자를 임의로 바꾼 가상 자료입니다. 기재한 연혁은 <b>자동 저장되지 않습니다</b>. 화면을 닫기 전에 「💾 작업 저장」으로 담당자 PC에 파일로 보관하고, 다음에 「작업 열기」로 이어서 작업하세요. 전산 이력 제공 범위와 사유 문구에서 읽어 낸 관련 지번은 대장과 대조해 확인이 필요합니다.</footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -575,14 +575,33 @@ const num=v=>{const n=parseFloat(String(v).replace(/[^\d.]/g,''));return isNaN(n
 const maskName=(n,force)=>{n=String(n||'');if(!(force||$('mask').checked)||!n)return n;if(/○/.test(n)||(/^\(|주식회사|국|도|시|군|읍|면|청$/.test(n)&&n.length>=3))return n;if(n.length<=2)return n[0]+'*';return n[0]+'*'.repeat(n.length-2)+n[n.length-1]};
 
 /* ---------- 흐름 구조화 ---------- */
+// 동일 모필지의 같은 날 정정·분할. 면적 합계가 맞으면 정정이 먼저, 그 외에는 이력 순번 또는 입력 순서를 존중.
+function moveOrder(order){
+  const TP=t=>/사정|최초|신규|전산/.test(t)?0:t==='분할'?1:t==='합병'?2:t==='등록전환'?3:4;
+  const splits=new Map(),key=o=>o.d+'|'+String(o.r.from).trim();
+  for(const o of order)if(o.r.type==='분할'){
+    const k=key(o);if(!splits.has(k))splits.set(k,[]);
+    splits.get(k).push(o);
+  }
+  for(const o of order){
+    const r=o.r,part=splits.get(key(o));o.rank=TP(r.type);
+    if(!part||r.type!=='면적정정'||r.to!==r.from||!r.from||!r.date)continue;
+    const stay=part.find(p=>p.r.to===r.to);
+    if(!stay)continue;
+    const complete=part.length>1&&part.every(p=>num(p.r.area)!=null);
+    const match=complete&&num(r.area)!=null&&Math.abs(part.reduce((v,p)=>v+num(p.r.area),0)-num(r.area))<0.001;
+    const seq=+r.histSn>0&&+stay.r.histSn>0&&+r.histSn!==+stay.r.histSn;
+    if(match||(seq?+r.histSn<+stay.r.histSn:o.i<stay.i))o.rank=0.5;
+  }
+  return order.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.rank-b.rank||a.i-b.i);
+}
 function build(){
   const order=rows.map((r,i)=>({r,i,d:r.sk&&!r.date?r.sk:(!String(r.date).trim()&&r.src==='수기'?'0000-00-00':normDate(r.date))})).filter(o=>(o.r.to||o.r.from)&&!(view.hideOwn&&o.r.type==='소유권변동'));
-  const TP=t=>/사정|최초|신규|전산/.test(t)?0:t==='분할'?1:t==='합병'?2:t==='등록전환'?3:4;
-  order.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:TP(a.r.type)-TP(b.r.type)||a.i-b.i);
+  moveOrder(order);
   const groups=[];
-  for(const o of order){const k=o.d+'|'+o.r.type+'|'+splitJ(o.r.from).join(',');const g=groups.find(x=>x.k===k);g?g.items.push(o):groups.push({k,d:o.d,type:o.r.type,items:[o]})}
-  groups.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:TP(a.type)-TP(b.type)||a.items[0].i-b.items[0].i);
-  const nodes=[],edges=[],warns=[],latest={},lanes=[],lp={},laneOf=(j,par)=>{let l=lanes.indexOf(j);if(l<0){lanes.push(j);lp[j]=par&&par!==j?par:null;l=lanes.length-1}return l};
+  for(const o of order){const k=o.d+'|'+o.r.type+'|'+splitJ(o.r.from).join(',')+(o.r.type==='면적정정'?'|'+o.i:'');const g=groups.find(x=>x.k===k);g?g.items.push(o):groups.push({k,d:o.d,type:o.r.type,items:[o]})}
+
+  const nodes=[],edges=[],warns=order.filter(o=>o.r.inf).map(o=>o.r.from+' → '+o.r.to+': 사유에서 추정한 분할입니다. 자지번 대장 확인 필요.'),latest={},lanes=[],lp={},laneOf=(j,par)=>{let l=lanes.indexOf(j);if(l<0){lanes.push(j);lp[j]=par&&par!==j?par:null;l=lanes.length-1}return l};
   /* 같은 날 A→B와 B→A가 함께 있는 순환 관계 알림(원본 대조 필요) */
   {const seen=new Set();for(const o of order){const d=o.d,t=o.r.to;for(const f of splitJ(o.r.from)){if(!f||!t||f===t)continue;if(seen.has(d+'|'+t+'>'+f))warns.push(`${f}↔${t}: ${fmtD(d)}에 서로를 향한 이동이 함께 있습니다(순환). 원본을 대조하세요.`);seen.add(d+'|'+f+'>'+t)}}}
   let curD=null,curCol=0,maxCol=-1;
@@ -607,6 +626,7 @@ function build(){
     const lbl=`${g.d.slice(0,4)}년 ${g.type}`;
     if(g.type==='분할'&&preds.length===1){const pa=num(preds[0].area),sum=targets.reduce((s,t)=>s+(num(t.area)||0),0);
       if(pa!=null&&targets.every(t=>num(t.area)!=null)&&Math.abs(pa-sum)>0.5)warns.push(`${lbl}(${srcs[0]}): 분할 전 ${pa}㎡ ≠ 분할 후 합계 ${+sum.toFixed(2)}㎡`)}
+    if(g.type==='합병'&&srcs.length<2)warns.push(lbl+'('+srcs.join(', ')+'): 합병 상대 지번 확인 필요');
     if(g.type==='합병'&&targets.length===1){const ta=num(targets[0].area);const ps=preds.map(p=>num(p.area));
       if(ta!=null&&ps.every(x=>x!=null)){const sum=ps.reduce((s,x)=>s+x,0);if(Math.abs(sum-ta)>0.5)warns.push(`${lbl}(${srcs.join('·')}): 합병 전 합계 ${+sum.toFixed(2)}㎡ ≠ 합병 후 ${ta}㎡`)}}
     if(g.type==='분할'&&targets.length<2)warns.push(`${lbl}(${srcs[0]}): 분할 결과 지번이 하나뿐입니다. 결과 지번마다 한 줄씩 입력하세요.`);
@@ -934,7 +954,7 @@ $('fsUp').onclick=()=>{view.fs=Math.min(1.6,Math.round(((view.fs||1)+.1)*10)/10)
 $('gapReset').onclick=()=>{view.gH=56;view.gV=70;$('gH').value=56;$('gV').value=70;gapTxt();saveView();draw()};
 /* 여러 흐름도 (탭) */
 function renderTabs(){const t=$('tabs');if(!t)return;t.innerHTML=charts.map((c,i)=>{const nm=(i===ci?view.base:c.base)||c.name||`흐름도 ${i+1}`;return `<div class="tab${i===ci?' on':''}" data-tab="${i}"><span>${esc(nm)}</span>${charts.length>1?`<button class="tx" data-tdel="${i}" title="이 흐름도 지우기">✕</button>`:''}</div>`}).join('')+'<button class="tab add" id="tabAdd">＋ 흐름도 추가</button>'}
-function switchTab(i){if(i===ci)return;sel.clear();selBar();save();ci=i;rows=charts[i].rows||[];view.base=charts[i].base||'';$('baseJ').value=view.base;saveView();hist=[];edRow=-1;$('ed').hidden=true;hit=-1;$('loadBand').hidden=true;refresh()}
+function switchTab(i){if(i===ci)return;sel.clear();selBar();save();LINKMAP={};LMISS=new Set();ci=i;rows=charts[i].rows||[];view.base=charts[i].base||'';$('baseJ').value=view.base;saveView();hist=[];edRow=-1;$('ed').hidden=true;hit=-1;$('loadBand').hidden=true;refresh()}
 let tdArm=-1,tdT=0;
 $('tabs').addEventListener('click',e=>{if(e.target.closest('#tabAdd')){save();charts.push({id:Date.now(),rows:[],base:''});switchTab(charts.length-1);toast('새 흐름도를 만들었습니다 · 왼쪽 연혁 입력에 첫 연혁을 넣으세요');$('q').value='';$('qaD').focus();window.scrollTo({top:0,behavior:'smooth'});return}
   const d=e.target.closest('[data-tdel]');if(d){const i=+d.dataset.tdel;if(tdArm!==i||Date.now()-tdT>3000){tdArm=i;tdT=Date.now();toast('한 번 더 누르면 이 흐름도를 지웁니다');return}charts.splice(i,1);tdArm=-1;const n=Math.min(ci>i?ci-1:ci,charts.length-1);ci=-1;switchTab(n);return}
@@ -1249,9 +1269,9 @@ const oldOf=r=>{const m=String(r&&r.note||'').match(/원 면적 ([^·]+)/);retur
 const cleanNote=t=>String(t||'').replace(/^API:\s*/,'').replace(/\s*·?\s*원 면적 [^·]+/g,'').replace(/^\s*·\s*/,'').trim();
 /* 같은 지번이 이어지는 작은 변동(지목변경·경계정정 등)은 앞 상자에 접어 넣음 */
 function rptRows(src){const ord=src.map((r,i)=>({r,i,d:r.sk&&!r.date?r.sk:(!String(r.date).trim()&&r.src==='수기'?'0000-00-00':normDate(r.date))}));
-  ord.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.i-b.i);const out=[],last={};
+  moveOrder(ord);const out=[],last={};
   for(const o of ord){const r=o.r,f=splitJ(r.from);
-    if(RPT_MINOR.test(r.type)&&r.to&&(!f.length||(f.length===1&&f[0]===r.to))&&last[r.to]){last[r.to].bands.push({...r,d:o.d});continue}
+    if(RPT_MINOR.test(r.type)&&!(r.type==='면적정정'&&ord.some(p=>p.d===o.d&&p.r.type==='분할'&&p.r.from===r.to))&&r.to&&(!f.length||(f.length===1&&f[0]===r.to))&&last[r.to]){last[r.to].bands.push({...r,d:o.d});continue}
     const c={...r,bands:[]};out.push(c);if(r.to)last[r.to]=c}
   return out}
 function rptLayout(){const keepR=rows,keepV={...view};let L;
@@ -1391,7 +1411,7 @@ $('polishBtn').onclick=()=>openPolish(false);
 /* ---------- draw.io(.drawio) 편집용 파일: 상자=꼭짓점, 이동=연결된 직각 선 (브라우저 안에서만 만듦) ---------- */
 let DRAWIO_MASK=false;
 const xa=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\n/g,'&#xa;');
-function flowSummary(L){const ns=L.nodes.filter(n=>!n.ghost),cnt={};ns.forEach(n=>{if(n.type&&n.type!=='사정')cnt[n.type]=(cnt[n.type]||0)+1});
+function flowSummary(L){const ns=L.nodes.filter(n=>!n.ghost),cnt={},seenSplits=new Set();ns.forEach(n=>{if(n.type==='분할'){const p=L.edges.find(e=>e.b===n)?.a;if(p&&seenSplits.has(p))return;if(p)seenSplits.add(p)}if(n.type&&n.type!=='사정')cnt[n.type]=(cnt[n.type]||0)+1});
   const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([t,c])=>`${t} ${c}회`).join(', ');
   const b=view.base||(ns[0]&&ns[0].jibun)||'';return `${b?b+' ':''}토지이동 흐름도: 지번 상자 ${ns.length}개${top?', '+top:''}`}
 async function exportDrawio(L){const g=4,sn=v=>Math.round(v/g)*g,id=n=>'n'+L.nodes.indexOf(n),hex=k=>'#'+(KEYHEX[k]||'14161A');
@@ -1535,33 +1555,82 @@ function findRecords(text){text=String(text||'').trim();if(!text)return{recs:[],
   return{recs:best,msg}}
 const toDate=v=>{const d=String(v||'').replace(/\D/g,'');return d.length>=8&&!d.startsWith('9999')?`${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6,8)}`:''};
 const TMAP=[['토지개발사업','토지개발사업'],['경계정정','경계정정'],['지적재조사','지적재조사'],['지목변경','지목변경'],['면적정정','면적정정'],['등록사항정정','등록사항정정'],['신규등록','신규등록'],['축척변경','축척변경'],['행정구역','행정구역변경'],['지번변경','지번변경'],['말소','등록말소'],['바다','등록말소'],['합병','합병'],['분할','분할'],['등록전환','등록전환']];
-function kidsOf(raw,jb){const main=jb.replace(/-\d+$/,''),seg=raw.split(/본번에|번에|에/).pop(),out=new Set();
-  seg.replace(/(\d+)?-(\d+)\s*(?:~|∼|내지|부터)\s*(?:\d+)?-?(\d+)/g,(s,a,x,y)=>{for(let i=+x;i<=+y&&i-x<200;i++)out.add(main+'-'+i);return''})
-     .replace(/(산?\d+)?-(\d+)/g,(s,a,x)=>{out.add((a&&a!==main?a:main)+'-'+x);return''});
-  out.delete(jb);return[...out]}
+// 산번지의 동일 본번 생략 표기와 부번 범위를 복원. 다른 본번으로 넘어가는 범위는 전개하지 않는다.
+function refJ(x,jb){
+  const main=jb.split('-')[0],v=Jn(x).replace(/의/g,'-');
+  if(v.startsWith('-'))return main+v;
+  if(/^산/.test(main)&&v.split('-')[0]===main.slice(1))return '산'+v;
+  return v;
+}
+function kidsOf(raw,jb){
+  const out=new Set(),seg=raw.replace(/(\d)\s*의\s*(\d)/g,'$1-$2');
+  seg.replace(/(산?\d+)?-(\d+)(?:번지?)?(?:~|∼|내지|부터)(산?\d+-|-)?(\d+)/g,(s,a,x,b,y)=>{
+    const main=refJ((a||'')+'-'+x,jb).split('-')[0];
+    if(b&&b!=='-'&&refJ(b+y,jb).split('-')[0]!==main)return '';
+    for(let i=+x;i<=+y&&i-x<200;i++)out.add(main+'-'+i);
+    return '';
+  }).replace(/(?:산?\d+)?-\d+/g,x=>{out.add(refJ(x,jb));return ''});
+  out.delete(jb);return [...out];
+}
+function parseRelation(raw,jb,lk){
+  const s=raw.replace(/\s+/g,'').replace(/[‐‑–－]/g,'-').replace(/번지/g,'번').replace(/(\d)의(?=\d)/g,'$1-');
+  let type='기타',from=jb,kids=[],m;
+  const refs=t=>[...new Set((t.match(/산?\d+(?:-\d+)?|-\d+/g)||[]).map(x=>refJ(x,jb)).filter(x=>x!==jb))];
+  if(/합병/.test(s)){
+    const dest=s.match(/(산?\d+(?:-\d+)?|-\d+)번?(?:에|으로|로)합병|합병(?:되어|하여|후)(산?\d+(?:-\d+)?|-\d+)번?(?:에|으로|로)/);
+    if(dest&&!s.includes('에서')){
+      const j=refJ(dest[1]||dest[2],jb);
+      if(j!==jb){lk.add(j);return null}
+    }
+    type='합병';
+    const others=refs(s.replace(/\([^)]*\)|[\d,.]+(?:㎡|평|제곱미터)/g,"").split(/(?:과|와|을|를)합병/)[0]);
+    from=[jb,...others].join(', ');
+  }else if(/분할/.test(s)){
+    type='분할';
+    m=s.match(/(산?\d+(?:-\d+)?|-\d+)번?에서/);
+    if(m)from=refJ(m[1],jb);
+    if(from===jb)kids=kidsOf(s.replace(/\([^)]*(?:㎡|평|제곱미터)[^)]*\)/g,''),jb);
+  }else if(/되어.*번으로|번으로등록전환|등록전환되어/.test(s)&&!s.includes('에서')){
+    (s.match(/산?\d+(?:-\d+)?/g)||[]).forEach(x=>{if(x!==jb)lk.add(x)});return null;
+  }else if(m=s.match(/(산?\d+(?:-\d+)?)번?에서등록전환/)){type='등록전환';from=Jn(m[1])}
+  else{const t=TMAP.find(([k])=>s.includes(k));if(t)type=t[1];if(type==='신규등록')from=''}
+  return {type,from,to:jb,kids};
+}
+
 let LINKMAP={};
 function apiRows(recs,jb){const lk=new Set();const sorted=recs.slice().sort((a,b)=>(+a.ladHistSn||0)-(+b.ladHistSn||0)||String(a.ladMvmnDe).localeCompare(String(b.ladMvmnDe)));
-  const first=sorted.map(r=>toDate(r.ladMvmnDe)).find(Boolean)||'';const out=[];
+  const closures=[];const first=sorted.map(r=>toDate(r.ladMvmnDe)).find(Boolean)||'';const out=[];
   for(const r of sorted){const raw=String(r.ladMvmnPrvonshCodeNm||r.ladMvmnPrvonshNm||'').replace(/\s+/g,' ').trim(),date=toDate(r.ladMvmnDe),ar=String(r.lndpclAr??'').trim(),jm=String(r.lndcgrCodeNm||'').trim();
-    const base={jimok:jm,area:ar&&num(ar)!=null?String(num(ar)):ar,owner:'',src:'API',apiOf:jb};let m;
+    const base={jimok:jm,area:ar&&num(ar)!=null?String(num(ar)):ar,owner:'',src:'API',apiOf:jb,histSn:String(r.ladHistSn||'')};
     if(!date&&!raw){out.push({...base,date:'',sk:toDate(r.ladMvmnErsrDe)||first||'9999-12-30',type:'전산 초기',from:jb,to:jb,note:'전산 초기 현황'+(toDate(r.ladMvmnErsrDe)?` (~${toDate(r.ladMvmnErsrDe)})`:'')});continue}
-    if(/번?에\s*합병|으로\s*합병|되어.*번으로|번으로\s*등록전환|등록전환되어/.test(raw)&&!/에서/.test(raw)){(raw.match(/산?\s*\d+(?:-\d+)?/g)||[]).map(Jn).forEach(x=>x!==jb&&lk.add(x));continue}
-    let type='기타',from=jb,to=jb,kids=[];
-    if(m=raw.match(/(산?\s*\d+(?:-\d+)?)\s*번?에서\s*분할/)){type='분할';from=Jn(m[1])}
-    else if(/분할되어/.test(raw)){type='분할';kids=kidsOf(raw,jb)}
-    else if(m=raw.match(/^(.*?)\s*번?과\s*합병/)){type='합병';from=[jb,...(m[1].match(/산?\s*\d+(?:-\d+)?/g)||[]).map(Jn)].join(', ')}
-    else if(m=raw.match(/(산?\s*\d+(?:-\d+)?)\s*번?에서\s*등록전환/)){type='등록전환';from=Jn(m[1])}
-    else{const t=TMAP.find(([k])=>raw.includes(k));if(t)type=t[1];if(type==='신규등록')from=''}
+    const rel=parseRelation(raw,jb,lk);if(!rel){if(date&&/합병/.test(raw)){const links=new Set();parseRelation(raw,jb,links);if(links.size===1)closures.push({date,to:[...links][0],from:jb})}continue;}
+    const {type,from,to,kids}=rel;
     out.push({...base,date,type,from,to,note:'API: '+(raw||'(사유 없음)')});
     kids.forEach(k=>out.push({...base,date,type:'분할',from:jb,to:k,area:'',jimok:jm,note:'API 사유에서 추정 · 면적 확인 필요',inf:true}))}
-  out.links=lk;return out}
+  out.links=lk;out.closures=closures;return out}
 function knownJ(){const k=new Set();rows.forEach(r=>splitJ(r.from).concat(r.to?[r.to]:[]).forEach(x=>k.add(x)));return k}
 function freshIfNew(j){rows=[];LINKMAP={};LMISS=new Set();view.base=j;$('baseJ').value=j;saveView();$('pf_to').value='';$('pf_from').value='';if(edRow>=0){edRow=-1;$('ed').hidden=true}hit=-1;return true}
 function isSample(){return rows.length===SAMPLE.length&&rows.every((r,i)=>r.date===SAMPLE[i][0]&&r.to===SAMPLE[i][3])}
-const loadedSet=()=>new Set(rows.filter(r=>r.src==='API'&&r.apiOf).map(r=>r.apiOf));
-function mergeApi(jb,nr){LINKMAP[jb]=[...(nr.links||[])];const have=loadedSet();have.add(jb);
-  nr=nr.filter(r=>!(r.inf&&have.has(r.to)));
-  rows=rows.filter(r=>!(r.src==='API'&&r.apiOf===jb)&&!(r.inf&&r.to===jb)).concat(nr)}
+const loadedSet=()=>new Set([...Object.keys(LINKMAP),...rows.filter(r=>r.src==='API'&&r.apiOf).map(r=>r.apiOf)]);
+function mergeApi(jb,nr){
+  LINKMAP[jb]=[...(nr.links||[])];LINKMAP[jb].closures=nr.closures||[];
+  const all=rows.filter(r=>!(r.src==='API'&&r.apiOf===jb)).concat(nr);
+  // 자지번 조회 성공만으로 모지번의 분할 근거를 삭제하지 않는다.
+  const explicit=all.filter(r=>!r.inf&&r.type==='분할');
+  const keep=all.filter(r=>!r.inf||!explicit.some(x=>x.to===r.to&&x.from===r.from&&normDate(x.date)===normDate(r.date)));
+  // 폐쇄 필지와 존치 필지에 같은 날 같은 합병이 기록된 경우만 보완한다.
+  for(const r of keep){
+    if(r.src!=='API'||r.type!=='합병'||!r.date)continue;
+    if(r.beforeClosure&&r.from===r.afterClosure)r.from=r.beforeClosure;
+    delete r.beforeClosure;delete r.afterClosure;
+    if(splitJ(r.from).length!==1||r.from!==r.to)continue;
+    const peers=Object.values(LINKMAP).flatMap(v=>v.closures||[]).filter(x=>x.date===r.date&&x.to===r.to).map(x=>x.from);
+    if(peers.length){r.beforeClosure=r.from;r.from=r.afterClosure=[r.to,...new Set(peers)].join(', ')}
+  }
+  const api=moveOrder(keep.map((r,i)=>({r,i,d:r.sk&&!r.date?r.sk:normDate(r.date)})).filter(o=>o.r.src==='API'));
+  let pos=0;rows=keep.map(r=>r.src==='API'?api[pos++].r:r);
+}
+
 function relatedOf(){const have=loadedSet(),out=new Set();Object.values(LINKMAP).flat().forEach(j=>{if(j&&!have.has(j))out.add(j)});rows.filter(r=>r.src==='API').forEach(r=>splitJ(r.from).concat(r.to?[r.to]:[]).forEach(j=>{if(j&&!have.has(j))out.add(j)}));return[...out]}
 async function loadOne(q,opts={}){const r=await resolve(q);const text=await fetchMoves(r.pnu);const {recs,msg}=findRecords(text);
   if(!recs.length)return{r,n:0,msg};const nr=apiRows(recs,r.jibun);
@@ -1591,8 +1660,8 @@ $('qForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('a
   finally{btn.classList.remove('busy');btn.textContent='이력 불러오기'}});
 /* 전체 계통 자동 불러오기: 사유에 나온 모지번·자지번·합병 상대를 끝까지 따라감(폐쇄 지번 포함) */
 let LMISS=new Set(),LSTOP=false,LBIG=false;const LMAX=60,LROWS=800;
-async function loadLineage(){const base={...qcur},btn=$('ldRelated');LSTOP=false;LBIG=false;let ok=0,n=0;$('ldStop').hidden=false;btn.hidden=true;
-  try{while(!LSTOP){const rel=relatedOf().filter(j=>!LMISS.has(j));if(!rel.length||loadedSet().size>=LMAX)break;if(rows.length>LROWS){LBIG=true;break}const j=rel[0];n++;
+async function loadLineage(){const base={...qcur},btn=$('ldRelated');LSTOP=false;LBIG=false;let ok=0,n=0;const attempted=new Set();$('ldStop').hidden=false;btn.hidden=true;
+  try{while(!LSTOP){const rel=relatedOf().filter(j=>!LMISS.has(j)&&!attempted.has(j));if(!rel.length||attempted.size>=LMAX||loadedSet().size>=LMAX)break;if(rows.length>LROWS){LBIG=true;break}const j=rel[0];attempted.add(j);n++;
       $('ldTitle').textContent=`계통 따라 불러오는 중… ${j} (${n}곳째 · 불러온 지번 ${loadedSet().size}곳)`;
       try{const r=await loadOne(`${base.code} ${j}`,{quiet:true});if(r.n)ok++;else LMISS.add(j)}catch(e){LMISS.add(j)}
       qcur={...base};if(n%3===0)refresh()}}
