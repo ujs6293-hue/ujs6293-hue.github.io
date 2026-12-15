@@ -144,7 +144,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
     <div><b>방문 집계</b>외부 방문자 집계는 <strong>기관 승인 전까지 사용하지 않습니다.</strong> 이 사이트는 쿠키를 쓰지 않으며 입력 자료를 서버로 보내지 않습니다.</div>
   </div>
 
-  <footer>충청남도 토지공간정책과 지적관리팀 · 지적업무 AX실험실 · <b>시범 운영 업무지원 도구</b>(결과는 담당자 확인 후 사용) · 개선 의견은 지적관리팀으로 전해 주십시오. · <span id="ver">버전 2026.12.11.5</span></footer>
+  <footer>충청남도 토지공간정책과 지적관리팀 · 지적업무 AX실험실 · <b>시범 운영 업무지원 도구</b>(결과는 담당자 확인 후 사용) · 개선 의견은 지적관리팀으로 전해 주십시오. · <span id="ver">버전 2026.12.11.5</span><br>이용 통계 · Google Apps Script에 방문·기능 사용 횟수와 기기 유형을 전송하며, 일별 방문 구분을 위해 기기에 날짜를 저장합니다. 지번·소유자·인증키는 통계에서 제외합니다. · <a href="https://docs.google.com/spreadsheets/d/1uRemAdOp4yngEMvWdQEYESZeXwOdGJlJ8dSBuErpMbo/edit#gid=1489002518" target="_blank" rel="noopener noreferrer">관리자 이용통계</a></footer>
   <div id="upd" class="upd" role="status" hidden>새 버전이 적용되었습니다. <button type="button" onclick="location.reload()">새로고침</button></div>
 </div>
 </main>
@@ -213,5 +213,22 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 }
 </script>
 <script src="a11y.js" defer></script>
-</body>
+<script>(()=>{
+ const url='https://script.google.com/macros/s/AKfycbz4pbyOl_CMERrK47uMWpJ7sGZKU22f0Cq9JmOnurNFxPoljcaW0xlm-LY1c9TX748Org/exec';
+ if(location.origin!=='https://ujs6293-hue.github.io')return;
+ const device=window.landflowVault||/Electron\//.test(navigator.userAgent)?'app':/Mobile|Android|iPad/i.test(navigator.userAgent)?'mobile':'pc';
+ function count(k){
+  if(!['ax','flow','ocr','apply','xlsx','hwpx','query'].includes(k))return;
+  let first=0;
+  if(['ax','flow','ocr'].includes(k))try{
+   const key='ax-count-'+k,d=new Date(Date.now()+32400000).toISOString().slice(0,10);
+   if(localStorage.getItem(key)!==d){localStorage.setItem(key,d);first=1}
+  }catch{}
+  try{fetch(url,{method:'POST',credentials:'omit',mode:'no-cors',redirect:'manual',referrerPolicy:'no-referrer',keepalive:true,body:k+':'+device+':'+first}).catch(()=>{})}catch{}
+ }
+ window.axCount=count;
+ const site={'/':'ax','/index.html':'ax','/landflow/':'flow','/landflow/index.html':'flow','/landflow/ocr.html':'ocr'}[location.pathname];
+ if(site)count(site);
+ document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&new URL(a.href,location.href).href.split(/[?#]/)[0]===location.origin+'/landflow/ocr.html')count('ocr')},true)
+})();</script></body>
 </html>
