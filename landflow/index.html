@@ -278,10 +278,10 @@ details.dd{position:relative}details.dd>summary{list-style:none;cursor:pointer;d
 .wl #tableBox{margin-top:8px}.wl #tableBox .work{display:block}.wl #tableBox .bar{margin:0 0 6px}
 .wl table{font-size:13px}
 /* 연혁표 간단히: 기본은 일자·사유·이전·결과만, '모든 열' 누르면 지목·면적·소유자·비고까지(상자를 눌러도 고칠 수 있음) */
-.wl #tableBox:not(.full) th:nth-child(6),.wl #tableBox:not(.full) td:nth-child(6),.wl #tableBox:not(.full) th:nth-child(7),.wl #tableBox:not(.full) td:nth-child(7),.wl #tableBox:not(.full) th:nth-child(8),.wl #tableBox:not(.full) td:nth-child(8),.wl #tableBox:not(.full) th:nth-child(9),.wl #tableBox:not(.full) td:nth-child(9){display:none}
-.wl #tableBox:not(.full) .scroll{overflow-x:hidden}
+.wl #tableBox:not(.full) th:nth-child(6),.wl #tableBox:not(.full) td:nth-child(6),.wl #tableBox:not(.full) th:nth-child(8),.wl #tableBox:not(.full) td:nth-child(8),.wl #tableBox:not(.full) th:nth-child(9),.wl #tableBox:not(.full) td:nth-child(9){display:none}
+.wl #tableBox:not(.full) .scroll{overflow-x:auto}.wl #tableBox:not(.full) .scroll table{min-width:455px}.wl #tableBox:not(.full) th:nth-child(7){width:18%}
 .wl #tableBox:not(.full) table{table-layout:fixed;width:100%;min-width:0}
-.wl #tableBox:not(.full) th:nth-child(1){width:32px}.wl #tableBox:not(.full) th:nth-child(2){width:21%}.wl #tableBox:not(.full) th:nth-child(3){width:23%}.wl #tableBox:not(.full) th:nth-child(10){width:46px}
+.wl #tableBox:not(.full) th:nth-child(1){width:32px}.wl #tableBox:not(.full) th:nth-child(2){width:19%}.wl #tableBox:not(.full) th:nth-child(3){width:18%}.wl #tableBox:not(.full) th:nth-child(10){width:46px}
 .wl #tableBox:not(.full) th{font-size:12px;padding:4px 3px}.wl #tableBox:not(.full) td{padding:2px}
 .wl #tableBox:not(.full) td input,.wl #tableBox:not(.full) td select{width:100%!important;min-width:0!important;box-sizing:border-box;padding:3px 4px;font-size:13px}
 .wl #tableBox:not(.full) td.n{font-size:11px;line-height:1.2}.wl #tableBox:not(.full) td.n .src{display:block;margin:1px auto 0;padding:0 2px;font-size:10px}
@@ -319,7 +319,7 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
 
 <section class="band" id="loadBand" hidden>
   <div class="loaded">
-    <div class="bar"><h2 id="ldTitle"></h2><div class="tools"><select aria-label="엑셀 내보내기 형식" class="xlsxFormat" style="max-width:210px"><option value="wide">축약형 · A4 가로 (기본)</option><option value="detail">세부형 · 전체 연혁</option><option value="portrait">축약형 · A4 세로</option><option value="simple">간단형 · 주요 계통</option></select><button class="pri" data-exp="xlsx">⬇ 엑셀로 받기</button><button id="ldRelated" hidden></button><button id="ldStop" hidden>■ 멈추기</button><button id="ldClose" aria-label="닫기">닫기</button></div></div>
+    <div class="bar"><h2 id="ldTitle"></h2><div class="tools"><label hidden style="font-size:13px">간단형 대상 <select class="target13" aria-label="간단형 대상 지번" style="max-width:170px"></select></label><select aria-label="엑셀 내보내기 형식" class="xlsxFormat" style="max-width:210px"><option value="wide">축약형 · A4 가로 (기본)</option><option value="detail">세부형 · 전체 연혁</option><option value="portrait">축약형 · A4 세로</option><option value="simple">간단형 · 주요 계통</option></select><button class="pri" data-exp="xlsx">⬇ 엑셀로 받기</button><button id="ldRelated" hidden></button><button id="ldStop" hidden>■ 멈추기</button><button id="ldClose" aria-label="닫기">닫기</button></div></div>
     <p class="help" id="ldRelInfo" style="margin-top:0"></p>
     <div class="pre">
       <h3>전산화 이전 연혁 기재</h3>
@@ -332,7 +332,7 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
         <label>지목<input id="pf_jimok" list="jimokList" placeholder="임야"></label>
         <label>면적<input id="pf_area" placeholder="1정6반6무보 / ㎡"></label>
         <label class="wide">근거·비고<input id="pf_note" placeholder="토지조사부 사정, 부책 3권 등"></label>
-        <button class="pri">＋ 연혁 더하기</button>
+        <label style="grid-column:span 2">분할 후 모번지 (선택)<input id="pf_parent" placeholder="산23-1"></label><small style="grid-column:1/-1;color:var(--main)" id="pf_parentInfo" aria-live="polite"></small><button class="pri">＋ 연혁 더하기</button>
       </form>
       <ul class="prelist" id="preList"></ul>
     </div>
@@ -352,7 +352,7 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
       <button id="polishBtn" title="외부 무료 편집기 draw.io를 이 화면 안에 열어 메모·색·배치를 자유롭게 다듬습니다 · 소유자는 가린 채로 넘어가고 AI 그리기는 꺼져 있습니다">✏ 그림 다듬기 (draw.io)</button>
       <details class="dd"><summary class="btn pri">⬇ 내려받기</summary><div class="ddp">
         <input id="rptTitle" placeholder="보고서 제목 (비우면 자동: 지역·기준지번)" style="width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)">
-        <select aria-label="엑셀 내보내기 형식" class="xlsxFormat" style="max-width:210px"><option value="wide">축약형 · A4 가로 (기본)</option><option value="detail">세부형 · 전체 연혁</option><option value="portrait">축약형 · A4 세로</option><option value="simple">간단형 · 주요 계통</option></select><button data-exp="xlsx">⬇ 엑셀로 받기 (.xlsx)</button><button data-exp="hwpx" title="1쪽 보고용 흐름도(제목·범례·주석) + 2쪽 토지이동·소유권변동 연혁표와 확인 필요 사항 · A3 가로">📄 한글 보고서 (.hwpx)</button><button data-exp="png">이미지(PNG)</button><button data-exp="pdf">PDF</button><button data-exp="pptx">PPT(도형 편집 가능)</button>
+        <label hidden style="font-size:13px">간단형 대상 <select class="target13" aria-label="간단형 대상 지번" style="max-width:170px"></select></label><select aria-label="엑셀 내보내기 형식" class="xlsxFormat" style="max-width:210px"><option value="wide">축약형 · A4 가로 (기본)</option><option value="detail">세부형 · 전체 연혁</option><option value="portrait">축약형 · A4 세로</option><option value="simple">간단형 · 주요 계통</option></select><button data-exp="xlsx">⬇ 엑셀로 받기 (.xlsx)</button><button data-exp="hwpx" title="1쪽 보고용 흐름도(제목·범례·주석) + 2쪽 토지이동·소유권변동 연혁표와 확인 필요 사항 · A3 가로">📄 한글 보고서 (.hwpx)</button><button data-exp="png">이미지(PNG)</button><button data-exp="pdf">PDF</button><button data-exp="pptx">PPT(도형 편집 가능)</button>
         <div class="ddaux"><span>보조 · 외부 무료 프로그램 필요</span><button data-exp="drawio" title="상자를 옮기면 연결선이 따라오는 편집용 파일 · 외부 무료 프로그램 draw.io(설치형 권장) 또는 diagrams.net에서 엽니다">draw.io 편집용 (.drawio)</button><small>diagrams.net의 AI 그리기(반짝이 아이콘)에는 지번·소유자를 입력하지 마세요. 실명 파일은 설치형(오프라인)에서 여세요.</small></div>
       </div></details>
       <details class="dd"><summary class="btn">보기·도구 ▾</summary><div class="ddp ddw">
@@ -390,9 +390,9 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
     <label>지목<input id="qaJ" list="jimokList" placeholder="지목" title="산번지(임야대장)는 결과 지번을 넣으면 임야가 자동으로 들어갑니다 · 다르면 목록에서 고르세요" style="width:5.5em"></label>
     <label>면적(㎡)<input id="qaA" inputmode="decimal" placeholder="1234" style="width:6.5em"></label>
     <label>비고<input id="qaN" placeholder="근거·메모"></label>
-    <button class="pri" id="qaGo" type="submit">＋ 추가(바로 그려짐)</button>
+    <label style="grid-column:span 2">분할 후 모번지 (선택)<input id="qaParent" placeholder="산23-1"></label><small style="grid-column:1/-1;color:var(--main)" id="qaParentInfo" aria-live="polite"></small><button class="pri" id="qaGo" type="submit">＋ 추가(바로 그려짐)</button>
   </form>
-  <p class="help qahelp">분할은 결과 지번, 합병은 이전 지번을 쉼표로 여러 개 · 연도만 알면 연도만 · <b>자동 저장되지 않습니다.</b> 다 만든 흐름도는 <b>💾 작업 저장</b>으로 담당자 PC에 파일로 보관하세요.</p>
+  <p class="help qahelp">분할 결과는 산23-2~8 또는 쉼표로 입력 · 면적 칸에서 Enter로 다음 행 이동 · 합병은 이전 지번을 쉼표로 구분 · 연도만 알면 연도만 · <b>자동 저장되지 않습니다.</b> 다 만든 흐름도는 <b>💾 작업 저장</b>으로 담당자 PC에 파일로 보관하세요.</p>
   <details class="opt" id="tableBox" open>
     <summary><b>연혁표</b><span>표에서 바로 고치기 · 줄 끝 ⋯ 로 넣기·지우기</span></summary>
     <div class="work">
@@ -401,7 +401,7 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
       <span></span>
       <div class="tools">
         <button class="pri" id="addRow">＋ 행 추가</button>
-        <button id="colAll" type="button" aria-pressed="false" title="지목·면적·소유자·비고 열까지 보기">모든 열</button>
+        <button id="colAll" type="button" aria-pressed="false" title="지목·소유자·비고 열까지 보기">모든 열</button>
         <button id="clear">새로 작성</button>
         <button id="sample">예시 불러오기</button>
         <label class="btn">엑셀 불러오기<input type="file" id="xlsxLoad" accept=".xlsx,.xls,.csv" hidden></label>
@@ -538,7 +538,7 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
 
 </section>
 
-<footer class="band"><b>시범 운영판 v1.0 · 인증키 선택 저장 개선판 9</b> (2026. 12. 15.) · 충청남도 토지공간정책과 지적관리팀 · 예시 파일(「보기·도구 → 예시 보기」)은 실제 보고서의 틀만 살리고 지번·지역·소유자를 임의로 바꾼 가상 자료입니다. 기재한 연혁은 <b>자동 저장되지 않습니다</b>. 화면을 닫기 전에 「💾 작업 저장」으로 담당자 PC에 파일로 보관하고, 다음에 「작업 열기」로 이어서 작업하세요. 전산 이력 제공 범위와 사유 문구에서 읽어 낸 관련 지번은 대장과 대조해 확인이 필요합니다.<br>이용 통계 · Google Apps Script에 방문·기능 사용 횟수와 기기 유형을 전송하며, 일별 방문 구분을 위해 기기에 날짜를 저장합니다. 지번·소유자·인증키는 통계에서 제외합니다.</footer>
+<footer class="band"><b>시범 운영판 v1.1 · 분할 일괄 입력 · 계통 선택 · 인증키 선택 저장 개선판 9</b> (2026. 12. 15.) · 충청남도 토지공간정책과 지적관리팀 · 예시 파일(「보기·도구 → 예시 보기」)은 실제 보고서의 틀만 살리고 지번·지역·소유자를 임의로 바꾼 가상 자료입니다. 기재한 연혁은 <b>자동 저장되지 않습니다</b>. 화면을 닫기 전에 「💾 작업 저장」으로 담당자 PC에 파일로 보관하고, 다음에 「작업 열기」로 이어서 작업하세요. 전산 이력 제공 범위와 사유 문구에서 읽어 낸 관련 지번은 대장과 대조해 확인이 필요합니다.<br>이용 통계 · Google Apps Script에 방문·기능 사용 횟수와 기기 유형을 전송하며, 일별 방문 구분을 위해 기기에 날짜를 저장합니다. 지번·소유자·인증키는 통계에서 제외합니다.</footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -817,7 +817,7 @@ function renderTable(){
   <td class="del"><button data-more="${i}" aria-label="${i+1}행 메뉴" title="위·아래에 줄 넣기">⋯</button><button data-del="${i}" aria-label="${i+1}행 삭제">✕</button></td></tr>`).join('')+`<datalist id="jimokList">${JIMOK.map(j=>`<option value="${j}">`).join('')}</datalist>`}
 let pend=null,tm;
 $('tbody').addEventListener('focusin',()=>{pend=JSON.stringify(rows)});
-$('tbody').addEventListener('input',e=>{const tr=e.target.closest('tr'),k=e.target.dataset.k;if(!tr||!k)return;rows[+tr.dataset.i][k]=e.target.value;if(k==='to'&&autoForest(rows[+tr.dataset.i])){const jm=tr.querySelector('[data-k=jimok]');if(jm)jm.value='임야'}save();clearTimeout(tm);tm=setTimeout(draw,250)});
+$('tbody').addEventListener('input',e=>{const tr=e.target.closest('tr'),k=e.target.dataset.k;if(!tr||!k||k==='area')return;rows[+tr.dataset.i][k]=e.target.value;if(k==='to'&&autoForest(rows[+tr.dataset.i])){const jm=tr.querySelector('[data-k=jimok]');if(jm)jm.value='임야'}save();clearTimeout(tm);tm=setTimeout(draw,250)});
 $('tbody').addEventListener('change',e=>{const tr=e.target.closest('tr');if(e.target.dataset.k==='area'&&tr&&convArea(rows[+tr.dataset.i])){save();renderTable()}if(pend&&pend!==JSON.stringify(rows)){hist.push(pend);pend=JSON.stringify(rows)}draw()});
 $('tbody').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;snap();rows.splice(+d.dataset.del,1);hit=-1;refresh()});
 const refresh=()=>{save();renderTable();draw();renderPre()};
@@ -825,7 +825,7 @@ const refresh=()=>{save();renderTable();draw();renderPre()};
 function markRow(i){const tb=$('tbody');tb.querySelectorAll('tr.hit').forEach(x=>x.classList.remove('hit'));const tr=tb.querySelector(`tr[data-i="${i}"]`);if(tr)tr.classList.add('hit');return tr}
 function showNode(i){const c=$('canvas'),g=c&&c.querySelector(`g.nd[data-row="${i}"]`);if(!g)return;const cr=c.getBoundingClientRect(),gr=g.getBoundingClientRect();
   if(gr.top<cr.top+20||gr.bottom>cr.bottom-20)c.scrollTop+=gr.top-cr.top-c.clientHeight/2+gr.height/2;if(gr.left<cr.left+20||gr.right>cr.right-20)c.scrollLeft+=gr.left-cr.left-c.clientWidth/2+gr.width/2}
-$('tbody').addEventListener('focusin',e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const i=+tr.dataset.i;if(hit===i)return;hit=i;markRow(i);draw();showNode(i)});
+$('tbody').addEventListener('focusin',e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const i=+tr.dataset.i;if(hit===i)return;hit=i;markRow(i);if(e.target.dataset.k!=='area'){draw();showNode(i)}});
 $('hideOwn').checked=!!view.hideOwn;$('hideOwn').addEventListener('change',e=>{view.hideOwn=e.target.checked;saveView();draw();toast(view.hideOwn?'소유권 변동을 숨기고 토지이동만 그립니다 · 연혁표에는 그대로 있습니다':'소유권 변동을 다시 그립니다')});
 {const M=document.createElement('div');M.id='rowMenu';M.className='rowmenu';M.hidden=true;M.setAttribute('role','menu');
  M.innerHTML='<button data-act="up" role="menuitem">위에 줄 넣기</button><button data-act="down" role="menuitem">아래에 줄 넣기</button><button data-act="dup" role="menuitem">이 줄 복사해 아래에</button><button data-act="del" role="menuitem" class="danger">이 줄 지우기</button>';
@@ -1096,7 +1096,7 @@ async function saveFile(name,blob){const counted=()=>{if(['xlsx','hwpx'].include
 const stamp=()=>{const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
 const today=()=>{const d=new Date();return `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`};
 function wsSave(){save();DIRTY=false;const nm=(view.base||charts[ci].base||'').replace(/[^\w가-힣.-]+/g,'_').slice(0,30);
-  const o={kind:'토지이동흐름도',ver:2,saved:new Date().toISOString(),org:'충청남도 토지공간정책과 지적관리팀',ci,charts:charts.map(c=>({name:c.name||'',base:c.base||'',rows:c.rows||[],...(c.polish?{polish:c.polish}:{})}))};
+  const o={kind:'토지이동흐름도',ver:2,saved:new Date().toISOString(),org:'충청남도 토지공간정책과 지적관리팀',ci,charts:charts.map(c=>({name:c.name||'',base:c.base||'',target13:c.target13||'',rows:c.rows||[],...(c.polish?{polish:c.polish}:{})}))};
   saveFile(`토지이동흐름도_작업_${nm?nm+'_':''}${stamp()}.json`,new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));
   toast('작업 파일에는 소유자 이름이 가리지 않고 들어갑니다 · 보관·전달에 주의하세요')}
 const okPolish=p=>p&&typeof p==='object'&&typeof p.xml==='string'&&/^\s*<(mxfile|mxGraphModel)[\s>]/.test(p.xml)&&p.xml.length<8e6&&(!p.png||typeof p.png==='string'&&p.png.startsWith('data:image/png;base64,')&&p.png.length<2e7);
@@ -1104,7 +1104,7 @@ function wsLoad(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{cons
     if(Array.isArray(o.charts))list=o.charts;else if(Array.isArray(o.rows))list=[{base:'',rows:o.rows}];else throw 0;
     /* 손상·다른 형식 파일 거르기: 연혁 줄은 객체여야 하고 날짜·사유·지번 중 하나는 있어야 함 */
     const okRow=r=>r&&typeof r==='object'&&!Array.isArray(r)&&['date','type','from','to'].some(k=>typeof r[k]==='string');
-    list=list.filter(c=>c&&Array.isArray(c.rows)&&c.rows.every(okRow)&&(c.rows.length||Array.isArray(o.charts))).map((c,k)=>({id:Date.now()+k,name:c.name||'',base:c.base||'',rows:c.rows.map(r=>({...mk([]),...r})),...(okPolish(c.polish)?{polish:{xml:c.polish.xml,png:c.polish.png||'',at:String(c.polish.at||'')}}:{})}));if(!list.length)throw 0;
+    list=list.filter(c=>c&&Array.isArray(c.rows)&&c.rows.every(okRow)&&(c.rows.length||Array.isArray(o.charts))).map((c,k)=>({id:Date.now()+k,name:c.name||'',base:c.base||'',target13:typeof c.target13==='string'?c.target13:'',rows:c.rows.map(r=>({...mk([]),...r})),...(okPolish(c.polish)?{polish:{xml:c.polish.xml,png:c.polish.png||'',at:String(c.polish.at||'')}}:{})}));if(!list.length)throw 0;
     LINKMAP={};LMISS=new Set();
     save();const blank=charts.length===1&&(!charts[0].rows.length||isSample());const at=blank?0:charts.length;
     if(blank)charts=list;else charts.push(...list);ci=at;rows=charts[at].rows;view.base=charts[at].base||'';$('baseJ').value=view.base;saveView();hist=[];edRow=-1;$('ed').hidden=true;hit=-1;$('loadBand').hidden=true;refresh();
@@ -1240,8 +1240,15 @@ function manyMoves(){return moveCount()>=20}
 function moveCount(){
   return rows.filter(r=>r.type!=='소유권변동'&&(r.to||r.from)).length
 }
+function expand13(raw,parent=''){
+ const clean=s=>s.normalize('NFKC').replace(/[∼〜～]/g,'~').replace(/[–—−]/g,'-').replace(/\s|번지/g,'');
+ const list=new Set();function add(j){if(!/^산?[1-9]\d{0,3}(?:-[1-9]\d{0,3})?$/.test(j))throw Error('지번 형식 확인 · '+j);if(list.has(j))throw Error('중복 지번 · '+j);if(list.size>=1000)throw Error('1회 1,000필지 이내로 입력하세요');list.add(j)}
+ if(parent.trim())add(clean(parent));for(const j of clean(raw).split(/[,、]/)){if(!j.includes('~')){add(j);continue}const m=j.match(/^(산?[1-9]\d{0,3})-([1-9]\d{0,3})~(?:(산?\d+)-)?([1-9]\d{0,3})$/);if(!m||m[3]&&m[1]!==m[3]||+m[2]>+m[4])throw Error('같은 본번의 부번을 오름차순으로 입력하세요 · 산23-2~8');for(let k=+m[2];k<=+m[4];k++)add(m[1]+'-'+k)}return [...list]
+}
+function lineage13(L,focus){const bases=new Set(focus.split(/[,，、]/).map(j=>j.trim())),keep=new Set(L.nodes.filter(n=>bases.has(n.jibun)));if(!keep.size){L.caption='기준 지번 미일치 · 전체 연혁';return}const up=new Map(),down=new Map();for(const n of L.nodes){up.set(n,[]);down.set(n,[])}for(const {a,b} of L.edges){up.get(b).push(a);down.get(a).push(b)}for(const n of keep)for(const k of down.get(n))keep.add(k);for(const n of keep)for(const p of up.get(n))keep.add(p);L.focus=focus;L.caption='주요 계통 발췌 · 전체 '+L.nodes.length+'개 중 '+keep.size+'개 표시';L.nodes=L.nodes.filter(n=>keep.has(n));L.edges=L.edges.filter(({a,b})=>keep.has(a)&&keep.has(b))}
+function syncTarget13(show){const c=charts?.[ci];if(!c)return;const names=[...new Set(rows.flatMap(r=>[...splitJ(r.from||''),r.to]).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'ko',{numeric:true}));if(!names.includes(c.target13))delete c.target13;for(const el of document.querySelectorAll('.target13')){el.parentElement.hidden=!show;if(!show)continue;const key=JSON.stringify([names,view.base]);if(el.dataset.key!==key){el.dataset.key=key;el.replaceChildren(new Option('기준지번 · '+(view.base||'전체'),''));for(const j of names)el.add(new Option(j,j))}el.value=c.target13||'';el.onchange=()=>{c.target13=el.value;for(const other of document.querySelectorAll('.target13'))other.value=el.value}}}
 function syncFormats(){
-  const show=manyMoves();
+  const show=manyMoves();syncTarget13(show);
   for(const s of document.querySelectorAll('.xlsxFormat')){
     const o=s.querySelector('option[value="simple"]');
     if(!show&&s.value==='simple')s.value='wide';
@@ -1254,19 +1261,7 @@ function syncFormats(){
 function flowSheet(simple=false){
   const old=view.hideOwn;let L;
   try{view.hideOwn=false;L=build()}finally{view.hideOwn=old}
-  if(simple){
-    const bases=new Set(splitJ(view.base||'')),keep=new Set(L.nodes.filter(n=>bases.has(n.jibun)));
-    L.caption='기준 지번 미일치 · 전체 연혁';
-    if(keep.size){
-      for(const {a,b} of L.edges)if(bases.has(a.jibun))keep.add(b);
-      const before=new Map(L.nodes.map(n=>[n,[]]));
-      for(const {a,b} of L.edges)before.get(b).push(a);
-      for(const n of keep)for(const p of before.get(n))keep.add(p);
-      L.caption='주요 계통 발췌 · 전체 '+L.nodes.length+'개 중 '+keep.size+'개 표시';
-      L.nodes=L.nodes.filter(n=>keep.has(n));
-      L.edges=L.edges.filter(({a,b})=>keep.has(a)&&keep.has(b))
-    }
-  }
+  if(simple)lineage13(L,charts?.[ci]?.target13||view.base||'');
   const parents=new Map(),kids=new Map(),groups=new Map(),at=new Map();
   for(const n of L.nodes){parents.set(n,[]);kids.set(n,[])}
   for(const {a,b} of L.edges){parents.get(b).push(a);kids.get(a).push(b)}
@@ -1317,7 +1312,7 @@ function printFlow(L,wide){
     sh.put(r,c,t,{fill,font:{color,sz,b},al:{h:'center',v:'center',wrap:true}})
   };
   const span=Math.min(last,wide===false?7:9);
-  cell(1,1,span,(view.base||'')+'  토지이동 연혁 흐름도','173C59','FFFFFF',14,true);sh.rowH[1]=28;
+  cell(1,1,span,(L.focus||view.base||'')+'  토지이동 연혁 흐름도','173C59','FFFFFF',14,true);sh.rowH[1]=28;
   cell(2,1,span,(L.caption||'전체 연혁')+'  ·  (추정)은 대장 확인 필요  ·  상세 비고는 연혁표 참조','E5EFF7','294967',9);sh.rowH[2]=25;
   cell(3,1,1,'연도','315875','FFFFFF',10,true);sh.rowH[3]=18;
   cell(3,2,span,'이동일자 · 이동사유 · 지번 · 지목 · 면적','315875','FFFFFF',9,true);
@@ -1832,7 +1827,7 @@ function apiRows(recs,jb){const lk=new Set();const sorted=recs.slice().sort((a,b
     kids.forEach(k=>out.push({...base,date,type:'분할',from:jb,to:k,area:'',jimok:jm,note:'API 사유에서 추정 · 면적 확인 필요',inf:true}))}
   out.links=lk;out.closures=closures;return out}
 function knownJ(){const k=new Set();rows.forEach(r=>splitJ(r.from).concat(r.to?[r.to]:[]).forEach(x=>k.add(x)));return k}
-function freshIfNew(j){rows=[];LINKMAP={};LMISS=new Set();view.base=j;$('baseJ').value=j;saveView();$('pf_to').value='';$('pf_from').value='';if(edRow>=0){edRow=-1;$('ed').hidden=true}hit=-1;return true}
+function freshIfNew(j){rows=[];LINKMAP={};LMISS=new Set();view.base=j;$('baseJ').value=j;saveView();$('pf_to').value='';$('pf_from').value='';$('pf_parent').value='';delete charts[ci].target13;if(edRow>=0){edRow=-1;$('ed').hidden=true}hit=-1;return true}
 function isSample(){return rows.length===SAMPLE.length&&rows.every((r,i)=>r.date===SAMPLE[i][0]&&r.to===SAMPLE[i][3])}
 const loadedSet=()=>new Set([...Object.keys(LINKMAP),...rows.filter(r=>r.src==='API'&&r.apiOf).map(r=>r.apiOf)]);
 // 조회 순서와 무관하게 원자료에서 사건을 재구성한다. 수기 행은 그대로 둔다.
@@ -2068,7 +2063,7 @@ function convArea(r){const raw=String(r.area||'').trim();
 /* 전산화 이전 연혁 기재 */
 $('pf_type').innerHTML=typeOpts.map(t=>`<option${t==='사정'?' selected':''}>${t}</option>`).join('');
 function renderPre(){const man=rows.map((r,i)=>({r,i})).filter(o=>o.r.src==='수기'||(!o.r.src&&!isSample())).sort((a,b)=>normDate(a.r.date)<normDate(b.r.date)?-1:normDate(a.r.date)>normDate(b.r.date)?1:(/최초|신규/.test(a.r.type)?0:a.r.type==='분할'?1:2)-(/최초|신규/.test(b.r.type)?0:b.r.type==='분할'?1:2));
-  $('preList').innerHTML=man.length?man.map(({r,i})=>`<li><b>${esc(r.date?fmtD(normDate(r.date)):'일자 미상')}</b> ${esc(r.type)} · ${esc(r.from?r.from+' → ':'')}${esc(r.to)} · ${esc([r.jimok,r.area?Number(num(r.area)||0).toLocaleString('ko-KR')+'㎡':''].filter(Boolean).join(' '))}${r.note?` <span class="mute">${esc(r.note)}</span>`:''}<button data-pe="${i}">고치기</button><button data-pd="${i}" aria-label="삭제">✕</button></li>`).join(''):'<li class="mute">아직 기재한 이전 연혁이 없습니다. 토지조사부·임야대장·부책·카드대장에서 확인한 내용을 오래된 것부터 넣어 주세요.</li>'}
+  $('preList').innerHTML=man.length?man.map(({r,i})=>`<li><b>${esc(r.date?fmtD(normDate(r.date)):'일자 미상')}</b> ${esc(r.type)} · ${esc(r.from?r.from+' → ':'')}${esc(r.to)} · ${esc(r.jimok)} <label>면적 <input style="width:100px;padding:5px" data-ma="${i}" value="${esc(r.area)}" placeholder="㎡ 또는 평"> ㎡</label> <span class="mute" data-mnote>${esc(r.note)}</span><button data-pe="${i}">고치기</button><button data-pd="${i}" aria-label="삭제">✕</button></li>`).join(''):'<li class="mute">아직 기재한 이전 연혁이 없습니다. 토지조사부·임야대장·부책·카드대장에서 확인한 내용을 오래된 것부터 넣어 주세요.</li>'}
 $('preForm').addEventListener('submit',e=>{e.preventDefault();const v=id=>$(id).value.trim();if(!v('pf_to')&&!v('pf_from'))return toast('결과 지번을 입력하세요');
   const r=mk([v('pf_date'),v('pf_type'),v('pf_from'),v('pf_to'),v('pf_jimok'),v('pf_area'),'',v('pf_note'),'수기']);autoForest(r);convArea(r);snap();rows.unshift(r);refresh();
   ['pf_date','pf_area','pf_note','pf_from'].forEach(id=>$(id).value='');$('pf_from').value=r.to;$('pf_type').value='분할';$('pf_date').focus();toast('이전 연혁을 더했습니다 · 흐름도 위쪽에 이어집니다')});
@@ -2166,6 +2161,30 @@ $('qa').addEventListener('submit',e=>{e.preventDefault();
   save();refresh();
   toast(`${list.length}줄을 넣고 흐름도에 그렸습니다`+(list.length>1&&a?' · 면적은 연혁표에서 줄마다 적어 주세요':''));
   ['qaTo','qaA','qaN','qaJ'].forEach(id=>$(id).value='');$('qaJ').dataset.auto='';$('qaF').value=list.length===1?list[0]:'';$('qaD').focus()});
+
+for(const [form,T,D,F,P,R,J,A,N] of [['qa','qaT','qaD','qaF','qaParent','qaTo','qaJ','qaA','qaN'],['preForm','pf_type','pf_date','pf_from','pf_parent','pf_to','pf_jimok','pf_area','pf_note']]){
+ const v=id=>$(id).value.trim(),info=$(P+'Info');
+ function preview(){const on=v(T)==='분할';$(P).parentElement.style.display=on?'grid':'none';info.hidden=!on;if(!on)return;const tip='모번지 별도 입력 예시 · 산23-1 / 결과 산23-2~8. 모번지를 비우면 결과만 추가합니다.';try{const list=v(R)?expand13(v(R),v(P)):[];info.textContent=tip+(list.length?' 총 '+list.length+'필지 · '+list.slice(0,3).join(', ')+(list.length>3?' … '+list.at(-1):''):'')}catch(err){info.textContent=err.message}}
+ $(form).addEventListener('input',preview);$(form).addEventListener('change',preview);preview();
+ $(form).addEventListener('submit',e=>{
+ if(v(T)!=='분할'){if(/[~～∼〜]/.test(v(R))){e.preventDefault();e.stopImmediatePropagation();toast('범위 입력은 분할 사유를 선택하세요')}else queueMicrotask(preview);return}
+ e.preventDefault();e.stopImmediatePropagation();try{
+ const from=Jn(v(F)),day=v(D),list=expand13(v(R),v(P));if(!/^산?[1-9]\d{0,3}(?:-[1-9]\d{0,3})?$/.test(from))throw Error('분할 전 지번 한 필지를 입력하세요');if(day&&!/\d{4}/.test(day))throw Error('일자 또는 연도를 입력하세요');
+ if(list.length>1&&v(A))throw Error('면적을 비우고 추가한 뒤 연혁표에서 필지별로 입력하세요');if(v(A)&&!validArea13(v(A)))throw Error('면적 형식을 확인하세요');
+ if(rows.some(r=>r.type==='분할'&&Jn(r.from)===from&&normDate(r.date)===normDate(day)&&list.includes(Jn(r.to))))throw Error('같은 날짜·이전 지번에 이미 등록된 결과가 있습니다');
+ const batch=list.map(j=>{const r=mk([day,'분할',from,j,v(J),v(A),'',v(N),'수기']);autoForest(r);convArea(r);return r});
+ const next=v(P)||list.length===1?list[0]:list.includes(from)?from:'';snap();const start=form==='qa'?rows.length:0;rows.splice(start,0,...batch);if(!view.base){view.base=from;$('baseJ').value=from;saveView()}
+ for(const id of [P,R,A,N,J])$(id).value='';$(F).value=next;preview();refresh();toast(list.length+'필지 추가 · 연혁표 면적 칸에서 Enter로 다음 필지 이동');
+ if(form==='qa')$('tableBox').open=true;const field=form==='qa'?$('tbody').querySelectorAll('[data-k=area]')[start]:$('preList').querySelector('[data-ma="0"]');field?.focus()
+ }catch(err){toast(err.message)}},true)
+}
+function validArea13(s){return !s||(/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?\s*(?:㎡|m2|평)?$/.test(s)&&num(s)>0&&Number.isFinite(num(s)))||(/^(?:\d+정)?(?:\d+[반단])?(?:\d+무)?(?:\d+(?:\.\d+)?(?:보|평))?(?:\d+홉)?$/.test(s.replace(/\s/g,''))&&!!oldArea(s))}
+for(const box of [$('tbody'),$('preList')]){
+ const selector=box===$('tbody')?'[data-k=area]':'[data-ma]';
+ box.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches(selector)||e.isComposing)return;e.preventDefault();const fields=[...box.querySelectorAll(selector)],next=fields[fields.indexOf(e.target)+1];if(next){next.focus();next.select()}else e.target.blur()});
+ box.addEventListener('change',e=>{const el=e.target;if(!el.matches(selector))return;e.stopImmediatePropagation();const idx=+(el.dataset.ma??el.closest('tr').dataset.i),r=rows[idx],s=el.value.trim();if(!validArea13(s)){el.value=r.area||'';toast('면적 형식 확인 · 1,250.5 또는 238평');return}snap();delete r.py;delete r.estimated;r.note=String(r.note||'').replace(/(?:^|\s*·\s*)원 면적 [^·]+/g,'').replace(/^\s*·\s*/,'');r.area=s.replace(/,|㎡|m2|\s/g,'');if(r.area)convArea(r);el.value=r.area;save();if(box===$('tbody')){el.parentElement.querySelector('small')?.remove();const note=el.closest('tr').querySelector('[data-k=note]');if(note)note.value=r.note;renderPre()}else{el.closest('li').querySelector('[data-mnote]').textContent=r.note;renderTable()}clearTimeout(tm);tm=setTimeout(draw,180)},true)
+}
+
 $('ocrDrop').onclick=()=>{try{localStorage.removeItem(OCRK)}catch(e){}ocrBox=null;$('ocrIn').hidden=true;toast('판독 결과를 버렸습니다')};
 }
 </script>
