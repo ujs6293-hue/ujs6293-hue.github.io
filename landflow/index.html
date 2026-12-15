@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://api.vworld.kr; connect-src 'self' https://api.vworld.kr; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; frame-src https://embed.diagrams.net; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://api.vworld.kr; connect-src https://script.google.com/macros/s/AKfycbz4pbyOl_CMERrK47uMWpJ7sGZKU22f0Cq9JmOnurNFxPoljcaW0xlm-LY1c9TX748Org/exec 'self' https://api.vworld.kr; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; frame-src https://embed.diagrams.net; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="지번 하나로 토지이동 연혁을 계보도로 — 전산 이력 자동 불러오기, 사정 이후 연혁 직접 기재, 엑셀·한글 보고서 내보내기">
 <link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
@@ -302,7 +302,7 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
  <div class="hero-in">
   <div class="hero-top">
     <a class="brand" href="../" title="지적업무 AX실험실로" style="text-decoration:none"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 6 9 2l11 5-6 4z" fill="#5eead4"/><path d="M2 6v9l7 5V11z" fill="#2dd4bf" opacity=".75"/><path d="M9 11v9l11-6V7z" fill="#99f6e4" opacity=".55"/></svg>충청남도 지적업무 AX실험실 · 토지이동 흐름도</a>
-    <span class="hero-r"><span class="org">충청남도 토지공간정책과 지적관리팀</span><span class="lock"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>개인정보는 이 브라우저 안에서만 처리 · 서버 전송 없음</span></span>
+    <span class="hero-r"><span class="org">충청남도 토지공간정책과 지적관리팀</span><span class="lock"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>소유자 정보는 브라우저에서만 처리 · 이용 통계 안내는 하단 참조</span></span>
   </div>
   <h1>토지이동 흐름도</h1>
   <p class="lead">연혁을 한 줄씩 입력하면 흐름도가 바로 그려지고, 같은 화면에서 저장·출력까지 합니다. 전산 이력 조회와 옛 대장(부책·카드) 판독은 아래 <a href="#auxBand">보조 기능</a>으로 돕습니다.</p>
@@ -538,7 +538,7 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
 
 </section>
 
-<footer class="band"><b>시범 운영판 v1.0 · 간단형 자동 포함 개선판 8</b> (2026. 12. 15.) · 충청남도 토지공간정책과 지적관리팀 · 예시 파일(「보기·도구 → 예시 보기」)은 실제 보고서의 틀만 살리고 지번·지역·소유자를 임의로 바꾼 가상 자료입니다. 기재한 연혁은 <b>자동 저장되지 않습니다</b>. 화면을 닫기 전에 「💾 작업 저장」으로 담당자 PC에 파일로 보관하고, 다음에 「작업 열기」로 이어서 작업하세요. 전산 이력 제공 범위와 사유 문구에서 읽어 낸 관련 지번은 대장과 대조해 확인이 필요합니다.</footer>
+<footer class="band"><b>시범 운영판 v1.0 · 간단형 자동 포함 개선판 8</b> (2026. 12. 15.) · 충청남도 토지공간정책과 지적관리팀 · 예시 파일(「보기·도구 → 예시 보기」)은 실제 보고서의 틀만 살리고 지번·지역·소유자를 임의로 바꾼 가상 자료입니다. 기재한 연혁은 <b>자동 저장되지 않습니다</b>. 화면을 닫기 전에 「💾 작업 저장」으로 담당자 PC에 파일로 보관하고, 다음에 「작업 열기」로 이어서 작업하세요. 전산 이력 제공 범위와 사유 문구에서 읽어 낸 관련 지번은 대장과 대조해 확인이 필요합니다.<br>이용 통계 · Google Apps Script에 방문·기능 사용 횟수와 기기 유형을 전송하며, 일별 방문 구분을 위해 기기에 날짜를 저장합니다. 지번·소유자·인증키는 통계에서 제외합니다.</footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1085,14 +1085,14 @@ $('profImport').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().the
 /* ---------- 파일 저장 ---------- */
 const dlP=(()=>{try{return window.claude&&window.claude.use?Promise.resolve(window.claude.use('downloads')).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}})();
 const MIME={hwpx:'application/hwp+zip',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',pdf:'application/pdf',png:'image/png',json:'application/json',drawio:'application/vnd.jgraph.mxfile'};
-async function saveFile(name,blob){
+async function saveFile(name,blob){const counted=()=>{if(['xlsx','hwpx'].includes(ext))window.axCount?.(ext)};
   const ext=name.split('.').pop().toLowerCase();
-  if(!(window.claude&&window.claude.use)&&window.showSaveFilePicker){try{const h=await window.showSaveFilePicker({suggestedName:name,types:[{description:ext.toUpperCase()+' 파일',accept:{[MIME[ext]||'application/octet-stream']:['.'+ext]}}]});const w=await h.createWritable();await w.write(blob);await w.close();toast(name+' 저장했습니다');return}catch(e){if(e&&e.name==='AbortError')return toast('저장을 취소했습니다')}}
+  if(!(window.claude&&window.claude.use)&&window.showSaveFilePicker){try{const h=await window.showSaveFilePicker({suggestedName:name,types:[{description:ext.toUpperCase()+' 파일',accept:{[MIME[ext]||'application/octet-stream']:['.'+ext]}}]});const w=await h.createWritable();await w.write(blob);await w.close();counted();toast(name+' 저장했습니다');return}catch(e){if(e&&e.name==='AbortError')return toast('저장을 취소했습니다')}}
   const ns=(window.claude&&window.claude.use)?await Promise.race([dlP,new Promise(r=>setTimeout(()=>r(null),2500))]):null;
-  if(ns){try{await ns.save({filename:name,data:blob});toast(name+' 저장');return}catch(e){const c=e&&e.code;
+  if(ns){try{await ns.save({filename:name,data:blob});counted();toast(name+' 저장');return}catch(e){const c=e&&e.code;
     if(c==='declined')return toast('저장을 취소했습니다');if(c==='rate_limited')return toast('잠시 후 다시 눌러 주세요');
     if(c==='host_unavailable')return toast('이 앱에서는 저장할 수 없습니다. 컴퓨터 브라우저에서 열어 주세요');if(c==='too_large')return toast('파일이 너무 큽니다')}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast(name+' 내려받기')}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();counted();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast(name+' 내려받기')}
 const stamp=()=>{const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
 const today=()=>{const d=new Date();return `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`};
 function wsSave(){save();DIRTY=false;const nm=(view.base||charts[ci].base||'').replace(/[^\w가-힣.-]+/g,'_').slice(0,30);
@@ -1953,7 +1953,7 @@ $('qForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('a
   try{await checkConn();if(conn==='none'){$('apiSetBox').open=true;$('keyGuide').open=true;setTimeout(()=>$('apiSetBox').scrollIntoView({behavior:'smooth',block:'start'}),50)}if(conn==='none')throw new Error('조회 연결이 없습니다. 아래 API 연결 설정에서 브이월드 인증키를 넣거나, 결과를 붙여넣어 주세요');
     const res=await loadOne(q);if(!res.n){$('qMsg').textContent=`${res.r.jibun}: ${res.msg}`;return}
     if(!view.base){view.base=res.r.jibun;$('baseJ').value=view.base;saveView()}
-    refresh();showLoaded(res);$('loadBand').scrollIntoView({behavior:'smooth',block:'start'});
+    refresh();if(res.n>0)window.axCount?.('query');showLoaded(res);$('loadBand').scrollIntoView({behavior:'smooth',block:'start'});
     if($('autoLine').checked&&relatedOf().length){btn.textContent='계통 불러오는 중…';const lr=await loadLineage();$('ldStop').textContent='■ 멈추기';refresh();showLoaded({r:{jibun:qcur.jibun},n:res.n,first:rows.filter(x=>x.src==='API'&&x.date).map(x=>x.date).sort()[0]||res.first});$('ldRelInfo').textContent=lineageMsg(lr)}
     toast(loadShort?`⚠ ${loadShort}`:`${res.r.jibun} 전산 이력 ${res.n}건`+($('autoLine').checked?` · 계통 ${loadedSet().size}곳`:''))}
   catch(err){const c=err&&err.code,netFail=!c&&/timeout|net|fetch|abort/i.test(String(err&&err.message||err));
@@ -2083,7 +2083,7 @@ ocrCheck();window.addEventListener('storage',e=>{if(e.key===OCRK)ocrCheck()});wi
 $('ocrNew').onclick=()=>{if(!ocrBox)return;const box=ocrBox;$('tabAdd').click();if(box.jibun){view.base=box.jibun;$('baseJ').value=box.jibun;charts[ci].base=box.jibun;saveView()}ocrBox=box;ocrAdd(true)};
 $('ocrPut').onclick=()=>ocrAdd(false);
 function ocrAdd(fresh){if(!ocrBox)return;if(!fresh)snap();const n0=rows.length;ocrBox.rows.forEach(r=>rows.push({...mk([r.date,r.type,r.from,r.to,r.jimok,'',r.owner||'',r.note?'대장 판독(확인 필요) · '+r.note:'대장 판독(확인 필요)','수기']),area:r.area||'',ocr:1}));rows.slice(n0).forEach(r=>convArea(r));
-  try{localStorage.removeItem(OCRK)}catch(e){}ocrBox=null;$('ocrIn').hidden=true;refresh();toast(fresh?'판독 결과로 새 흐름도를 만들었습니다 · 상자마다 원본 대장과 대조하세요':'판독 결과를 지금 흐름도에 더했습니다 · 상자마다 원본 대장과 대조하세요')}
+  try{localStorage.removeItem(OCRK)}catch(e){}ocrBox=null;$('ocrIn').hidden=true;refresh();window.axCount?.('apply');toast(fresh?'판독 결과로 새 흐름도를 만들었습니다 · 상자마다 원본 대장과 대조하세요':'판독 결과를 지금 흐름도에 더했습니다 · 상자마다 원본 대장과 대조하세요')}
 /* 판독 결과 줄: 담당자가 원본과 대조한 뒤 '판독' 표시를 눌러 확인 완료로 바꿈(AI·자동 판독과 담당자 확인을 구분) */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ocrok]');if(!b)return;const r=rows[+b.dataset.ocrok];if(!r)return;snap();delete r.ocr;r.note=String(r.note||'').replace(/대장 판독\(확인 필요\)/,'대장 판독(담당자 확인)');save();refresh();toast('담당자 확인 완료로 표시했습니다')});
 /* 연혁 한 줄 입력 → 바로 그리기(직접 작성이 기본 기능) */
@@ -2113,4 +2113,21 @@ $('ocrDrop').onclick=()=>{try{localStorage.removeItem(OCRK)}catch(e){}ocrBox=nul
 </script>
 
 <script src="../a11y.js" defer></script>
-</body></html>
+<script>(()=>{
+ const url='https://script.google.com/macros/s/AKfycbz4pbyOl_CMERrK47uMWpJ7sGZKU22f0Cq9JmOnurNFxPoljcaW0xlm-LY1c9TX748Org/exec';
+ if(location.origin!=='https://ujs6293-hue.github.io')return;
+ const device=window.landflowVault||/Electron\//.test(navigator.userAgent)?'app':/Mobile|Android|iPad/i.test(navigator.userAgent)?'mobile':'pc';
+ function count(k){
+  if(!['ax','flow','ocr','apply','xlsx','hwpx','query'].includes(k))return;
+  let first=0;
+  if(['ax','flow','ocr'].includes(k))try{
+   const key='ax-count-'+k,d=new Date(Date.now()+32400000).toISOString().slice(0,10);
+   if(localStorage.getItem(key)!==d){localStorage.setItem(key,d);first=1}
+  }catch{}
+  try{fetch(url,{method:'POST',credentials:'omit',mode:'no-cors',redirect:'manual',referrerPolicy:'no-referrer',keepalive:true,body:k+':'+device+':'+first}).catch(()=>{})}catch{}
+ }
+ window.axCount=count;
+ const site={'/':'ax','/index.html':'ax','/landflow/':'flow','/landflow/index.html':'flow','/landflow/ocr.html':'ocr'}[location.pathname];
+ if(site)count(site);
+ document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&new URL(a.href,location.href).href.split(/[?#]/)[0]===location.origin+'/landflow/ocr.html')count('ocr')},true)
+})();</script></body></html>
