@@ -94,6 +94,11 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 @media (prefers-reduced-motion:reduce){.svc{transition:none}.svc:hover{transform:none}}
 .rules .aiu{display:block;margin:4px 0 6px;padding:6px 8px;background:#F3F7FB;border-radius:6px;font-size:12.5px;line-height:1.6}
 .upd{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#14324A;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;z-index:50;box-shadow:0 4px 14px rgba(0,0,0,.2)}.upd button{margin-left:8px;border:0;border-radius:6px;padding:4px 10px;font:inherit;cursor:pointer}
+#developing{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+#developing summary{cursor:pointer;display:flex;align-items:center;gap:8px;padding:16px 20px;font-weight:700;list-style:none}
+#developing summary::-webkit-details-marker{display:none}
+.toggleDev{margin-left:auto;color:var(--mute);font-weight:500;font-size:13px}.toggleDev:after{content:'펼치기　⌄'}#developing[open] .toggleDev:after{content:'접기　⌃'}
+#devCards{padding:0 16px 16px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:560px){#devCards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -117,6 +122,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
     <p class="hi">주무관님,</p>
     <h1>오늘 어떤 지적업무를<br><span>함께 해볼까요?</span></h1>
     <p>측량 성과검사부터 개발부담금 산정까지, 지적업무에 맞춘 AI·디지털 도구를 한곳에 모았습니다.</p>
+    <div style="margin:0 0 18px;padding:10px 14px;border-radius:10px;background:var(--soft);color:var(--blue);font-size:14px"><strong>실무 검증용 시제품이며 공식 행정서비스가 아닙니다.</strong></div>
     <div class="search"><div class="in">
       <div class="bar"><span>● 설치 없이 브라우저에서 실행 · 자료는 각자 기기 안에만 저장</span><span>PC · 휴대폰</span></div>
       <label for="q"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="찾는 업무를 입력하세요 (예: 확정측량, 표본검사, 부담금)" autocomplete="off"></label>
@@ -127,6 +133,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
   <h2 id="svc">서비스 바로가기</h2>
   <p class="sub">카드를 누르면 새 창에서 열립니다(‘AI 지적업무 편람’은 편람 방으로 이동). 휴대폰에서는 열린 화면에서 ‘홈 화면에 추가’로 앱처럼 쓸 수 있습니다.</p>
   <div class="grid" id="grid"></div>
+  <details id="developing"><summary>개발 중 프로그램 <span id="devNum" class="tag"></span><span class="toggleDev" aria-hidden="true"></span></summary><div class="grid" id="devCards"></div></details>
 
   <h2 id="news">업데이트 소식</h2>
   <p class="sub">실험실에 새로 올라오거나 바뀐 도구입니다.</p>
@@ -202,7 +209,11 @@ const cats=['전체',...new Set(SVC.map(s=>s.cat))];let cat='전체';
 function chips(){$('#chips').innerHTML=cats.map(c=>`<button type="button" class="${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;chips();render()})}
 function render(){const q=$('#q').value.trim().toLowerCase();
   const list=SVC.filter(s=>(cat==='전체'||s.cat===cat)&&(!q||(s.t+' '+s.d+' '+s.kw).toLowerCase().includes(q)));
-  $('#grid').innerHTML=list.length?list.map(s=>`<a class="svc" href="${esc(s.url)}"${s.inner?'':' target="_blank" rel="noopener"'} aria-label="${esc(s.t)}${s.inner?' 방으로 이동':' 새 창에서 열기'}">${document.getElementById('ic-'+s.ic).innerHTML}<span class="go" aria-hidden="true">${s.inner?'→':'↗'}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="meta">${s.tags.map(t=>`<span class="tag${/시범/.test(t)?' t':/휴대폰|현장/.test(t)?' m':''}">${esc(t)}</span>`).join('')}<span class="tag" style="background:none;color:var(--mute);font-weight:400">${esc(s.up.slice(5).replace('-','.'))} 갱신</span></div></a>`).join(''):`<div class="empty">‘${esc(q)}’에 맞는 도구가 없습니다. 다른 낱말로 찾아보십시오.</div>`}
+  const dev=s=>s.id==='devcharge'||s.id==='inspect',pending=list.filter(dev),panel=$('#developing');
+  panel.hidden=!pending.length;panel.open=!!pending.length&&!!(q||cat!=='전체');$('#devNum').textContent=pending.length;
+  const card=s=>`<a class="svc" href="${esc(s.url)}"${s.inner?'':' target="_blank" rel="noopener"'} aria-label="${esc(s.t)}${s.inner?' 방으로 이동':' 새 창에서 열기'}">${document.getElementById('ic-'+s.ic).innerHTML}<span class="go" aria-hidden="true">${s.inner?'→':'↗'}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="meta">${s.tags.map(t=>`<span class="tag${/시범/.test(t)?' t':/휴대폰|현장/.test(t)?' m':''}">${esc(t)}</span>`).join('')}<span class="tag" style="background:none;color:var(--mute);font-weight:400">${esc(s.up.slice(5).replace('-','.'))} 갱신</span></div></a>`;
+  $('#devCards').innerHTML=pending.map(card).join('');
+  $('#grid').innerHTML=list.length?list.filter(s=>!dev(s)).map(card).join(''):`<div class="empty">‘${esc(q)}’에 맞는 도구가 없습니다. 다른 낱말로 찾아보십시오.</div>`}
 $('#q').addEventListener('input',render);
 $('#newsList').innerHTML=NEWS.map(n=>{const s=SVC.find(x=>x.id===n.id)||{url:n.url||'#',cat:n.cat||'바로가기',inner:true};return `<a href="${esc(s.url)}"${s.inner?'':' target="_blank" rel="noopener"'}><span class="tag${s.trial?' t':''}">${esc(s.cat)}</span><span><b>${esc(n.t)}</b><br><span style="color:var(--mute);font-size:13px">${esc(n.s)}</span></span><span class="d">${esc(n.d.slice(5).replace('-','.'))}</span></a>`}).join('');
 chips();render();
