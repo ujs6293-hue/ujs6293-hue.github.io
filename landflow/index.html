@@ -492,7 +492,7 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
       <label class="fld" style="flex:1 1 220px">서비스 URL(도메인)<input id="apiDom" placeholder="브이월드에 등록한 주소 그대로"></label>
       <label class="fld" style="flex:2 1 320px">토지이동이력 요청 주소<input id="apiUrl"></label>
     </div>
-    <div class="tools" style="margin-top:8px"><button class="pri" id="keySave">연결 시험</button><button id="keyShow">키 보기</button><button id="keyDel">키 지우기</button><span id="keyPolicy" class="help"></span></div>
+    <div class="tools" style="margin-top:8px"><span id="rememberBox" hidden><label><input type="checkbox" id="rememberKey"> 이 PC에서 인증키 기억하기</label> <button type="button" id="keepKey" disabled>인증키 저장</button></span><button class="pri" id="keySave">연결 시험</button><button id="keyShow">키 보기</button><button id="keyDel">키 지우기</button><span id="keyPolicy" class="help"></span></div>
     <p class="keystat" id="keyStat"></p>
     <p class="help">Claude 데스크톱 앱에서 열면 이 PC에 설치된 토지대장 도구로 먼저 조회합니다. 그 밖의 곳(AX실험실, 휴대폰 브라우저)에서는 브이월드 인증키로 조회하며, 인증키를 발급받을 때 그 사이트 주소를 서비스 URL로 등록해야 합니다(등록한 주소에서만 쓰이도록 제한됨).</p>
     <details class="paste"><summary>직접 접속이 안 될 때: 결과 붙여넣기</summary>
@@ -538,7 +538,7 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
 
 </section>
 
-<footer class="band"><b>시범 운영판 v1.0 · 간단형 자동 포함 개선판 8</b> (2026. 12. 15.) · 충청남도 토지공간정책과 지적관리팀 · 예시 파일(「보기·도구 → 예시 보기」)은 실제 보고서의 틀만 살리고 지번·지역·소유자를 임의로 바꾼 가상 자료입니다. 기재한 연혁은 <b>자동 저장되지 않습니다</b>. 화면을 닫기 전에 「💾 작업 저장」으로 담당자 PC에 파일로 보관하고, 다음에 「작업 열기」로 이어서 작업하세요. 전산 이력 제공 범위와 사유 문구에서 읽어 낸 관련 지번은 대장과 대조해 확인이 필요합니다.</footer>
+<footer class="band"><b>시범 운영판 v1.0 · 인증키 선택 저장 개선판 9</b> (2026. 12. 15.) · 충청남도 토지공간정책과 지적관리팀 · 예시 파일(「보기·도구 → 예시 보기」)은 실제 보고서의 틀만 살리고 지번·지역·소유자를 임의로 바꾼 가상 자료입니다. 기재한 연혁은 <b>자동 저장되지 않습니다</b>. 화면을 닫기 전에 「💾 작업 저장」으로 담당자 PC에 파일로 보관하고, 다음에 「작업 열기」로 이어서 작업하세요. 전산 이력 제공 범위와 사유 문구에서 읽어 낸 관련 지번은 대장과 대조해 확인이 필요합니다.</footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1596,15 +1596,15 @@ let vaultWarning='';
 })();
 const keyLabel=vault?'암호화 저장 및 연결 시험':'연결 시험';
 $('keySave').textContent=keyLabel;
-$('keyPolicy').textContent=vault?'Windows 계정에 암호화 저장합니다. 다음 실행부터 자동 연결합니다. 공용 계정에서는 사용 후 키를 지우세요.':'인증키를 디스크에 저장하지 않습니다. 새로고침하거나 다시 접속하면 재입력하세요.';
+$('keyPolicy').textContent=vault?'Windows 계정에 암호화 저장합니다. 다음 실행부터 자동 연결합니다. 공용 계정에서는 사용 후 키를 지우세요.':'개인 PC에서만 체크 후 저장하세요. 같은 브라우저에서 자동으로 불러옵니다. 체크 해제 시 저장본이 삭제됩니다.';
 $('apiUrl').readOnly=true;
 function forgetForm(){
   apiCfg.key='';$('apiKey').value='';$('apiKey').type='password';$('keyShow').textContent='키 보기';
   for(const id of ['apiLink','fbLink'])if($(id))$(id).href='#'
 }
 if(!vault){
-  window.addEventListener('pagehide',forgetForm);
-  window.addEventListener('pageshow',e=>{if(e.persisted){forgetForm();keyStat('다시 접속했습니다. 인증키를 입력하세요.','');checkConn()}})
+  window.addEventListener('pagehide',()=>{revision++;forgetForm()});
+  window.addEventListener('pageshow',e=>{if(e.persisted){forgetForm();checkConn();restoreKey()}})
 }
 try{['land-flow-ai-handoff','land-flow-extai','land-flow-extai-mode','land-flow-extai-key-claude','land-flow-extai-key-openai','land-flow-extai-key-anthropic'].forEach(k=>localStorage.removeItem(k));for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith('land-flow-extai-key-'))localStorage.removeItem(k)}}catch(e){}
 $('apiKey').value=apiCfg.key;$('apiUrl').value=apiCfg.url;$('apiDom').value=apiCfg.dom||'';
@@ -1619,23 +1619,81 @@ function storeKey(){
   apiCfg.url=DEFAPI;saveApi();
   for(const id of ['apiLink','fbLink'])if($(id))$(id).href='#'
 }
-let testId=0;
+let testId=0,revision=0;
+function keyDB(action,value){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open('landflow-private-v1',1);
+    req.onupgradeneeded=()=>req.result.createObjectStore('keys');
+    req.onerror=()=>reject();
+    req.onsuccess=()=>{
+      const db=req.result;
+      try{
+        const tx=db.transaction('keys',action==='get'?'readonly':'readwrite'),s=tx.objectStore('keys');
+        const r=action==='put'?s.put(value,'vw'):s[action]('vw');
+        tx.oncomplete=()=>resolve(r.result);
+        tx.onabort=()=>reject()
+      }catch(e){reject(e)}finally{db.close()}
+    }
+  })
+}
+const remember=$('rememberKey'),saveButton=$('keepKey');
+async function restoreKey(){
+  const id=++revision;
+  try{
+    const v=await keyDB('get');
+    if(id!==revision)return;
+    remember.checked=!!v;saveButton.disabled=!v;
+    if(!v)return;
+    const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:v.iv},v.k,v.data);
+    if(id!==revision)return;
+    $('apiKey').value=apiCfg.key=new TextDecoder().decode(raw);
+    checkConn();keyStat('저장된 인증키를 불러왔습니다.','ok')
+  }catch{if(id===revision)keyStat('저장소를 확인할 수 없습니다. 인증키를 직접 입력하세요.','bad')}
+}
+async function removeSaved(){
+  ++revision;saveButton.disabled=true;
+  try{await keyDB('delete');remember.checked=false;return true}
+  catch{remember.checked=true;saveButton.disabled=false;return false}
+}
+if(!vault){
+  $('rememberBox').hidden=false;
+  remember.onchange=async()=>{
+    ++revision;++testId;
+    if(remember.checked){saveButton.disabled=false;keyStat('인증키 저장을 누르면 다음 접속부터 자동으로 불러옵니다.','');return}
+    const ok=await removeSaved();
+    keyStat(ok?'저장본을 지웠습니다. 현재 화면에서만 사용합니다.':'저장본 삭제 실패. 키 지우기를 다시 누르세요.',ok?'':'bad')
+  };
+  saveButton.onclick=async()=>{
+    const value=$('apiKey').value.trim();
+    if(!remember.checked||!value)return keyStat('인증키를 입력하고 기억하기를 선택하세요.','bad');
+    storeKey();++testId;const id=++revision;
+    try{
+      const k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+      const iv=crypto.getRandomValues(new Uint8Array(12));
+      const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(value));
+      if(id!==revision)return;
+      await keyDB('put',{k,iv,data});
+      if(id===revision)keyStat('이 브라우저에 암호화 저장했습니다. 연결 시험으로 확인하세요.','ok')
+    }catch{if(id===revision)keyStat('암호화 저장 실패. 이전 저장본이 남아 있을 수 있습니다.','bad')}
+  };
+  restoreKey()
+}
 for(const id of ['apiKey','apiDom'])$(id).addEventListener('input',()=>{
-  testId++;storeKey();checkConn();
+  revision++;testId++;storeKey();checkConn();
   keyStat(apiCfg.key?(vault?'입력 중 · 저장하려면 암호화 저장 및 연결 시험을 누르세요.':'현재 화면에서만 사용합니다.'):'인증키가 비어 있습니다','')
 });
 if(vaultWarning)keyStat(vaultWarning,'bad');
 else if(apiCfg.key)keyStat('Windows 계정에서 인증키를 불러왔습니다.','ok');
 $('keyShow').onclick=()=>{const i=$('apiKey');i.type=i.type==='password'?'text':'password';$('keyShow').textContent=i.type==='password'?'키 보기':'키 가리기'};
-$('keyDel').onclick=()=>{
-  testId++;forgetForm();const ok=!vault||vaultOp('clear');saveApi();checkConn();
+$('keyDel').onclick=async()=>{
+  testId++;forgetForm();const ok=vault?vaultOp('clear'):await removeSaved();saveApi();checkConn();
   keyStat(ok?'인증키를 지웠습니다.':'현재 화면은 비웠지만 저장된 키 삭제에 실패했습니다. 다시 시도하세요.',ok?'':'bad')
 };
 $('keySave').onclick=async()=>{
   storeKey();const seq=++testId;
   if(!apiCfg.key)return keyStat('인증키를 먼저 입력하세요.','bad');
   const saved=!vault||vaultOp('write',apiCfg.key);
-  const status=!vault?'현재 화면에서만 사용':saved?'Windows 계정에 암호화 저장됨':'암호화 저장 실패 · 이전 키가 남아 있을 수 있습니다';
+  const status=!vault?'연결 시험':saved?'Windows 계정에 암호화 저장됨':'암호화 저장 실패 · 이전 키가 남아 있을 수 있습니다';
   const btn=$('keySave');btn.disabled=true;btn.textContent='시험하는 중…';
   try{
     await checkConn();if(seq!==testId)return;
