@@ -221,10 +221,10 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   if(!['ax','flow','ocr','apply','xlsx','hwpx','query'].includes(k))return;
   let first=0;
   if(['ax','flow','ocr'].includes(k))try{
-   const key='ax-count-'+k,d=new Date(Date.now()+32400000).toISOString().slice(0,10);
+   const key='ax-daily-'+k,d=new Date(Date.now()+32400000).toISOString().slice(0,10);
    if(localStorage.getItem(key)!==d){localStorage.setItem(key,d);first=1}
   }catch{}
-  try{fetch(url,{method:'POST',credentials:'omit',mode:'no-cors',redirect:'manual',referrerPolicy:'no-referrer',keepalive:true,body:k+':'+device+':'+first}).catch(()=>{})}catch{}
+  try{fetch(url,{method:'POST',credentials:'omit',mode:'no-cors',referrerPolicy:'no-referrer',keepalive:true,body:k+':'+device+':'+first}).catch(()=>{})}catch{}
  }
  window.axCount=count;
  const site={'/':'ax','/index.html':'ax','/landflow/':'flow','/landflow/index.html':'flow','/landflow/ocr.html':'ocr'}[location.pathname];
