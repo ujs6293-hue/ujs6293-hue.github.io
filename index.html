@@ -99,6 +99,16 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 #developing summary{cursor:pointer;display:flex;align-items:center;gap:8px;padding:16px 20px;font-weight:700;list-style:none}
 #developing summary::-webkit-details-marker{display:none}
 .toggleDev{margin-left:auto;color:var(--mute);font-weight:500;font-size:13px}.toggleDev:after{content:'펼치기　⌄'}#developing[open] .toggleDev:after{content:'접기　⌃'}
+/* 외부 무료 프로그램: 자체 개발 카드와 구분되는 가로형 안내 */
+.ext{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:20px}
+.ext .ic{width:56px;height:56px}
+.ext h3{margin:0 0 4px;font-size:17px;line-height:1.35}.ext h3 .tag{margin-left:4px;vertical-align:2px}
+.ext p{margin:0;font-size:13.5px;color:var(--mute)}.ext p+p{margin-top:8px}.ext p strong{color:var(--ink)}
+.ext .dl{display:flex;flex-direction:column;gap:8px;width:210px}
+.ext .dl a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);font-size:14px;font-weight:600;text-decoration:none;text-align:center;word-break:keep-all}
+.ext .dl a:hover{background:var(--soft)}
+.ext .dl a.pri{background:#2f5fd0;border-color:#2f5fd0;color:#fff}.ext .dl a.pri:hover{background:#264fb3}
+@media(max-width:760px){.ext{grid-template-columns:auto minmax(0,1fr)}.ext .dl{grid-column:1/-1;width:auto}}
 #devCards{padding:0 16px 16px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:560px){#devCards{grid-template-columns:1fr}}
 </style>
 </head>
@@ -110,6 +120,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
     <a class="on" href="#svc"><i>▦</i>서비스 바로가기</a>
     <a href="./handbook/"><i>▤</i>AI 지적업무 편람</a>
     <a href="./briefing/"><i>◉</i>AI 지적업무 이슈 브리핑</a>
+    <a href="#ext"><i>⇩</i>외부 무료 프로그램</a>
     <a href="#news"><i>✎</i>업데이트 소식</a>
     <a href="#rules"><i>ⓘ</i>사용 원칙</a>
   </div>
@@ -136,6 +147,21 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
   <div class="grid" id="grid"></div>
   <details id="developing"><summary>개발 중 프로그램 <span id="devNum" class="tag"></span><span class="toggleDev" aria-hidden="true"></span></summary><div class="grid" id="devCards"></div></details>
 
+  <h2 id="ext">외부 무료 프로그램</h2>
+  <p class="sub">실험실에서 만든 도구가 아니라, 업무에 함께 쓸 수 있는 외부 프로그램의 공식 배포처를 안내합니다.</p>
+  <div class="ext">
+    <svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><rect x="16" y="6" width="30" height="38" rx="4" fill="#b9c8e6"/><rect x="9" y="12" width="30" height="38" rx="4" fill="#eef2f8" stroke="#c7d0e0"/><path d="M15 21h18M15 27h18M15 33h11" stroke="#7f93b8" stroke-width="2.4" stroke-linecap="round"/><circle cx="40" cy="41" r="11" fill="#2f5fd0"/><path d="M40 35v10m-4.5-4 4.5 4.5 4.5-4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <h3>이음오피스 <span class="tag">설치형</span><span class="tag t">외부 프로그램</span></h3>
+      <p>한글(HWP·HWPX)·워드·엑셀·파워포인트·PDF를 한 창에서 열고 고치는 무료 오픈소스 오피스입니다.</p>
+      <p><strong>설치 전 확인</strong> · 업무용 PC는 기관 보안규정과 PC 관리자 확인을 먼저 받으십시오. 프로그램 안의 <strong>AI 기능을 쓰면 문서 내용이 외부 AI 회사로 전송</strong>되므로 개인정보·비공개 자료에는 쓰지 마십시오. 중요한 문서는 사본으로 열고, 제출 전 한컴 한글에서 확인하십시오.</p>
+    </div>
+    <div class="dl">
+      <a class="pri" href="https://apps.microsoft.com/detail/9N4S71CQXZWH" target="_blank" rel="noopener noreferrer" aria-label="이음오피스 Microsoft Store에서 받기(새 창)">윈도우용 받기 ↗</a>
+      <a href="https://ieumoffice.com/" target="_blank" rel="noopener noreferrer" aria-label="이음오피스 공식 홈페이지(새 창)">공식 홈페이지 ↗</a>
+    </div>
+  </div>
+
   <h2 id="news">업데이트 소식</h2>
   <p class="sub">실험실에 새로 올라오거나 바뀐 도구입니다.</p>
   <div class="news" id="newsList"></div>
@@ -152,7 +178,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
     <div><b>방문 집계</b>외부 방문자 집계는 <strong>기관 승인 전까지 사용하지 않습니다.</strong> 이 사이트는 쿠키를 쓰지 않으며 입력 자료를 서버로 보내지 않습니다.</div>
   </div>
 
-  <footer>충청남도 토지공간정책과 지적관리팀 · 지적업무 AX실험실 · <b>시범 운영 업무지원 도구</b>(결과는 담당자 확인 후 사용) · 개선 의견은 지적관리팀으로 전해 주십시오. · <span id="ver">버전 2026.12.11.5</span><br>이용 통계 · Google Apps Script에 방문·기능 사용 횟수와 기기 유형을 전송하며, 일별 방문 구분을 위해 기기에 날짜를 저장합니다. 지번·소유자·인증키는 통계에서 제외합니다. · <a href="https://docs.google.com/spreadsheets/d/1uRemAdOp4yngEMvWdQEYESZeXwOdGJlJ8dSBuErpMbo/edit#gid=1489002518" target="_blank" rel="noopener noreferrer">관리자 이용통계</a></footer>
+  <footer>충청남도 토지공간정책과 지적관리팀 · 지적업무 AX실험실 · <b>시범 운영 업무지원 도구</b>(결과는 담당자 확인 후 사용) · 개선 의견은 지적관리팀으로 전해 주십시오. · <span id="ver">버전 2026.12.21</span><br>이용 통계 · Google Apps Script에 방문·기능 사용 횟수와 기기 유형을 전송하며, 일별 방문 구분을 위해 기기에 날짜를 저장합니다. 지번·소유자·인증키는 통계에서 제외합니다. · <a href="https://docs.google.com/spreadsheets/d/1uRemAdOp4yngEMvWdQEYESZeXwOdGJlJ8dSBuErpMbo/edit#gid=1489002518" target="_blank" rel="noopener noreferrer">관리자 이용통계</a></footer>
   <div id="upd" class="upd" role="status" hidden>새 버전이 적용되었습니다. <button type="button" onclick="location.reload()">새로고침</button></div>
 </div>
 </main>
@@ -194,6 +220,7 @@ const SVC=[
  {id:'inspect',ic:'inspect',t:'AI 지적측량 표본검사',d:'측량결과도(PDF·이미지·ZIP)를 올리면 브라우저 안에서 글자를 인식하고 규칙에 따라 검토 후보를 뽑습니다. 담당자가 적합·지적을 확정합니다.',url:'https://ujs6293-hue.github.io/cadastral-inspection-web/',cat:'측량·성과검사',tags:['AI','시범 v0.4'],trial:true,kw:'표본검사 측량결과도 AI 판독 OCR 검토 지도점검',up:'2026-11-09'}
 ];
 const NEWS=[
+ {d:'2026-12-21',t:'외부 무료 프로그램 안내 추가',s:'이음오피스(한글·워드·엑셀·PDF 편집) 공식 배포처 연결',url:'#ext',cat:'바로가기'},
  {d:'2026-12-11',t:'관련 공공 사이트 퀵메뉴',s:'화면 오른쪽 끝 아이콘 퀵메뉴로 바로가기(좁은 화면에서는 위쪽 한 줄)',url:'#rel',cat:'바로가기'},
  {d:'2026-12-11',t:'AI 보안·이용 안내 보강',s:'국정원 AI보안 가이드북·행안부 공공 AI 서비스 UI/UX 가이드라인 반영(사용 원칙, 판독 구성요소 무결성 확인 등)',url:'#rules',cat:'안내'},
  {d:'2026-12-11',t:'관련 공공 사이트 메뉴 추가',s:'브이월드·토지이음·일사편리·충남 공간정보·내땅야호(LX)·국가법령정보센터·공공데이터포털',url:'#rel',cat:'바로가기'},
@@ -218,7 +245,7 @@ function render(){const q=$('#q').value.trim().toLowerCase();
 $('#q').addEventListener('input',render);
 $('#newsList').innerHTML=NEWS.map(n=>{const s=SVC.find(x=>x.id===n.id)||{url:n.url||'#',cat:n.cat||'바로가기',inner:true};return `<a href="${esc(s.url)}"${s.inner?'':' target="_blank" rel="noopener"'}><span class="tag${s.trial?' t':''}">${esc(s.cat)}</span><span><b>${esc(n.t)}</b><br><span style="color:var(--mute);font-size:13px">${esc(n.s)}</span></span><span class="d">${esc(n.d.slice(5).replace('-','.'))}</span></a>`}).join('');
 chips();render();
-const APP_VER='2026.12.11.5';
+const APP_VER='2026.12.21';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
   const hadCtl=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{});
