@@ -95,12 +95,13 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 @media (prefers-reduced-motion:reduce){.svc{transition:none}.svc:hover{transform:none}}
 .rules .aiu{display:block;margin:4px 0 6px;padding:6px 8px;background:#F3F7FB;border-radius:6px;font-size:12.5px;line-height:1.6}
 .upd{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#14324A;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;z-index:50;box-shadow:0 4px 14px rgba(0,0,0,.2)}.upd button{margin-left:8px;border:0;border-radius:6px;padding:4px 10px;font:inherit;cursor:pointer}
-#developing{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-#developing summary{cursor:pointer;display:flex;align-items:center;gap:8px;padding:16px 20px;font-weight:700;list-style:none}
-#developing summary::-webkit-details-marker{display:none}
-.toggleDev{margin-left:auto;color:var(--mute);font-weight:500;font-size:13px}.toggleDev:after{content:'펼치기　⌄'}#developing[open] .toggleDev:after{content:'접기　⌃'}
+#developing,#ext{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+#developing summary,#ext summary{cursor:pointer;display:flex;align-items:center;gap:8px;padding:16px 20px;font-weight:700;list-style:none}
+#developing summary::-webkit-details-marker,#ext summary::-webkit-details-marker{display:none}
+.toggleDev{margin-left:auto;color:var(--mute);font-weight:500;font-size:13px}.toggleDev:after{content:'펼치기　⌄'}#developing[open] .toggleDev:after,#ext[open] .toggleDev:after{content:'접기　⌃'}
 /* 외부 무료 프로그램: 자체 개발 카드와 구분되는 가로형 안내 */
-.ext{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:20px}
+#ext{scroll-margin-top:16px}#ext .sub{padding:0 20px;margin:0 0 14px}
+.ext{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;border-top:1px solid var(--line);padding:20px}
 .ext .ic{width:56px;height:56px}
 .ext h3{margin:0 0 4px;font-size:17px;line-height:1.35}.ext h3 .tag{margin-left:4px;vertical-align:2px}
 .ext p{margin:0;font-size:13.5px;color:var(--mute)}.ext p+p{margin-top:8px}.ext p strong{color:var(--ink)}
@@ -147,7 +148,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
   <div class="grid" id="grid"></div>
   <details id="developing"><summary>개발 중 프로그램 <span id="devNum" class="tag"></span><span class="toggleDev" aria-hidden="true"></span></summary><div class="grid" id="devCards"></div></details>
 
-  <h2 id="ext">외부 무료 프로그램</h2>
+  <details id="ext"><summary>외부 무료 프로그램 <span class="tag">1</span><span class="toggleDev" aria-hidden="true"></span></summary>
   <p class="sub">실험실에서 만든 도구가 아니라, 업무에 함께 쓸 수 있는 외부 프로그램의 공식 배포처를 안내합니다.</p>
   <div class="ext">
     <svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><rect x="16" y="6" width="30" height="38" rx="4" fill="#b9c8e6"/><rect x="9" y="12" width="30" height="38" rx="4" fill="#eef2f8" stroke="#c7d0e0"/><path d="M15 21h18M15 27h18M15 33h11" stroke="#7f93b8" stroke-width="2.4" stroke-linecap="round"/><circle cx="40" cy="41" r="11" fill="#2f5fd0"/><path d="M40 35v10m-4.5-4 4.5 4.5 4.5-4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -161,6 +162,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
       <a href="https://ieumoffice.com/" target="_blank" rel="noopener noreferrer" aria-label="이음오피스 공식 홈페이지(새 창)">공식 홈페이지 ↗</a>
     </div>
   </div>
+  </details>
 
   <h2 id="news">업데이트 소식</h2>
   <p class="sub">실험실에 새로 올라오거나 바뀐 도구입니다.</p>
@@ -245,6 +247,10 @@ function render(){const q=$('#q').value.trim().toLowerCase();
 $('#q').addEventListener('input',render);
 $('#newsList').innerHTML=NEWS.map(n=>{const s=SVC.find(x=>x.id===n.id)||{url:n.url||'#',cat:n.cat||'바로가기',inner:true};return `<a href="${esc(s.url)}"${s.inner?'':' target="_blank" rel="noopener"'}><span class="tag${s.trial?' t':''}">${esc(s.cat)}</span><span><b>${esc(n.t)}</b><br><span style="color:var(--mute);font-size:13px">${esc(n.s)}</span></span><span class="d">${esc(n.d.slice(5).replace('-','.'))}</span></a>`}).join('');
 chips();render();
+/* 메뉴·소식에서 '외부 무료 프로그램'으로 이동하면 펼쳐서 보여 줌 */
+const openExt=()=>{const x=$('#ext');x.open=true;x.scrollIntoView()};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#ext"]');if(a){e.preventDefault();history.replaceState(null,'','#ext');openExt()}});
+if(location.hash==='#ext')openExt();
 const APP_VER='2026.12.21';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
   const hadCtl=!!navigator.serviceWorker.controller;
