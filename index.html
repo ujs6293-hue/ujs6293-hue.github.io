@@ -249,7 +249,7 @@ function render(){const q=$('#q').value.trim().toLowerCase();
   $('#devCards').innerHTML=pending.map(card).join('');
   $('#grid').innerHTML=list.length?list.filter(s=>!dev(s)).map(card).join('')+(!q&&cat==='전체'?SLOT:''):`<div class="empty">‘${esc(q)}’에 맞는 도구가 없습니다. 다른 낱말로 찾아보십시오.</div>`}
 /* 빈 칸: 도·시군 공무원이 앞으로 채울 자리(링크 없음) */
-const SLOT='<div class="svc slot" role="note" aria-label="다음 서비스 자리 · 준비 중"><span class="plus" aria-hidden="true">＋</span><h3>다음 서비스 자리</h3><p>앞으로 도와 시·군 공무원이 함께 만들어 채워 갈 자리입니다. 업무에 필요한 도구가 있으면 아이디어를 모아 주세요.</p><div class="meta"><span class="tag">준비 중</span><span class="tag">도·시군 함께</span></div></div>';
+const SLOT='<div class="svc slot" role="note" aria-label="다음 서비스 자리 · 준비 중"><span class="plus" aria-hidden="true">＋</span><h3>다음 서비스 자리</h3><p>앞으로 도와 시·군 업무 담당자가 함께 만들어 채워 갈 자리입니다. 업무에 필요한 도구가 있으면 아이디어를 모아 주세요.</p><div class="meta"><span class="tag">준비 중</span><span class="tag">도·시군 함께</span></div></div>';
 $('#q').addEventListener('input',render);
 $('#newsList').innerHTML=NEWS.map(n=>{const s=SVC.find(x=>x.id===n.id)||{url:n.url||'#',cat:n.cat||'바로가기',inner:true};return `<a href="${esc(s.url)}"${s.inner?'':' target="_blank" rel="noopener"'}><span class="tag${s.trial?' t':''}">${esc(s.cat)}</span><span><b>${esc(n.t)}</b><br><span style="color:var(--mute);font-size:13px">${esc(n.s)}</span></span><span class="d">${esc(n.d.slice(5).replace('-','.'))}</span></a>`}).join('');
 chips();render();
