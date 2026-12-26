@@ -79,7 +79,7 @@ h2{font-size:20px;margin:44px 0 2px}
 .tag.t{background:light-dark(#fff1dd,#3a2b12);color:light-dark(#b45f06,#f2b25c)}
 .tag.m{background:light-dark(#e6f6ee,#163327);color:light-dark(#1d7a4c,#63d39c)}
 .svc .go{position:absolute;right:16px;top:18px;color:var(--mute);font-size:18px}
-.svc.slot{border:1.5px dashed light-dark(#b9c9f3,#3a4f86);background:light-dark(#f7f9ff,#141b2e);cursor:default}.svc.slot:hover{transform:none;box-shadow:none}
+.svc.slot{border:1.5px dashed light-dark(#b9c9f3,#3a4f86);background:light-dark(#f7f9ff,#141b2e);}
 .svc.slot .plus{width:56px;height:56px;margin-bottom:4px;border-radius:14px;display:grid;place-items:center;font-size:30px;font-weight:300;color:light-dark(#3f6fe0,#8fb0ff);background:light-dark(#eaf0ff,#1d2945)}
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:30px;border:1px dashed var(--line);border-radius:14px}
 .news{border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -124,6 +124,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
     <a class="on" href="#svc"><i>▦</i>서비스 바로가기</a>
     <a href="./handbook/"><i>▤</i>AI 지적업무 편람</a>
     <a href="./briefing/"><i>◉</i>AI 지적업무 이슈 브리핑</a>
+    <a href="./ideas/"><i>＋</i>이거 만들어주세요</a>
     <a href="#ext"><i>⇩</i>AI 프로그램 추천</a>
     <a href="#news"><i>✎</i>업데이트 소식</a>
     <a href="#rules"><i>ⓘ</i>사용 원칙</a>
@@ -184,7 +185,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
     <div><b>방문 집계</b>외부 방문자 집계는 <strong>기관 승인 전까지 사용하지 않습니다.</strong> 이 사이트는 쿠키를 쓰지 않으며 입력 자료를 서버로 보내지 않습니다.</div>
   </div>
 
-  <footer>충청남도 토지공간정책과 지적관리팀 · 지적업무 AX실험실 · <b>시범 운영 업무지원 도구</b>(결과는 담당자 확인 후 사용) · 개선 의견은 지적관리팀으로 전해 주십시오. · <span id="ver">버전 2026.12.22</span><br>이용 통계 · Google Apps Script에 방문·기능 사용 횟수와 기기 유형을 전송하며, 일별 방문 구분을 위해 기기에 날짜를 저장합니다. 지번·소유자·인증키는 통계에서 제외합니다. · <a href="https://docs.google.com/spreadsheets/d/1uRemAdOp4yngEMvWdQEYESZeXwOdGJlJ8dSBuErpMbo/edit#gid=1489002518" target="_blank" rel="noopener noreferrer">관리자 이용통계</a></footer>
+  <footer>충청남도 토지공간정책과 지적관리팀 · 지적업무 AX실험실 · <b>시범 운영 업무지원 도구</b>(결과는 담당자 확인 후 사용) · 개선 의견은 지적관리팀으로 전해 주십시오. · <span id="ver">버전 2026.12.26</span><br>이용 통계 · Google Apps Script에 방문·기능 사용 횟수와 기기 유형을 전송하며, 일별 방문 구분을 위해 기기에 날짜를 저장합니다. 지번·소유자·인증키는 통계에서 제외합니다. · <a href="https://docs.google.com/spreadsheets/d/1uRemAdOp4yngEMvWdQEYESZeXwOdGJlJ8dSBuErpMbo/edit#gid=1489002518" target="_blank" rel="noopener noreferrer">관리자 이용통계</a></footer>
   <div id="upd" class="upd" role="status" hidden>새 버전이 적용되었습니다. <button type="button" onclick="location.reload()">새로고침</button></div>
 </div>
 </main>
@@ -226,6 +227,7 @@ const SVC=[
  {id:'inspect',ic:'inspect',t:'AI 지적측량 표본검사',d:'측량결과도(PDF·이미지·ZIP)를 올리면 브라우저 안에서 글자를 인식하고 규칙에 따라 검토 후보를 뽑습니다. 담당자가 적합·지적을 확정합니다.',url:'https://ujs6293-hue.github.io/cadastral-inspection-web/',cat:'측량·성과검사',tags:['AI','시범 v0.4'],trial:true,kw:'표본검사 측량결과도 AI 판독 OCR 검토 지도점검',up:'2026-11-09'}
 ];
 const NEWS=[
+ {d:'2026-12-26',t:'‘이거 만들어주세요’ 방 개설',s:'필요한 지적업무 도구를 제안하는 곳',url:'./ideas/',cat:'의견'},
  {d:'2026-12-21',t:'유용한 AI 프로그램 추천 구역 추가',s:'이음오피스(한글·워드·엑셀·PDF 편집) 공식 배포처 연결',url:'#ext',cat:'바로가기'},
  {d:'2026-12-11',t:'관련 공공 사이트 퀵메뉴',s:'화면 오른쪽 끝 아이콘 퀵메뉴로 바로가기(좁은 화면에서는 위쪽 한 줄)',url:'#rel',cat:'바로가기'},
  {d:'2026-12-11',t:'AI 보안·이용 안내 보강',s:'국정원 AI보안 가이드북·행안부 공공 AI 서비스 UI/UX 가이드라인 반영(사용 원칙, 판독 구성요소 무결성 확인 등)',url:'#rules',cat:'안내'},
@@ -248,8 +250,8 @@ function render(){const q=$('#q').value.trim().toLowerCase();
   const card=s=>`<a class="svc" href="${esc(s.url)}"${s.inner?'':' target="_blank" rel="noopener"'} aria-label="${esc(s.t)}${s.inner?' 방으로 이동':' 새 창에서 열기'}">${document.getElementById('ic-'+s.ic).innerHTML}<span class="go" aria-hidden="true">${s.inner?'→':'↗'}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="meta">${s.tags.map(t=>`<span class="tag${/시범/.test(t)?' t':/휴대폰|현장/.test(t)?' m':''}">${esc(t)}</span>`).join('')}<span class="tag" style="background:none;color:var(--mute);font-weight:400">${esc(s.up.slice(5).replace('-','.'))} 갱신</span></div></a>`;
   $('#devCards').innerHTML=pending.map(card).join('');
   $('#grid').innerHTML=list.length?list.filter(s=>!dev(s)).map(card).join('')+(!q&&cat==='전체'?SLOT:''):`<div class="empty">‘${esc(q)}’에 맞는 도구가 없습니다. 다른 낱말로 찾아보십시오.</div>`}
-/* 빈 칸: 도·시군 공무원이 앞으로 채울 자리(링크 없음) */
-const SLOT='<div class="svc slot" role="note" aria-label="다음 서비스 자리 · 준비 중"><span class="plus" aria-hidden="true">＋</span><h3>다음 서비스 자리</h3><p>앞으로 도와 시·군 업무 담당자가 함께 만들어 채워 갈 자리입니다. 업무에 필요한 도구가 있으면 아이디어를 모아 주세요.</p><div class="meta"><span class="tag">준비 중</span><span class="tag">도·시군 함께</span></div></div>';
+/* 빈 칸: 도·시군 공무원이 앞으로 채울 자리(아이디어 접수 방으로 연결) */
+const SLOT='<a class="svc slot" href="./ideas/"><span class="plus" aria-hidden="true">＋</span><h3>다음 서비스 자리</h3><p>앞으로 도와 시·군 업무 담당자가 함께 만들어 채워 갈 자리입니다. 업무에 필요한 도구가 있으면 알려 주십시오.</p><div class="meta"><span class="tag">이거 만들어주세요</span><span class="tag">도·시군 함께</span></div></a>';
 $('#q').addEventListener('input',render);
 $('#newsList').innerHTML=NEWS.map(n=>{const s=SVC.find(x=>x.id===n.id)||{url:n.url||'#',cat:n.cat||'바로가기',inner:true};return `<a href="${esc(s.url)}"${s.inner?'':' target="_blank" rel="noopener"'}><span class="tag${s.trial?' t':''}">${esc(s.cat)}</span><span><b>${esc(n.t)}</b><br><span style="color:var(--mute);font-size:13px">${esc(n.s)}</span></span><span class="d">${esc(n.d.slice(5).replace('-','.'))}</span></a>`}).join('');
 chips();render();
@@ -257,7 +259,7 @@ chips();render();
 const openExt=()=>{const x=$('#ext');x.open=true;x.scrollIntoView()};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#ext"]');if(a){e.preventDefault();history.replaceState(null,'','#ext');openExt()}});
 if(location.hash==='#ext')openExt();
-const APP_VER='2026.12.24';
+const APP_VER='2026.12.26';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
   const hadCtl=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{});

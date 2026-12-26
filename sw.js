@@ -4,17 +4,17 @@
    - 캐시 이름은 'axlab-portal-' 로 시작하며, 업데이트 때 이 이름의 옛 캐시만 지웁니다.
    - 화면(HTML)은 인터넷 우선 → 실패하면 저장본. 정상 응답(200)만 저장합니다.
    - 파일을 고치면 VER 값을 올리세요(화면 아래 버전 표시와 맞춤). */
-const VER='axlab-portal-2026.12.24';
+const VER='axlab-portal-2026.12.26';
 const PREFIX='axlab-portal-';
 const LEGACY=/^jijeok-axlab-v\d+$/;          // 예전 포털 캐시 이름(정리 대상)
 const BASE=new URL('./',self.registration.scope).pathname;   // 보통 '/'
-const SHELL=['./','./index.html','./handbook/','./handbook/index.html','./briefing/','./briefing/index.html','./manifest.webmanifest','./a11y.js','./icons/icon-192.png','./icons/icon-512.png','./icons/favicon-32.png'];
-/* 포털이 관리하는 경로: 루트 파일과 /handbook/, /briefing/, /icons/, /admin/ 만 */
+const SHELL=['./','./index.html','./handbook/','./handbook/index.html','./briefing/','./briefing/index.html','./ideas/','./ideas/index.html','./manifest.webmanifest','./a11y.js','./icons/icon-192.png','./icons/icon-512.png','./icons/favicon-32.png'];
+/* 포털이 관리하는 경로: 루트 파일과 /handbook/, /briefing/, /ideas/, /icons/, /admin/ 만 */
 function mine(path){
   if(!path.startsWith(BASE))return false;
   const rest=path.slice(BASE.length);
   if(rest===''||rest==='index.html'||rest==='manifest.webmanifest'||rest==='a11y.js')return true;
-  return /^(handbook|briefing|icons|admin)(\/|$)/.test(rest);
+  return /^(handbook|briefing|ideas|icons|admin)(\/|$)/.test(rest);
 }
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VER).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>(k.startsWith(PREFIX)&&k!==VER)||LEGACY.test(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

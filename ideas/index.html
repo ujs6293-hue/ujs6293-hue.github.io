@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/ax-check.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>이거 만들어주세요 · 충청남도 지적업무 AX실험실</title>
+<meta name="theme-color" content="#2f4f8f">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--side:light-dark(#eef1f7,#161d2c);--ink:light-dark(#16202e,#e7ecf4);--mute:light-dark(#5e6a7c,#9aa7b9);--line:light-dark(#dfe4ec,#29344a);--card:light-dark(#ffffff,#151d2b);--blue:light-dark(#2f5fd0,#7ea2ff);--vio:light-dark(#8b5cf6,#b89cff);--soft:light-dark(#eaf0fd,#1b2742);--hl:light-dark(#d6e3fb,#22345a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip}
+a{color:inherit}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);padding:14px 12px;display:flex;flex-direction:column;gap:10px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:4px 6px 10px;text-decoration:none}
+.logo svg{flex:none}.logo b{color:var(--blue)}
+.logo .lt{display:flex;flex-direction:column;line-height:1.25;min-width:0}.logo .lt b{font-size:inherit;font-weight:700}.logo .lt em{font-style:normal;white-space:nowrap;letter-spacing:-.2px}
+.room{background:var(--card);border-radius:10px;padding:8px}
+.room h4{margin:0 0 4px;font-size:13px;color:var(--mute);padding:4px 8px;font-weight:600}
+.room a{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;text-decoration:none;font-size:14px;min-height:40px}
+.room a:hover{background:var(--soft)}
+.room a.on{background:var(--hl);font-weight:700;color:var(--blue)}
+.room a i{font-style:normal;width:22px;text-align:center}
+.sp{flex:1}
+.help{display:block;border:1px solid light-dark(#d9cdfb,#3b3166);background:light-dark(#f4f0ff,#1f1a33);color:var(--vio);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;text-decoration:none}
+.help small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+main{overflow-x:clip;padding:clamp(24px,5vw,64px) clamp(16px,4vw,48px) 60px}
+.wrap{max-width:980px;margin:0 auto}
+.tag{font-size:11.5px;font-weight:600;border-radius:5px;padding:2px 7px;background:var(--soft);color:var(--blue)}
+.tag.t{background:light-dark(#fff1dd,#3a2b12);color:light-dark(#b45f06,#f2b25c)}
+.tag.m{background:light-dark(#e6f6ee,#163327);color:light-dark(#1d7a4c,#63d39c)}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px}
+[hidden]{display:none!important}
+.crumb{font-size:13px;color:var(--mute);margin:0 0 10px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 24px;max-width:62ch;word-break:keep-all}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:22px}
+.panel h2{font-size:18px;margin:0 0 14px}
+.f{margin:0 0 16px}.f label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.f label em{font-style:normal;color:light-dark(#c0392b,#ff9d8f)}
+.f small{display:block;color:var(--mute);font-size:12.5px;margin-top:5px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid light-dark(#8b96a8,#5b6a84);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:150px;resize:vertical;display:block}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+[aria-invalid=true]{border-color:light-dark(#c0392b,#ff9d8f)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+button{font:inherit;font-weight:600;font-size:14.5px;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:var(--soft)}button:disabled{opacity:.55;cursor:default}
+button.pri{background:#2f5fd0;border-color:#2f5fd0;color:#fff}button.pri:hover{background:#264fb3}
+#msg{margin:12px 0 0;font-size:14px;white-space:pre-line}#msg.bad{color:light-dark(#c0392b,#ff9d8f)}#msg.good{color:light-dark(#1d7a4c,#63d39c)}
+.note{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:13.5px;margin:0 0 18px;word-break:keep-all}
+.lh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.lh h2{margin:0}.lh select{width:auto;min-height:40px;font-size:14px;padding:6px 10px}
+.idea{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.idea h3{margin:0 0 4px;font-size:15.5px;overflow-wrap:anywhere}
+.idea p{margin:0;font-size:14px;color:var(--mute);white-space:pre-line;overflow-wrap:anywhere}
+.idea .rep{margin-top:8px;padding:8px 10px;background:var(--side);border-radius:8px;color:var(--ink)}
+.idea .m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mute);margin-top:10px}
+.idea .like{margin-left:auto;min-height:36px;padding:4px 14px;border-radius:99px;font-size:13px}
+.idea .like[aria-pressed=true]{background:var(--soft);color:var(--blue);border-color:var(--blue);opacity:1}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:26px 16px;text-align:center;color:var(--mute);font-size:14px;word-break:keep-all}
+@media(max-width:1080px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto}.room,.help,.sp{display:none}}
+@media(max-width:480px){.pair{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <a class="logo" href="../"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f6fe0"/><stop offset="1" stop-color="#9b6cf6"/></linearGradient></defs><rect x="1" y="1" width="24" height="24" rx="7" fill="url(#lg)"/><path d="M6 18 L13 6 L20 18 Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="13" cy="14" r="2" fill="#ffd27a"/></svg><span class="lt"><b>충청남도</b><em>지적업무 AX실험실</em></span></a>
+  <div class="room"><h4>실험실</h4>
+    <a href="../"><i>▦</i>서비스 바로가기</a>
+    <a href="../handbook/"><i>▤</i>AI 지적업무 편람</a>
+    <a href="../briefing/"><i>◉</i>AI 지적업무 이슈 브리핑</a>
+    <a class="on" href="./" aria-current="page"><i>＋</i>이거 만들어주세요</a>
+  </div>
+  <div class="sp"></div>
+</aside>
+<main><div class="wrap">
+  <p class="crumb"><a href="../">지적업무 AX실험실</a> › 이거 만들어주세요</p>
+  <h1>이거 만들어주세요</h1>
+  <p class="lead">매번 손으로 옮겨 적거나 엑셀로 다시 계산하는 지적업무가 있으면 알려 주십시오. 도와 시·군이 함께 검토해 다음 도구로 만듭니다.</p>
+  <div class="two">
+    <form class="panel" id="form" novalidate>
+      <h2>필요한 도구 이야기</h2>
+      <p class="note" id="mode"></p>
+      <div class="f"><label for="title">제목 <em>(필수)</em></label><input id="title" maxlength="60" autocomplete="off"></div>
+      <div class="pair">
+        <div class="f"><label for="dept">시·군, 부서</label><input id="dept" maxlength="40" autocomplete="off"></div>
+        <div class="f"><label for="cat">분야</label><select id="cat"></select></div>
+      </div>
+      <div class="f"><label for="body">업무 상황 <em>(필수)</em></label><textarea id="body" maxlength="1000" aria-describedby="bh"></textarea><small id="bh">지금 어떻게 처리하는지, 무엇이 번거로운지, 얼마나 자주 하는지 적어 주시면 검토가 빨라집니다. 성명·연락처·민원인 정보와 비공개 자료는 적지 마십시오.</small></div>
+      <div class="act"><button type="button" id="copy">내용 복사</button><button class="pri" id="send">아이디어 등록</button></div>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </form>
+    <section class="panel" aria-labelledby="lt">
+      <div class="lh"><h2 id="lt">최근 아이디어</h2><select id="sort" aria-label="정렬" hidden><option value="new">최신순</option><option value="like">공감순</option></select></div>
+      <div id="list"></div>
+    </section>
+  </div>
+  <footer>충청남도 토지공간정책과 지적관리팀 · 지적업무 AX실험실 · 시범 운영 업무지원 도구</footer>
+</div></main>
+</div>
+<script>
+(()=>{
+/* 접수 저장소(Google Apps Script 웹 앱 주소). 비어 있으면 '내용 복사' 방식으로만 동작합니다.
+   연결 방법: tools/ideas_backend.gs 머리말, OPERATIONS.md 9장 */
+const IDEA_API='';
+const CATS=['지적측량·검사','토지이동·대장','개발부담금','부동산·주소','민원·문서','통계·보고','기타'];
+const $=id=>document.getElementById(id),LK='ax-idea-likes';
+const on=!!IDEA_API;let items=[],liked=[];
+try{liked=JSON.parse(localStorage.getItem(LK))||[]}catch{}
+if(!Array.isArray(liked))liked=[];
+CATS.forEach(c=>$('cat').add(new Option(c,c)));
+$('mode').textContent=on?'등록한 내용은 Google 시트에 저장되고, 담당자가 확인한 뒤 목록에 공개됩니다.':'온라인 접수는 준비 중입니다. 작성한 내용을 복사해 지적관리팀에 업무메일이나 메신저로 보내 주십시오.';
+$('send').hidden=!on;if(!on)$('copy').className='pri';
+const say=(t,k='')=>{$('msg').className=k;$('msg').textContent=t};
+const pii=s=>/\d{6}\s*-\s*[1-8]\d{6}/.test(s)?'주민등록번호':/01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}/.test(s)?'휴대전화번호':/[\w.+-]+@[\w-]+\.[\w.]+/.test(s)?'이메일 주소':'';
+function read(){
+  const v={title:$('title').value.trim(),dept:$('dept').value.trim(),cat:$('cat').value,body:$('body').value.trim()};
+  let bad=null;
+  for(const k of ['title','body']){const e=!v[k];$(k).setAttribute('aria-invalid',e);if(e&&!bad)bad=k}
+  if(bad){say(bad==='title'?'제목을 적어 주십시오.':'업무 상황을 적어 주십시오.','bad');$(bad).focus();return null}
+  const p=pii([v.title,v.dept,v.body].join('\n'));
+  if(p){say(p+'로 보이는 내용이 있습니다. 지운 뒤 다시 눌러 주십시오.','bad');return null}
+  return v;
+}
+$('copy').onclick=async()=>{const v=read();if(!v)return;
+  const t=`[AX실험실 아이디어] ${v.title}\n- 소속: ${v.dept||'미기재'}\n- 분야: ${v.cat}\n- 업무 상황: ${v.body}`;
+  let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{
+    const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{}a.remove()}
+  say(ok?'복사했습니다. 지적관리팀에 보낼 메일이나 메신저에 붙여 넣으십시오.':'브라우저가 복사를 막았습니다. 내용을 직접 선택해 복사해 주십시오.',ok?'good':'bad')};
+/* 사전 확인 요청이 생기지 않게 text/plain으로 보냄 */
+async function call(o){const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
+  try{const r=await fetch(IDEA_API,{credentials:'omit',referrerPolicy:'no-referrer',signal:c.signal,...(o?{method:'POST',body:JSON.stringify(o)}:{})});return await r.json()}finally{clearTimeout(t)}}
+const ERR={pii:'개인정보로 보이는 내용이 있어 등록하지 않았습니다.',limit:'오늘 접수 한도를 넘었습니다. 내일 다시 등록해 주십시오.',required:'제목과 업무 상황을 적어 주십시오.'};
+$('form').onsubmit=async e=>{e.preventDefault();if(!on||$('send').disabled)return;const v=read();if(!v)return;
+  $('send').disabled=true;say('등록하고 있습니다.');
+  try{const r=await call({action:'add',...v});
+    if(r.ok){$('form').reset();say('등록했습니다. 담당자가 확인한 뒤 목록에 공개됩니다.','good')}
+    else say(ERR[r.error]||'등록하지 못했습니다. 잠시 뒤 다시 눌러 주십시오.','bad')}
+  catch{say('접수 결과를 확인하지 못했습니다. 행정망에서 막힌 것일 수 있으니 ‘내용 복사’로 보내 주십시오.','bad')}
+  finally{$('send').disabled=false}};
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+function empty(t){$('list').replaceChildren(el('div','empty',t))}
+function draw(){
+  if(!items.length)return empty('아직 공개된 아이디어가 없습니다.');
+  const s=[...items];if($('sort').value==='like')s.sort((a,b)=>b.likes-a.likes);
+  $('list').replaceChildren(...s.map(i=>{
+    const a=el('article','idea');a.append(el('h3','',i.title),el('p','',i.body));
+    if(i.reply)a.append(el('p','rep','답변: '+i.reply));
+    const m=el('div','m');m.append(el('span','tag'+(i.status==='반영 완료'?' m':i.status==='접수'?'':' t'),i.status),el('span','',[i.cat,i.dept,i.date].filter(Boolean).join(' · ')));
+    const did=liked.includes(i.id),b=el('button','like','공감 '+i.likes);b.type='button';b.setAttribute('aria-pressed',did);b.setAttribute('aria-label',`${i.title} 공감 ${i.likes}`);b.disabled=did;
+    b.onclick=async()=>{b.disabled=true;try{const r=await call({action:'like',id:i.id});if(!r.ok)throw 0;i.likes=r.likes;liked.push(i.id);try{localStorage.setItem(LK,JSON.stringify(liked))}catch{}draw()}catch{b.disabled=false;say('공감을 반영하지 못했습니다.','bad')}};
+    m.append(b);a.append(m);return a}))}
+$('sort').onchange=draw;
+if(!on)empty('온라인 접수를 연결하면 이곳에 아이디어와 처리 상태가 나옵니다.');
+else{empty('불러오고 있습니다.');call().then(r=>{if(!r.ok)throw 0;items=r.items;$('sort').hidden=!items.length;draw()}).catch(()=>empty('목록을 불러오지 못했습니다. 잠시 뒤 새로고침해 주십시오.'))}
+})();
+</script>
+<script src="../a11y.js" defer></script>
+</body>
+</html>

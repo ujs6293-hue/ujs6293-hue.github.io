@@ -12,6 +12,7 @@
 | 포털(서비스 바로가기) | `/` | 이 저장소 | 서비스 목록, 업데이트 소식, 사용 원칙, 관련 공공 사이트 |
 | AI 지적업무 편람 | `/handbook/` | 이 저장소 | 업무별 Google AI 노트북 10개 연결(외부 서비스) |
 | AI 지적업무 이슈 브리핑 | `/briefing/` | 이 저장소(`briefing/data`, `tools/publish_briefing.py`) | 매일 충남·직무 동향 AI 초안, 출처 링크 |
+| 이거 만들어주세요 | `/ideas/` | 이 저장소(`ideas/`, `tools/ideas_backend.gs`) | 필요한 도구 제안 접수(저장소 연결 전에는 내용 복사) |
 | 토지이동 흐름도 | `/landflow/` | 이 저장소 | 지번 이력 → 계보도, 엑셀·한글·PNG·PDF·PPT 내보내기 |
 | 대장 판독(시범) | `/landflow/ocr.html` | 이 저장소 | 부책·카드대장 PDF·사진을 PC 안에서 판독(외부 연결 차단) |
 | 개발부담금 산정관리 | `/chungnam-devcharge/` | `chungnam-devcharge` | 부과대상 판정·기한 경보·산정·부과징수 대장 |
