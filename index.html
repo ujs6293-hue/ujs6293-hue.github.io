@@ -14,143 +14,118 @@
 <meta name="apple-mobile-web-app-title" content="지적 AX실험실">
 <style>
 /*
-VOICE: 공공 AI 실험실 포털. 밝고 친절하게, 서비스 카드가 주인공.
-IDEA: 실험실 출입 안내판 — 왼쪽 방 목록, 가운데 인사와 검색, 아래 서비스 바로가기 카드.
-PICTURE: 카드마다 그 업무의 사물을 그린 입체감 있는 아이콘(측량 표석, 장부, 현장사진, 돋보기, 계산서).
-COLOUR and TYPE: 흰 바탕, 청색 #2f5fd0 → 보라 #8b5cf6 그라데이션 강조, 옅은 회청 사이드. 맑은 고딕.
-LAYOUT: 260px 사이드 + 본문 최대 980px 가운데 정렬, 카드 3열 → 2열 → 1열.
+VOICE: 도·시군 지적 담당자가 매일 아침 여는 업무 첫 화면.
+IDEA: 상단 메뉴로 방을 옮겨 다니고, 가운데에서 도구를 바로 고름.
+PICTURE: 필지 경계, 경계점표지, 측량기를 그린 들녘(자체 그림).
+COLOUR and TYPE: 흰 바탕에 청색 한 가지, 옅은 하늘색 띠. 맑은 고딕.
+LAYOUT: 상단 메뉴 + 본문 최대 1120px, 바로가기 아이콘 줄, 아래 두 칸.
 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--side:light-dark(#eef1f7,#161d2c);--ink:light-dark(#16202e,#e7ecf4);--mute:light-dark(#5e6a7c,#9aa7b9);--line:light-dark(#dfe4ec,#29344a);--card:light-dark(#ffffff,#151d2b);--blue:light-dark(#2f5fd0,#7ea2ff);--vio:light-dark(#8b5cf6,#b89cff);--soft:light-dark(#eaf0fd,#1b2742);--hl:light-dark(#d6e3fb,#22345a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip}
-a{color:inherit}
-.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
-aside{background:var(--side);padding:14px 12px;display:flex;flex-direction:column;gap:10px;position:sticky;top:0;height:100vh}
-.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:4px 6px 10px;text-decoration:none}
-.logo svg{flex:none}.logo b{color:var(--blue)}
-.logo .lt{display:flex;flex-direction:column;line-height:1.25;min-width:0}.logo .lt b{font-size:inherit;font-weight:700}.logo .lt em{font-style:normal;white-space:nowrap;letter-spacing:-.2px}
-.room{background:var(--card);border-radius:10px;padding:8px}
-.room h4{margin:0 0 4px;font-size:13px;color:var(--mute);padding:4px 8px;font-weight:600}
-.room a{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;text-decoration:none;font-size:14px;min-height:40px}
-.room a:hover{background:var(--soft)}
-.room a.on{background:var(--hl);font-weight:700;color:var(--blue)}
-.room a i{font-style:normal;width:22px;text-align:center}
-.sp{flex:1}
-.help{display:block;border:1px solid light-dark(#d9cdfb,#3b3166);background:light-dark(#f4f0ff,#1f1a33);color:var(--vio);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;text-decoration:none}
-.help small{display:block;color:var(--mute);font-weight:400;font-size:12px}
-.qbar{position:fixed;right:14px;top:50%;transform:translateY(-50%);width:84px;background:var(--card);border:1px solid var(--line,#e3e7ef);border-radius:12px;box-shadow:0 6px 22px rgba(15,23,42,.10);z-index:40;display:flex;flex-direction:column;overflow:hidden}
-.qbar .qa{border:0;background:linear-gradient(90deg,#3f6fe0,#9b6cf6);color:#fff;height:24px;cursor:pointer;font-size:12px;line-height:24px}.qbar .qa:hover{filter:brightness(1.08)}
-.qbar .qh{font-size:11px;text-align:center;padding:7px 4px;color:var(--mute);font-weight:700;border-bottom:1px solid var(--line,#e3e7ef);line-height:1.3}.qbar .qh small{display:block;font-weight:400;font-size:10.5px}
-.qbar .ql{max-height:calc(100vh - 190px);overflow-y:auto;scrollbar-width:none}.qbar .ql::-webkit-scrollbar{display:none}
-.qbar .ql a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px 9px;text-decoration:none;border-bottom:1px solid var(--line,#e3e7ef);color:var(--ink);font-size:11px;font-weight:600;text-align:center;line-height:1.25;word-break:keep-all}
-.qbar .ql a:last-child{border-bottom:0}.qbar .ql a:hover{background:var(--soft)}
-.qbar .qi{width:40px;height:40px;border-radius:12px;background:light-dark(#eef1ff,#1f2442);border:1px solid light-dark(#dfe5ff,#2e3560);display:grid;place-items:center;transition:background .15s}.qbar .qi svg{width:22px;height:22px;fill:none;stroke:url(#qg);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.qbar .ql a:hover .qi{background:linear-gradient(135deg,#3f6fe0,#9b6cf6);border-color:transparent}.qbar .ql a:hover .qi svg{stroke:#fff}
-@media(min-width:861px){main{padding-right:max(clamp(16px,4vw,48px),112px)}}
-main{overflow-x:clip;padding:clamp(24px,5vw,64px) clamp(16px,4vw,48px) 60px}
-.wrap{max-width:980px;margin:0 auto}
-.dept{position:absolute;right:24px;top:18px;font-size:12px;color:var(--mute)}
-.hero{position:relative;padding:20px 0 8px}
-.hero:before{content:"";position:absolute;right:-10%;top:-40px;width:min(520px,90vw);height:360px;background:radial-gradient(closest-side,light-dark(#e8dcff,#2c2350),transparent),radial-gradient(closest-side at 30% 60%,light-dark(#dde8ff,#1d2d55),transparent);filter:blur(10px);z-index:-1;opacity:.9}
-.hero .hi{font-size:clamp(20px,2.6vw,26px);font-weight:700;color:var(--mute);margin:0}
-.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.12;margin:6px 0 10px;letter-spacing:-.02em;text-wrap:balance}
-.hero h1 span{background:linear-gradient(90deg,var(--blue),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--mute);margin:0 0 22px}
-.search{border-radius:16px;padding:2px;background:linear-gradient(90deg,#6d8cf5,#b07af0,#e28be0)}
-.search .in{background:var(--card);border-radius:14px;overflow:hidden}
-.search .bar{background:linear-gradient(90deg,#6d8cf5,#b07af0,#e28be0);color:#fff;font-size:12.5px;font-weight:600;padding:6px 14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.search label{display:flex;align-items:center;gap:10px;padding:14px 16px}
-.search input{border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;width:100%;min-height:32px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
-.chips button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 12px;cursor:pointer;min-height:34px}
-.chips button.on{background:var(--soft);border-color:var(--blue);color:var(--blue);font-weight:700}
-h2{font-size:20px;margin:44px 0 2px}
-.sub{color:var(--mute);font-size:14px;margin:0 0 16px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
-.svc{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;text-decoration:none;background:var(--card);transition:transform .15s,box-shadow .15s,border-color .15s;min-height:210px;position:relative}
-.svc:hover,.svc:focus-visible{transform:translateY(-3px);box-shadow:0 10px 28px light-dark(#2f5fd01f,#0008);border-color:light-dark(#b9c9f3,#3a4f86);outline:0}
-.svc .ic{width:56px;height:56px;margin-bottom:4px}
-.svc h3{margin:0;font-size:17px;line-height:1.35}
-.svc p{margin:0;font-size:13.5px;color:var(--mute)}
-.svc .meta{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
-.tag{font-size:11.5px;font-weight:600;border-radius:5px;padding:2px 7px;background:var(--soft);color:var(--blue)}
-.tag.t{background:light-dark(#fff1dd,#3a2b12);color:light-dark(#b45f06,#f2b25c)}
-.tag.m{background:light-dark(#e6f6ee,#163327);color:light-dark(#1d7a4c,#63d39c)}
-.svc .go{position:absolute;right:16px;top:18px;color:var(--mute);font-size:18px}
-.svc.slot{border:1.5px dashed light-dark(#b9c9f3,#3a4f86);background:light-dark(#f7f9ff,#141b2e);}
-.svc.slot .plus{width:56px;height:56px;margin-bottom:4px;border-radius:14px;display:grid;place-items:center;font-size:30px;font-weight:300;color:light-dark(#3f6fe0,#8fb0ff);background:light-dark(#eaf0ff,#1d2945)}
-.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:30px;border:1px dashed var(--line);border-radius:14px}
-.news{border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.news a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);text-decoration:none;min-height:52px}
-.news a:last-child{border-bottom:0}
-.news a:hover{background:var(--soft)}
-.news .d{color:var(--mute);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.news b{font-weight:600}
-.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media(max-width:760px){.rules{grid-template-columns:minmax(0,1fr)}}
-.rules div{background:var(--side);border-radius:12px;padding:14px 16px;font-size:14px}
-.rules b{display:block;margin-bottom:2px}
-footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px}
-@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.room,.help,.sp{display:none}.qbar{position:static;transform:none;width:auto;flex-direction:row;margin:8px 16px 0;order:1;box-shadow:none}.qbar .qa{display:none}.qbar .qh{flex:none;padding:6px 10px;border:0;border-right:1px solid var(--line,#e3e7ef);display:flex;align-items:center;white-space:nowrap}.qbar .qh small{display:none}.qbar .ql{display:flex;max-height:none;overflow-x:auto}.qbar .ql a{flex:none;flex-direction:row;padding:6px 10px;border:0;border-right:1px solid var(--line,#e3e7ef);white-space:nowrap}.qbar .qi{width:24px;height:24px;border-radius:7px}.qbar .qi svg{width:15px;height:15px}main{grid-column:1;grid-row:auto;order:2}aside:not(.rside){grid-row:auto;order:0}.dept{position:static;display:block;margin-bottom:8px}}
-@media (prefers-reduced-motion:reduce){.svc{transition:none}.svc:hover{transform:none}}
-.rules .aiu{display:block;margin:4px 0 6px;padding:6px 8px;background:#F3F7FB;border-radius:6px;font-size:12.5px;line-height:1.6}
-.upd{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#14324A;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;z-index:50;box-shadow:0 4px 14px rgba(0,0,0,.2)}.upd button{margin-left:8px;border:0;border-radius:6px;padding:4px 10px;font:inherit;cursor:pointer}
-#developing,#ext{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-#developing summary,#ext summary{cursor:pointer;display:flex;align-items:center;gap:8px;padding:16px 20px;font-weight:700;list-style:none}
-#developing summary::-webkit-details-marker,#ext summary::-webkit-details-marker{display:none}
-.toggleDev{margin-left:auto;color:var(--mute);font-weight:500;font-size:13px}.toggleDev:after{content:'펼치기　⌄'}#developing[open] .toggleDev:after,#ext[open] .toggleDev:after{content:'접기　⌃'}
-/* 유용한 AI 프로그램 추천: 자체 개발 카드와 구분되는 가로형 안내 */
-#ext{scroll-margin-top:16px}#ext .sub{padding:0 20px;margin:0 0 14px}
-.ext{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;border-top:1px solid var(--line);padding:20px}
-.ext .ic{width:56px;height:56px}
-.ext .tag{white-space:nowrap}
-.ext h3{margin:0 0 4px;font-size:17px;line-height:1.35}.ext h3 .tag{margin-left:4px;vertical-align:2px}
-.ext p{margin:0;font-size:13.5px;color:var(--mute)}.ext p+p{margin-top:8px}.ext p strong{color:var(--ink)}
-.ext .dl{display:flex;flex-direction:column;gap:8px;width:210px}
-.ext .dl a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);font-size:14px;font-weight:600;text-decoration:none;text-align:center;word-break:keep-all}
-.ext .dl a:hover{background:var(--soft)}
-.ext .dl a.pri{background:#2f5fd0;border-color:#2f5fd0;color:#fff}.ext .dl a.pri:hover{background:#264fb3}
-@media(max-width:760px){.ext{grid-template-columns:auto minmax(0,1fr)}.ext .dl{grid-column:1/-1;width:auto}}
-#devCards{padding:0 16px 16px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:560px){#devCards{grid-template-columns:1fr}}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1420);--side:light-dark(#f2f5fa,#161d2c);--ink:light-dark(#131c2b,#e7ecf4);--mute:light-dark(#566275,#9fabbc);--line:light-dark(#d8dfe9,#2b364b);--card:light-dark(#fff,#151d2b);--blue:light-dark(#1450c4,#8fb1ff);--btn:#1450c4;--soft:light-dark(#e9f0fd,#1b2742);--hero:light-dark(#e6f1fc,#14203a);--zoom:1}
+:root.big{--zoom:1.14}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;zoom:var(--zoom)}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1168px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:8px;z-index:60;background:var(--card);padding:8px 14px}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:20px;font-weight:700;letter-spacing:-.02em}.logo b{color:var(--blue)}.logo svg{width:32px;height:32px;flex:none}
+.top .r{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--mute);font-size:13.5px}
+.top .r button{white-space:nowrap;border:0;background:none;min-height:40px;padding:4px 10px;border-radius:8px;cursor:pointer}.top .r button:hover{background:var(--soft)}.top .r button[aria-pressed=true]{color:var(--blue);font-weight:700}
+.gnb{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:30}
+.gnb .wrap{display:flex;gap:4px 30px;align-items:stretch}
+.gnb a.m,.gnb summary{display:flex;align-items:center;min-height:52px;text-decoration:none;font-weight:600;font-size:15.5px;border-bottom:3px solid transparent;cursor:pointer;list-style:none;white-space:nowrap}
+.gnb a.m:hover,.gnb summary:hover{color:var(--blue)}.gnb a.on{color:var(--blue);border-color:var(--blue)}
+.gnb summary::-webkit-details-marker{display:none}.gnb summary:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:-4px 2px 0 9px}
+.gnb details{position:relative;margin-left:auto}
+.gnb .pop{position:absolute;right:0;top:100%;width:310px;background:var(--card);border:1px solid var(--line);border-radius:0 0 12px 12px;box-shadow:0 14px 30px #0f172a22;padding:8px}
+.pop a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none;line-height:1.4}.pop a:hover{background:var(--soft)}.pop small{display:block;color:var(--mute)}
+.hero{background:var(--hero);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;min-height:236px}
+.hero .tx{align-self:center;padding:28px 0}
+.hero h1{margin:0 0 16px;font-size:clamp(26px,3vw,34px);line-height:1.3;letter-spacing:-.03em}.hero h1 span{color:var(--blue)}
+.hero .art{width:100%;display:block;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 88%,transparent)}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--blue);border-radius:10px;padding:0 14px}
+.search input{border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:16px;width:100%;min-height:50px}.search:focus-within{outline:3px solid light-dark(#1450c444,#8fb1ff55)}.search svg{flex:none;color:var(--blue)}
+.hero .no{margin:12px 0 0;font-size:13px;color:var(--mute)}
+h2{font-size:20px;margin:0;letter-spacing:-.02em}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:34px 0 14px}.hd .x{margin-left:auto}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-left:10px}
+.chips button,.vw button{border:0;background:none;border-radius:99px;padding:4px 12px;min-height:36px;font-size:13.5px;color:var(--mute);cursor:pointer}.chips button:hover,.vw button:hover{background:var(--soft)}
+.chips button.on,.vw button[aria-pressed=true]{color:var(--blue);font-weight:700}.chips button.on{background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.svc{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;padding:14px 12px 16px;position:relative;border-radius:12px}
+.svc+.svc:before{content:"";position:absolute;left:0;top:22px;bottom:22px;border-left:1px solid var(--line)}
+.svc .ci{width:72px;height:72px;border-radius:24px;background:var(--soft);display:grid;place-items:center;margin-bottom:12px;transition:background .15s}
+.svc .ci svg{width:36px;height:36px;fill:light-dark(#c3d6fb,#2c4478);stroke:var(--blue);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.svc:hover .ci{background:light-dark(#d3e1fc,#26375c)}.svc:hover h3{color:var(--blue)}
+.svc h3{margin:0;font-size:16px;line-height:1.35}.svc p{margin:4px 0 0;font-size:13px;line-height:1.5;color:var(--mute)}
+.svc.slot .ci{background:none;border:1.5px dashed light-dark(#8ea9dc,#4a62a0)}
+.grid.list,#devCards{display:block;border-top:2px solid var(--ink)}
+.list .svc,#devCards .svc{display:grid;grid-template-columns:44px minmax(0,220px) minmax(0,1fr) auto;gap:4px 16px;align-items:center;text-align:left;border-bottom:1px solid var(--line);border-radius:0;padding:12px 8px}
+.list .svc:before,#devCards .svc:before{display:none}.list .svc:hover,#devCards .svc:hover{background:var(--soft)}
+.list .ci,#devCards .ci{width:44px;height:44px;border-radius:14px;margin:0}.list .ci svg,#devCards .ci svg{width:24px;height:24px}.list .svc p,#devCards .svc p{margin:0}
+.up{display:none;font-size:13px;color:var(--mute);white-space:nowrap}.list .up,#devCards .up{display:block}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:34px}
+.two{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:0 48px}
+.rows{border-top:2px solid var(--ink)}
+.rows a{display:flex;align-items:center;gap:14px;min-height:50px;padding:8px 4px;border-bottom:1px solid var(--line);text-decoration:none}.rows a:hover{background:var(--soft)}
+.rows b{font-weight:500;flex:1}.rows .d{color:var(--mute);font-size:13px;white-space:nowrap}.rows a:after{content:"";width:7px;height:7px;border:solid var(--mute);border-width:1.6px 1.6px 0 0;transform:rotate(45deg);margin-right:6px;flex:none}
+.more{background:var(--btn);color:#fff;text-decoration:none;border-radius:8px;padding:8px 16px;font-size:13.5px;font-weight:600}.more:hover{background:#0f3f9d}
+.tag{font-size:12px;font-weight:600;border-radius:5px;padding:2px 7px;background:var(--soft);color:var(--blue)}.tag.t{background:light-dark(#fff1dd,#3a2b12);color:light-dark(#93500a,#f2b25c)}.tag.m{background:light-dark(#e6f6ee,#163327);color:light-dark(#1d7a4c,#63d39c)}
+.fold{border-bottom:1px solid var(--line)}.folds{margin-top:36px;border-top:1px solid var(--line)}
+.fold>summary{display:flex;align-items:center;gap:10px;min-height:58px;font-weight:700;font-size:16px;cursor:pointer;list-style:none;padding:0 4px}.fold>summary::-webkit-details-marker{display:none}.fold>summary:after{content:"펼치기";margin-left:auto;color:var(--mute);font-size:13px;font-weight:400}.fold[open]>summary:after{content:"접기"}.fold>.in{padding:0 0 22px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.ext{display:grid;grid-template-columns:auto minmax(0,1fr) 210px;gap:18px;align-items:center;padding-bottom:22px}.ext .ic{width:56px;height:56px}.ext h3{margin:0 0 4px;font-size:17px}.ext p{margin:0;font-size:13.5px;color:var(--mute)}.ext p+p{margin-top:8px}.ext p strong{color:var(--ink)}
+.ext .dl{display:flex;flex-direction:column;gap:8px}.ext .dl a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;border:1px solid var(--line);font-size:14px;font-weight:600;text-decoration:none}.ext .dl a.pri{background:var(--btn);border-color:var(--btn);color:#fff}
+.rules{columns:2;column-gap:40px}.rules>div{break-inside:avoid;font-size:14px;padding:0 0 16px}.rules b{display:block}.rules strong b{display:inline}.aiu{display:block;margin:4px 0;color:var(--mute);font-size:13px}
+footer{margin:40px 0;color:var(--mute);font-size:12.5px}
+.upd{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#14324a;color:#fff;padding:10px 14px;border-radius:10px;z-index:50}.upd button{color:#111;margin-left:8px;border:0;border-radius:6px;padding:4px 10px;cursor:pointer}
+@media(max-width:980px){.grid:not(.list):not(#devCards){grid-template-columns:repeat(3,minmax(0,1fr))}.svc:nth-child(4):before{display:none}.two{grid-template-columns:minmax(0,1fr)}.gnb .wrap{gap:4px 22px;flex-wrap:wrap}.gnb a.m,.gnb summary{min-height:44px;font-size:15px}.gnb{position:static}.gnb details{margin-left:0}.gnb .pop{right:auto;left:0}}
+@media(max-width:640px){.wrap{padding:0 16px}.logo{font-size:15px;line-height:1.3}.logo b{display:block}.top .r{gap:0}.top .r button{padding:4px 8px}.top .r .lb{display:none}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}.hero .tx{padding:24px 0 8px}.hero .art{max-width:380px;margin-left:auto}.grid:not(.list):not(#devCards){grid-template-columns:repeat(2,minmax(0,1fr))}.svc:nth-child(odd):before{display:none}.svc:nth-child(4):before{display:block}.chips{margin:0;order:3;width:100%}.list .svc,#devCards .svc{grid-template-columns:44px minmax(0,1fr)}.list .svc p,#devCards .svc p{grid-column:2}.up{display:none!important}.ext{grid-template-columns:minmax(0,1fr)}.rules{columns:1}.gnb .pop{left:auto;right:auto;max-width:calc(100vw - 32px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="app">
-<aside>
-  <a class="logo" href="#"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f6fe0"/><stop offset="1" stop-color="#9b6cf6"/></linearGradient></defs><rect x="1" y="1" width="24" height="24" rx="7" fill="url(#lg)"/><path d="M6 18 L13 6 L20 18 Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="13" cy="14" r="2" fill="#ffd27a"/></svg><span class="lt"><b>충청남도</b><em>지적업무 AX실험실</em></span></a>
-  <div class="room"><h4>실험실</h4>
-    <a class="on" href="#svc"><i>▦</i>서비스 바로가기</a>
-    <a href="./handbook/"><i>▤</i>AI 지적업무 편람</a>
-    <a href="./briefing/"><i>◉</i>AI 지적업무 이슈 브리핑</a>
-    <a href="./ideas/"><i>＋</i>이거 만들어주세요</a>
-    <a href="#ext"><i>⇩</i>AI 프로그램 추천</a>
-    <a href="#news"><i>✎</i>업데이트 소식</a>
-    <a href="#rules"><i>ⓘ</i>사용 원칙</a>
-  </div>
-  <div class="sp"></div>
-  <a class="help" href="#rules">처음이신가요?<small>설치 없이 브라우저에서 바로 열립니다</small></a>
-</aside>
+<a class="skip" href="#svc">본문 바로가기</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f6fe0"/><stop offset="1" stop-color="#9b6cf6"/></linearGradient></defs><rect x="1" y="1" width="24" height="24" rx="7" fill="url(#lg)"/><path d="M6 18 L13 6 L20 18 Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="13" cy="14" r="2" fill="#ffd27a"/></svg><span><b>충청남도</b> 지적업무 AX실험실</span></a>
+  <div class="r"><span class="lb">토지공간정책과 지적관리팀</span><button type="button" id="big" aria-pressed="false">큰 글씨</button><button type="button" id="dark" aria-pressed="false">어두운 화면</button></div>
+</div></header>
+<nav class="gnb" aria-label="주 메뉴"><div class="wrap">
+  <a class="m on" href="./" aria-current="page">업무 홈</a>
+  <a class="m" href="./handbook/">AI 업무편람</a>
+  <a class="m" href="./briefing/">이슈 브리핑</a>
+  <a class="m" href="./ideas/">이거 만들어주세요</a>
+  <a class="m" href="#rules">사용 원칙</a>
+  <details id="rel"><summary>공공 사이트</summary><div class="pop"><a href="https://www.vworld.kr" target="_blank" rel="noopener"><b>브이월드</b><small>국토교통부 공간정보</small></a><a href="https://www.eum.go.kr" target="_blank" rel="noopener"><b>토지이음</b><small>토지이용계획·고시</small></a><a href="https://kras.chungnam.go.kr/land_info/info/baseInfo/baseInfo.do" target="_blank" rel="noopener"><b>일사편리</b><small>충남 부동산정보 통합열람</small></a><a href="https://cngis.chungnam.go.kr/public/main.do" target="_blank" rel="noopener"><b>충남 공간정보</b><small>충청남도</small></a><a href="https://land.lx.or.kr/myland" target="_blank" rel="noopener"><b>내땅야호</b><small>LX · AI 토지활용 안내</small></a><a href="https://www.law.go.kr" target="_blank" rel="noopener"><b>국가법령정보센터</b><small>법제처</small></a><a href="https://www.data.go.kr" target="_blank" rel="noopener"><b>공공데이터포털</b><small>행정안전부</small></a></div></details>
+</div></nav>
 <main>
+<section class="hero"><div class="wrap">
+  <div class="tx"><h1>주무관님, 어떤 <span>지적업무</span>를<br>시작하시겠어요?</h1>
+    <label class="search" for="q"><input id="q" type="search" placeholder="예: 확정측량, 표본검사, 부담금" aria-label="업무 도구 검색" autocomplete="off"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="9.5" cy="9.500" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="m14.500 14.500 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label>
+    <p class="no">실무 검증용 시제품이며 공식 행정서비스가 아닙니다.</p></div>
+  <svg class="art" viewBox="0 0 560 232" aria-hidden="true">
+<g class="sky"><path d="M60 70h52M44 80h44" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/><path d="M372 38h60M392 49h64" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/></g>
+<path d="M0 150Q70 92 150 132T300 108T440 122T560 98V232H0z" fill="#b9d6f3"/><path d="M0 176Q110 128 220 158T420 146T560 150V232H0z" fill="#8fc4a4"/>
+<g stroke="#fff" stroke-width="2.6" stroke-linejoin="round"><path d="M70 232 132 168 246 162 226 232z" fill="#a9d68c"/><path d="M246 162 352 158 372 232H226z" fill="#f3d983"/><path d="M352 158 462 160 540 232H372z" fill="#92cc86"/><path d="M104 197 236 195M362 192 498 193M300 160 304 232" fill="none"/></g>
+<path d="M246 162 352 158 372 232H226z" fill="none" stroke="#d8433b" stroke-width="3" stroke-dasharray="9 6"/>
+<g fill="#fff" stroke="#d8433b" stroke-width="3"><circle cx="246" cy="162" r="5.5"/><circle cx="352" cy="158" r="5.5"/></g>
+<g><path d="M420 118h70v42h-70z" fill="#fff"/><path d="M412 120 455 92 498 120z" fill="#1f5fd0"/><path d="M447 136h17v24h-17z" fill="#1f5fd0"/><path d="M427 128h13v13h-13zM471 128h13v13h-13z" fill="#a9cdf5"/></g>
+<g fill="#3f9a68"><circle cx="519" cy="134" r="17"/><circle cx="533" cy="146" r="13"/><circle cx="395" cy="145" r="12"/></g><path d="M521 148v18M395 154v10" stroke="#7a5a3c" stroke-width="4"/>
+<g stroke-linecap="round"><path d="M160 134 140 214M160 134 182 214M160 134 162 206" stroke="#d99a2b" stroke-width="5" fill="none"/><rect x="146" y="124" width="28" height="9" rx="3" fill="#27364f"/><rect x="147" y="96" width="26" height="29" rx="5" fill="#f6c445"/><path d="M147 91h26" stroke="#27364f" stroke-width="5"/><circle cx="166" cy="110" r="8" fill="#27364f"/><circle cx="167.500" cy="109" r="3.600" fill="#8fc7ff"/></g>
+<path d="M176 109 346 154" stroke="#d8433b" stroke-width="1.6" opacity=".7"/>
+<g transform="translate(272 52)"><path d="M-22 0h44" stroke="#27364f" stroke-width="4" stroke-linecap="round"/><path d="M-32-5h20M12-5h20" stroke="#5f7aa8" stroke-width="3" stroke-linecap="round"/><path d="M-22-4v4M22-4v4" stroke="#27364f" stroke-width="3"/><rect x="-11" y="-5" width="22" height="12" rx="5" fill="#27364f"/><circle cy="10" r="4.500" fill="#1f5fd0"/></g></svg>
+</div></section>
 <div class="wrap">
-  <div class="dept" style="position:relative;right:auto;top:auto;text-align:right">충청남도 토지공간정책과 지적관리팀</div>
-  <section class="hero">
-    <p class="hi">주무관님,</p>
-    <h1>오늘 어떤 지적업무를<br><span>함께 해볼까요?</span></h1>
-    <p>측량 성과검사부터 개발부담금 산정까지, 지적업무에 맞춘 AI·디지털 도구를 한곳에 모았습니다.</p>
-    <div style="margin:0 0 18px;padding:10px 14px;border-radius:10px;background:var(--soft);color:var(--blue);font-size:14px"><strong>실무 검증용 시제품이며 공식 행정서비스가 아닙니다.</strong></div>
-    <div class="search"><div class="in">
-      <div class="bar"><span>● 설치 없이 브라우저에서 실행 · 자료는 각자 기기 안에만 저장</span><span>PC · 휴대폰</span></div>
-      <label for="q"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="찾는 업무를 입력하세요 (예: 확정측량, 표본검사, 부담금)" autocomplete="off"></label>
-      <div class="chips" id="chips"></div>
-    </div></div>
-  </section>
-
-  <h2 id="svc">서비스 바로가기</h2>
-  <p class="sub">카드를 누르면 새 창에서 열립니다(‘AI 지적업무 편람’은 편람 방으로 이동). 휴대폰에서는 열린 화면에서 ‘홈 화면에 추가’로 앱처럼 쓸 수 있습니다.</p>
+  <div class="hd" id="svc"><h2>업무 바로가기</h2><div class="chips" id="chips"></div><div class="vw x"><button type="button" data-v="icon" aria-pressed="true">아이콘형</button><button type="button" data-v="list" aria-pressed="false">목록형</button></div></div>
   <div class="grid" id="grid"></div>
-  <details id="ext"><summary>유용한 AI 프로그램 추천 <span class="tag">1</span><span class="toggleDev" aria-hidden="true"></span></summary>
+  <div class="two">
+    <section aria-labelledby="bt"><div class="hd"><h2 id="bt">이슈 브리핑</h2><span class="sub" id="bd" style="margin:0"></span><a class="more x" href="./briefing/">브리핑 전체 보기</a></div><div class="rows" id="brief"></div></section>
+    <section aria-labelledby="news"><div class="hd" style="min-height:39px"><h2 id="news">업데이트 소식</h2></div><div class="rows" id="newsList"></div></section>
+  </div>
+  <div class="folds">
+  <details id="ext" class="fold"><summary>유용한 AI 프로그램 추천 <span class="tag">1</span></summary>
   <p class="sub">실험실에서 만든 도구가 아니라, 업무에 함께 쓸 수 있는 외부 프로그램의 공식 배포처를 안내합니다.</p>
   <div class="ext">
     <svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><rect x="16" y="6" width="30" height="38" rx="4" fill="#b9c8e6"/><rect x="9" y="12" width="30" height="38" rx="4" fill="#eef2f8" stroke="#c7d0e0"/><path d="M15 21h18M15 27h18M15 33h11" stroke="#7f93b8" stroke-width="2.4" stroke-linecap="round"/><circle cx="40" cy="41" r="11" fill="#2f5fd0"/><path d="M40 35v10m-4.5-4 4.5 4.5 4.5-4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -165,17 +140,8 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
     </div>
   </div>
   </details>
-
-  <details id="developing"><summary>개발 중 프로그램 <span id="devNum" class="tag"></span><span class="toggleDev" aria-hidden="true"></span></summary><div class="grid" id="devCards"></div></details>
-
-
-  <h2 id="news">업데이트 소식</h2>
-  <p class="sub">실험실에 새로 올라오거나 바뀐 도구입니다.</p>
-  <div class="news" id="newsList"></div>
-
-  <h2 id="rules">사용 원칙</h2>
-  <p class="sub">모든 도구에 공통으로 적용됩니다.</p>
-  <div class="rules">
+  <details id="developing" class="fold"><summary>개발 중 프로그램 <span id="devNum" class="tag"></span></summary><div class="in"><div id="devCards"></div></div></details>
+  <details id="rules" class="fold"><summary>사용 원칙</summary><div class="in"><div class="rules">
     <div><b>설치 없이 실행</b>크롬·엣지 브라우저에서 주소만 열면 됩니다. 서버나 계정이 필요 없습니다.</div>
     <div><b>자료는 내 기기 안에</b>입력한 자료는 쓰는 PC·휴대폰 브라우저에만 저장되고 실험실 서버로 보내지 않습니다. 다만 <strong>외부 서비스와 연결되는 기능</strong>(아래 ‘AI 이용 안내’, 흐름도의 브이월드 지번 조회)은 그 기능을 쓸 때만 해당 기관·회사로 전송됩니다. 각 도구의 ‘백업 저장(파일 저장)’으로 주기적으로 보관하십시오.</div>
     <div><b>결과는 검토 보조용</b>판정·산정·판독 결과는 업무 참고용이며, 최종 판단과 결재는 담당자가 합니다. 개인정보(주민번호·연락처)는 입력하지 마십시오.</div>
@@ -183,37 +149,11 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
     <div><b>AI 보안수칙</b>① 개인정보·비공개·보안 자료는 외부 AI에 넣지 않기 ② 외부 AI 계정은 모델 개선(학습)·기록 보관 끄기, 연결된 앱·커넥터 해제, 2단계 인증 ③ 업무 사용은 기관 정보보안 규정과 승인된 AI 이용 범위 안에서(국가정보원 「AI보안 가이드북」).</div>
     <div><b>오류 신고·정정</b>도구의 오류나 틀린 결과는 <strong>충청남도 토지공간정책과 지적관리팀</strong>으로 알려 주십시오. 도구 결과는 법적 효력이 없으며, <strong>지적공부 등록사항의 정정</strong>은 관할 시·군 지적부서에 신청합니다(「공간정보의 구축 및 관리 등에 관한 법률」 제84조).</div>
     <div><b>방문 집계</b>외부 방문자 집계는 <strong>기관 승인 전까지 사용하지 않습니다.</strong> 이 사이트는 쿠키를 쓰지 않으며 입력 자료를 서버로 보내지 않습니다.</div>
+  </div></div></details>
   </div>
-
   <footer>충청남도 토지공간정책과 지적관리팀 · 지적업무 AX실험실 · <b>시범 운영 업무지원 도구</b>(결과는 담당자 확인 후 사용) · 개선 의견은 지적관리팀으로 전해 주십시오. · <span id="ver">버전 2026.12.26</span><br>이용 통계 · Google Apps Script에 방문·기능 사용 횟수와 기기 유형을 전송하며, 일별 방문 구분을 위해 기기에 날짜를 저장합니다. 지번·소유자·인증키는 통계에서 제외합니다. · <a href="https://docs.google.com/spreadsheets/d/1uRemAdOp4yngEMvWdQEYESZeXwOdGJlJ8dSBuErpMbo/edit#gid=1489002518" target="_blank" rel="noopener noreferrer">관리자 이용통계</a></footer>
   <div id="upd" class="upd" role="status" hidden>새 버전이 적용되었습니다. <button type="button" onclick="location.reload()">새로고침</button></div>
-</div>
-</main>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="qg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f6fe0"/><stop offset="1" stop-color="#9b6cf6"/></linearGradient></defs></svg>
-<nav class="qbar" id="rel" aria-label="관련 공공 사이트(새 창)">
-  <button type="button" class="qa" data-d="-1" aria-label="목록 위로">▲</button>
-  <div class="qh">공공 사이트<small>새 창으로 열림</small></div>
-  <div class="ql">
-    <a href="https://www.vworld.kr" target="_blank" rel="noopener" title="브이월드 · 국토교통부 공간정보 (새 창)"><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z"/></svg></span>브이월드</a>
-    <a href="https://www.eum.go.kr" target="_blank" rel="noopener" title="토지이음 · 토지이용계획·고시 (새 창)"><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4 3.5 8.5 12 13l8.5-4.5L12 4z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5"/><path d="m3.5 16.2 8.5 4.3 8.5-4.3"/></svg></span>토지이음</a>
-    <a href="https://kras.chungnam.go.kr/land_info/info/baseInfo/baseInfo.do" target="_blank" rel="noopener" title="일사편리 · 충남 부동산정보 통합열람 (새 창)"><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.2"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/></svg></span>일사편리</a>
-    <a href="https://cngis.chungnam.go.kr/public/main.do" target="_blank" rel="noopener" title="충남 공간정보 · 충청남도 (새 창)"><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg></span>충남 공간정보</a>
-    <a href="https://land.lx.or.kr/myland" target="_blank" rel="noopener" title="내땅야호 · LX · AI 토지활용 안내 (새 창)"><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5 9.5 11l3.5 5 2.5-3.5L20 19.5z"/><path d="M17 3.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></span>내땅야호</a>
-    <a href="https://www.law.go.kr" target="_blank" rel="noopener" title="국가법령정보센터 · 법제처 (새 창)"><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v15.5M7 19.5h10M5 7.5h14M7.5 7.5 5 13.5a2.6 2.6 0 0 0 5 0L7.5 7.5zM16.5 7.5 14 13.5a2.6 2.6 0 0 0 5 0l-2.5-6z"/></svg></span>국가법령정보</a>
-    <a href="https://www.data.go.kr" target="_blank" rel="noopener" title="공공데이터포털 · 행정안전부 (새 창)"><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/></svg></span>공공데이터포털</a>
-  </div>
-  <button type="button" class="qa" data-d="1" aria-label="목록 아래로">▼</button>
-</nav>
-<script>document.querySelectorAll('.qbar .qa').forEach(b=>b.onclick=()=>{const l=document.querySelector('.qbar .ql');if(l.scrollHeight>l.clientHeight+2)l.scrollBy({top:+b.dataset.d*140,behavior:'smooth'});else window.scrollTo({top:+b.dataset.d>0?document.body.scrollHeight:0,behavior:'smooth'})})</script>
-</div>
-
-<template id="ic-handbook"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="e1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f5b42a"/></linearGradient><linearGradient id="e2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb0ff"/><stop offset="1" stop-color="#3a6fe0"/></linearGradient></defs><rect x="12" y="8" width="30" height="40" rx="4" fill="url(#e2)"/><rect x="9" y="10" width="30" height="40" rx="4" fill="url(#e1)"/><rect x="9" y="10" width="6" height="40" rx="3" fill="#e39b14"/><g stroke="#a86800" stroke-width="1.6" stroke-linecap="round"><path d="M18 20h15M18 26h12M18 32h14"/></g><circle cx="40" cy="40" r="9" fill="#fff" stroke="#8b5cf6" stroke-width="2.5"/><path d="M36.5 40.5l2.5 2.5 4.5-5" fill="none" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></template>
-<template id="ic-briefing"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="f1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb199"/><stop offset="1" stop-color="#ff6b4a"/></linearGradient></defs><rect x="6" y="11" width="38" height="36" rx="4" fill="#eef2f8" stroke="#c7d0e0"/><rect x="11" y="16" width="16" height="12" rx="2" fill="#b9c8e6"/><path d="M31 17h9M31 22h9M31 27h6M11 33h29M11 38h22" stroke="#aab6cc" stroke-width="2.2" stroke-linecap="round"/><circle cx="43" cy="14" r="9" fill="url(#f1)"/><path d="M43 9.5v5l3 2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M9 47c5-4 12-4 17 0" stroke="#ffd27a" stroke-width="0" /></svg></template>
-<template id="ic-landflow"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="lf13" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#64b5fa"/><stop offset="1" stop-color="#3155c4"/></linearGradient></defs><rect x="2" y="2" width="52" height="52" rx="14" fill="url(#lf13)"/><path d="M28 20v8H15v8m13-8h13v8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="10" width="20" height="11" rx="3" fill="white"/><rect x="8" y="35" width="14" height="11" rx="3" fill="#98f5da"/><rect x="34" y="35" width="14" height="11" rx="3" fill="#ffdf81"/></svg></template>
-<template id="ic-devcharge"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb0ff"/><stop offset="1" stop-color="#3a6fe0"/></linearGradient><linearGradient id="a2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f4a62a"/></linearGradient></defs><rect x="9" y="6" width="30" height="40" rx="4" fill="#e9eef8"/><rect x="9" y="6" width="30" height="9" rx="4" fill="url(#a1)"/><rect x="14" y="20" width="20" height="3" rx="1.5" fill="#b9c6de"/><rect x="14" y="26" width="14" height="3" rx="1.5" fill="#b9c6de"/><rect x="14" y="32" width="17" height="3" rx="1.5" fill="#b9c6de"/><circle cx="38" cy="38" r="12" fill="url(#a2)"/><circle cx="38" cy="38" r="12" fill="none" stroke="#d88a12" stroke-width="1.5"/><text x="38" y="43" text-anchor="middle" font-size="14" font-weight="700" fill="#8a4b00" font-family="Malgun Gothic,sans-serif">₩</text><ellipse cx="34" cy="31" rx="4" ry="2" fill="#fff6d6" opacity=".7"/></svg></template>
-<template id="ic-ledger"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="b1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd36b"/><stop offset="1" stop-color="#f2b02e"/></linearGradient></defs><rect x="10" y="7" width="34" height="42" rx="4" fill="url(#b1)"/><rect x="10" y="7" width="7" height="42" rx="3" fill="#e09a17"/><g fill="#9a6200"><circle cx="13.5" cy="14" r="1.6"/><circle cx="13.5" cy="22" r="1.6"/><circle cx="13.5" cy="30" r="1.6"/><circle cx="13.5" cy="38" r="1.6"/></g><rect x="21" y="14" width="18" height="12" rx="2" fill="#fff8e1"/><path d="M23 23l4-5 4 3 5-5" fill="none" stroke="#3a6fe0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="21" y="31" width="16" height="2.5" rx="1.2" fill="#fff3c8"/><rect x="21" y="36" width="11" height="2.5" rx="1.2" fill="#fff3c8"/></svg></template>
-<template id="ic-field"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="c1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd8ff"/><stop offset="1" stop-color="#d9f2ff"/></linearGradient><linearGradient id="c2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ccf7a"/><stop offset="1" stop-color="#3f9c48"/></linearGradient></defs><rect x="6" y="10" width="44" height="34" rx="5" fill="#2f3b52"/><rect x="9" y="13" width="38" height="28" rx="3" fill="url(#c1)"/><path d="M9 33 L20 24 L28 30 L36 22 L47 31 L47 41 L9 41 Z" fill="url(#c2)"/><path d="M14 38 L26 27 L40 35" fill="none" stroke="#ff4d4d" stroke-width="2.2" stroke-dasharray="3 2"/><circle cx="26" cy="27" r="2.4" fill="#fff" stroke="#ff4d4d" stroke-width="1.5"/><circle cx="40" cy="18" r="3.5" fill="#ffd34d"/><rect x="20" y="6" width="16" height="6" rx="2" fill="#2f3b52"/></svg></template>
-<template id="ic-inspect"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="d1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9b6ff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect x="8" y="6" width="30" height="40" rx="3" fill="#f3f5fb" stroke="#c7cfe0"/><path d="M13 14h20M13 20h14M13 26h18" stroke="#c0c9db" stroke-width="2.4" stroke-linecap="round"/><path d="M13 34l4 4 6-8" fill="none" stroke="#2fb36b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="33" r="10" fill="#fff" fill-opacity=".55" stroke="url(#d1)" stroke-width="4"/><path d="M43 40l7 7" stroke="#6b3fd6" stroke-width="5" stroke-linecap="round"/><text x="36" y="37" text-anchor="middle" font-size="10" font-weight="700" fill="#6b3fd6" font-family="Arial,sans-serif">AI</text></svg></template>
+</div></main>
 
 <script>
 {
@@ -239,6 +179,16 @@ const NEWS=[
  {d:'2026-11-09',t:'AI 지적측량 표본검사 v0.4(브라우저 단독형)',s:'설치·서버 없이 도면 판독, 정밀 판단 기능은 준비 중',id:'inspect'},
  {d:'2026-11-08',t:'지적확정측량 현장지원 웹앱 공개',s:'현장사진 경계 표시와 현지사진 보고서 자동 작성',id:'field'}
 ];
+const IC={
+ handbook:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6" fill="none"/>',
+ briefing:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2h-3M7 9h7M7 12.500h7M7 16h4" fill="none"/>',
+ landflow:'<rect x="8.500" y="3" width="7" height="5" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/><rect x="14" y="16" width="7" height="5" rx="1"/><path d="M12 8v4M6.500 16v-4h11v4" fill="none"/>',
+ devcharge:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01" fill="none"/>',
+ ledger:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9.500 9v11M4 14.500h16" fill="none"/>',
+ field:'<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><path d="M8 16l3-5 5 1.500-1 4z" fill="none"/>',
+ inspect:'<path d="M5 3h10l3 3v6M5 3v18h6" /><circle cx="15.500" cy="16" r="4"/><path d="m18.500 19 2.500 2.500M8 8h6M8 12h3" fill="none"/>',
+ plus:'<path d="M12 5v14M5 12h14" fill="none"/>'},ico=k=>`<span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24">${IC[k]}</svg></span>`;
+const SHORT={handbook:'업무별 AI 노트북 10개',briefing:'매일 아침 충남·직무 동향',landflow:'분할·합병 이력을 흐름도로',devcharge:'부과 판정·산정·징수 대장',hwakjeong:'측량 내역·수수료 연도 비교',field:'현장사진 경계 표시·보고서',inspect:'측량결과도 검토 후보 추출'};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cats=['전체',...new Set(SVC.map(s=>s.cat))];let cat='전체';
@@ -247,18 +197,35 @@ function render(){const q=$('#q').value.trim().toLowerCase();
   const list=SVC.filter(s=>(cat==='전체'||s.cat===cat)&&(!q||(s.t+' '+s.d+' '+s.kw).toLowerCase().includes(q)));
   const dev=s=>s.id==='devcharge'||s.id==='inspect',pending=list.filter(dev),panel=$('#developing');
   panel.hidden=!pending.length;panel.open=!!pending.length&&!!(q||cat!=='전체');$('#devNum').textContent=pending.length;
-  const card=s=>`<a class="svc" href="${esc(s.url)}"${s.inner?'':' target="_blank" rel="noopener"'} aria-label="${esc(s.t)}${s.inner?' 방으로 이동':' 새 창에서 열기'}">${document.getElementById('ic-'+s.ic).innerHTML}<span class="go" aria-hidden="true">${s.inner?'→':'↗'}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="meta">${s.tags.map(t=>`<span class="tag${/시범/.test(t)?' t':/휴대폰|현장/.test(t)?' m':''}">${esc(t)}</span>`).join('')}<span class="tag" style="background:none;color:var(--mute);font-weight:400">${esc(s.up.slice(5).replace('-','.'))} 갱신</span></div></a>`;
+  const card=s=>`<a class="svc" href="${esc(s.url)}" title="${esc(s.d)}"${s.inner?'':' target="_blank" rel="noopener"'} aria-label="${esc(s.t)}${s.inner?'':' 새 창에서 열기'}">${ico(s.ic)}<h3>${esc(s.t)}</h3><p>${esc(SHORT[s.id])}</p><span class="up">${esc(s.up.slice(5).replace('-','.'))} 갱신</span></a>`;
   $('#devCards').innerHTML=pending.map(card).join('');
   $('#grid').innerHTML=list.length?list.filter(s=>!dev(s)).map(card).join('')+(!q&&cat==='전체'?SLOT:''):`<div class="empty">‘${esc(q)}’에 맞는 도구가 없습니다. 다른 낱말로 찾아보십시오.</div>`}
 /* 빈 칸: 도·시군 공무원이 앞으로 채울 자리(아이디어 접수 방으로 연결) */
-const SLOT='<a class="svc slot" href="./ideas/"><span class="plus" aria-hidden="true">＋</span><h3>다음 서비스 자리</h3><p>앞으로 도와 시·군 업무 담당자가 함께 만들어 채워 갈 자리입니다. 업무에 필요한 도구가 있으면 알려 주십시오.</p><div class="meta"><span class="tag">이거 만들어주세요</span><span class="tag">도·시군 함께</span></div></a>';
+const SLOT=`<a class="svc slot" href="./ideas/">${ico('plus')}<h3>다음 서비스 자리</h3><p>필요한 도구를 제안해 주세요</p><span class="up"></span></a>`;
 $('#q').addEventListener('input',render);
-$('#newsList').innerHTML=NEWS.map(n=>{const s=SVC.find(x=>x.id===n.id)||{url:n.url||'#',cat:n.cat||'바로가기',inner:true};return `<a href="${esc(s.url)}"${s.inner?'':' target="_blank" rel="noopener"'}><span class="tag${s.trial?' t':''}">${esc(s.cat)}</span><span><b>${esc(n.t)}</b><br><span style="color:var(--mute);font-size:13px">${esc(n.s)}</span></span><span class="d">${esc(n.d.slice(5).replace('-','.'))}</span></a>`}).join('');
+$('#newsList').innerHTML=NEWS.slice(0,5).map(n=>{const s=SVC.find(x=>x.id===n.id)||{url:n.url||'#',inner:true};return `<a href="${esc(s.url)}"${s.inner?'':' target="_blank" rel="noopener"'}><b>${esc(n.t)}</b><span class="d">${esc(n.d.slice(5).replace('-','.'))}</span></a>`}).join('');
 chips();render();
 /* 메뉴·소식에서 '유용한 AI 프로그램 추천'으로 이동하면 펼쳐서 보여 줌 */
 const openExt=()=>{const x=$('#ext');x.open=true;x.scrollIntoView()};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#ext"]');if(a){e.preventDefault();history.replaceState(null,'','#ext');openExt()}});
 if(location.hash==='#ext')openExt();
+const openRules=()=>{const x=$('#rules');x.open=true;x.scrollIntoView()};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#rules"]');if(a){e.preventDefault();history.replaceState(null,'','#rules');openRules()}else if(e.target.closest('a[href="#rel"]')){e.preventDefault();$('#rel').open=true;$('#rel').scrollIntoView({block:'center'})}else if(!e.target.closest('#rel'))$('#rel').open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#rel').open){$('#rel').open=false;$('#rel summary').focus()}});
+if(location.hash==='#rules')openRules();
+/* 화면 설정(이 브라우저에만 기억) */
+const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem('ax-ui-'+k);localStorage.setItem('ax-ui-'+k,v)}catch{return null}};
+const root=document.documentElement,press=(b,v)=>b.setAttribute('aria-pressed',v);
+const big=v=>{root.classList.toggle('big',v);press($('#big'),v)},dark=v=>{root.style.colorScheme=v?'dark':'light';press($('#dark'),v)};
+big(mem('big')==='1');const dm=mem('dark');dark(dm===null?matchMedia('(prefers-color-scheme:dark)').matches:dm==='1');
+$('#big').onclick=()=>{const v=!root.classList.contains('big');big(v);mem('big',v?'1':'0')};
+$('#dark').onclick=()=>{const v=$('#dark').getAttribute('aria-pressed')!=='true';dark(v);mem('dark',v?'1':'0')};
+const view=v=>{$('#grid').classList.toggle('list',v==='list');document.querySelectorAll('.vw button').forEach(b=>press(b,b.dataset.v===v))};
+view(mem('view')==='list'?'list':'icon');document.querySelectorAll('.vw button').forEach(b=>b.onclick=()=>{view(b.dataset.v);mem('view',b.dataset.v)});
+/* 최근 이슈 브리핑 제목(직무 동향 먼저) */
+fetch('./briefing/data/index.json',{cache:'no-cache'}).then(r=>r.json()).then(a=>{const e=a[0],k=e.date.replace(/-/g,'');$('#bd').textContent=e.date.slice(5).replace('-','.')+' 게시';
+ const L=e.titles.map(([n,t])=>[/직무/.test(n)?'직무':'충남',t]),pick=[...(L.find(x=>x[0]==='직무')?.[1]||[]).slice(0,3).map(t=>['직무',t]),...(L.find(x=>x[0]==='충남')?.[1]||[]).slice(0,2).map(t=>['충남',t])];
+ $('#brief').innerHTML=pick.map(([c,t])=>`<a href="./briefing/#${esc(k)}"><span class="tag">${c}</span><b>${esc(t)}</b></a>`).join('')}).catch(()=>{$('#brief').innerHTML='<div class="empty">브리핑을 불러오지 못했습니다.</div>'});
 const APP_VER='2026.12.26';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
   const hadCtl=!!navigator.serviceWorker.controller;
