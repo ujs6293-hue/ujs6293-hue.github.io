@@ -14,6 +14,7 @@
 | PptxGenJS | 4.0.1 | `landflow/lib/pptxgen.bundle.js` | MIT (`landflow/lib/LICENSE-pptxgenjs.txt`) | github.com/gitbrent/PptxGenJS |
 | JSZip | 3.10.1 | `jijeok-field/vendor/jszip.min.js` | MIT 또는 GPLv3 중 선택(MIT 적용) (`vendor/LICENSE-jszip.md`) | github.com/Stuk/jszip |
 | SheetJS(xlsx) | 0.18.5 | `landflow/lib/`, `chungnam-devcharge/vendor/`, `hwakjeong-survey-manager-web2/vendor/` | Apache-2.0 (`LICENSE-sheetjs.txt`) | GitHub SheetJS/sheetjs 태그 v0.18.5의 dist. **알려진 취약점 CVE-2023-30533(0.19.3 미만), CVE-2024-22363(0.20.2 미만) 해당** — 상위 판은 GitHub에 없고 SheetJS 자체 배포처(cdn.sheetjs.com)에만 있어 이 환경에서 받지 못함 |
+| Leaflet | 1.9.4 | `landflow/lib/leaflet.js`, `leaflet.css` | BSD-2-Clause (`LICENSE-leaflet.txt`) | npm leaflet@1.9.4의 dist(js 끝의 sourceMappingURL 한 줄만 제거) |
 | jsPDF | 2.5.1 | `landflow/lib/jspdf.umd.min.js` | MIT (`LICENSE-jspdf.txt`) | GitHub parallax/jsPDF 태그 v2.5.1의 dist |
 | proj4js | 2.9.2 | `jijeok-field/vendor/proj4.js` | MIT (`LICENSE-proj4.md`) | GitHub proj4js/proj4js 태그 2.9.2의 dist |
 | PptxGenJS | 3.12.0 | `jijeok-field/vendor/pptxgen.bundle.js` | MIT (`LICENSE-pptxgenjs.txt`) | GitHub gitbrent/PptxGenJS 태그 v3.12.0의 dist |
@@ -34,7 +35,7 @@
 
 | 서비스 | 용도 | 이용 조건 |
 |---|---|---|
-| 브이월드(국토교통부) API | 토지이동이력·주소 검색·항공사진 | 사용자 본인 인증키, 브이월드 이용약관 |
+| 브이월드(국토교통부) API | 토지이동이력·주소 검색·항공사진·연속지적도·배경지도 | 사용자 본인 인증키, 브이월드 이용약관 |
 | Google 노트북(NotebookLM/Gemini) | AI 지적업무 편람 | Google 계정·공유 설정, Google 약관 |
 | 언론사 기사 링크 | 이슈 브리핑 출처 | 제목·요약·링크만 게재, 본문 전재 없음(저작권 기준은 **확인 필요**) |
 | (중지) Anthropic·OpenAI API, Abacus 방문 집계 | 외부 AI 연혁 정리, 방문 집계 | 시·군 배포판에서 기관 승인 전까지 사용 안 함 |

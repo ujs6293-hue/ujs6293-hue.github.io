@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://api.vworld.kr; connect-src https://script.google.com/macros/s/AKfycbz4pbyOl_CMERrK47uMWpJ7sGZKU22f0Cq9JmOnurNFxPoljcaW0xlm-LY1c9TX748Org/exec https://script.googleusercontent.com/macros/echo 'self' https://api.vworld.kr; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; frame-src https://embed.diagrams.net; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://api.vworld.kr; connect-src https://script.google.com/macros/s/AKfycbz4pbyOl_CMERrK47uMWpJ7sGZKU22f0Cq9JmOnurNFxPoljcaW0xlm-LY1c9TX748Org/exec https://script.googleusercontent.com/macros/echo 'self' https://api.vworld.kr; img-src 'self' data: blob: https://api.vworld.kr; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; frame-src https://embed.diagrams.net; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script src="/ax-check.js"></script>
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="지번 하나로 토지이동 연혁을 계보도로 — 전산 이력 자동 불러오기, 사정 이후 연혁 직접 기재, 엑셀·한글 보고서 내보내기">
@@ -11,6 +11,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H">
 <style>
 /* VOICE work — 지적 담당자가 매일 쓰는 실무 도구
    IDEA 토지대장 연혁란을 지번별 노선(레인)으로 펼친 계보도
@@ -297,6 +298,20 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
 #chartBand:not(.full){max-width:none;padding-left:max(1.5vw,12px,env(safe-area-inset-left,0px));padding-right:max(1.5vw,12px,env(safe-area-inset-right,0px))}
 
 .legacy{background:#FFF6E5;border:1px solid #F0C48A;color:#6b3d00;border-radius:10px;padding:10px 14px;margin:0 0 10px;font-size:14px;line-height:1.6}.legacy .lgb{display:inline-flex;gap:6px;margin-left:8px;flex-wrap:wrap}.legacy button{min-height:32px;padding:4px 10px;font-size:13px}
+/* 위치 지도 */
+.stgrid.on{display:grid;grid-template-columns:minmax(0,3fr) minmax(300px,2fr);gap:12px}
+.lfmap{display:flex;flex-direction:column;gap:8px;border:1px solid var(--rule);border-radius:8px;padding:10px;background:var(--panel)}
+.lfh{display:flex;justify-content:space-between;align-items:center;gap:8px}.lfh small{font-weight:400;color:var(--mute)}
+.lfmsg{margin:0;font-size:13px}.lfmsg:empty{display:none}.lfmsg.bad{color:var(--t5)}.lfmsg.warn{color:var(--warn)}
+.lfbox{flex:1 1 300px;min-height:300px;border-radius:6px;background:var(--bg);border:1px solid var(--rule);isolation:isolate;overflow:hidden}
+.lfreg{display:flex;gap:6px}.lfreg input{flex:1;font:inherit;padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+.lflist{max-height:130px;overflow:auto;font-size:13px}.lflist:empty{display:none}.lflist p{margin:0 0 6px}.lflist p button{min-height:26px;padding:1px 8px;font-size:12.5px;margin:0 4px 4px 0}
+.lflist .no b{color:var(--mute)}.lflist .no button{border-style:dashed}.lflist .er b{color:var(--t5)}
+.lfnote{margin:0;font-size:12px;color:var(--mute)}.lfnote b{color:var(--warn)}
+#mapBtn.on{background:var(--mainSoft);color:var(--main);border-color:var(--main)}
+.leaflet-tooltip.lflab{background:rgba(255,255,255,.88);border:0;box-shadow:none;color:#14161a;padding:0 4px;font:700 12px "IBM Plex Sans KR","Malgun Gothic",sans-serif}.leaflet-tooltip.lflab:before{display:none}
+@media(max-width:1100px){.stgrid.on{grid-template-columns:minmax(0,1fr)}.lfbox{flex-basis:360px;min-height:360px}}
+@media(max-width:700px){.ovl{left:8px;right:8px;flex-wrap:wrap;justify-content:flex-end}}
 </style>
 
 <section class="hero">
@@ -448,7 +463,17 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
    <div class="wr">
     <div class="legend" id="legend"></div>
     <details class="tip"><summary>그림에서 바로 고치는 방법</summary><p class="help" style="margin:4px 0 0">상자를 누르면 칸 안에서 바로 고칩니다(Tab 다음 칸 · Enter 확정). <b>분할→ (Ctrl+→)</b> 같은 분할에 옆 필지 추가 · <b>이동↓ (Ctrl+↓)</b> 사유를 골라 아래로 다음 이동(지목변경·분할·등록전환·합병 등) · <b>✕ 또는 Ctrl+Delete</b> 지우기 · <b>가로줄은 위아래, 세로줄은 좌우로 끌어</b> 줄 위치 조정 · <b>빈 곳을 끌면 범위 선택</b>(Shift+클릭 추가) → 붙이기·간격 같게 · 선택 후 ←→ 미세 이동 · 마우스 휠 확대·축소 · 화면 이동은 스페이스+끌기 또는 휠 버튼 끌기</p></details>
-    <div class="pbar" id="polishBar" hidden></div><div class="stage" id="stage"><div class="ovl"><button id="addRoot" title="새 지번 상자를 추가합니다">＋ 지번</button><button id="fsDn" title="상자 글자 작게">가−</button><button id="fsUp" title="상자 글자 크게">가＋</button><button id="gapBtn" title="상자 사이 가로·세로 간격">간격</button><button id="fit" title="켜 두면 상자가 늘어날 때 자동으로 한 화면에 맞춥니다">자동 맞춤</button><button id="fullBtn" title="흐름도를 화면 가득 크게 봅니다">⛶ 전체화면</button></div><div class="gap" id="gapPanel" hidden><label>가로 간격<input type="range" id="gH" min="12" max="200" step="4"><span id="gHv"></span></label><label>세로 간격<input type="range" id="gV" min="30" max="220" step="5"><span id="gVv"></span></label><label style="grid-template-columns:auto 1fr"><input type="checkbox" id="autoGap"> 상자를 더하면 간격 자동 맞춤</label><button id="gapReset">기본값</button></div><div class="canvas" id="canvas"></div><div id="mqBox" class="mq" hidden></div><div class="selbar" id="selBar" hidden><b><span id="selN">0</span>개 선택</b><button data-sop="pack" title="고른 상자를 왼쪽 상자 옆으로 바짝 붙입니다">⇤ 붙이기</button><button data-sop="even" title="줄마다 양끝 상자는 두고 사이 간격을 같게">↔ 간격 같게</button><label>간격<input id="selGap" type="number" min="0" max="300" step="2" value="16">px</label><button data-sop="gap" title="입력한 간격으로 나란히">맞추기</button><button data-sop="line" title="맨 위 상자에 맞춰 세로로 일직선">⇕ 세로 일직선</button><button data-sop="reset" title="고른 상자만 처음 위치로">처음 위치</button><button data-sop="clear" title="선택 해제 (Esc)">✕</button></div><div class="ed" id="ed" hidden></div></div>
+    <div class="pbar" id="polishBar" hidden></div><div class="stgrid" id="stgrid"><div class="stage" id="stage"><div class="ovl"><button id="mapBtn" aria-pressed="false" title="흐름도의 지번을 현재 연속지적도 위에서 봅니다(시범)">🗺 위치 지도</button><button id="addRoot" title="새 지번 상자를 추가합니다">＋ 지번</button><button id="fsDn" title="상자 글자 작게">가−</button><button id="fsUp" title="상자 글자 크게">가＋</button><button id="gapBtn" title="상자 사이 가로·세로 간격">간격</button><button id="fit" title="켜 두면 상자가 늘어날 때 자동으로 한 화면에 맞춥니다">자동 맞춤</button><button id="fullBtn" title="흐름도를 화면 가득 크게 봅니다">⛶ 전체화면</button></div><div class="gap" id="gapPanel" hidden><label>가로 간격<input type="range" id="gH" min="12" max="200" step="4"><span id="gHv"></span></label><label>세로 간격<input type="range" id="gV" min="30" max="220" step="5"><span id="gVv"></span></label><label style="grid-template-columns:auto 1fr"><input type="checkbox" id="autoGap"> 상자를 더하면 간격 자동 맞춤</label><button id="gapReset">기본값</button></div><div class="canvas" id="canvas"></div><div id="mqBox" class="mq" hidden></div><div class="selbar" id="selBar" hidden><b><span id="selN">0</span>개 선택</b><button data-sop="pack" title="고른 상자를 왼쪽 상자 옆으로 바짝 붙입니다">⇤ 붙이기</button><button data-sop="even" title="줄마다 양끝 상자는 두고 사이 간격을 같게">↔ 간격 같게</button><label>간격<input id="selGap" type="number" min="0" max="300" step="2" value="16">px</label><button data-sop="gap" title="입력한 간격으로 나란히">맞추기</button><button data-sop="line" title="맨 위 상자에 맞춰 세로로 일직선">⇕ 세로 일직선</button><button data-sop="reset" title="고른 상자만 처음 위치로">처음 위치</button><button data-sop="clear" title="선택 해제 (Esc)">✕</button></div><div class="ed" id="ed" hidden></div></div>
+  <aside class="lfmap" id="lfMap" aria-label="위치 지도" hidden>
+   <div class="lfh"><b>위치 지도 <small>시범</small></b><span class="tools"><button type="button" id="lfAll">전체 보기</button><button type="button" id="lfX" aria-label="위치 지도 닫기">✕</button></span></div>
+   <p class="lfmsg" id="lfMsg" role="status"></p>
+   <button type="button" class="pri" id="lfKey" hidden>인증키 넣는 곳으로 이동</button>
+   <form id="lfReg" class="lfreg" autocomplete="off" hidden><input id="lfRegI" aria-label="지도에 표시할 지역" placeholder="예) 홍북읍 신경리"><button class="pri">지역 지정</button></form>
+   <div class="lfbox" id="lfBox"></div>
+   <p class="lfmsg bad" id="lfTile" hidden>배경지도 그림을 불러오지 못했습니다. 인증키의 활용 API(WMTS)와 서비스 URL, 행정망 차단 여부를 확인하세요.</p>
+   <div class="lflist" id="lfList"></div>
+   <p class="lfnote"><b>연속지적도는 참고용이며 측량성과가 아닙니다.</b> 경계 판단에 쓰지 마세요. 지도를 여는 동안 지번·인증키·보고 있는 위치가 브이월드로 전송됩니다(소유자·연혁은 보내지 않음).</p>
+  </aside></div>
   <div class="warns" id="warns" hidden></div>
    </div>
   </div>
@@ -480,7 +505,7 @@ details.imgv{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padd
     <details class="keyguide" id="keyGuide" open><summary>📝 처음 쓰시나요? 브이월드 인증키 발급 따라하기 <small>(무료 · 한 사람당 한 번 · 약 5분)</small></summary>
       <ol>
         <li><a href="https://www.vworld.kr" target="_blank" rel="noopener noreferrer">브이월드(www.vworld.kr)</a>에 접속해 <b>회원가입 후 로그인</b>합니다.</li>
-        <li>상단 메뉴 <b>오픈API → 인증키 발급</b>(또는 인증키 신청)으로 가서 신청합니다. 활용 API에서 <b>국가중점데이터</b>(토지이동이력)는 꼭 체크하세요.</li>
+        <li>상단 메뉴 <b>오픈API → 인증키 발급</b>(또는 인증키 신청)으로 가서 신청합니다. 활용 API에서 <b>국가중점데이터</b>(토지이동이력)는 꼭 체크하세요. 위치 지도까지 쓰려면 <b>2D 데이터</b>와 <b>배경지도(WMTS)</b>도 함께 체크하세요.</li>
 
         <li>신청하면 인증키가 발급됩니다. 메일 인증을 요구하면 회원가입 때 적은 메일에서 승인합니다.</li>
         <li><b>오픈API → 인증키 관리</b>에서 키(영문·숫자 8-4-4-4-12자리)를 복사해 아래 <b>브이월드 인증키</b> 칸에 붙여넣고 <b>연결 시험 버튼</b>을 누릅니다.</li>
@@ -775,6 +800,7 @@ function svgMarkup(L,z,h){
   if(h!==-2&&sel.size)for(const n of nodes)if(!n.ghost&&sel.has(n.row))s+=`<rect x="${n.x-5}" y="${n.y-5}" width="${BW+10}" height="${BH+10}" rx="6" fill="none" stroke="var(--main)" stroke-width="2.5" stroke-dasharray="6 4" pointer-events="none"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(flowSummary(L))}" width="${W*z}" height="${H*z}" viewBox="0 0 ${W} ${H}" font-family="IBM Plex Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif">${s}</svg>`}
 let lastL=null;
+const MAP={on:false,m:null,tile:null,key:'',cache:new Map(),lay:new Map(),none:[],err:[],why:'',sel:'',sig:'',seq:0,tm:0,jp:false};/* 위치 지도 상태 */
 let sel=new Set(),mq=null;
 /* 선택한 상자: 붙이기·간격 같게·세로 일직선 (PPT 맞춤처럼) */
 function selNodes(){return lastL?lastL.nodes.filter(n=>!n.ghost&&sel.has(n.row)):[]}
@@ -789,7 +815,7 @@ function selOp(op){const ns=selNodes();if(ns.length<2)return toast('상자를 2�
   save();draw();selBar();toast({pack:'옆 상자와 붙였습니다',even:'줄마다 양끝을 두고 간격을 같게 맞췄습니다',gap:'지정한 간격으로 맞췄습니다',line:'맨 위 상자에 맞춰 세로 일직선으로 맞췄습니다',reset:'고른 상자의 위치를 처음으로 되돌렸습니다'}[op]+' · Ctrl+Z 되돌리기')}
 function selBar(){const b=$('selBar');if(!b)return;b.hidden=sel.size<1;$('selN').textContent=sel.size}
 
-function draw(){syncFormats();applyGap();renderTabs();try{polishBar()}catch(e){}
+function draw(){mapDirty();syncFormats();applyGap();renderTabs();try{polishBar()}catch(e){}
   const L=layout(),{nodes,warns,lanes}=L;
   const cv=$('canvas');
   if(!nodes.length){cv.innerHTML='<div style="padding:60px 20px;text-align:center;color:var(--mute)">빈 흐름도입니다. 왼쪽 <b>연혁 입력</b>에 첫 연혁(사정 등)을 넣으면 바로 그려집니다.<br>전산 이력은 아래 보조 기능에서 불러올 수 있습니다.<br><button type="button" class="btn" style="margin-top:14px" onclick="document.getElementById(\'sampleTab\').click()">📘 예시 흐름도 보기(가상 자료)</button></div>';$('warns').hidden=true;lastL=null;$('chartTitle').textContent='흐름도';return}
@@ -823,7 +849,7 @@ $('tbody').addEventListener('change',e=>{const tr=e.target.closest('tr');if(e.ta
 $('tbody').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;snap();rows.splice(+d.dataset.del,1);hit=-1;refresh()});
 const refresh=()=>{save();renderTable();draw();renderPre()};
 /* 연혁표 줄 ↔ 흐름도 상자 서로 강조(설계안 참고) */
-function markRow(i){const tb=$('tbody');tb.querySelectorAll('tr.hit').forEach(x=>x.classList.remove('hit'));const tr=tb.querySelector(`tr[data-i="${i}"]`);if(tr)tr.classList.add('hit');return tr}
+function markRow(i){const tb=$('tbody');tb.querySelectorAll('tr.hit').forEach(x=>x.classList.remove('hit'));const tr=tb.querySelector(`tr[data-i="${i}"]`);if(tr)tr.classList.add('hit');mapPickRow(i);return tr}
 function showNode(i){const c=$('canvas'),g=c&&c.querySelector(`g.nd[data-row="${i}"]`);if(!g)return;const cr=c.getBoundingClientRect(),gr=g.getBoundingClientRect();
   if(gr.top<cr.top+20||gr.bottom>cr.bottom-20)c.scrollTop+=gr.top-cr.top-c.clientHeight/2+gr.height/2;if(gr.left<cr.left+20||gr.right>cr.right-20)c.scrollLeft+=gr.left-cr.left-c.clientWidth/2+gr.width/2}
 $('tbody').addEventListener('focusin',e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const i=+tr.dataset.i;if(hit===i)return;hit=i;markRow(i);if(e.target.dataset.k!=='area'){draw();showNode(i)}});
@@ -1038,7 +1064,7 @@ const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catc
 $('csvCopy').onclick=()=>copy(tsv(),'표를 복사했습니다 · 엑셀이나 한글 표에 붙여넣기');
 
 /* ---------- 변환 도구(필요할 때만 불러옴) ---------- */
-const LIBS={xlsx:['lib/xlsx.full.min.js',()=>window.XLSX,'sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw'],pdf:['lib/jspdf.umd.min.js',()=>window.jspdf&&window.jspdf.jsPDF,'sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk'],pptx:['lib/pptxgen.bundle.js',()=>window.PptxGenJS,'sha384-+NLFFts7PyRPosLljt9SZjw+JaBWTF7LC01LpUcJrdLWNrQoiYdSpbvKuR5VYlcF']};
+const LIBS={map:['lib/leaflet.js',()=>window.L&&window.L.map&&window.L,'sha384-MqBTuoPK56hXSXu+CBGieY4+YmVJ9nPtRptTkiuNSz3t1YCzASShUH1ex3Rgcf2u'],xlsx:['lib/xlsx.full.min.js',()=>window.XLSX,'sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw'],pdf:['lib/jspdf.umd.min.js',()=>window.jspdf&&window.jspdf.jsPDF,'sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk'],pptx:['lib/pptxgen.bundle.js',()=>window.PptxGenJS,'sha384-+NLFFts7PyRPosLljt9SZjw+JaBWTF7LC01LpUcJrdLWNrQoiYdSpbvKuR5VYlcF']};
 const need=k=>{const [u,g,sri]=LIBS[k];if(g())return Promise.resolve(g());return new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;if(sri){s.integrity=sri;s.crossOrigin='anonymous'}s.onload=()=>g()?res(g()):rej(new Error('net'));s.onerror=()=>rej(new Error('net'));document.head.appendChild(s)})};
 
 /* ---------- 양식 파일 올리기 ---------- */
@@ -1602,6 +1628,7 @@ $('keySave').textContent=keyLabel;
 $('keyPolicy').textContent=vault?'Windows 계정에 암호화 저장합니다. 다음 실행부터 자동 연결합니다. 공용 계정에서는 사용 후 키를 지우세요.':'개인 PC에서만 체크 후 저장하세요. 같은 브라우저에서 자동으로 불러옵니다. 체크 해제 시 저장본이 삭제됩니다.';
 $('apiUrl').readOnly=true;
 function forgetForm(){
+  mapClose();
   apiCfg.key='';$('apiKey').value='';$('apiKey').type='password';$('keyShow').textContent='키 보기';
   for(const id of ['apiLink','fbLink'])if($(id))$(id).href='#'
 }
@@ -1720,6 +1747,7 @@ function pnuOf(code,jb){const t=Jn(jb),san=/^산/.test(t),m=t.replace(/^산/,'')
 let mcpNs=null,conn="none",qcur={code:"",jibun:"",region:""};
 const useMcp=(()=>{try{return window.claude&&window.claude.use?Promise.race([Promise.resolve(window.claude.use('mcp')).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),8000))]):Promise.resolve(null)}catch(e){return Promise.resolve(null)}})();
 async function checkConn(){
+  mapDirty();
   mcpNs=await useMcp;let pc=false;
   if(mcpNs){try{const r=await mcpNs.listTools('host:land-register');pc=!!(r&&r.servers&&r.servers.some(s=>s.tools&&s.tools.length))}catch(e){pc=false}}
   conn=pc?'pc':apiCfg.key?'vworld':'none';
@@ -2192,6 +2220,77 @@ for(const box of [$('tbody'),$('preList')]){
  box.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches(selector)||e.isComposing)return;e.preventDefault();const fields=[...box.querySelectorAll(selector)],next=fields[fields.indexOf(e.target)+1];if(next){next.focus();next.select()}else e.target.blur()});
  box.addEventListener('change',e=>{const el=e.target;if(!el.matches(selector))return;e.stopImmediatePropagation();const idx=+(el.dataset.ma??el.closest('tr').dataset.i),r=rows[idx],s=el.value.trim();if(!validArea13(s)){el.value=r.area||'';toast('면적 형식 확인 · 1,250.5 또는 238평');return}snap();delete r.py;delete r.estimated;r.note=String(r.note||'').replace(/(?:^|\s*·\s*)원 면적 [^·]+/g,'').replace(/^\s*·\s*/,'');r.area=s.replace(/,|㎡|m2|\s/g,'');if(r.area)convArea(r);el.value=r.area;save();if(box===$('tbody')){el.parentElement.querySelector('small')?.remove();const note=el.closest('tr').querySelector('[data-k=note]');if(note)note.value=r.note;renderPre()}else{el.closest('li').querySelector('[data-mnote]').textContent=r.note;renderTable()}clearTimeout(tm);tm=setTimeout(draw,180)},true)
 }
+
+/* ---------- 위치 지도(시범): 흐름도 지번 ↔ 브이월드 연속지적도 ----------
+   밖으로 보내는 것: 지번(PNU)·인증키·보고 있는 지도 위치 → 브이월드만. 소유자·연혁은 보내지 않음.
+   연속지적도는 참고용(현재 경계)이며 측량성과가 아님. 폐쇄 지번은 '도면에 없음'으로 구분하고, 조회 실패와 섞지 않음 */
+const MAPMAX=120,mapEl=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function mapSay(t,cls){const e=$('lfMsg');e.textContent=t||'';e.className='lfmsg'+(cls?' '+cls:'')}
+function mapCode(){const c=charts[ci];if(!c)return'';if(c.mapCode)return c.mapCode;const g=String(c.region||'').trim();if(!g||g===SAMPLE_REG)return'';
+  if(/^\d{10}$/.test(g))return g;if(apiCfg.regions[g])return apiCfg.regions[g];const h=regionLocal(g);return h&&h.code||''}
+/* 흐름도에 나온 지번 → PNU. 나중에 나온 지번(현재 필지일 가능성이 큼)부터 조회 */
+function mapList(code){const m=new Map(),bad=new Set();rows.forEach((r,i)=>splitJ(r.from).concat(splitJ(r.to)).map(Jn).forEach(j=>{const p=pnuOf(code,j);if(!p){bad.add(j);return}m.delete(p);m.set(p,j)}));
+  return{list:[...m].reverse().map(([pnu,j])=>({pnu,j:jibunOfPnu(pnu)})),bad:[...bad]}}
+async function mapGet(url){if(!MAP.jp){try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),9000);try{const r=await fetch(url,{signal:ctl.signal,cache:'no-store',redirect:'error'});return await r.text()}finally{clearTimeout(t)}}catch(e){}}
+  const cb='lfmap'+Date.now()+Math.floor(Math.random()*1e6),t=await jsonp(url+'&callback='+cb,cb);MAP.jp=true;return t}
+async function mapParcel(pnu){const hit=MAP.cache.get(pnu);if(hit)return hit;
+  const t=await mapGet(vq({base:'https://api.vworld.kr/req/data',q:{service:'data',version:'2.0',request:'GetFeature',data:'LP_PA_CBND_BUBUN',key:apiCfg.key,format:'json',errorformat:'json',size:'10',page:'1',geometry:'true',attribute:'true',crs:'EPSG:4326',attrFilter:'pnu:=:'+pnu}}));
+  let r;try{r=JSON.parse(t).response}catch(e){throw new Error('응답을 읽지 못했습니다')}
+  const st=r&&r.status;let out;
+  if(st==='OK'){const f=(r.result&&r.result.featureCollection&&r.result.featureCollection.features||[]).filter(x=>x.geometry&&x.properties&&x.properties.pnu===pnu);out=f.length?{f}:{none:true}}
+  else if(st==='NOT_FOUND')out={none:true};
+  else{const er=r&&r.error||{},c=String(er.code||''),e=new Error(vErr(c)||`브이월드 응답 오류(${c||'원인 미상'}). 인증키의 활용 API에 2D 데이터·배경지도(WMTS)가 들어 있는지 확인하세요.`);e.stop=/KEY|LIMIT/i.test(c);throw e}
+  MAP.cache.set(pnu,out);return out}
+const mapStyle=on=>on?{color:'#c2410c',weight:4,fillColor:'#fb923c',fillOpacity:.45}:{color:'#0b5d63',weight:2,fillColor:'#5fc4c9',fillOpacity:.22};
+function mapTiles(){const G=window.L;if(MAP.tile&&MAP.key===apiCfg.key)return;if(MAP.tile)MAP.tile.remove();if(MAP.key!==apiCfg.key){MAP.cache.clear();MAP.sig=''}MAP.key=apiCfg.key;let ok=false,ng=0;$('lfTile').hidden=true;
+  MAP.tile=G.tileLayer(`https://api.vworld.kr/req/wmts/1.0.0/${encodeURIComponent(apiCfg.key)}/Base/{z}/{y}/{x}.png`,{minZoom:7,maxZoom:19,referrerPolicy:'origin',attribution:'배경지도·연속지적도 © 브이월드(국토교통부)'})
+    .on('tileload',()=>{ok=true;$('lfTile').hidden=true}).on('tileerror',()=>{if(!ok&&++ng>3)$('lfTile').hidden=false}).addTo(MAP.m)}
+function mapClear(){MAP.seq++;MAP.lay.forEach(l=>l.remove());MAP.lay.clear();MAP.none=[];MAP.err=[];MAP.sel='';MAP.sig='';$('lfList').textContent=''}
+/* 닫기·키 지우기: 지도 타일 주소에 인증키가 들어가므로 화면 요소까지 없앰 */
+function mapClose(){if(!MAP.on&&!MAP.m)return;clearTimeout(MAP.tm);mapClear();if(MAP.m){MAP.m.remove();MAP.m=null}MAP.tile=null;MAP.key='';MAP.cache.clear();MAP.on=false;$('lfMap').hidden=true;$('stgrid').classList.remove('on');$('mapBtn').classList.remove('on');$('mapBtn').setAttribute('aria-pressed','false')}
+function mapDirty(ms){if(!MAP.on)return;clearTimeout(MAP.tm);MAP.tm=setTimeout(()=>mapSync().catch(()=>mapSay('지도를 준비하지 못했습니다. 화면을 새로 고친 뒤 다시 열어 주세요.','bad')),ms??900)}
+async function mapSync(){if(!MAP.on)return;const G=$('lfReg'),K=$('lfKey');G.hidden=K.hidden=true;
+  if(inClaude){mapClear();return mapSay('Claude 화면 안에서는 외부 지도 접속이 막혀 있습니다. AX실험실 주소에서 열어 주세요.')}
+  if(String(apiCfg.key).length<30){mapClear();K.hidden=false;return mapSay('지도를 보려면 본인 명의 브이월드 인증키가 필요합니다. 이력 불러오기에 쓰는 키를 그대로 씁니다.')}
+  const code=mapCode();
+  if(!code){mapClear();G.hidden=false;return mapSay(charts[ci]&&charts[ci].region===SAMPLE_REG?'예시는 지번·지역을 바꾼 가상 자료라 지도에 표시하지 않습니다. 실제 자료라면 지역을 지정하세요.':'이 흐름도가 어느 지역인지 알 수 없습니다. 지역을 지정하세요.')}
+  try{await need('map')}catch(e){return mapSay('지도 부품을 불러오지 못했습니다. 인터넷 연결을 확인하세요.','bad')}
+  if(!MAP.on)return;
+  if(!MAP.m){MAP.m=window.L.map($('lfBox'),{zoomControl:true,attributionControl:true}).setView([36.6588,126.6728],10);MAP.m.attributionControl.setPrefix(false)}
+  mapTiles();MAP.m.invalidateSize();
+  const {list,bad}=mapList(code),sig=ci+'|'+list.map(x=>x.pnu).sort().join();if(sig===MAP.sig&&!MAP.err.length)return;
+  const keep=MAP.sel,first=!MAP.sig||MAP.sig.split('|')[0]!==String(ci);mapClear();MAP.sig=sig;MAP.sel=keep;const seq=MAP.seq,q=list.slice(0,MAPMAX);
+  if(!list.length)return mapSay('흐름도에 지번이 없습니다. 연혁을 넣으면 지도에 표시됩니다.');
+  let done=0,stop='';
+  const add=(x,res)=>{if(res.none){MAP.none.push(x.j);return}
+    const l=window.L.geoJSON(res.f,{style:()=>mapStyle(x.j===MAP.sel)}).bindTooltip(esc(res.f[0].properties.jibun||x.j),{permanent:q.length<=30,direction:'center',className:'lflab'}).on('click',()=>mapToFlow(x.j)).addTo(MAP.m);l.info=res.f[0].properties;MAP.lay.set(x.j,l)};
+  const work=async()=>{while(q.length&&!stop){const x=q.shift();let res;try{res=await mapParcel(x.pnu)}catch(e){if(seq!==MAP.seq)return;MAP.err.push(x.j);MAP.why=/timeout|net/.test(e.message)?'브이월드에 접속하지 못했습니다(행정망 차단 여부 확인).':e.message;if(e.stop||MAP.err.length>=4&&!MAP.lay.size&&!MAP.none.length){stop=MAP.why;MAP.err.push(...q.splice(0).map(y=>y.j))}continue}
+      if(seq!==MAP.seq)return;add(x,res);mapSay(`필지 경계 불러오는 중… ${++done}/${Math.min(list.length,MAPMAX)}`)}};
+  mapSay('필지 경계 불러오는 중…');await work();/* 첫 응답으로 연결 방식을 정한 뒤 나머지를 나눠 받음 */
+  if(seq!==MAP.seq)return;
+  if(first&&MAP.lay.size)mapFit();mapSummary(list.length,bad);if(MAP.sel)mapPick(MAP.sel)}
+function mapFit(){const b=window.L.latLngBounds([]);MAP.lay.forEach(l=>b.extend(l.getBounds()));if(b.isValid())MAP.m.fitBounds(b,{padding:[24,24],maxZoom:18})}
+function mapSummary(total,bad){const e=MAP.err.length,over=Math.max(0,total-MAPMAX);
+  mapSay(e?`${MAP.why||'조회 실패'} · 지번 ${e}곳은 확인하지 못했습니다.`:`현재 도면에 있는 지번 ${MAP.lay.size}곳을 표시했습니다. 흐름도 상자나 필지를 누르면 서로 찾아갑니다.`,e?'bad':'');
+  const B=$('lfList');B.textContent='';
+  const grp=(t,js,cls,tip)=>{if(!js.length)return;const p=mapEl('p',cls);p.append(mapEl('b','',`${t} ${js.length}곳`),' ');js.forEach(j=>{const b=mapEl('button','',j);b.type='button';if(tip)b.title=tip;b.onclick=()=>mapToFlow(j);p.append(b)});B.append(p)};
+  grp('현재 도면에 없음',MAP.none,'no','폐쇄(합병·등록전환·지번변경 등)됐거나 다른 지역의 지번일 수 있습니다');
+  grp('확인 못함',[...new Set(MAP.err)],'er','조회에 실패한 지번입니다. 없는 지번이라는 뜻이 아닙니다');
+  if(e){const b=mapEl('button','pri','다시 조회');b.type='button';b.onclick=()=>{MAP.sig='';mapDirty(0)};B.append(b)}
+  if(bad.length)B.append(mapEl('p','help',`지번 형식이 아니라 조회하지 않음: ${bad.slice(0,10).join(', ')}${bad.length>10?' 외':''}`));
+  if(over)B.append(mapEl('p','help',`한 번에 ${MAPMAX}곳까지 표시합니다. 앞선 연혁의 지번 ${over}곳은 조회하지 않았습니다.`))}
+function mapPick(j){MAP.sel=j;MAP.lay.forEach((l,k)=>l.setStyle(mapStyle(k===j)));const l=MAP.lay.get(j);
+  if(l){l.bringToFront();const b=l.getBounds(),v=MAP.m.getBounds();if(!v.contains(b)||MAP.m.getBoundsZoom(b)-MAP.m.getZoom()>3)MAP.m.fitBounds(b,{padding:[50,50],maxZoom:18});mapSay(`${l.info.addr||j} · 지금 연속지적도의 경계입니다(이동 당시 모양이 아님).`)}
+  else if(MAP.none.includes(j))mapSay(`${j}은(는) 현재 연속지적도에 없습니다. 폐쇄됐거나 다른 지역의 지번일 수 있으니 대장으로 확인하세요.`,'warn')}
+function mapPickRow(i){const r=rows[i];if(!MAP.on||!r)return;const j=Jn(splitJ(r.to)[0]||splitJ(r.from)[0]||'');if(j&&j!==MAP.sel)mapPick(j)}
+function mapToFlow(j){let i=-1;rows.forEach((r,k)=>{if(splitJ(r.to).map(Jn).includes(j))i=k});if(i<0)rows.forEach((r,k)=>{if(splitJ(r.from).map(Jn).includes(j))i=k});mapPick(j);if(i<0)return;if(edRow>=0)closeEd();hit=i;markRow(i);draw();showNode(i)}
+$('mapBtn').onclick=()=>{if(MAP.on){mapClose();draw();return}MAP.on=true;$('lfMap').hidden=false;$('stgrid').classList.add('on');$('mapBtn').classList.add('on');$('mapBtn').setAttribute('aria-pressed','true');draw();if(matchMedia('(max-width:1100px)').matches)$('lfMap').scrollIntoView({block:'nearest'});mapDirty(0)};
+$('lfX').onclick=()=>$('mapBtn').click();$('lfAll').onclick=()=>{if(MAP.lay.size)mapFit()};
+$('lfKey').onclick=()=>{if(cb.classList.contains('full'))setFull(false);$('apiSetBox').open=true;$('apiSetBox').scrollIntoView({behavior:'smooth',block:'start'});$('apiKey').focus({preventScroll:true})};
+$('lfReg').addEventListener('submit',e=>{e.preventDefault();const v=$('lfRegI').value.trim();if(!v)return $('lfRegI').focus();const h=/^\d{10}$/.test(v)?{code:v}:regionLocal(v);
+  if(h&&h.ambiguous)return mapSay(`여러 곳입니다: ${h.ambiguous.slice(0,5).join(', ')} · 읍·면까지 적어 주세요`,'warn');if(!h||!h.code)return mapSay('지역을 찾지 못했습니다. ‘홍북읍 신경리’처럼 적거나 법정동코드 10자리를 넣어 주세요.','warn');
+  charts[ci].mapCode=h.code;MAP.sig='';mapDirty(0)});
+addEventListener('resize',()=>{if(MAP.m)MAP.m.invalidateSize()});
 
 $('ocrDrop').onclick=()=>{try{localStorage.removeItem(OCRK)}catch(e){}ocrBox=null;$('ocrIn').hidden=true;toast('판독 결과를 버렸습니다')};
 }
