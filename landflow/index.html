@@ -1822,7 +1822,7 @@ function kidsOf(raw,jb){
   out.delete(jb);return [...out];
 }
 function parseRelation(raw,jb,lk){
-  const s=raw.replace(/\s+/g,'').replace(/[‐‑–－]/g,'-').replace(/번지/g,'번').replace(/(\d)의(?=\d)/g,'$1-');
+  const s=raw.replace(/(\d)\s+(?=산?\d)/g,'$1,').replace(/\s+/g,'').replace(/[‐‑–－]/g,'-').replace(/번지/g,'번').replace(/(\d)의(?=\d)/g,'$1-');
   let type='기타',from=jb,kids=[],m;
   const refs=t=>[...new Set((t.match(/산?\d+(?:-\d+)?|-\d+/g)||[]).map(x=>refJ(x,jb)).filter(x=>x!==jb))];
   if(/등록사항회복|합병취소|합병무효|^합병말소$|합병말소.*회복/.test(s)){
