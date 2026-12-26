@@ -8,13 +8,14 @@
  *  3. [배포 > 새 배포 > 웹 앱]  실행 사용자: 나 / 액세스 권한: 모든 사용자
  *  4. 나온 주소(…/exec)를 ideas/index.html의 IDEA_API에 넣습니다.
  *
- * 운영 방법: 새 글은 '공개' 칸이 비어 있어 사이트에 나오지 않습니다.
- *  담당자가 내용을 확인하고 '공개' 칸에 Y를 넣으면 목록에 나옵니다.
+ * 운영 방법: 등록한 글은 바로 목록에 나옵니다('공개' 칸 Y).
+ *  내리려면 '공개' 칸의 Y를 지우십시오. 확인 후 공개로 바꾸려면 AUTO_PUBLISH를 false로 고쳐 다시 배포합니다.
  *  '상태'(접수·검토 중·개발 중·반영 완료)와 '답변' 칸도 시트에서 고치면 그대로 반영됩니다.
  */
 var SHEET = '아이디어';
 var HEAD = ['번호', '접수일시', '제목', '소속', '분야', '업무상황', '공개', '상태', '공감', '답변'];
 var CATS = ['지적측량·검사', '토지이동·대장', '개발부담금', '부동산·주소', '민원·문서', '통계·보고', '기타'];
+var AUTO_PUBLISH = true;   // true: 등록 즉시 공개, false: 담당자가 Y를 넣어야 공개
 var DAILY_MAX = 100;   // 하루 접수 상한(장난·자동 등록 방지)
 
 function setup() {
@@ -82,8 +83,9 @@ function doPost(e) {
     var cnt = p.getProperty('DAY') === day ? Number(p.getProperty('CNT')) || 0 : 0;
     if (cnt >= DAILY_MAX) return out_({ ok: false, error: 'limit' });
     p.setProperties({ DAY: day, CNT: String(cnt + 1) });
-    sh.appendRow(['i' + Utilities.getUuid().slice(0, 8), new Date(), cell_(title), cell_(dept), cat, cell_(body), '', '접수', 0, '']);
-    return out_({ ok: true });
+    sh.appendRow(['i' + Utilities.getUuid().slice(0, 8), new Date(), cell_(title), cell_(dept), cat, cell_(body), AUTO_PUBLISH ? 'Y' : '', '접수', 0, '']);
+    SpreadsheetApp.flush();
+    return out_({ ok: true, published: AUTO_PUBLISH });
   } catch (err) { return out_({ ok: false, error: 'server' }); }
   finally { try { lock.releaseLock(); } catch (x) {} }
 }
