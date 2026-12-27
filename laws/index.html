@@ -35,7 +35,7 @@ header .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 h1{font-size:23px;line-height:1.3;font-weight:750;margin:0}h1 small{display:block;font-size:14px;font-weight:450;color:#d3def2;letter-spacing:-.01em}
 .pl{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.pl span{font-size:13px;font-weight:650;line-height:1.35;border-radius:99px;padding:2px 9px;white-space:nowrap;background:var(--pb);color:var(--pc)}.pl .al{background:#ffffff2b;color:#fff;margin-right:9px;position:relative}.pl .al::after{content:"";position:absolute;right:-8px;top:4px;bottom:4px;width:1px;background:#ffffff59}
 h1 em{font-style:normal;color:#a5d0f7}h1 a{color:inherit;text-decoration:none}h1 a:hover{text-decoration:underline;text-underline-offset:4px}
-nav{background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 3px 10px #14285014;position:sticky;top:0;z-index:9}nav .w{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding-block:10px}
+nav{background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 3px 10px #14285014;position:sticky;top:0;z-index:9}nav .w{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding-block:10px}
 nav button{display:flex;gap:12px;align-items:center;justify-content:center;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--c) 9%,var(--card));border-color:color-mix(in srgb,var(--c) 28%,var(--card));color:var(--ink);min-height:62px;padding:8px 14px;font-size:18px;font-weight:700;line-height:1.3}nav button small{display:block;font-size:13.5px;font-weight:500;color:var(--sub)}
 nav button svg{color:var(--c)}nav button:hover{border-color:var(--c)}nav button[aria-selected=true]{background:var(--f);border-color:var(--f);color:#fff}nav button[aria-selected=true] svg{color:#fff}nav button[aria-selected=true] small{color:#ffffffe0}nav button svg{flex:none;width:25px;height:25px}
 nav svg,.it svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -45,7 +45,7 @@ main{padding-block:22px 56px}section{scroll-margin-top:600px}
 .it svg{width:20px;height:20px}.it b{font-size:17px;display:flex;align-items:center;gap:8px;font-weight:700;line-height:1.35}.it svg{color:var(--c);flex:none}.it small{font-size:13.5px;line-height:1.4;color:var(--sub)}.it i{font-style:normal;margin-top:auto;padding-top:5px;font-size:14px;font-weight:650;color:var(--c)}
 .it button:hover{border-color:var(--c)}.it button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 11%,var(--card));border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
 .fl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
-@media(max-width:1240px){header .w{column-gap:12px}.lg{gap:11px}.lg svg{width:42px;height:42px}h1{font-size:22px}h1 small{font-size:13.5px}.pl{gap:4px}.pl span{font-size:12.5px;padding:2px 7px}.it b{font-size:16px;gap:6px}.it button{padding-inline:11px}}@media(max-width:1000px){.it{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:620px){.it{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.it button{padding:9px 10px}.it small{display:none}.it b{font-size:16px}nav .w{gap:5px;padding-block:7px}nav button{padding:4px 1px;min-height:50px;font-size:15px;text-align:center}nav button svg,nav button small{display:none}}
+@media(max-width:1240px){nav button{gap:9px;padding:8px 9px;font-size:17px}nav button small{font-size:13px}header .w{column-gap:12px}.lg{gap:11px}.lg svg{width:42px;height:42px}h1{font-size:22px}h1 small{font-size:13.5px}.pl{gap:4px}.pl span{font-size:12.5px;padding:2px 7px}.it b{font-size:16px;gap:6px}.it button{padding-inline:11px}}@media(max-width:1000px){nav button svg{display:none}.it{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:620px){.it{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.it button{padding:9px 10px}.it small{display:none}.it b{font-size:16px}nav .w{gap:5px;padding-block:7px;grid-template-columns:repeat(3,minmax(0,1fr))}nav button{padding:3px 1px;min-height:44px;font-size:15px;text-align:center}nav button svg,nav button small{display:none}}
 
 .lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;margin:16px 0 26px;align-items:start}
 .lv>div{position:relative;border-top:4px solid var(--c);padding:12px;display:flex;flex-direction:column;gap:8px}.lv>div+div::before{content:"";position:absolute;left:-20px;top:16px;width:10px;height:10px;border:solid var(--sub);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
@@ -68,6 +68,13 @@ main{padding-block:22px 56px}section{scroll-margin-top:600px}
 .n b{display:block;font-size:16px;font-weight:700}.n p{margin:3px 0 0;font-size:14.5px;color:var(--sub)}.n .x{color:light-dark(#b3261e,#ffa299);font-weight:600}
 .n{position:relative}.n:hover,.n:focus-within{box-shadow:0 0 0 2px var(--c)}.n a,#fd a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;position:relative;z-index:2}.n a.f0{position:static}.n a.f0::after{content:"";position:absolute;inset:0;z-index:1}#fd a{color:var(--link)}
 .le{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 2px;font-size:14.5px}.le span{display:flex;align-items:center;gap:7px}.le i{width:24px;height:17px;border:2px solid var(--c);border-radius:5px}.le i.q{border-style:dashed}
+
+.nl{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:20px;align-items:start;margin-top:12px}.nw{position:relative;display:grid;grid-template-columns:minmax(0,232px) minmax(60px,1fr) minmax(0,232px);padding:18px;align-items:center}.nw>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.nk{display:flex;flex-direction:column;gap:14px;position:relative}.nk:last-child{grid-column:3}.nb{border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--card));border-radius:12px;background:color-mix(in srgb,var(--c) 6%,var(--card));padding:9px 10px 11px;display:flex;flex-direction:column;gap:7px}.nb h3{margin:0;font-size:14.5px;color:var(--c);font-weight:700}
+.nb button{min-height:40px;border:1.5px solid color-mix(in srgb,var(--c) 40%,var(--card));border-radius:9px;background:var(--card);padding:5px 11px;font-size:15.5px;font-weight:650;line-height:1.3;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px}.nb button i{font-style:normal;font-size:13.5px;font-weight:600;color:var(--sub)}.nb button:hover{border-color:var(--c)}.nb button.o{border-color:var(--ko)}.nb button.y{border-color:var(--kn)}.nb button.o.y{border-color:var(--ko) var(--kn) var(--kn) var(--ko)}.nb button.dim{color:var(--sub);background:transparent}.nb button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.nb button[aria-pressed=true] i{color:#fff}
+#link{--ko:light-dark(#2563eb,#8ab4ff);--kn:light-dark(#c2620c,#ffb27a)}.np{padding:16px 18px;position:sticky;top:96px;max-height:calc(100vh - 112px);overflow:auto}.np h3{font-size:18.5px;line-height:1.4;margin:0 0 6px}.np h4{font-size:15.5px;margin:16px 0 4px;display:flex;align-items:center;gap:8px}.np h4::before{content:"";width:20px;border-top:3px solid var(--c)}.np p{font-size:15px;margin:0 0 8px}.np dl{margin:0}.np dt{border-top:1px solid var(--line);padding:9px 0 2px}.np dt button{border:0;background:none;padding:0;font-weight:650;font-size:15.5px;text-align:left}.np dt button:hover{text-decoration:underline;text-underline-offset:3px}.np dd{margin:0 0 9px;display:flex;flex-wrap:wrap;gap:5px;font-size:14px}.np dd a{text-decoration:none;background:var(--soft);border-radius:6px;padding:3px 8px}.np dd a:hover{text-decoration:underline}.np .fl{margin:10px 0 0}.np .btn{min-height:40px;font-size:15px;display:inline-flex;align-items:center;text-decoration:none;color:inherit;padding:0 12px}
+.lk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;font-size:14.5px;margin-top:8px}.lk span{display:flex;gap:8px;align-items:center}.lk span i{width:28px;border-top:3px solid var(--c)}
+@media(max-width:1100px){.nl{grid-template-columns:minmax(0,1fr)}.np{position:static;max-height:none}}@media(max-width:620px){.nw{padding:10px 8px;grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr)}.nb{padding:7px 6px 8px}.nb button{padding:5px 7px;font-size:14px;min-height:44px}.nb button i{display:none}.nb h3{font-size:13.5px}}
 
 .find{padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;margin:14px 0 18px}.find input,.find select{height:46px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 13px;font-size:16px;max-width:100%}
 .ls{display:grid;grid-template-columns:216px minmax(0,1fr);gap:20px;align-items:start}
@@ -92,6 +99,8 @@ main{padding-block:22px 56px}section{scroll-margin-top:600px}
 <div class="find box"><input id="q" type="search" aria-label="검색" placeholder="법령명, 번호, 내용으로 검색" autocomplete="off"><select id="fc" aria-label="세부 분야"></select><button class="btn" id="copy">목록 복사</button><button class="btn" id="reset">초기화</button></div>
 <div class="ls"><div class="ty box" id="ty"></div><div><p class="sub" id="cnt" aria-live="polite"></p><div id="cards"></div></div></div></section>
 <section id="map"><h2 id="mh"></h2><div class="fl" id="ms"></div><div id="mp" aria-live="polite"></div></section>
+<section id="link" hidden><h2 id="kh">법령 연계도</h2><p class="sub">법률 본문에서 다른 법률을 이름으로 인용한 조문만 뽑아 선으로 이었습니다. 법률을 누르면 연결된 법률과 근거 조문이 나옵니다.</p><div class="lk"><span style="--c:var(--ko)"><i></i>선택한 법률이 인용</span><span style="--c:var(--kn)"><i></i>선택한 법률을 인용</span><label class="ck"><input type="checkbox" id="ka">다른 연결선도 보기</label></div>
+<div class="nl"><div class="nw box" id="nw"></div><div class="np box" id="np" aria-live="polite"></div></div><p class="sub" style="font-size:14.5px;margin-top:14px">법률끼리의 인용만 담았고 시행령, 시행규칙, 부칙은 넣지 않았습니다. 「 」로 법률 이름을 쓴 곳만 셌으므로 이름 없이 준용하거나 의제하는 관계는 빠질 수 있습니다. 법률과 하위 법령의 위임 관계는 법령 체계도에서 볼 수 있습니다.</p></section>
 <section id="flow" hidden><h2 id="fh"></h2><div class="fl" id="fs"></div><h3 id="ft" style="font-size:21px;margin:18px 0 2px"></h3><p class="sub" id="fd"></p><div class="sw box" tabindex="0" role="region" aria-label="업무 흐름도"><div class="g" id="g"></div></div><div class="le" id="le"></div><p class="sub" style="font-size:14.5px">칸이나 조문 번호를 누르면 국가법령정보센터의 해당 조문이 새 창으로 열립니다. 법령을 바탕으로 정리한 참고용 흐름이며, 붉은 글씨는 예외나 기한을 넘겼을 때의 처리입니다.</p></section>
 <section id="prec" hidden><h2 id="jt"></h2><p class="nt" style="margin-top:12px">대법원 판례와 법제처 해석례 가운데 업무에 자주 쓰일 만한 것을 AI가 골라 요약한 자료입니다. 전체 목록이 아니며, 사안이 다르면 결론도 달라질 수 있으므로 인용하기 전에 원문을 확인하시기 바랍니다.</p><label class="ck"><input type="checkbox" id="ja">6개 항목 전체 보기</label>
 <div class="jh box"><input id="jq" type="search" aria-label="판례·해석례 검색" placeholder="검색어 또는 사건번호" autocomplete="off"><a class="btn" id="jp" target="_blank" rel="noopener">판례 더 찾기</a><a class="btn" id="je" target="_blank" rel="noopener">해석례 더 찾기</a><button class="btn" id="jx">초기화</button></div><div class="jw" id="jw"></div>
@@ -480,8 +489,8 @@ R0.forEach(r=>{r.t=r.k==='시'?8:r.k==='도'?(r.o.startsWith('훈령')?7:6):r.k=
 const $=i=>document.getElementById(i),A=s=>[...document.querySelectorAll(s)],by=n=>R0.find(r=>r.n===n),inH=(r,h)=>r.f.some(i=>H[h].f.includes(i));
 const url=r=>'https://www.law.go.kr/'+(r.t>5?'자치법규':r.t>2?'행정규칙':'법령')+'/'+encodeURIComponent(r.n.replace(/\s/g,'')),lk=(r,c)=>`<a class="${c||''}" href="${url(r)}" target="_blank" rel="noopener">${r.n}<small>${r.o}${r.d?', '+r.d:''}${/예정/.test(r.e)?' (시행 '+r.e+')':''}</small></a>`;
 $('pl').innerHTML=`<span class="al">총 ${R.length}건</span>`+[['법률',[0],'#dbe8ff','#1d4ba8'],['시행령',[1],'#d5f3e4','#11633f'],['시행규칙',[2],'#e2e3fd','#403c9e'],['훈령',[3],'#fdf0c9','#7d5206'],['예규',[4],'#ecdffb','#68309e'],['고시',[5],'#fce0ea','#9c2350'],['도 조례',[6,7],'#fde5d3','#8f420c'],['시·군',[8],'#d8eff5','#125c70']].map(([n,t,b,c])=>`<span style="--pb:${b};--pc:${c}">${n} ${R.filter(r=>t.includes(r.t)).length}</span>`).join('');
-$('tabs').innerHTML=[['list','법령 목록','법령 찾기','M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'],['map','법령 체계도','법률에서 조례까지','M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4'],['flow','업무 흐름도','절차와 근거 조문','M3 4h7v5H3zM14 15h7v5h-7zM6 9v8h8'],['prec','판례·해석례','판단과 해석 사례','M4 5a2 2 0 012-2h13v18H6a2 2 0 01-2-2zM4 19a2 2 0 012-2h13M9 7h6M9 11h6'],['review','정비 검토','확인할 규정','M12 3l10 18H2zM12 10v5M12 18h.01']].map(([t,n,d,p],i)=>`<button role="tab" data-t="${t}" style="--c:light-dark(${[['#2f62ad','#9dc0f5'],['#1f7a72','#83d3ca'],['#6a55a8','#c3b4f0'],['#9b4467','#eeb0c8'],['#94622a','#e6bd8a']][i]});--f:${['#33609f','#2a746d','#65559a','#8c4461','#8a6034'][i]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg><span>${n}<small>${d}</small></span></button>`).join('');
-let S={v:3,c:-1,tab:'list',h:0,d:0,fl:0,t:-1,f:-1,q:'',la:false,ra:false,ja:false,jk:'',jq:''};
+$('tabs').innerHTML=[['list','법령 목록','법령 찾기','M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'],['map','법령 체계도','법률에서 조례까지','M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4'],['link','법령 연계도','법률 사이의 인용','M6 9a3 3 0 100-6 3 3 0 000 6M18 21a3 3 0 100-6 3 3 0 000 6M6 21a3 3 0 100-6 3 3 0 000 6M6 9v6M8.5 7.500l7 9'],['flow','업무 흐름도','절차와 근거 조문','M3 4h7v5H3zM14 15h7v5h-7zM6 9v8h8'],['prec','판례·해석례','판단과 해석 사례','M4 5a2 2 0 012-2h13v18H6a2 2 0 01-2-2zM4 19a2 2 0 012-2h13M9 7h6M9 11h6'],['review','정비 검토','확인할 규정','M12 3l10 18H2zM12 10v5M12 18h.01']].map(([t,n,d,p],i)=>`<button role="tab" data-t="${t}" style="--c:light-dark(${[['#2f62ad','#9dc0f5'],['#1f7a72','#83d3ca'],['#22708f','#8ccbe6'],['#6a55a8','#c3b4f0'],['#9b4467','#eeb0c8'],['#94622a','#e6bd8a']][i]});--f:${['#33609f','#2a746d','#2c6f8c','#65559a','#8c4461','#8a6034'][i]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg><span>${n}<small>${d}</small></span></button>`).join('');
+let S={v:3,c:-1,tab:'list',h:0,d:0,fl:0,t:-1,f:-1,q:'',la:false,ra:false,ja:false,jk:'',jq:'',n:-1,ka:false};
 
 const P=['대통령령으로 위임','국토교통부령으로 위임'];
 const OM=[
@@ -521,7 +530,7 @@ add(15,['하천편입토지 보상','하천편입토지보상법 §2~9','시행�
 // 참고 법령
 const RN={'한국국토정보공사법':'지적재조사 책임수행기관인 한국국토정보공사의 설립과 사업','한국국토정보공사법 시행령':'공사의 등기, 출연, 채권 발행 등','부동산등기법':'토지표시 변경등기 등 등기 절차','토지개발 등기규칙':'지적확정측량으로 지적공부를 새로 작성한 토지의 등기','법인 아닌 사단ㆍ재단 및 외국인의 부동산등기용 등록번호 부여절차에 관한 규정':'종중 등 단체의 등기용 등록번호 부여','충청남도 시·군 경계조정 지원 조례':'시·군 행정구역 경계조정','국토의 계획 및 이용에 관한 법률':'용도지역, 도시계획위원회, 개발행위허가','토지이용규제 기본법':'지역·지구 지정과 토지이용계획확인서','충청남도 도시계획 조례':'허가구역 지정을 심의하는 도 도시계획위원회','감정평가 및 감정평가사에 관한 법률':'공시지가와 보상액 산정에 참여하는 감정평가법인','감정평가 실무기준':'감정평가의 세부 기준','국유재산법':'국유지의 사용허가, 대부, 매각','지하안전관리에 관한 특별법':'지하공간통합지도','공공토지의 비축에 관한 법률':'공익사업용 토지를 미리 확보하는 토지은행','보상평가 검토전문기관 지정 고시':'지정기간이 2014년에 끝난 고시','부동산거래 전자계약시스템 운영관리 위탁기관 지정':'전자계약시스템 위탁','국토교통부 국가공간정보 보안관리규정':'국토교통부 소속기관용 보안 기준','국가공간정보위원회 운영세칙':'국가 위원회 운영','3차원 국토공간정보구축 사업 관리지침':'국가 구축사업 관리','충청남도 주택임대차 피해 예방 및 주택임차인 보호를 위한 지원 조례':'전세 피해 예방과 개업공인중개사 책임 강화','충청남도 스마트도시 조성 및 운영 등에 관한 조례':'스마트도시 사업','충청남도 지하안전관리 및 유지에 관한 조례':'지하안전 관리','충청남도 정보화 추진 조례':'도 공간정보 조례가 인용','충청남도 공공데이터의 제공 및 이용 활성화에 관한 조례':'공공데이터 제공','충청남도 데이터기반행정 활성화에 관한 조례':'데이터 활용 행정','충청남도 가상융합산업 육성 및 지원에 관한 조례':'가상융합산업'};
 const refs=(a,op)=>a.length?`<details class="ref box"${op?' open':''}><summary><b>참고 법령</b><i>${a.length}</i><span></span></summary><p class="sub">직접 근거는 아니지만 업무에서 함께 보게 되는 유관 법령입니다. 건수에는 넣지 않았습니다.</p><ul>${a.map(r=>`<li style="${kc(r.t)}"><span class="b">${r.o.split(" ")[0]}</span><div><a href="${url(r)}" target="_blank" rel="noopener">${r.n}</a><small>${RN[r.n]||''}</small></div><small>${r.o}${r.d?', '+r.d:''}</small></li>`).join('')}</ul></details>`:'';
-const items=()=>{$('it').innerHTML=H.map((h,i)=>`<button data-i="${i}" aria-pressed="${S.h===i&&!(S.tab==='list'&&S.la)&&!(S.tab==='review'&&S.ra)&&!(S.tab==='prec'&&S.ja)}" style="--c:${h.c}"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[i]}"/></svg>${i+1}. ${h.n}</b><small>${h.s}</small><i>${S.tab==='flow'?FL.filter(f=>hi(f.d)===i).length+'개 업무':S.tab==='prec'?J.filter(j=>hi(j[0])===i).length+'건':S.tab==='review'?V.filter(v=>v[1]===i).length+'건 검토':R.filter(r=>inH(r,i)).length+'건'}</i></button>`).join('')};
+const items=()=>{$('it').innerHTML=H.map((h,i)=>`<button data-i="${i}" aria-pressed="${S.h===i&&!(S.tab==='list'&&S.la)&&!(S.tab==='review'&&S.ra)&&!(S.tab==='prec'&&S.ja)}" style="--c:${h.c}"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[i]}"/></svg>${i+1}. ${h.n}</b><small>${h.s}</small><i>${S.tab==='link'?'법률 '+NG.flat().find(g=>g[0]===i)[1].length+'개':S.tab==='flow'?FL.filter(f=>hi(f.d)===i).length+'개 업무':S.tab==='prec'?J.filter(j=>hi(j[0])===i).length+'건':S.tab==='review'?V.filter(v=>v[1]===i).length+'건 검토':R.filter(r=>inH(r,i)).length+'건'}</i></button>`).join('')};
 const CO=['법률','시행령','시행규칙','행정규칙','충남 자치법규'];
 const map=()=>{const h=H[S.h];if(!h.f.includes(S.d))S.d=h.f[0];const i=S.d,m=M[i],L=[...(m.b||[]).map(by),...R.filter(r=>r.f.includes(i))];
  $('mh').textContent=`${S.h+1}. ${h.n} 법령 체계도`;$('ms').hidden=h.f.length<2;$('ms').innerHTML=h.f.map(j=>`<button class="btn" data-i="${j}" aria-pressed="${j===i}">${F[j]} ${R.filter(r=>r.f.includes(j)).length}</button>`).join('');
@@ -638,12 +647,81 @@ $('jg').onclick=e=>{const y=e.target.closest('[data-g]');if(y){S.f=+y.dataset.g;
 $('jk').onclick=e=>{const b=e.target.closest('button');if(b){S.jk=b.dataset.k;prec();$('jk').querySelector(`[data-k="${S.jk}"]`).focus({preventScroll:true})}};
 $('jq').oninput=e=>{S.jq=e.target.value;prec()};$('jx').onclick=()=>{S.f=-1;S.jq=S.jk='';list();S.ja=false;$('jq').value='';prec();items()};$('ja').onchange=e=>{S.ja=e.target.checked;prec();items()};
 
-const tab=(t,h)=>{if(!['list','map','flow','prec','review'].includes(t))t='list';S.tab=t;A('main>section').forEach(s=>s.hidden=s.id!==t);A('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));if(h)history.replaceState(null,'','#'+t);items();wire()};
-$('it').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.h=+b.dataset.i;S.la=S.ra=S.ja=false;S.jk='';S.t=S.f=S.c=-1;map();flow();list();rev();prec();items();$('it').children[S.h].focus({preventScroll:true})};
+// 법령 연계도: 법률 본문의 「법률명」 인용. NN=법률 이름, NE=[인용하는 법, 인용되는 법, [[조, 인용 조문]]]
+const NN=["감정평가 및 감정평가사에 관한 법률", "개발이익 환수에 관한 법률", "공간정보산업 진흥법", "공간정보의 구축 및 관리 등에 관한 법률", "공유재산 및 물품 관리법", "공익사업을 위한 토지 등의 취득 및 보상에 관한 법률", "공인중개사법", "국ㆍ공유 부동산의 등기 촉탁에 관한 법률", "국가공간정보 기본법", "국유재산법", "국토의 계획 및 이용에 관한 법률", "도로명주소법", "드론 활용의 촉진 및 기반조성에 관한 법률", "부동산 가격공시에 관한 법률", "부동산 거래신고 등에 관한 법률", "부동산 실권리자명의 등기에 관한 법률", "부동산개발사업 관리 등에 관한 법률", "부동산개발업의 관리 및 육성에 관한 법률", "부동산등기 특별조치법", "부동산등기법", "지적재조사에 관한 특별법", "토지이용규제 기본법", "하천편입토지 보상 등에 관한 특별조치법", "한국국토정보공사법", "항공사업법", "항공안전법"],NE=`4|10|36,43의3
+5|19|91
+20|3|2:제2조제19호,3,5:제44조제1항제2호,11:제2조제4호,12:제23조제1항제4호,26:제75조
+20|0|13
+20|13|20
+20|19|24:제49조
+20|5|37
+22|5|7:제4조
+15|18|10:제2조제1항
+18|19|2:제65조
+12|25|2:제2조제3호,9의2:제122조,10:제23조,11의2:제125조제1항,14:제124조
+12|24|2:제2조제23호,9의2:제48조
+2|3|2:제44조,17,22의2,22의3:제39조
+2|8|4:제6조,6:제25조,23:제9조제1항제1호
+14|6|3:제2조제4호,6,23의3:제18조의2
+14|18|3:제3조제1항,20:제3조
+14|13|5
+14|10|10:제106조,12:제2조제2호,13:제113조제2항,20,23의2:제2조제7호
+14|5|12,14
+14|0|15
+1|14|2:제19조
+1|13|10:제3조제7항
+1|0|10
+1|5|10,26
+1|10|13:제38조
+8|2|6:제2조제1항제2호,11:제2조제1항제2호,19:제9조제3항
+11|3|25:제2조제10호
+11|8|25
+11|23|33:제3조제1항
+13|0|3
+25|24|2:제2조제34호,10:제2조제1호,48:제2조제35호,77의2:제2조제20호,83의2:제2조제20호,90:제21조,98:제42조제1항,100:제54조,101:제54조,102:제54조,103:제54조,107:제55조,132:제2조제22호,133의2:제2조제35호
+5|0|27
+24|25|2:제2조제1호,3:제6조,9:제10조제1항,11:제2조제6호,12:제67조제2항제4호,27:제2조제6호,28:제90조제1항,39:제2조제6호,40:제95조제2항,47:제2조제6호,49:제2조제6호,51:제2조제6호,54:제100조제1항,55:제100조제1항제1호,56:제101조,58:제100조제1항,59:제51조,64:제133조,66:제7조,69의2:제2조제3호,70:제108조
+3|20|2,23,45
+3|19|71:제49조,80:제81조제1항
+3|21|76의3:제10조
+3|13|76의3:제10조
+6|14|47의2:제3조
+5|13|70
+3|8|2:제2조제1호
+3|23|24:제3조제1항
+4|5|19:제4조,28:제4조,39
+3|9|88:제2조제10호
+3|5|102:제84조,103
+3|2|105:제24조
+7|19|1:제98조
+7|9|2:제2조제11호`.split('\n').map(l=>{const[a,b,c]=l.split('|');return[+a,+b,c.split(',').map(x=>x.split(':'))]});
+const NS={'공간정보의 구축 및 관리 등에 관한 법률':'공간정보관리법','지적재조사에 관한 특별법':'지적재조사법','부동산 거래신고 등에 관한 법률':'부동산거래신고법','개발이익 환수에 관한 법률':'개발이익환수법','부동산 실권리자명의 등기에 관한 법률':'부동산실명법','부동산개발업의 관리 및 육성에 관한 법률':'부동산개발업법','부동산개발사업 관리 등에 관한 법률':'부동산개발사업관리법','부동산 가격공시에 관한 법률':'부동산공시법','드론 활용의 촉진 및 기반조성에 관한 법률':'드론법','공유재산 및 물품 관리법':'공유재산법','공익사업을 위한 토지 등의 취득 및 보상에 관한 법률':'토지보상법','하천편입토지 보상 등에 관한 특별조치법':'하천편입토지보상법','국ㆍ공유 부동산의 등기 촉탁에 관한 법률':'국·공유부동산 등기촉탁법','국토의 계획 및 이용에 관한 법률':'국토계획법','감정평가 및 감정평가사에 관한 법률':'감정평가법','부동산등기 특별조치법':'부동산등기특별조치법'},ns=i=>NS[NN[i]]||NN[i];
+const NG=[[0,2,3,4,-1],[1,5]].map(c=>c.map(k=>[k,NN.map((n,i)=>i).filter(i=>{const r=by(NN[i]);return k<0?!r||r.ref:r&&!r.ref&&hi(r.f[0])===k})])),nd=i=>NE.filter(e=>e[0]===i||e[1]===i),nz=i=>new Set(nd(i).map(e=>e[0]===i?e[1]:e[0])).size;
+const NO=['공간정보관리법','지적재조사법','국가공간정보 기본법','공간정보산업 진흥법','드론법','항공안전법','항공사업법','부동산거래신고법','공인중개사법','부동산등기특별조치법','부동산실명법','개발이익환수법','부동산공시법','토지보상법','하천편입토지보상법','공유재산법','국·공유부동산 등기촉탁법','한국국토정보공사법','토지이용규제 기본법','부동산등기법','국유재산법','국토계획법','감정평가법'],no=i=>(NO.indexOf(ns(i))+99)%99;
+NG.flat().forEach(g=>g[1].sort((a,b)=>no(a)-no(b)));
+const nhub=h=>NG.flat().find(g=>g[0]===h)[1].reduce((a,b)=>nz(b)>nz(a)?b:a);
+const ju=(n,j)=>`${url(by(n)||{n,t:0})}/${encodeURIComponent('제'+j.replace(/^(\d+)/,'$1조'))}`;
+const link=()=>{if(!(S.n>=0&&S.n<NN.length))S.n=nhub(S.h);const i=S.n,O=NE.filter(e=>e[0]===i),N=NE.filter(e=>e[1]===i),on=new Set(O.map(e=>e[1])),nn=new Set(N.map(e=>e[0]));$('ka').checked=S.ka;
+ $('nw').innerHTML='<svg aria-hidden="true"></svg>'+NG.map(c=>`<div class="nk">${c.map(([k,L])=>`<div class="nb" style="--c:${k<0?'var(--sub)':H[k].c}"><h3>${k<0?'참고 법률':H[k].n}</h3>${L.map(j=>`<button data-n="${j}" aria-pressed="${j===i}" title="${NN[j]}" class="${on.has(j)?'o ':''}${nn.has(j)?'y ':''}${j!==i&&!on.has(j)&&!nn.has(j)?'dim':''}">${ns(j)}<i>${nz(j)||''}</i></button>`).join('')}</div>`).join('')}</div>`).join('');
+ const r=by(NN[i]),k=r&&!r.ref?hi(r.f[0]):-1,dl=(E,o)=>`<dl>${E.map(e=>`<dt><button data-n="${e[o]}">${NN[e[o]]}</button></dt><dd>${e[2].map(([j,t])=>`<a href="${ju(NN[e[0]],j)}" target="_blank" rel="noopener">§${j}${t?` → ${t}`:''}</a>`).join('')}</dd>`).join('')}</dl>`,sub=R.filter(x=>x.t>0&&x.t<3&&x.n.startsWith(NN[i]+' 시행'));
+ $('np').innerHTML=`<span class="b" style="--c:${k<0?'var(--sub)':H[k].c}">${k<0?'참고 법률':H[k].n}</span><h3 style="margin-top:8px"><a href="${url(r||{n:NN[i],t:0})}" target="_blank" rel="noopener" style="color:inherit">${NN[i]}</a></h3>${r&&r.x[0]?`<p class="sub">${r.x[0]}</p>`:''}${sub.length?`<p>하위 법령: ${sub.map(x=>`<a href="${url(x)}" target="_blank" rel="noopener">${x.n.slice(NN[i].length+1)}</a>`).join(', ')}</p>`:''}${O.length?`<h4 style="--c:var(--ko)">이 법률이 인용한 법률 ${O.length}</h4>${dl(O,1)}`:''}${N.length?`<h4 style="--c:var(--kn)">이 법률을 인용한 법률 ${N.length}</h4>${dl(N,0)}`:''}${O.length+N.length?'':'<p>이 화면에 있는 다른 법률과 이름으로 서로 인용한 조문이 없습니다.</p>'}${r?`<div class="fl"><button class="btn" data-m="${r.f[0]}">${F[r.f[0]]} 체계도 보기</button></div>`:''}`;$('np').scrollTop=0;nwire()};
+const nwire=()=>{const w=$('nw');if(!w.offsetWidth)return;const b=w.getBoundingClientRect(),q={};w.querySelectorAll('.nk').forEach((c,s)=>c.querySelectorAll('[data-n]').forEach(e=>{const t=e.getBoundingClientRect(),z=e.closest('.nb').getBoundingClientRect();q[e.dataset.n]={s,y:t.top+t.height/2-b.top,e:(s?t.left:t.right)-b.left,x:(s?z.left:z.right)-b.left}}));
+ const mid=(q[NG[0][0][1][0]].x+q[NG[1][0][1][0]].x)/2,gap=mid*2-2*q[NG[0][0][1][0]].x,line=(i,j,c,wd,dy,ex='')=>{const a=q[i],d=q[j],y=a.y+dy,Y=d.y+dy,g=a.s?-1:1,k=a.s===d.s?14+gap*.95*Math.abs(Y-y)/(Math.abs(Y-y)+240):gap*.5;return`<path d="M${a.e} ${y}H${a.x}C${a.x+g*k} ${y} ${d.x+(d.s?-1:1)*k} ${Y} ${d.x} ${Y}H${d.e}" fill="none" stroke="${c}" stroke-width="${wd}" ${ex}/>`};
+ const ar=(j,c,dy)=>{const d=q[j],g=d.s?1:-1;return`<path d="M${d.x} ${d.y+dy}l${-g*9} -4.500v9z" fill="${c}"/>`},i=S.n,o=[];
+ if(S.ka)NE.forEach(e=>{if(e[0]!==i&&e[1]!==i)o.push(line(e[0],e[1],'var(--sub)',1.2,0,'opacity=".32"'))});
+ NE.forEach(e=>{const m=NE.some(f=>f[0]===e[1]&&f[1]===e[0]);if(e[0]===i)o.push(line(i,e[1],'var(--ko)',2.2,m?-5:0)+ar(e[1],'var(--ko)',m?-5:0));else if(e[1]===i)o.push(line(e[0],i,'var(--kn)',2.2,m?5:0)+ar(i,'var(--kn)',m?5:0))});
+ w.querySelector('svg').innerHTML=o.join('')};
+const npick=(n,f)=>{S.n=n;const r=by(NN[n]);if(r&&!r.ref)S.h=hi(r.f[0]);map();flow();list();rev();prec();link();items();if(f)$('nw').querySelector(`[data-n="${n}"]`).focus({preventScroll:innerWidth>1100})};
+$('nw').onclick=e=>{const b=e.target.closest('[data-n]');if(b){npick(+b.dataset.n,1);if(innerWidth<=1100)$('np').scrollIntoView({block:'nearest'})}};
+$('np').onclick=e=>{const b=e.target.closest('[data-n]'),m=e.target.closest('[data-m]');if(b)npick(+b.dataset.n,1);if(m){S.d=+m.dataset.m;S.h=hi(S.d);map();tab('map',1);scrollTo(0,0)}};
+$('ka').onchange=e=>{S.ka=e.target.checked;nwire()};
+
+const tab=(t,h)=>{if(!['list','map','link','flow','prec','review'].includes(t))t='list';S.tab=t;A('main>section').forEach(s=>s.hidden=s.id!==t);A('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));if(h)history.replaceState(null,'','#'+t);items();wire();nwire()};
+$('it').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.h=+b.dataset.i;S.la=S.ra=S.ja=false;S.jk='';S.t=S.f=S.c=-1;S.n=-1;map();flow();list();rev();prec();link();items();$('it').children[S.h].focus({preventScroll:true})};
 A('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t,1));addEventListener('hashchange',()=>tab(location.hash.slice(1)));
-$('home').onclick=e=>{e.preventDefault();Object.assign(S,{h:0,d:0,fl:0,t:-1,c:-1,f:-1,q:'',la:false,ra:false,ja:false,jk:'',jq:''});$('q').value=$('jq').value='';map();flow();list();rev();prec();tab('list',1);scrollTo(0,0)};
-const start=d=>{if(d&&d.v===3){S={...S,...d};$('q').value=S.q;$('jq').value=S.jq}map();flow();list();rev();prec();tab(d&&d.tab||location.hash.slice(1))};
+$('home').onclick=e=>{e.preventDefault();Object.assign(S,{h:0,d:0,fl:0,t:-1,c:-1,f:-1,q:'',la:false,ra:false,ja:false,jk:'',jq:'',n:-1});$('q').value=$('jq').value='';map();flow();list();rev();prec();link();tab('list',1);scrollTo(0,0)};
+const start=d=>{if(d&&d.v===3){S={...S,...d};$('q').value=S.q;$('jq').value=S.jq}map();flow();list();rev();prec();link();tab(d&&d.tab||location.hash.slice(1))};
 const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(start):start(h?.data);
-new ResizeObserver(wire).observe($('g'));document.fonts?.ready.then(wire);
+new ResizeObserver(wire).observe($('g'));new ResizeObserver(nwire).observe($('nw'));document.fonts?.ready.then(()=>{wire();nwire()});
 }</script>
 </body></html>
