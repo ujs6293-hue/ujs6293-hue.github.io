@@ -185,7 +185,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
     <div><b>방문 집계</b>외부 방문자 집계는 <strong>기관 승인 전까지 사용하지 않습니다.</strong> 이 사이트는 쿠키를 쓰지 않으며 입력 자료를 서버로 보내지 않습니다.</div>
   </div>
 
-  <footer>충청남도 토지공간정책과 지적관리팀 · 지적업무 AX실험실 · <b>시범 운영 업무지원 도구</b>(결과는 담당자 확인 후 사용) · 개선 의견은 지적관리팀으로 전해 주십시오. · <span id="ver">버전 2026.12.26</span><br>이용 통계 · Google Apps Script에 방문·기능 사용 횟수와 기기 유형을 전송하며, 일별 방문 구분을 위해 기기에 날짜를 저장합니다. 지번·소유자·인증키는 통계에서 제외합니다. · <a href="https://docs.google.com/spreadsheets/d/1uRemAdOp4yngEMvWdQEYESZeXwOdGJlJ8dSBuErpMbo/edit#gid=1489002518" target="_blank" rel="noopener noreferrer">관리자 이용통계</a></footer>
+  <footer>충청남도 토지공간정책과 지적관리팀 · 지적업무 AX실험실 · <b>시범 운영 업무지원 도구</b>(결과는 담당자 확인 후 사용) · 개선 의견은 지적관리팀으로 전해 주십시오. · <span id="ver">버전 2026.12.27</span><br>이용 통계 · Google Apps Script에 방문·기능 사용 횟수와 기기 유형을 전송하며, 일별 방문 구분을 위해 기기에 날짜를 저장합니다. 지번·소유자·인증키는 통계에서 제외합니다. · <a href="https://docs.google.com/spreadsheets/d/1uRemAdOp4yngEMvWdQEYESZeXwOdGJlJ8dSBuErpMbo/edit#gid=1489002518" target="_blank" rel="noopener noreferrer">관리자 이용통계</a></footer>
   <div id="upd" class="upd" role="status" hidden>새 버전이 적용되었습니다. <button type="button" onclick="location.reload()">새로고침</button></div>
 </div>
 </main>
@@ -207,6 +207,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 <script>document.querySelectorAll('.qbar .qa').forEach(b=>b.onclick=()=>{const l=document.querySelector('.qbar .ql');if(l.scrollHeight>l.clientHeight+2)l.scrollBy({top:+b.dataset.d*140,behavior:'smooth'});else window.scrollTo({top:+b.dataset.d>0?document.body.scrollHeight:0,behavior:'smooth'})})</script>
 </div>
 
+<template id="ic-laws"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="lw1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8ae8"/><stop offset="1" stop-color="#17386b"/></linearGradient></defs><rect x="10" y="6" width="36" height="44" rx="5" fill="url(#lw1)"/><rect x="10" y="6" width="7" height="44" rx="3.5" fill="#102a52"/><path d="M31.5 14v20M25 34h13M22 18l9.5-2 9.5 2" fill="none" stroke="#ffe08a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 18l-3.5 8a3.8 3.8 0 0 0 7 0zM41 18l-3.5 8a3.8 3.8 0 0 0 7 0z" fill="#ffe08a"/><rect x="22" y="40" width="19" height="3" rx="1.5" fill="#cfe0ff"/></svg></template>
 <template id="ic-handbook"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="e1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f5b42a"/></linearGradient><linearGradient id="e2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb0ff"/><stop offset="1" stop-color="#3a6fe0"/></linearGradient></defs><rect x="12" y="8" width="30" height="40" rx="4" fill="url(#e2)"/><rect x="9" y="10" width="30" height="40" rx="4" fill="url(#e1)"/><rect x="9" y="10" width="6" height="40" rx="3" fill="#e39b14"/><g stroke="#a86800" stroke-width="1.6" stroke-linecap="round"><path d="M18 20h15M18 26h12M18 32h14"/></g><circle cx="40" cy="40" r="9" fill="#fff" stroke="#8b5cf6" stroke-width="2.5"/><path d="M36.5 40.5l2.5 2.5 4.5-5" fill="none" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></template>
 <template id="ic-briefing"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="f1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb199"/><stop offset="1" stop-color="#ff6b4a"/></linearGradient></defs><rect x="6" y="11" width="38" height="36" rx="4" fill="#eef2f8" stroke="#c7d0e0"/><rect x="11" y="16" width="16" height="12" rx="2" fill="#b9c8e6"/><path d="M31 17h9M31 22h9M31 27h6M11 33h29M11 38h22" stroke="#aab6cc" stroke-width="2.2" stroke-linecap="round"/><circle cx="43" cy="14" r="9" fill="url(#f1)"/><path d="M43 9.5v5l3 2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M9 47c5-4 12-4 17 0" stroke="#ffd27a" stroke-width="0" /></svg></template>
 <template id="ic-landflow"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="lf13" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#64b5fa"/><stop offset="1" stop-color="#3155c4"/></linearGradient></defs><rect x="2" y="2" width="52" height="52" rx="14" fill="url(#lf13)"/><path d="M28 20v8H15v8m13-8h13v8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="10" width="20" height="11" rx="3" fill="white"/><rect x="8" y="35" width="14" height="11" rx="3" fill="#98f5da"/><rect x="34" y="35" width="14" height="11" rx="3" fill="#ffdf81"/></svg></template>
@@ -218,6 +219,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 <script>
 {
 const SVC=[
+ {id:'laws',ic:'laws',t:'한눈에 보는 토지공간정책 법령정보',d:'지적·토지정책·공간정보·주소·드론·공유재산·보상 분야의 국가 법령과 충남·시군 조례 313건을 체계도, 업무 흐름도, 판례·해석례와 함께 봅니다.',url:'./laws/',inner:true,cat:'편람·지식',tags:['법령·조례','판례·해석례'],kw:'법령 법률 시행령 시행규칙 훈령 예규 고시 조례 체계도 흐름도 판례 해석례 지적재조사 공인중개사 부동산 거래신고 토지거래허가 공시지가 개발부담금 도로명주소 드론 지명 공유재산 토지보상',up:'2026-12-27'},
  {id:'handbook',ic:'handbook',t:'AI 지적업무 편람',d:'지적·측량업·개발부담금·토지거래·중개업·주소·지명·드론·공유재산·손실보상 등 업무별 AI 노트북 10개를 한곳에 모았습니다.',url:'./handbook/',inner:true,cat:'편람·지식',tags:['AI 노트북','편람 10개'],kw:'편람 노트북 제미나이 gemini 업무편람 지식 질의응답 법령 지침',up:'2026-12-07'},
  {id:'briefing',ic:'briefing',t:'AI 지적업무 이슈 브리핑',d:'매일 아침 AI가 충남 주요이슈와 지적·공간정보 직무 동향을 정리합니다. 출처 기사 링크와 업무 시사점 포함.',url:'./briefing/',inner:true,cat:'편람·지식',tags:['매일 갱신','AI 브리핑'],kw:'이슈 브리핑 동향 뉴스 보도 충남 지적재조사 공간정보 LX 아침',up:'2026-12-07'},
  {id:'landflow',ic:'landflow',t:'토지이동흐름도',d:'브이월드 조회 이력과 전산화 이전 대장 기록을 연결해 필지별 분할·합병·등록전환 과정을 흐름도로 만들고 엑셀과 한글로 내보냅니다.',url:'./landflow/',inner:true,cat:'토지이동',tags:['웹앱','시범 v1.1'],trial:true,kw:'토지이동 흐름도 토지 이동 연혁 지번 계통 사정 면적정정 임야대장 토지대장',up:'2026-12-15'},
@@ -227,6 +229,7 @@ const SVC=[
  {id:'inspect',ic:'inspect',t:'AI 지적측량 표본검사',d:'측량결과도(PDF·이미지·ZIP)를 올리면 브라우저 안에서 글자를 인식하고 규칙에 따라 검토 후보를 뽑습니다. 담당자가 적합·지적을 확정합니다.',url:'https://ujs6293-hue.github.io/cadastral-inspection-web/',cat:'측량·성과검사',tags:['AI','시범 v0.4'],trial:true,kw:'표본검사 측량결과도 AI 판독 OCR 검토 지도점검',up:'2026-11-09'}
 ];
 const NEWS=[
+ {d:'2026-12-27',t:'한눈에 보는 토지공간정책 법령정보 공개',s:'국가 법령과 충남·시군 조례 313건, 체계도·업무 흐름도·판례·해석례',id:'laws'},
  {d:'2026-12-26',t:'‘이거 만들어주세요’ 방 개설',s:'필요한 지적업무 도구를 제안하는 곳',url:'./ideas/',cat:'의견'},
  {d:'2026-12-21',t:'유용한 AI 프로그램 추천 구역 추가',s:'이음오피스(한글·워드·엑셀·PDF 편집) 공식 배포처 연결',url:'#ext',cat:'바로가기'},
  {d:'2026-12-11',t:'관련 공공 사이트 퀵메뉴',s:'화면 오른쪽 끝 아이콘 퀵메뉴로 바로가기(좁은 화면에서는 위쪽 한 줄)',url:'#rel',cat:'바로가기'},
@@ -259,7 +262,7 @@ chips();render();
 const openExt=()=>{const x=$('#ext');x.open=true;x.scrollIntoView()};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#ext"]');if(a){e.preventDefault();history.replaceState(null,'','#ext');openExt()}});
 if(location.hash==='#ext')openExt();
-const APP_VER='2026.12.26';
+const APP_VER='2026.12.27';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
   const hadCtl=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{});

@@ -18,6 +18,7 @@
 | proj4js | 2.9.2 | `jijeok-field/vendor/proj4.js` | MIT (`LICENSE-proj4.md`) | GitHub proj4js/proj4js 태그 2.9.2의 dist |
 | PptxGenJS | 3.12.0 | `jijeok-field/vendor/pptxgen.bundle.js` | MIT (`LICENSE-pptxgenjs.txt`) | GitHub gitbrent/PptxGenJS 태그 v3.12.0의 dist |
 | PDF.js 4.10.38, Tesseract.js 6.0.1/core 6.0.0, tessdata 4.0.0_best_int, fflate 0.8.2 | 표기대로 | `cadastral-inspection-web/docs/vendor/` | Apache-2.0 / MIT | 해당 저장소의 `THIRD_PARTY_NOTICES.md`와 `vendor/ASSETS.json`(해시 포함) |
+| Pretendard(Regular·SemiBold·Bold subset) | 1.3.9 | `laws/fonts/` | SIL OFL 1.1 (`laws/fonts/LICENSE-pretendard.txt`) | npm pretendard 1.3.9 |
 
 해시값(SHA-256·SRI)은 `landflow/ocr/COMPONENTS.json`에 있습니다. 파일을 바꾸면 `python3 tools/update_integrity.py`로 갱신합니다.
 

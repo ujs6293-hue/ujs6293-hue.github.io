@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="/ax-check.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한눈에 보는 토지공간정책 법령정보 · 충청남도 지적업무 AX실험실</title>
+<meta name="theme-color" content="#17386b">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="description" content="지적관리(재조사), 토지정책, 공간정보, 주소정보, 드론, 공유재산·보상 분야의 국가 법령과 충청남도·시군 조례 현황판">
+<style>
+@font-face{font-family:Pretendard;font-weight:400 500;font-display:swap;src:url(fonts/Pretendard-Regular.subset.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:600 650;font-display:swap;src:url(fonts/Pretendard-SemiBold.subset.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:700 750;font-display:swap;src:url(fonts/Pretendard-Bold.subset.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#0d1320);--card:light-dark(#fff,#171f30);--ink:light-dark(#172033,#ecf1fb);--sub:light-dark(#56627a,#a8b4ca);--line:light-dark(#dde3ec,#2c3850);--navy:#17386b;--link:light-dark(#1f4fbf,#9dbcff);--on:light-dark(#eaf0fb,#1d2c4d);--soft:light-dark(#eff3f8,#121a2a);
+--k0:light-dark(#1e3a6e,#a9c3f7);--k1:light-dark(#2563eb,#8ab4ff);--k2:light-dark(#0d7f5a,#63d3a8);--k3:light-dark(#7438d6,#c5a5ff);--k4:light-dark(#b4500b,#ffb27a);--k5:light-dark(#8a6209,#e9c46a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.012em;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.w{max-width:1320px;margin:auto;padding-inline:max(16px,2.2vw)}
+button,input,select{font:inherit;letter-spacing:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #6f9bff;outline-offset:2px}
+a{color:var(--link)}h1,h2,h3{letter-spacing:-.025em}h2{font-size:24px;line-height:1.35;margin:0 0 4px;font-weight:750}p{margin:0 0 10px}.sub{color:var(--sub)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.b{display:inline-block;font-size:13.5px;font-weight:650;line-height:1.4;padding:2px 9px;border-radius:6px;background:color-mix(in srgb,var(--c,var(--link)) 12%,var(--card));color:var(--c,var(--link))}.b.z{background:var(--soft);color:var(--sub);font-weight:500}
+.btn{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 15px;font-weight:600}.btn:hover{border-color:var(--link)}.btn[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.nt{border-radius:10px;border-left:4px solid #d99a1c;background:light-dark(#fff8e6,#33290f);padding:11px 16px;font-size:15px;margin:0 0 14px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--navy);color:#fff}
+.bk{flex:0 0 100%;margin:-6px 0 -4px;font-size:14px}.bk a{color:#d3def2;text-decoration:none;display:inline-block;padding:4px 0}.bk a:hover{text-decoration:underline}
+header .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-block:18px}
+.lg{display:flex;gap:14px;align-items:center}.lg svg{flex:none;width:46px;height:46px;padding:10px;border-radius:12px;background:#ffffff26;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:23px;line-height:1.3;font-weight:750;margin:0}h1 small{display:block;font-size:14px;font-weight:450;color:#d3def2;letter-spacing:-.01em}
+.pl{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.pl span{font-size:13px;font-weight:650;line-height:1.35;border-radius:99px;padding:2px 9px;white-space:nowrap;background:var(--pb);color:var(--pc)}.pl .al{background:#ffffff2b;color:#fff;margin-right:9px;position:relative}.pl .al::after{content:"";position:absolute;right:-8px;top:4px;bottom:4px;width:1px;background:#ffffff59}
+h1 em{font-style:normal;color:#a5d0f7}h1 a{color:inherit;text-decoration:none}h1 a:hover{text-decoration:underline;text-underline-offset:4px}
+nav{background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 3px 10px #14285014;position:sticky;top:0;z-index:9}nav .w{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding-block:10px}
+nav button{display:flex;gap:12px;align-items:center;justify-content:center;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--c) 9%,var(--card));border-color:color-mix(in srgb,var(--c) 28%,var(--card));color:var(--ink);min-height:62px;padding:8px 14px;font-size:18px;font-weight:700;line-height:1.3}nav button small{display:block;font-size:13.5px;font-weight:500;color:var(--sub)}
+nav button svg{color:var(--c)}nav button:hover{border-color:var(--c)}nav button[aria-selected=true]{background:var(--f);border-color:var(--f);color:#fff}nav button[aria-selected=true] svg{color:#fff}nav button[aria-selected=true] small{color:#ffffffe0}nav button svg{flex:none;width:25px;height:25px}
+nav svg,.it svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+main{padding-block:22px 56px}section{scroll-margin-top:600px}
+.it{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.it button{text-align:left;padding:13px 14px 12px;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;background:var(--card);display:flex;flex-direction:column;gap:2px}
+.it svg{width:20px;height:20px}.it b{font-size:17px;display:flex;align-items:center;gap:8px;font-weight:700;line-height:1.35}.it svg{color:var(--c);flex:none}.it small{font-size:13.5px;line-height:1.4;color:var(--sub)}.it i{font-style:normal;margin-top:auto;padding-top:5px;font-size:14px;font-weight:650;color:var(--c)}
+.it button:hover{border-color:var(--c)}.it button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 11%,var(--card));border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+@media(max-width:1240px){header .w{column-gap:12px}.lg{gap:11px}.lg svg{width:42px;height:42px}h1{font-size:22px}h1 small{font-size:13.5px}.pl{gap:4px}.pl span{font-size:12.5px;padding:2px 7px}.it b{font-size:16px;gap:6px}.it button{padding-inline:11px}}@media(max-width:1000px){.it{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:620px){.it{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.it button{padding:9px 10px}.it small{display:none}.it b{font-size:16px}nav .w{gap:5px;padding-block:7px}nav button{padding:4px 1px;min-height:50px;font-size:15px;text-align:center}nav button svg,nav button small{display:none}}
+
+.lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;margin:16px 0 26px;align-items:start}
+.lv>div{position:relative;border-top:4px solid var(--c);padding:12px;display:flex;flex-direction:column;gap:8px}.lv>div+div::before{content:"";position:absolute;left:-20px;top:16px;width:10px;height:10px;border:solid var(--sub);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.lv h3{margin:0 0 2px;font-size:16px;display:flex;justify-content:space-between;color:var(--c);font-weight:700}
+.lv a,.lv details{display:block;border-radius:8px;border:1px solid var(--line);border-left:3px solid var(--c);background:var(--card);padding:9px 11px;font-size:15px;line-height:1.42;font-weight:600;text-decoration:none;color:var(--ink)}.lv a:hover{background:var(--on)}
+.lv a small{display:block;font-weight:450;font-size:13.5px;color:var(--sub);margin-top:2px}.lv a.hi{background:color-mix(in srgb,var(--c) 12%,var(--card))}
+.lv summary{cursor:pointer;min-height:26px}.lv details a{border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 0;font-weight:500}.lv details a:first-of-type{margin-top:8px}.lv .em{color:var(--sub);font-size:14.5px;padding:4px 2px}
+.tb{overflow:hidden;margin-top:12px}.tb table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+.tb th{background:var(--soft);text-align:left;padding:11px 14px;font-size:14.5px;font-weight:700;border-top:4px solid var(--c,var(--sub))}.tb td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}.tb td:first-child{font-weight:700;width:16%}.tb td+td{border-left:1px solid var(--line)}
+@media(max-width:900px){.lv{grid-template-columns:minmax(0,1fr);gap:24px}.lv>div+div::before{left:calc(50% - 6px);top:-22px;transform:rotate(135deg)}.tb thead{display:none}.tb tr{display:block;padding:12px 14px;border-top:1px solid var(--line)}.tb td{display:block;border:0!important;padding:2px 0;width:auto!important}.tb td:first-child{font-size:16.5px}.tb td[data-l]::before{content:attr(data-l) "  ";color:var(--sub);font-weight:500;font-size:13.5px}.tb td:empty{display:none}}
+
+.sw{overflow-x:auto;margin-top:12px}.g{position:relative;display:grid;min-width:860px}
+.g>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.ch{padding:11px 14px;font-weight:700;font-size:16px;line-height:1.35;border-top:5px solid var(--h);border-bottom:1px solid var(--line);border-left:1px solid var(--line);background:var(--soft)}.ch small{display:block;font-weight:450;color:var(--sub);font-size:13.5px}
+.ch.s,.st{background:light-dark(#edf2ee,#18241f);border-left:0}.ch.s{border-top-color:transparent}
+.st{padding:16px 13px;font-weight:700;font-size:15.5px;line-height:1.4;border-bottom:1px solid var(--line)}.st small{display:block;font-size:13.5px;font-weight:500;color:var(--sub)}
+.cl{border-left:1px solid var(--line);border-bottom:1px solid var(--line)}.cl.e{background:light-dark(#f8faf9,#141c2b)}
+.n{z-index:2;margin:17px 14px;padding:9px 12px 10px;border-radius:9px;background:color-mix(in srgb,var(--c) 5%,var(--card));border:2px solid var(--c);align-self:center;line-height:1.42}
+.n.q{border-style:dashed}.n .u{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;color:var(--sub);margin-bottom:3px}.n .u span+span{background:color-mix(in srgb,var(--c) 16%,var(--card));color:var(--c);font-weight:650;border-radius:5px;padding:1px 7px;text-align:right}
+.n b{display:block;font-size:16px;font-weight:700}.n p{margin:3px 0 0;font-size:14.5px;color:var(--sub)}.n .x{color:light-dark(#b3261e,#ffa299);font-weight:600}
+.n{position:relative}.n:hover,.n:focus-within{box-shadow:0 0 0 2px var(--c)}.n a,#fd a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;position:relative;z-index:2}.n a.f0{position:static}.n a.f0::after{content:"";position:absolute;inset:0;z-index:1}#fd a{color:var(--link)}
+.le{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 2px;font-size:14.5px}.le span{display:flex;align-items:center;gap:7px}.le i{width:24px;height:17px;border:2px solid var(--c);border-radius:5px}.le i.q{border-style:dashed}
+
+.find{padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;margin:14px 0 18px}.find input,.find select{height:46px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 13px;font-size:16px;max-width:100%}
+.ls{display:grid;grid-template-columns:216px minmax(0,1fr);gap:20px;align-items:start}
+.ty{padding:14px;display:flex;flex-direction:column;gap:7px}.ty h3{margin:0 0 4px;font-size:15px}.ty button{display:flex;justify-content:space-between;align-items:center;min-height:42px;border:1px solid transparent;border-radius:8px;padding:0 12px;font-size:15px;font-weight:650;color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,var(--sub)) 10%,var(--card))}.ty button[aria-pressed=true]{border-color:currentColor;box-shadow:0 0 0 1px currentColor}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.c{border-left:4px solid var(--c);padding:15px 16px;display:flex;flex-direction:column;gap:8px}.c{position:relative}.c:hover,.c:focus-within{border-color:var(--c);box-shadow:0 3px 12px #1428501f}.c h3 a{color:inherit;text-decoration:none}.c h3 a::after{content:"";position:absolute;inset:0}.c:hover h3 a{text-decoration:underline;text-underline-offset:3px}.sg{font-size:20px;margin:28px 0 0}.sg small,.ci h4 small{font-size:14.5px;font-weight:500;color:var(--sub);margin-left:8px}.cy .btn{min-height:40px;padding:0 12px;font-size:15px}.ci h4{font-size:17.5px;margin:20px 0 9px;padding-bottom:6px;border-bottom:2px solid color-mix(in srgb,var(--k5) 40%,var(--card))}.ty .rt{border-top:1px dashed var(--line);margin-top:4px}.c h3{font-size:17px;line-height:1.42;margin:0;font-weight:700}.c p{font-size:15px;line-height:1.55;color:var(--sub);margin:0}.t{display:flex;flex-wrap:wrap;gap:6px}
+.c .f{margin-top:auto;padding-top:9px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--sub);display:flex;justify-content:space-between;align-items:end;gap:10px}.c .f a{flex:none;font-weight:650;padding:7px 0;text-decoration:none}.no{color:light-dark(#b3261e,#ffa299);font-weight:600}
+.ref{margin:18px 0 6px}.ref summary{display:flex;align-items:center;gap:9px;min-height:54px;padding:0 18px;cursor:pointer;list-style:none;font-size:16px}.ref summary::-webkit-details-marker{display:none}.ref summary i{font-style:normal;font-size:13.5px;font-weight:650;background:var(--on);color:var(--link);border-radius:6px;padding:1px 8px}.ref summary span{margin-left:auto;font-size:14.5px;color:var(--sub)}.ref summary span::before{content:"펼치기"}.ref summary span::after{content:"";display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 2px 3px 9px}.ref[open] summary span::before{content:"접기"}.ref[open] summary span::after{transform:rotate(225deg);margin-bottom:-1px}
+.ref>p{margin:0;padding:0 18px 12px;font-size:14.5px}.ref ul{list-style:none;margin:0;padding:0}.ref li{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:11px 18px;border-top:1px solid var(--line);font-size:15.5px}.ref li .b{justify-self:start}.ref li a{font-weight:600;text-decoration:none}.ref li a:hover{text-decoration:underline}.ref small{font-size:14px;color:var(--sub)}.ref li div small{display:block}
+@media(max-width:700px){.ref li{grid-template-columns:minmax(0,1fr)}}
+.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-weight:600}.ck input{width:19px;height:19px;accent-color:var(--navy)}
+@media(max-width:900px){.find{grid-template-columns:repeat(2,minmax(0,1fr))}.find input{grid-column:1/-1}.ls{grid-template-columns:minmax(0,1fr)}.ty{flex-direction:row;flex-wrap:wrap}.ty h3{width:100%}.ty button{gap:8px}}
+
+.r{border-left:5px solid var(--c);padding:18px 20px;margin-top:12px}.r h3{margin:9px 0 5px;font-size:18.5px;line-height:1.4;font-weight:700}.r p{font-size:15.5px;margin:0 0 9px}
+.do{background:var(--on);border-radius:8px;padding:11px 14px}.jh{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;padding:14px;margin:14px 0 8px}.jh input{height:46px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 13px;font-size:16px}.jh a{display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)}.jw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:15px;margin:0 2px 14px}.jw a{padding:6px 0}#jl .c a:not(.m){position:relative;z-index:1}#jl .c .f{display:block}@media(max-width:900px){.jh{grid-template-columns:repeat(2,minmax(0,1fr))}.jh input{grid-column:1/-1}}@media(max-width:620px){.jh button{grid-column:1/-1}}.p1{--c:light-dark(#bf2f26,#ff9d94)}.p2{--c:light-dark(#a35a05,#ffbe74)}.p3{--c:light-dark(#476079,#a9c0d8)}
+.bl{padding:0;list-style:none;margin:12px 0 0}.bl li{padding:13px 18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between}.bl li:first-child{border:0}
+</style></head><body>
+<header><div class="w"><div class="bk"><a href="../">← 지적업무 AX실험실</a></div><div class="lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 21h10M4 7l8-2 8 2M4 7l-2.5 6a3 3 0 005 0zM20 7l-2.5 6a3 3 0 005 0z"/></svg><h1><a href="#list" id="home" title="메인 화면으로">한눈에 보는 <em>토지공간정책</em> 법령정보</a><small>충청남도 토지공간정책과 · <span lang="en">Land &amp; Spatial Policy Laws Dashboard</span></small></h1></div><div class="pl" id="pl"></div></div></header>
+<nav><div class="w" role="tablist" id="tabs"></div></nav>
+<main class="w"><div class="it" id="it"></div>
+<section id="list" hidden><h2 id="lh"></h2><label class="ck"><input type="checkbox" id="la">6개 항목 전체에서 찾기</label>
+<div class="find box"><input id="q" type="search" aria-label="검색" placeholder="법령명, 번호, 내용으로 검색" autocomplete="off"><select id="fc" aria-label="세부 분야"></select><button class="btn" id="copy">목록 복사</button><button class="btn" id="reset">초기화</button></div>
+<div class="ls"><div class="ty box" id="ty"></div><div><p class="sub" id="cnt" aria-live="polite"></p><div id="cards"></div></div></div></section>
+<section id="map"><h2 id="mh"></h2><div class="fl" id="ms"></div><div id="mp" aria-live="polite"></div></section>
+<section id="flow" hidden><h2 id="fh"></h2><div class="fl" id="fs"></div><h3 id="ft" style="font-size:21px;margin:18px 0 2px"></h3><p class="sub" id="fd"></p><div class="sw box" tabindex="0" role="region" aria-label="업무 흐름도"><div class="g" id="g"></div></div><div class="le" id="le"></div><p class="sub" style="font-size:14.5px">칸이나 조문 번호를 누르면 국가법령정보센터의 해당 조문이 새 창으로 열립니다. 법령을 바탕으로 정리한 참고용 흐름이며, 붉은 글씨는 예외나 기한을 넘겼을 때의 처리입니다.</p></section>
+<section id="prec" hidden><h2 id="jt"></h2><p class="nt" style="margin-top:12px">대법원 판례와 법제처 해석례 가운데 업무에 자주 쓰일 만한 것을 AI가 골라 요약한 자료입니다. 전체 목록이 아니며, 사안이 다르면 결론도 달라질 수 있으므로 인용하기 전에 원문을 확인하시기 바랍니다.</p><label class="ck"><input type="checkbox" id="ja">6개 항목 전체 보기</label>
+<div class="jh box"><input id="jq" type="search" aria-label="판례·해석례 검색" placeholder="검색어 또는 사건번호" autocomplete="off"><a class="btn" id="jp" target="_blank" rel="noopener">판례 더 찾기</a><a class="btn" id="je" target="_blank" rel="noopener">해석례 더 찾기</a><button class="btn" id="jx">초기화</button></div><div class="jw" id="jw"></div>
+<div class="fl" id="jk"></div><p class="sub" id="jc" aria-live="polite"></p><div class="cards" id="jl"></div></section>
+<section id="review" hidden><h2 id="rh"></h2><p class="nt" style="margin-top:12px">조문과 제·개정일을 비교해 AI가 뽑은 후보입니다. 충돌이나 위법을 확정한 것이 아니므로 담당자가 원문을 대조해 판단해야 합니다.</p><label class="ck"><input type="checkbox" id="ra">6개 항목 전체 보기</label><div id="rv"></div><div id="bw"><h2 style="margin-top:34px">앞으로 시행되거나 예고된 개정</h2><ul class="bl box" id="bl"></ul></div></section>
+</main>
+<footer style="border-top:1px solid var(--line);background:var(--card);padding:24px 0"><div class="w sub" style="font-size:14.5px">
+<p>국가 법령과 충청남도, 15개 시·군 자치법규를 모았습니다. 법제처 국가법령정보센터 자료를 2026년 12월 27일에 조회해 정리했습니다. 공유재산, 토지보상, 하천편입토지 보상, 부동산 실명법, 부동산개발업, 부동산 거래신고, 개발부담금 부과, 지명 결정, 공공측량, 지적재조사 위원회, 드론지적측량규정, 무인비행장치 측량 작업규정, 표본검사는 현행 조문 본문까지 대조했습니다. 중개업, 공시지가, 주소정보 등은 민간 법령 사이트의 조문도 참고했으므로 인용 전에 원문을 확인하시기 바랍니다.</p>
+<p>새 개정과 판례는 자동 반영되지 않습니다. 업무 참고용 초안이며 법적 효력이 없습니다.</p></div></footer>
+<script>{
+const R0=`도|1|충청남도 지적재조사위원회 및 지원단 조직과 운영에 관한 조례|2024.12.30.|2024.12.30.|조례 제5785호|토지공간정책과|1
+도|10|충청남도 지명위원회 구성 및 운영에 관한 조례|2024.12.30.|2024.12.30.|조례 제5785호|토지공간정책과|1
+도|9|충청남도 공간정보의 구축과 활용 등에 관한 조례|2021.9.30.|2021.9.30.|조례 제5088호|토지공간정책과|1
+도|12|충청남도 드론산업 육성 및 지원에 관한 조례|2020.4.1.|2020.5.1.|조례 제4706호|토지공간정책과|1
+도|11|충청남도 주소정보 조례|2024.8.12.|2024.8.12.|조례 제5723호|토지공간정책과|1
+도|5|충청남도 주택의 중개보수 등에 관한 조례|2025.9.30.|2025.9.30.|조례 제6015호|토지공간정책과|1
+도|9|충청남도 공간정보 보안관리 규정|2026.8.10.||훈령|토지공간정책과|1
+도|12|충청남도 무인비행장치 운영 규정|2026.8.10.||훈령|토지공간정책과|1
+도|3|충청남도 도시계획 조례|2024.12.30.||조례|건설정책과|r
+도|9|충청남도 스마트도시 조성 및 운영 등에 관한 조례|2024.12.30.||조례|건설정책과|r
+도|9|충청남도 지하안전관리 및 유지에 관한 조례|2023.7.10.||조례|건설정책과|r
+도|0|충청남도 시·군 경계조정 지원 조례|2024.12.30.||조례|자치행정과|r
+도|9|충청남도 정보화 추진 조례|2026.9.21.||조례|AI정보화담당관|r
+도|9|충청남도 공공데이터의 제공 및 이용 활성화에 관한 조례|2026.9.21.||조례|AI정보화담당관|r
+도|9|충청남도 데이터기반행정 활성화에 관한 조례|2023.7.10.||조례|AI정보화담당관|r
+도|9|충청남도 가상융합산업 육성 및 지원에 관한 조례|2025.3.10.||조례|AI산업육성과|r
+시|10|천안시 지명위원회 설치ㆍ운영 조례|2025.7.1.|2025.7.1.|조례 제2793호||1
+시|10|공주시 지명위원회 조례|2025.9.26.|2025.9.26.|조례 제1904호||1
+시|10|보령시지명위원회조례|2024.12.30.|2024.12.30.|조례 제2136호||1
+시|10|아산시 지명위원회 구성 및 운영에 관한 조례|2025.12.15.|2025.12.15.|조례 제2690호||1
+시|10|서산시 지명위원회 조례|2023.12.20.|2023.12.20.|조례 제1868호||1
+시|10|논산시 지명위원회 조례|2024.4.1.|2024.4.1.|조례 제1808호||1
+시|10|계룡시 지명위원회 조례|2024.5.20.|2024.5.20.|조례 제1024호||1
+시|10|당진시 지명위원회 조례|2024.3.29.|2024.3.29.|조례 제1219호||1
+시|10|금산군 지명위원회 조례|2024.1.30.|2024.1.30.|조례 제2500호||1
+시|10|부여군 지명위원회 조례|2023.9.27.|2023.9.27.|조례 제2921호||1
+시|10|서천군 지명위원회 조례|2023.6.9.|2023.6.9.|조례 제2847호||1
+시|10|청양군 지명위원회 조례|2026.12.15.|2026.12.15.|조례 제3019호||1
+시|10|홍성군 지명위원회 조례|2024.3.29.|2024.3.29.|조례 제3039호||1
+시|10|예산군 지명위원회 조례|2026.11.12.|2026.12.31. 예정|조례 제3168호||1
+시|10|태안군 지명위원회 조례|2026.11.18.|2027.1.1. 예정|조례 제1980호||1
+법|0|공간정보의 구축 및 관리 등에 관한 법률|2026.3.5.|2026.7.1.|법률 제21447호|국토교통부|1
+법|0|공간정보의 구축 및 관리 등에 관한 법률 시행령|2026.6.23.|2026.7.1.|대통령령 제36424호|국토교통부|1
+법|0|공간정보의 구축 및 관리 등에 관한 법률 시행규칙|2025.12.30.|2026.1.2.|국토교통부령 제1553호|국토교통부|1
+법|0|지적측량 시행규칙|2024.12.26.|2025.3.27.|국토교통부령 제1426호|국토교통부|1
+법|1|지적재조사에 관한 특별법|2025.10.1.|2026.1.2.|법률 제21065호|국토교통부|1
+법|1|지적재조사에 관한 특별법 시행령|2025.2.7.|2025.2.21.|대통령령 제35246호|국토교통부|1
+법|1|지적재조사에 관한 특별법 시행규칙|2022.3.31.|2022.3.31.|국토교통부령 제1119호|국토교통부|1
+법|9|수치지도 작성 작업규칙|2015.6.4.|2015.6.4.|국토교통부령 제209호|국토교통부|1
+법|9|지도도식규칙|2021.8.27.|2021.8.27.|국토교통부령 제882호|국토교통부|1
+행|0|지적업무처리규정|2025.8.29.|2025.8.29.|훈령 제1894호||1
+행|0|부동산종합공부시스템 운영 및 관리규정|2026.6.30.|2026.6.30.|훈령 제1965호||1
+행|0|지적확정측량규정|2025.8.29.|2025.8.29.|예규 제438호||1
+행|0|GNSS에 의한 지적측량규정|2025.8.29.|2025.8.29.|예규 제439호||1
+행|0|지적확정측량 대상 요건 및 토지개발사업 고시|2021.11.29.|2021.11.29.|고시 제2021-1452호||1
+행|0|지적측량수수료 산정기준 등에 관한 규정|2025.12.24.|2025.12.24.|예규 제450호||1
+행|0|2026년 지적측량수수료 고시|2025.12.24.|2026.1.1.|고시 제2025-896호||1
+행|0|지적공부 세계측지계 변환규정|2021.4.19.|2021.4.19.|훈령 제1380호||1
+행|12,0,1|드론지적측량규정|2023.8.25.|2023.8.25.|예규 제371호||1
+행|12,9|무인비행장치 측량 작업규정|2020.12.30.|2020.12.30.|고시 제2020-5670호||1
+행|10|자연·인공지명 정비 및 관리 등에 관한 규정|2026.5.4.|2026.5.4.|고시 제2026-2143호||1
+행|9|공공측량 작업규정|2025.4.23.|2025.4.23.|고시 제2025-2092호||1
+행|9|일반측량 작업규정|2020.3.17.|2020.3.17.|고시 제2020-1245호||1
+행|9|국가기준점측량 작업규정|2025.8.21.|2025.8.27.|고시 제2025-4127호||1
+행|9|측량기준점표지 현황조사 보고 지침|2021.9.15.|2021.9.15.|고시 제2021-3854호||1
+행|9|측량성과 심사수탁기관의 심사업무 및 지정절차 등에 관한 규정|2025.4.23.|2025.4.23.|고시 제2025-2091호||1
+행|9|항공사진측량 작업 및 성과에 관한 규정|2022.8.17.|2022.8.17.|고시 제2022-3487호||1
+행|9|정사영상 제작 작업 및 성과에 관한 규정|2022.8.18.|2022.8.24.|고시 제2022-3487호||1
+행|9|3차원국토공간정보구축작업규정|2019.5.23.|2019.7.1.|고시 제2019-146호||1
+행|9|수치표고모형의 구축 및 관리 등에 관한 규정|2026.1.13.|2026.1.13.|고시 제2026-283호||1
+행|9|수치지도 수정용 건설공사준공도면 작성에 관한 지침|2026.12.8.|2026.12.8.|고시 제2026-5880호||1
+행|9|온맵(On-Map) 제작 작업규정|2022.8.25.|2022.8.25.|고시 제2022-3602호||1
+행|9|정밀도로지도의 구축 및 갱신 등에 관한 규정|2023.9.18.|2023.9.18.|고시 제2023-4338호||1
+행|9|GNSS 측위보정정보의 관리 및 활용 등에 관한 규정|2026.6.12.|2026.6.12.|고시 제2026-2707호||1
+행|9|국가 지오이드모델 구축 및 활용 등에 관한 규정|2026.4.23.|2026.4.23.|고시 제2026-2022호||1
+행|9|지구물리측량 작업규정|2021.7.21.|2021.7.21.|고시 제2021-2985호||1
+행|9|국토지리정보원 공간정보 제공 및 관리에 관한 규정|2025.11.21.|2025.11.21.|고시 제2025-5529호||1
+행|9|국토지리정보원 기본측량성과 검증기관 지정 및 검증업무에 관한 규정|2023.8.9.|2023.8.9.|고시 제2023-3721호||1
+행|9|공간정보 제공 수수료 조정|2023.3.31.|2023.3.31.|고시 제2023-1575호||1
+행|9|측량대가의 기준|2026.12.2.|2026.12.2.|고시 제2026-5753호||1
+행|9|측량용역 사업수행능력의 평가항목별 세부 평가기준|2020.8.10.|2020.8.10.|고시 제2020-557호||1
+행|9|측량기술자의 학력·경력 인정방법 및 절차 등에 관한 규정|2020.8.10.|2020.8.10.|고시 제2020-558호||1
+행|9|측량기기 성능검사 규정|2023.6.12.|2023.6.12.|고시 제2023-2626호||1
+행|9|측량기기 성능검사 대행업무 실태점검 지침|2021.11.8.|2021.11.8.|고시 제2021-4697호||1
+행|9|측량기기 성능검사대행자 교육에 관한 규정|2022.4.21.|2022.4.21.|고시 제2022-1768호||1
+행|9|공간정보 구축 및 관리 등에 관한 법률을 적용받지 아니하는 측량|2022.2.17.|2022.2.17.|고시 제2022-821호||1
+행|9|측량성과 국외반출 허가심사 운영규정|2023.12.22.|2023.12.22.|예규 제197호||1
+행|9|측량성과 국외반출 협의체 운영규정|2026.1.13.|2026.1.13.|예규 제206호||1
+행|9|국외반출 지도의 표시 금지 시설 등의 고시|2023.9.7.|2023.9.13.|고시 제2023-4148호||1
+법|9|국가공간정보 기본법|2025.12.2.|2026.12.3.|법률 제21168호|국토교통부|1
+법|9|국가공간정보 기본법 시행령|2026.11.24.|2026.12.3.|대통령령 제36858호|국토교통부|1
+법|9|국가공간정보센터 운영규정|2026.11.24.|2026.12.3.|대통령령 제36859호|국토교통부|1
+법|12|드론 활용의 촉진 및 기반조성에 관한 법률|2025.12.2.|2026.6.3.|법률 제21174호|국토교통부|1
+법|12|드론 활용의 촉진 및 기반조성에 관한 법률 시행령|2025.12.30.|2026.1.2.|대통령령 제35948호|국토교통부|1
+법|12|드론 활용의 촉진 및 기반조성에 관한 법률 시행규칙|2025.3.27.|2025.3.27.|국토교통부령 제1465호|국토교통부|1
+법|11|도로명주소법|2024.2.20.|2025.2.21.|법률 제20341호|행정안전부|1
+법|11|도로명주소법 시행령|2025.12.30.|2026.1.2.|대통령령 제35948호|행정안전부|1
+법|11|도로명주소법 시행규칙|2025.12.26.|2025.12.26.|행정안전부령 제592호|행정안전부|1
+법|11|주소정보시설규칙|2024.7.19.|2025.1.1.|행정안전부령 제496호|행정안전부|1
+법|2,3|부동산 거래신고 등에 관한 법률|2026.6.16.|2026.12.17.|법률 제21815호|국토교통부|1
+법|2,3|부동산 거래신고 등에 관한 법률 시행령|2026.9.30.|2026.10.1.|대통령령 제36740호|국토교통부|1
+법|2,3|부동산 거래신고 등에 관한 법률 시행규칙|2026.2.6.|2026.2.10.|국토교통부령 제1557호|국토교통부|1
+법|4|개발이익 환수에 관한 법률|2026.6.2.|2026.6.2.|법률 제21738호|국토교통부|1
+법|4|개발이익 환수에 관한 법률 시행령|2025.2.13.|2025.2.14.|대통령령 제35261호|국토교통부|1
+법|4|개발이익 환수에 관한 법률 시행규칙|2023.4.24.|2023.4.24.|국토교통부령 제1205호|국토교통부|1
+법|5|공인중개사법|2026.2.27.|2026.8.28.|법률 제21409호|국토교통부|1
+법|5|공인중개사법 시행령|2026.8.18.|2026.8.28.|대통령령 제36590호|국토교통부|1
+법|5|공인중개사법 시행규칙|2026.8.11.|2026.8.28.|국토교통부령 제1611호|국토교통부|1
+법|8|부동산 가격공시에 관한 법률|2020.6.9.|2020.12.10.|법률 제17459호|국토교통부|1
+법|8|부동산 가격공시에 관한 법률 시행령|2025.12.30.|2026.1.2.|대통령령 제35947호|국토교통부|1
+법|8|부동산 가격공시에 관한 법률 시행규칙|2022.3.30.|2022.3.30.|국토교통부령 제1118호|국토교통부|1
+행|1|지적재조사 업무규정|2025.8.29.|2025.8.29.|고시 제2025-471호||1
+행|1|지적재조사 측량규정|2025.8.29.|2025.8.29.|고시 제2025-472호||1
+행|1|지적재조사 책임수행기관 운영규정|2025.1.7.|2025.1.7.|고시 제2025-1호||1
+행|1|지적재조사행정시스템 운영규정|2025.1.23.|2025.1.23.|훈령 제39호||1
+행|1|지적재조사기획단의 구성 및 운영에 관한 규정|2015.5.28.|2015.5.28.|훈령 제534호||1
+행|9|공간정보 보안성 검토 및 보안처리에 관한 규정|2026.12.2.|2026.12.3.|고시 제2026-5754호||1
+행|9|공개제한 공간정보의 보안심사 규정|2026.12.3.|2026.12.3.|고시 제2026-705호||1
+행|9|기본공간정보 구축규정|2024.4.19.|2024.4.19.|고시 제2024-208호||1
+행|9|국가공간정보센터 운영세부규정|2025.10.17.|2025.10.17.|훈령 제1903호||1
+행|9|공간객체등록번호 관리 및 운영 지침|2026.7.8.|2026.7.8.|고시 제2026-360호||1
+행|9|실내공간정보 구축 작업규정|2021.12.24.|2021.12.24.|고시 제2021-1445호||1
+행|12|드론 우수사업자의 지정 및 지원에 관한 규정|2025.3.27.|2025.3.27.|고시 제2025-134호||1
+행|11|도로구간 등의 설정·변경에 관한 세부기준|2025.12.10.|2025.12.10.|예규 제345호||1
+행|11|사물주소 부여 대상 시설물의 유형과 기준점 고시|2025.6.17.|2025.6.17.|고시 제2025-40호||1
+행|11|주소정보 제공에 관한 규정|2024.6.7.|2024.6.7.|고시 제2024-45호||1
+행|11|주소정보 전산체계 운영규정|2021.6.9.|2021.6.9.|훈령 제196호||1
+행|11|주소정보기본도 작성·관리 규정|2022.3.14.|2022.3.14.|훈령 제236호||1
+행|11|국가지점번호 검증수수료 고시|2024.7.1.|2024.7.1.|고시 제2024-51호||1
+행|2|부동산거래가격 검증체계 운영 및 신고내용 조사 규정|2024.7.12.|2024.7.12.|훈령 제1776호||1
+행|2|부동산거래정보 운영규정|2026.7.8.|2026.7.8.|훈령 제1967호||1
+행|3|토지거래업무처리규정|2017.6.1.|2017.6.3.|훈령 제858호||1
+행|3|토지거래허가를 받은 토지의 사후이용관리지침|2017.6.1.|2017.6.3.|예규 제169호||1
+행|2|지가변동률 조사·산정에 관한 규정|2024.1.17.|2024.1.17.|훈령 제1707호||1
+행|4|개발부담금 부과ㆍ징수 업무처리규정|2026.7.8.|2026.7.8.|훈령 제1967호||1
+행|4|단위면적당 표준비용 및 적용기준|2025.12.3.|2026.1.1.|고시 제2025-689호||1
+행|4|개발부담금 산정 등에 적용하는 이자율 고시|2026.6.26.|2026.7.1.|고시 제2026-318호||1
+행|4|개발부담금 종료시점지가 검증수수료 지급 기준|2023.6.9.|2023.6.9.|고시 제2023-267호||1
+행|8|표준지공시지가 조사·평가 기준|2023.1.30.|2023.1.30.|훈령 제1594호||1
+행|8|표준지의 선정 및 관리지침|2023.1.30.|2023.1.30.|훈령 제1593호||1
+행|8|개별공시지가의 검증업무 처리지침|2021.8.13.|2021.8.13.|훈령 제1420호||1
+행|8|지가현황도면의 작성 및 활용지침|2023.8.18.|2023.8.18.|훈령 제1649호||1
+행|8|개별주택가격의 검증업무 처리지침|2021.8.13.|2021.8.13.|훈령 제1421호||1
+행|8|부동산 가격공시 등의 수수료에 관한 기준|2021.1.6.|2021.1.6.|고시 제2021-12호||1
+시|1|천안시 지적재조사 등에 관한 조례|2020.6.1.|2020.6.1.|조례 제2016호||1
+시|1|공주시 지적재조사 ㆍ 경계결정 위원회 및 추진단의 조직과 운영에 관한 조례|2018.12.7.|2019.1.1.|조례 제1204호||1
+시|1|보령시 지적재조사위원회 등의 구성 및 운영에 관한 조례|2026.10.28.|2026.11.1.|조례 제2307호||1
+시|1|아산시 지적재조사 등에 관한 조례|2015.10.26.|2015.10.26.|조례 제1409호||1
+시|1|서산시 지적재조사위원회 및 경계결정위원회와 지적재조사추진단의 조직과 운영에 관한 조례|2026.12.21.|2027.1.1. 예정|조례 제2148호||1
+시|1|논산시 지적재조사 위원회 및 경계결정 위원회 등 운영에 관한 조례|2021.6.10.|2021.6.10.|조례 제1477호||1
+시|1|계룡시 지적재조사 경계결정위원회 및 추진단 조직과 운영에 관한 조례|2023.12.11.|2023.12.11.|조례 제1003호||1
+시|1|당진시 지적재조사 업무추진에 관한 조례|2021.10.29.|2021.10.29.|조례 제971호||1
+시|1|금산군 지적재조사 경계결정위원회 및 추진단에 관한 조례|2025.4.30.|2025.4.30.|조례 제2576호||1
+시|1|부여군 지적재조사 위원회 및 추진단 조직과 운영에 관한 조례|2017.9.29.|2017.9.29.|조례 제2366호||1
+시|1|서천군 지적재조사위원회 및 추진단 조직과 운영에 관한 조례|2023.6.9.|2023.6.9.|조례 제2847호||1
+시|1|청양군 지적재조사 등에 관한 조례|2019.1.30.|2019.1.30.|조례 제2367호||1
+시|1|홍성군 지적재조사 등에 관한 조례|2024.6.28.|2024.6.28.|조례 제3062호||1
+시|1|예산군 지적재조사에 관한 조례|2024.12.23.|2024.12.23.|조례 제3026호||1
+시|1|태안군 지적재조사ㆍ경계결정위원회 및 지적재조사추진단 조직과 운영에 관한 조례|2021.4.9.|2021.4.9.|조례 제1544호||1
+시|11|천안시 주소정보 등에 관한 조례|2024.5.13.|2024.5.17.|조례 제2613호||1
+시|11|공주시 주소정보 등에 관한 조례|2025.9.26.|2025.9.26.|조례 제1903호||1
+시|11|보령시 주소정보 등에 관한 조례|2024.2.13.|2024.5.17.|조례 제2072호||1
+시|11|아산시 주소정보 등에 관한 조례|2026.9.28.|2026.9.28.|조례 제2744호||1
+시|11|서산시 주소정보 등에 관한 조례|2024.6.10.|2024.6.10.|조례 제1917호||1
+시|11|논산시 주소정보 등에 관한 조례|2024.5.30.|2024.5.30.|조례 제1823호||1
+시|11|계룡시 주소정보 등에 관한 조례|2024.5.20.|2024.5.20.|조례 제1023호||1
+시|11|당진시 주소정보 등에 관한 조례|2023.11.15.|2023.11.15.|조례 제1168호||1
+시|11|금산군 주소정보 등에 관한 조례|2024.12.10.|2024.12.10.|조례 제2548호||1
+시|11|부여군 주소정보 등에 관한 조례|2024.5.16.|2024.5.17.|조례 제2969호||1
+시|11|서천군 주소정보 등에 관한 조례|2026.7.10.|2026.7.10.|조례 제3072호||1
+시|11|청양군 주소정보 등에 관한 조례|2025.12.15.|2025.12.15.|조례 제2928호||1
+시|11|홍성군 주소정보 등에 관한 조례|2025.6.30.|2025.6.30.|조례 제3144호||1
+시|11|예산군 주소정보 등에 관한 조례|2024.12.23.|2024.12.23.|조례 제3026호||1
+시|11|태안군 주소정보 등에 관한 조례|2024.5.31.|2024.5.31.|조례 제1823호||1
+시|4|논산시 토지관리 특별회계 설치 및 운영에 관한 조례|2025.8.11.|2025.8.11.|조례 제1961호||1
+시|4|서천군 토지관리특별회계 설치 및 운영에 관한 조례|2023.12.20.|2023.12.20.|조례 제2904호||1
+시|8|천안시 부동산가격공시위원회 구성 및 운영에 관한 조례|2020.6.22.|2020.6.22.|조례 제2028호||1
+시|8|공주시 부동산가격공시위원회 조례|2024.11.15.|2024.12.1.|조례 제1824호||1
+시|8|보령시 부동산가격공시위원회 조례|2026.10.28.|2026.11.1.|조례 제2307호||1
+시|8|아산시 부동산가격공시위원회 조례|2020.9.15.|2020.9.15.|조례 제2024호||1
+시|8|서산시 부동산가격공시위원회 조례|2026.12.21.|2027.1.1. 예정|조례 제2148호||1
+시|8|논산시 부동산가격공시위원회 운영조례|2022.10.31.|2022.10.31.|조례 제1633호||1
+시|8|계룡시 부동산가격공시위원회 조례|2023.12.11.|2023.12.11.|조례 제1003호||1
+시|8|당진시 부동산가격공시위원회 구성 및 운영에 관한 조례|2021.10.29.|2021.10.29.|조례 제971호||1
+시|8|금산군 부동산가격공시위원회 설치 조례|2026.12.10.|2026.12.10.|조례 제2675호||1
+시|8|부여군 부동산 가격공시위원회 설치 및 운영에 관한 조례|2023.3.7.|2023.3.7.|조례 제2875호||1
+시|8|서천군 부동산가격공시위원회 조례|2023.6.9.|2023.6.9.|조례 제2847호||1
+시|8|청양군부동산가격공시위원회 설치 및 운영에 관한 조례|2019.1.30.|2019.1.30.|조례 제2367호||1
+시|8|홍성군 부동산가격공시위원회 설치 및 운영 조례|2025.12.15.|2025.12.15.|조례 제3195호||1
+시|8|예산군 부동산가격공시위원회 조례|2026.11.12.|2026.12.31. 예정|조례 제3168호||1
+시|8|태안군 부동산가격공시위원회 운영 조례|2026.11.18.|2027.1.1. 예정|조례 제1980호||1
+시|9|천안시 공간정보에 관한 조례|2015.7.21.|2015.7.21.|조례 제1441호||1
+시|9|공주시 공간정보에 관한 조례|2022.8.30.|2022.8.30.|조례 제1539호||1
+시|9|공주시 공간정보에 관한 조례 시행규칙|2014.12.26.|2014.12.26.|규칙 제477호||1
+시|9|보령시 공간정보에 관한 조례|2021.6.30.|2021.6.30.|조례 제1744호||1
+시|9|아산시 공간정보에 관한 조례|2016.7.15.|2016.7.15.|조례 제1534호||1
+시|9|아산시 공간정보에 관한 조례 시행규칙|2018.2.26.|2018.2.26.|규칙 제702호||1
+시|9|서산시 공간정보에 관한 조례|2026.12.21.|2027.1.1. 예정|조례 제2148호||1
+시|9|논산시 공간정보시스템 운영에 관한 조례|2025.7.10.|2025.7.10.|조례 제1945호||1
+시|9|계룡시 공간정보체계 구축 및 활용 등에 관한 조례|2015.7.30.|2015.7.30.|조례 제477호||1
+시|9|당진시 공간정보 구축 및 운영에 관한 조례|2021.10.29.|2021.10.29.|조례 제971호||1
+시|9|금산군 공간정보에 관한 조례|2025.4.30.|2025.4.30.|조례 제2576호||1
+시|9,0|서천군 지목현실화 및 공간정보 기술지원에 관한 조례|2021.11.10.|2021.11.10.|조례 제2748호||1
+시|9|청양군 공간정보에 관한 조례|2026.12.15.|2026.12.15.|조례 제3019호||1
+시|9|홍성군 공간정보에 관한 조례|2022.12.27.|2022.12.27.|조례 제2915호||1
+시|9|예산군 공간정보에 관한 조례|2019.11.15.|2019.11.15.|조례 제2555호||1
+시|12|천안시 드론영농 활성화에 관한 조례|2026.12.21.|2026.12.21.|조례 제2993호||1
+시|12|천안시 드론 활용의 촉진 및 산업 육성에 관한 조례|2025.10.1.|2025.10.1.|조례 제2854호||1
+시|12|공주시 드론산업 육성 및 지원에 관한 조례|2023.6.23.|2023.6.23.|조례 제1676호||1
+시|12|아산시 드론 활용의 촉진 및 산업육성에 관한 조례|2026.9.28.|2026.9.28.|조례 제2744호||1
+시|12|서산시 드론산업 육성 및 지원에 관한 조례|2021.12.10.|2021.12.10.|조례 제1667호||1
+시|12|논산시 드론산업 육성ㆍ지원 및 드론활용복합센터 운영 조례|2024.5.30.|2024.5.30.|조례 제1823호||1
+시|12|당진시 드론산업 육성ㆍ지원 및 드론산업지원센터 운영에 관한 조례|2023.12.15.|2023.12.15.|조례 제1177호||1
+시|12|금산군 드론 활용 촉진 및 산업 육성에 관한 조례|2023.7.28.|2023.7.28.|조례 제2457호||1
+시|12|부여군 드론산업 육성ㆍ지원 및 드론교육체험센터 운영 조례|2024.6.27.|2024.7.1.|조례 제2986호||1
+시|12|서천군 드론산업 육성 및 지원 조례|2021.2.10.|2021.2.10.|조례 제2701호||1
+시|12|홍성군 드론산업 육성 및 지원 조례|2020.5.15.|2020.5.15.|조례 제2702호||1
+시|12|홍성군 드론영농 활성화 및 지원 조례|2025.2.28.|2025.2.28.|조례 제3117호||1
+시|12|예산군 드론영농 활성화에 관한 조례|2024.4.5.|2024.4.5.|조례 제2913호||1
+시|12|태안군 드론산업 관련시설 운영 및 관리 조례|2026.8.31.|2026.8.31.|조례 제1970호||1
+시|12|태안군 드론산업 육성 및 지원 조례|2021.12.17.|2021.12.17.|조례 제1608호||1
+시|4|논산시 개발부담금 체납정리위원회 설치 및 운영 조례|2023.9.11.|2023.9.11.|조례 제1737호||1
+시|5|계룡시 부동산 중개보수 지원에 관한 조례|2025.12.10.|2026.1.1.|조례 제1121호||1
+법|9|공간정보산업 진흥법|2024.1.9.|2024.7.10.|법률 제19990호|국토교통부|1
+법|9|공간정보산업 진흥법 시행령|2025.2.7.|2025.2.21.|대통령령 제35246호|국토교통부|1
+법|9|공간정보산업 진흥법 시행규칙|2018.4.27.|2018.5.14.|국토교통부령|국토교통부|1
+법|12|항공안전법|2026.5.12.|2026.11.13.|법률 제21636호|국토교통부|1
+법|12|항공안전법 시행령|2026.11.20.|2026.11.20.|대통령령 제36850호|국토교통부|1
+법|12|항공안전법 시행규칙|2026.11.20.|2026.11.20.|국토교통부령 제1642호|국토교통부|1
+법|0|한국국토정보공사법|2025.10.1.|2026.1.2.|법률 제21065호|국토교통부|r
+법|0|한국국토정보공사법 시행령|2025.2.7.|2025.2.21.|대통령령 제35246호|국토교통부|r
+법|13|공유재산 및 물품 관리법|2026.10.13.|2026.10.13.|법률 제22072호|행정안전부|1
+법|13|공유재산 및 물품 관리법 시행령|2026.12.8.|2026.12.8.|대통령령 제36915호|행정안전부|1
+법|13|국ㆍ공유 부동산의 등기 촉탁에 관한 법률|2011.4.12.|2011.10.13.|법률 제10580호|법무부|1
+행|13|지방자치단체 공유재산 운영기준|2026.6.5.|2026.6.5.|고시 제2026-39호|행정안전부|1
+행|13|소상공인 등에 대한 공유재산 사용 부담 완화 적용 기간에 관한 고시|2026.1.1.|2026.1.1.|고시 제2025-73호|행정안전부|1
+행|13|공유재산에 관한 업무를 위한 전문기관 지정 고시|2026.12.15.|2026.12.15.|고시 제2026-79호|행정안전부|1
+행|13|지방자치단체를 당사자로 하는 계약에 관한 법률 시행령 제6조의2 및 공유재산 및 물품 관리법 시행령 제13조, 제26조, 제78조에 따른 정보처리장치의 지정에 관한 고시|2023.3.20.|2023.4.21.|고시 제2023-16호|행정안전부|1
+행|13|지방자치단체 청사 기준면적 제외 산정기준 고시|2016.3.20.|2016.3.20.|고시 제2016-12호|행정안전부|1
+도|13|충청남도 공유재산 관리 조례|2025.9.30.|2025.9.30.|조례 제5990호|세정과|1
+도|13|충청남도 공유재산 관리 조례 시행규칙|2025.9.1.|2025.9.1.|규칙 제3575호||1
+도|13|충청남도 물품 관리 조례|2025.12.30.|2025.12.30.|조례 제6032호||1
+도|13|충청남도 청사관리ㆍ운영 조례|2023.8.10.|2023.8.10.|조례 제5471호||1
+법|15|공익사업을 위한 토지 등의 취득 및 보상에 관한 법률|2026.6.16.|2026.12.17.|법률 제21810호|국토교통부|1
+법|15|공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 시행령|2026.11.10.|2026.11.10.|대통령령 제36804호|국토교통부|1
+법|15|공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 시행규칙|2024.4.9.|2024.4.9.|국토교통부령 제1322호|국토교통부|1
+행|15|토지 및 물건 기본조사서 작성기준|2025.1.10.|2026.1.11.|고시 제2025-6호|국토교통부|1
+행|15|농작물실제소득인정기준|2026.7.8.|2026.7.8.|고시 제2026-360호|국토교통부|1
+행|15|철도건설을 위한 지하부분 토지사용 보상기준|2017.3.7.|2017.3.7.|고시 제2017-161호|국토교통부|1
+행|15|보상평가 검토전문기관 지정 고시|2013.7.12.|2013.7.12.|고시 제2013-422호|국토교통부|r
+행|15|토지수용 등의 보상금의 공탁에 관한 사무처리지침|2023.6.1.|2023.7.1.|예규 제1345호|대법원|1
+행|15|공익사업을 위한 토지 등의 취득 및 보상에 관한 법률에 의한 등기사무처리지침|2024.6.14.|2024.6.14.|예규 제1782호|대법원|1
+도|15|충청남도 지방하천 편입 미지급용지 보상에 관한 조례|2026.2.20.|2026.2.20.|조례 제6095호|하천과|1
+시|15|아산시 도시계획시설 토지 보상 등 특별회계 설치 및 운용에 관한 조례|2025.3.5.|2025.3.5.|조례 제2594호||1
+법|6|부동산 실권리자명의 등기에 관한 법률|2020.3.24.|2020.3.24.|법률 제17091호|법무부|1
+법|6|부동산 실권리자명의 등기에 관한 법률 시행령|2024.5.7.|2024.5.17.|대통령령 제34488호|법무부|1
+법|6|부동산 실권리자명의 등기에 관한 법률 시행규칙|2017.3.30.|2017.3.30.|법무부령 제897호|법무부|1
+법|7|부동산개발업의 관리 및 육성에 관한 법률|2023.4.18.|2023.10.19.|법률 제19383호|국토교통부|1
+법|7|부동산개발업의 관리 및 육성에 관한 법률 시행령|2023.12.12.|2023.12.12.|대통령령 제33913호|국토교통부|1
+법|7|부동산개발업의 관리 및 육성에 관한 법률 시행규칙|2026.3.12.|2026.3.12.|국토교통부령 제1569호|국토교통부|1
+행|7|부동산개발 전문인력의 교육에 관한 규정|2022.8.22.|2022.8.22.|고시 제2022-484호|국토교통부|1
+행|7|부동산개발 전문인력의 자격인정방법 및 절차 기준|2026.7.8.|2026.7.8.|고시 제2026-360호|국토교통부|1
+행|7|부동산개발 전문인력 교육기관 지정|2025.6.23.|2025.6.29.|고시 제2025-317호|국토교통부|1
+행|3|부동산 거래신고 등에 관한 법률에 따른 허가구역 안에 있는 토지에 대한 등기신청절차에 관한 업무처리지침|2018.3.7.|2018.3.7.|예규 제1634호|대법원|1
+행|5|개업공인중개사 등의 교육지침|2025.10.21.|2026.1.1.|고시 제2025-582호|국토교통부|1
+시|13|천안시 공유재산 관리 조례|2026.12.21.|2026.12.21.|조례 제2998호||1
+시|13|천안시 공유재산 관리 조례 시행규칙|2026.12.21.|2026.12.21.|규칙 제974호||1
+시|13|공주시 공유재산관리 조례|2026.11.2.|2026.11.2.|조례 제2000호||1
+시|13|공주시 공유재산관리 조례 시행규칙|2022.12.20.|2022.12.31.|규칙 제646호||1
+시|13|보령시 공유재산 관리 조례|2026.10.28.|2026.11.1.|조례 제2307호||1
+시|13|보령시 공유재산 관리 조례 시행규칙|2026.12.10.|2026.12.10.|규칙 제756호||1
+시|13|아산시 공유재산 관리 조례|2026.9.28.|2026.9.28.|조례 제2744호||1
+시|13|아산시 공유재산 관리 조례 시행규칙|2026.8.18.|2026.8.18.|규칙 제978호||1
+시|13|서산시 공유재산 관리 조례|2026.8.14.|2026.8.14.|조례 제2102호||1
+시|13|서산시 공유재산 관리 조례 시행규칙|2025.11.10.|2025.11.10.|규칙 제691호||1
+시|13|서산시 공유재산 관리 특별회계 설치 및 운용 조례|2025.11.10.|2025.11.10.|조례 제2045호||1
+시|13|논산시 공유재산 관리 조례|2026.12.21.|2026.12.21.|조례 제2086호||1
+시|13|논산시 공유재산 관리 조례 시행규칙|2024.12.30.|2025.1.1.|규칙 제642호||1
+시|13|계룡시 공유재산 관리 조례|2026.12.10.|2026.12.10.|조례 제1179호||1
+시|13|계룡시 공유재산 관리 조례 시행규칙|2023.1.25.|2023.1.25.|규칙 제338호||1
+시|13|당진시 공유재산 관리 조례|2026.12.10.|2026.12.10.|조례 제1544호||1
+시|13|당진시 공유재산 관리 조례 시행규칙|2021.11.30.|2021.11.30.|규칙 제308호||1
+시|13|금산군 공유재산 관리 조례|2026.12.10.|2026.12.10.|조례 제2675호||1
+시|13|금산군 공유재산 관리 조례 시행규칙|2026.11.30.|2026.11.30.|규칙 제1319호||1
+시|13|부여군 공유재산관리 조례|2026.8.25.|2026.8.25.|조례 제3143호||1
+시|13|부여군 공유재산관리 조례 시행규칙|2026.8.25.|2026.8.25.|규칙 제1470호||1
+시|13|서천군 공유재산 관리 조례|2026.12.18.|2026.12.18.|조례 제3106호||1
+시|13|서천군 공유재산 관리 조례 시행규칙|2024.6.10.|2024.6.10.|규칙 제1451호||1
+시|13|청양군 공유재산 관리 조례|2026.12.15.|2026.12.15.|조례 제3033호||1
+시|13|청양군 공유재산관리 조례 시행규칙|2026.8.14.|2026.8.15.|규칙 제1417호||1
+시|13|홍성군 공유재산 관리 조례|2026.7.31.|2026.7.31.|조례 제3233호||1
+시|13|홍성군 공유재산 관리 조례 시행규칙|2025.6.30.|2025.6.30.|규칙 제1493호||1
+시|13|예산군 공유재산 관리 조례|2026.12.15.|2026.12.15.|조례 제3187호||1
+시|13|예산군 공유재산 관리 조례 시행규칙|2026.12.15.|2026.12.15.|규칙 제1621호||1
+시|13|태안군 공유재산 관리 조례|2026.12.18.|2026.12.18.|조례 제2004호||1
+시|13|태안군 공유재산 관리 조례 시행규칙|2021.3.25.|2021.3.25.|규칙 제738호||1
+행|0|중앙지적위원회 운영예규|2021.3.25.|2021.3.25.|예규 제2021-311호|국토교통부|1
+행|0|지적원도 데이터베이스 구축 작업기준|2020.8.10.|2020.8.10.|예규 제305호|국토교통부|1
+행|0,9|지적 및 공간정보 분야 전문용어 표준화|2025.3.4.|2025.3.4.|고시 제2025-89호|국토교통부|1
+행|5|부당한 중개대상물 표시·광고행위의 유형 및 기준|2026.7.3.|2026.7.3.|고시 제2026-345호|국토교통부|1
+행|5|중개대상물의 표시·광고 명시사항 세부기준|2024.12.11.|2025.1.1.|고시 제2024-748호|국토교통부|1
+행|5|인터넷을 이용한 중개대상물 표시·광고의 모니터링 세부기준|2020.8.21.|2020.8.21.|고시 제2020-591호|국토교통부|1
+행|5|중개대상물의 인터넷 표시·광고에 관한 업무 위탁기관 지정|2022.1.1.|2022.1.1.|고시 제2021-1489호|국토교통부|1
+행|7|부동산개발 공동사업의 협약에 관한 규정|2016.4.19.|2016.4.19.|고시 제2016-213호|국토교통부|1
+행|7|부동산개발의 표시·광고 등에 관한 규정|2018.12.19.|2018.12.19.|고시 제2018-829호|국토교통부|1
+행|7|부동산개발사업의 사업성 평가기관 지정 및 운영에 관한 규정|2026.5.28.|2026.5.28.|훈령 제1950호|국토교통부|1
+행|8|공동주택가격 조사·산정 기준|2021.8.13.|2021.8.13.|훈령 제1422호|국토교통부|1
+행|8|표준주택가격 조사·산정 기준|2023.1.30.|2023.1.30.|훈령 제1596호|국토교통부|1
+행|8|주택가격현황도면의 작성 및 활용지침|2023.8.18.|2023.8.18.|훈령 제1648호|국토교통부|1
+행|8|표준지공시지가 조사·평가를 위한 감정평가법인등 선정에 관한 기준|2026.7.20.|2026.7.20.|고시 제2026-382호|국토교통부|1
+행|9|공간정보기술자의 등급 및 경력인정 등에 관한 기준|2023.8.1.|2023.8.1.|고시 제2023-456호|국토교통부|1
+행|9|공간정보 전문인력 양성사업 운영에 관한 규정|2024.3.13.|2024.3.13.|고시 제2024-148호|국토교통부|1
+행|9|공간정보를 생산·관리하는 민간기관의 범위|2021.12.15.|2021.12.15.|고시 제2021-1351호|국토교통부|1
+행|9|공간정보산업 관련 업무를 위탁받을 수 있는 기관|2025.1.17.|2025.1.17.|고시 제2025-24호|국토교통부|1
+행|9|공간정보오픈플랫폼 운영규정|2025.5.26.|2025.5.26.|훈령 제1866호|국토교통부|1
+행|11|주소정보 업무 위탁기관 고시|2025.2.6.|2025.2.6.|고시 제2025-14호|행정안전부|1
+행|11|제한제공 주소정보 보안심사 전문기관 지정 고시|2023.6.1.|2023.6.1.|고시 제2023-39호|행정안전부|1
+행|12|무인비행장치 조종자의 자격 및 전문교육기관 지정기준|2025.5.14.|2025.5.14.|고시 제2025-185호|국토교통부|1
+행|12|무인비행장치 특별비행을 위한 안전기준 및 승인절차에 관한 기준|2023.6.30.|2023.6.30.|고시 제2023-343호|국토교통부|1
+행|12|무인비행장치 적용특례 공공기관 인정|2026.12.23.|2026.12.23.|고시 제2026-796호|국토교통부|1
+행|12|초경량비행장치 기술기준|2024.7.17.|2024.7.17.|고시 제2024-387호|국토교통부|1
+행|12|초경량비행장치 조종자의 자격기준 및 전문교육기관 지정요령|2022.10.28.|2022.10.28.|고시 제2022-624호|국토교통부|1
+행|15|하천편입토지 보상 등에 관한 특별조치법에 따른 등기업무처리지침|2011.12.19.|2011.12.19.|예규 제1438호|대법원|1
+법|15|하천편입토지 보상 등에 관한 특별조치법|2025.11.11.|2025.11.11.|법률 제21130호|기후에너지환경부|1
+법|15|하천편입토지 보상 등에 관한 특별조치법 시행령|2025.10.1.|2025.10.1.|대통령령 제35804호|기후에너지환경부|1
+법|6|부동산등기 특별조치법|2021.12.28.|2022.1.1.|법률 제18655호|법무부|1
+법|6|부동산등기 특별조치법에 따른 과태료 부과ㆍ징수규칙|2024.8.13.|2024.8.13.|행정안전부령 제508호|행정안전부|1
+법|7|부동산개발사업 관리 등에 관한 법률|2026.5.12.|2026.11.13.|법률 제21632호|국토교통부|1
+법|7|부동산개발사업 관리 등에 관한 법률 시행령|2026.11.3.|2026.11.13.|대통령령 제36798호|국토교통부|1
+법|7|부동산개발사업 관리 등에 관한 법률 시행규칙|2025.11.27.|2025.11.28.|국토교통부령 제1535호|국토교통부|1
+법|12|항공사업법|2025.12.2.|2026.6.3.|법률 제21189호|국토교통부|1
+법|12|항공사업법 시행령|2026.5.26.|2026.6.3.|대통령령 제36354호|국토교통부|1
+법|12|항공사업법 시행규칙|2025.12.30.|2025.12.30.|국토교통부령 제1548호|국토교통부|1
+행|9|국토교통부 국가공간정보 보안관리규정|2026.12.3.|2026.12.3.|훈령 제2023호|국토교통부|r
+행|9|국가공간정보위원회 운영세칙|2024.7.3.|2024.7.3.|고시 제201호|국토교통부|r
+행|9|3차원 국토공간정보구축 사업 관리지침|2021.12.27.|2021.12.27.|고시 제2021-195호|국토교통부|r
+행|8,15|감정평가 실무기준|2023.9.13.|2023.9.13.|고시 제2023-522호|국토교통부|r
+행|2|부동산거래 전자계약시스템 운영관리 위탁기관 지정|2016.4.18.|2016.4.18.|고시 제2016-201호|국토교통부|r
+법|0|부동산등기법|2024.9.20.|2025.1.31.|법률 제20435호|법무부|r
+법|0|토지개발 등기규칙|2018.12.4.|2018.12.4.|대법원규칙 제2815호|법원행정처|1
+법|9|법인 아닌 사단ㆍ재단 및 외국인의 부동산등기용 등록번호 부여절차에 관한 규정|2022.12.27.|2023.1.1.|대통령령 제33114호|국토교통부|r
+법|3|국토의 계획 및 이용에 관한 법률|2026.6.16.|2026.12.17.|법률 제21812호|국토교통부|r
+법|3|토지이용규제 기본법|2026.9.8.|2026.12.9.|법률 제21896호|국토교통부|r
+법|8,15|감정평가 및 감정평가사에 관한 법률|2023.5.9.|2023.8.10.|법률 제19403호|국토교통부|r
+법|13|국유재산법|2026.2.19.|2026.8.20.|법률 제21344호|재정경제부|r
+법|9|지하안전관리에 관한 특별법|2025.5.27.|2025.5.27.|법률 제20980호|국토교통부|r
+법|15|공공토지의 비축에 관한 법률|2025.10.1.|2026.1.2.|법률 제21065호|국토교통부|r
+도|5|충청남도 주택임대차 피해 예방 및 주택임차인 보호를 위한 지원 조례|2025.5.12.|2025.5.12.|조례 제5895호|주택도시과|r`.split('\n').map(l=>{const[k,c,n,d,e,o,p,v]=l.split('|');return{n,f:c.split(',').map(Number),k,d,e,o,p,v:v!=='0',ref:v==='r'}});
+const D={
+'공간정보의 구축 및 관리 등에 관한 법률':['측량의 기준과 절차, 지적공부의 작성·관리, 토지이동 신청과 정리를 정한 지적업무의 기본 법률입니다.','지적측량 §23~25,토지이동 §77~84,등기촉탁 §89'],
+'공간정보의 구축 및 관리 등에 관한 법률 시행령':['지적위원회, 지번 부여, 토지이동 신청 등 법에서 위임한 사항을 정합니다.','지적위원회,지번,토지이동'],
+'공간정보의 구축 및 관리 등에 관한 법률 시행규칙':['측량 의뢰, 등기촉탁, 수수료 등 법에서 위임한 절차를 정합니다.','측량 의뢰,등기촉탁,수수료'],
+'지적측량 시행규칙':['지적측량의 구분과 방법, 성과 결정과 검사를 정합니다. 2024년 개정으로 드론측량 방법이 추가됐습니다.','측량방법 §5·7,성과검사 §28,드론측량'],
+'지적재조사에 관한 특별법':['지적공부와 실제 현황이 다른 토지를 바로잡는 지적재조사사업의 절차를 정합니다.','지구 지정 §7,경계결정 §16,조정금 §20'],
+'지적재조사에 관한 특별법 시행령':['실시계획, 지구 지정 심의, 조정금 산정 등 법에서 위임한 사항을 정합니다.','실시계획 §5,지구 지정 §6,조정금 §12'],
+'지적재조사에 관한 특별법 시행규칙':['토지현황조사, 지적재조사측량과 성과검사, 등기촉탁 절차를 정합니다.','측량 §5,성과검사 §6,등기촉탁 §14'],
+'국가공간정보 기본법':['국가공간정보체계의 구축과 활용, 관리에 관한 기본 법률입니다.','국가공간정보체계'],
+'공간정보산업 진흥법':['공간정보산업의 경쟁력 강화와 진흥을 위한 법률입니다.','산업 진흥,기본계획'],
+'드론 활용의 촉진 및 기반조성에 관한 법률':['드론산업 지원과 기반 조성, 드론공원 지정 등을 정합니다.','산업 지원 §3,드론공원 §11의2'],
+'드론 활용의 촉진 및 기반조성에 관한 법률 시행령':['드론산업발전기본계획의 수립과 실태조사 등을 정합니다.','기본계획 §2,실태조사 §4'],
+'항공안전법':['드론(초경량비행장치)의 신고, 조종자 증명, 비행승인과 준수사항을 정합니다.','신고 §122,조종자 §125,비행승인 §127'],
+'드론지적측량규정':['드론으로 지적측량과 지적재조사측량을 할 때의 비행승인, 지상기준점, 촬영, 정사영상 검증, 경계 추출 기준을 정한 국토교통부 예규입니다.','작업순서 §4,촬영 §11,검증 §13·18·19'],
+'무인비행장치 측량 작업규정':['공공측량에서 드론을 쓸 때 적용하는 국토지리정보원 고시입니다.','공공측량,드론측량'],
+'지적업무처리규정':['지적측량 준비부터 현지측량, 성과검사, 표본검사, 성과도 발급까지 실무 기준을 정합니다.','현지측량 §20,성과검사 §27,표본검사 §27의2'],
+'지적확정측량규정':['도시개발사업 등의 지적확정측량 방법과 절차를 정합니다.','확정측량,법 §86'],
+'GNSS에 의한 지적측량규정':['위성측량 방법으로 하는 지적측량의 기준을 정합니다.','위성측량'],
+'지적재조사 업무규정':['지적재조사사업 시행에 필요한 세부 업무 기준을 정합니다.','실시계획,토지현황조사'],
+'지적재조사 측량규정':['지적재조사측량의 방법과 성과 작성 기준을 정합니다.','재조사측량,성과검사'],
+'공공측량 작업규정':['공공측량의 작업 기준입니다. 드론측량은 제76조에서 별도 고시를 적용하도록 합니다.','공공측량,드론 §76'],
+'충청남도 드론산업 육성 및 지원에 관한 조례':['드론산업 육성계획을 5년마다 세우고 육성위원회를 둘 수 있도록 합니다. 2020년 제정 이후 개정이 없습니다.','육성계획 §5,육성위원회 §9'],
+'충청남도 공간정보의 구축과 활용 등에 관한 조례':['도의 공간정보사업 추진, 데이터베이스 구축, 정보 제공과 보안관리를 정합니다.','정보화사업 §4,보안관리 §14'],
+'충청남도 지명위원회 구성 및 운영에 관한 조례':['공간정보관리법 제91조제4항에 따라 도 지명위원회의 구성과 운영을 정합니다.','지명위원회,법 §91④'],
+'충청남도 지적재조사위원회 및 지원단 조직과 운영에 관한 조례':['지적재조사특별법에 따른 도 위원회와 지원단의 조직·운영을 정합니다.','도 위원회,법 §29⑧']};
+Object.assign(D,{'국가공간정보센터 운영규정':['국가공간정보센터의 설치와 운영을 정한 대통령령입니다.','법 §25'],'도로명주소법':['도로명, 건물번호, 상세주소, 사물주소, 국가지점번호의 부여와 사용을 정합니다.','건물번호 §11,사물주소 §24,위원회 §29'],'부동산 거래신고 등에 관한 법률':['부동산 거래신고, 주택 임대차 신고, 외국인 취득 신고, 토지거래허가를 정합니다. 2026년 12월 17일 개정 시행됐습니다.','거래신고 §3,임대차 §6의2,토지거래허가 §11'],'개발이익 환수에 관한 법률':['개발사업으로 생긴 땅값 상승분 일부를 개발부담금으로 거두는 기준과 절차를 정합니다.','대상사업 §5,부담률 §13,부과 §14'],'공인중개사법':['중개사무소 개설등록, 확인·설명 의무, 중개보수, 행정처분을 정합니다.','개설등록 §9,확인·설명 §25,중개보수 §32'],'부동산 가격공시에 관한 법률':['표준지공시지가와 개별공시지가, 주택가격의 공시 절차를 정합니다.','표준지 §3,개별공시지가 §10,위원회 §25'],'개발부담금 부과ㆍ징수 업무처리규정':['개발부담금 부과와 징수 실무 기준입니다.','부과,징수'],'공간정보 보안성 검토 및 보안처리에 관한 규정':['2026년 12월 3일 시행된 새 공간정보 보안 기준입니다.','보안성 검토,신규'],'충청남도 주소정보 조례':['도로명주소법 제29조에 따른 도 주소정보위원회 등 주소정보 업무를 정합니다.','법 §29②'],'충청남도 주택의 중개보수 등에 관한 조례':['공인중개사법 제32조제4항에 따라 도내 주택 중개보수와 실비 한도를 정합니다.','법 §32④'],'토지거래업무처리규정':['토지거래허가 업무의 처리 기준입니다.','토지거래허가'],'단위면적당 표준비용 및 적용기준':['소규모 개발사업의 개발비용을 표준비용으로 산정할 때 쓰는 고시입니다.','개발비용 §11']});
+Object.assign(D,{'공유재산 및 물품 관리법':['공유재산의 취득, 사용허가, 대부, 매각과 물품 관리를 정한 기본 법률입니다. 2026년 10월 13일 개정돼 재난 복구·구호 목적 사용료 면제 절차가 간소해졌습니다.','관리계획 §10의2,사용허가 §20,매각 §36,변상금 §81'],'공유재산 및 물품 관리법 시행령':['관리계획 대상, 수의계약 사유, 사용료와 대부료 기준, 예정가격 결정 방법을 정합니다.','관리계획 §7,사용허가 §13,수의매각 §38'],'국ㆍ공유 부동산의 등기 촉탁에 관한 법률':['국가나 지방자치단체 소유 부동산의 등기를 촉탁할 관서를 정합니다.','등기촉탁'],'지방자치단체 공유재산 운영기준':['공유재산의 취득, 사용료 부과, 심의회 운영 등 실무 기준입니다.','심의회 §7의2,사용료 §8,법 §94의2'],'소상공인 등에 대한 공유재산 사용 부담 완화 적용 기간에 관한 고시':['소상공인 등의 사용료·대부료 요율 인하를 적용하는 기간을 정합니다. 2026년 12월 31일까지 효력이 있습니다.','요율 인하,만료 임박'],'공유재산에 관한 업무를 위한 전문기관 지정 고시':['공유재산 정보시스템 구축·운영을 위탁할 기관으로 한국국토정보공사를 지정했습니다.','영 §91의3,LX'],'지방자치단체를 당사자로 하는 계약에 관한 법률 시행령 제6조의2 및 공유재산 및 물품 관리법 시행령 제13조, 제26조, 제78조에 따른 정보처리장치의 지정에 관한 고시':['공유재산 관리·처분 입찰에 쓰는 정보처리장치로 온비드를 지정한 고시입니다.','온비드,입찰'],'지방자치단체 청사 기준면적 제외 산정기준 고시':['청사 기준면적에서 제외할 면적의 산정기준을 정합니다.','청사 면적'],'충청남도 공유재산 관리 조례':['도유재산의 관리계획, 심의회, 사용허가, 대부료, 매각, 변상금 기준을 정합니다.','심의회 §4·5,대부료 §28,수의매각 §40,변상금 §62'],'충청남도 공유재산 관리 조례 시행규칙':['도 공유재산 관리 조례의 서식과 세부 절차를 정합니다.','서식'],'충청남도 물품 관리 조례':['도 물품의 취득, 보관, 사용, 처분에 필요한 사항을 정합니다.','물품'],'충청남도 청사관리ㆍ운영 조례':['도 청사의 관리와 운영에 필요한 사항을 정합니다.','청사'],
+'공익사업을 위한 토지 등의 취득 및 보상에 관한 법률':['공익사업에 필요한 토지를 협의나 수용으로 취득하는 절차와 손실보상 기준을 정합니다. 2026년 12월 17일부터 인도 의무 위반에 이행강제금을 부과할 수 있습니다.','협의 §16,사업인정 §20,재결 §28·34,이행강제금 §89의2'],'공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 시행령':['조서 작성, 협의 절차, 감정평가법인 추천, 보상협의회 구성을 정합니다.','조서 §7,협의 §8,추천 §28,보상협의회 §44의2'],'공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 시행규칙':['토지, 건축물, 영업, 농업 등 손실별 평가와 보상액 산정 기준을 정합니다.','토지평가 §22,미지급용지 §25,농업손실 §48'],'토지 및 물건 기본조사서 작성기준':['토지조서와 물건조서의 바탕이 되는 기본조사서 작성 방법을 정합니다.','영 §7⑥,기본조사서'],'농작물실제소득인정기준':['영농손실액 산정에 쓰는 농작물 실제소득의 입증 방법을 정합니다.','규칙 §48②,영농손실'],'철도건설을 위한 지하부분 토지사용 보상기준':['철도건설로 토지의 지하부분을 사용할 때의 보상기준입니다.','지하부분'],'보상평가 검토전문기관 지정 고시':['보상평가 검토기관을 지정한 2013년 고시입니다. 고시에 적힌 지정기간은 2014년 6월 30일까지입니다.','효력 확인 필요'],'토지수용 등의 보상금의 공탁에 관한 사무처리지침':['토지수용위원회가 재결한 보상금의 공탁 절차를 정한 대법원 행정예규입니다.','공탁,법 §40'],'공익사업을 위한 토지 등의 취득 및 보상에 관한 법률에 의한 등기사무처리지침':['토지보상법에 따른 등기 절차를 정한 대법원 등기예규입니다.','등기'],'충청남도 지방하천 편입 미지급용지 보상에 관한 조례':['도가 시행한 공공사업으로 지방하천에 편입됐으나 보상금이 지급되지 않은 토지의 보상 방법과 절차를 정합니다.','보상신청 §5,지적측량 §7,보상결정 §8'],'아산시 도시계획시설 토지 보상 등 특별회계 설치 및 운용에 관한 조례':['도시계획시설 토지 보상 등을 위한 특별회계의 설치와 운용을 정합니다.','특별회계'],
+'부동산 실권리자명의 등기에 관한 법률':['명의신탁을 금지하고 위반하면 부과하는 과징금, 이행강제금, 벌칙을 정합니다.','과징금 §5,이행강제금 §6,특례 §8,조사 §9'],'부동산 실권리자명의 등기에 관한 법률 시행령':['과징금 부과기준과 고지, 물납, 납부기한 연장을 정합니다.','고지 §3,부과기준 §3의2,물납 §4'],'부동산 실권리자명의 등기에 관한 법률 시행규칙':['물납, 납부기한 연장 등의 신청 서식을 정합니다.','서식'],'부동산개발업의 관리 및 육성에 관한 법률':['일정 규모 이상 부동산개발을 업으로 하는 자의 등록과 관리를 정합니다. 등록 관청은 시·도지사입니다.','등록 §4,보고 §17,실태조사 §18,취소 §25'],'부동산개발업의 관리 및 육성에 관한 법률 시행령':['등록 대상 규모, 자본금과 전문인력 요건, 업무 위탁을 정합니다.','등록대상 §3,등록요건 §4,위탁 §25'],'부동산개발업의 관리 및 육성에 관한 법률 시행규칙':['등록 심사, 사업실적 보고, 실태조사, 처분 세부기준을 정합니다.','심사 §5,보고 §16,실태조사 §17'],'부동산개발 전문인력의 교육에 관한 규정':['부동산개발 전문인력 사전교육과 연수교육의 운영 기준입니다.','법 §5,교육'],'부동산개발 전문인력의 자격인정방법 및 절차 기준':['부동산개발 전문인력 자격을 인정하는 방법과 절차를 정합니다.','영 §9,자격'],'부동산개발 전문인력 교육기관 지정':['전문인력 교육기관을 지정한 고시입니다. 지정기간은 2027년 6월 23일까지입니다.','교육기관'],'부동산 거래신고 등에 관한 법률에 따른 허가구역 안에 있는 토지에 대한 등기신청절차에 관한 업무처리지침':['허가구역 토지의 등기신청 때 토지거래계약허가증 첨부 기준을 정한 대법원 등기예규입니다.','허가증 첨부,등기'],'개업공인중개사 등의 교육지침':['실무교육, 직무교육, 연수교육의 과목과 운영 기준을 정합니다.','법 §34,교육'],'부동산 거래신고 등에 관한 법률':['부동산 거래신고, 주택 임대차 신고, 외국인 취득 신고, 토지거래허가를 정합니다. 2026년 12월 17일 개정 시행됐습니다.','거래신고 §3,임대차 §6의2,허가 §11']});
+Object.assign(D,{'무인비행장치 측량 작업규정':['드론 항공사진으로 정사영상, 수치표면모델, 수치지형도를 만드는 작업 방법과 정확도 기준을 정한 국토지리정보원 고시입니다.','기준점 §9,촬영 §13·14,정사영상 §25,품질관리 §38']});Object.assign(D,{'토지개발 등기규칙':['환지 없는 대규모 토지개발사업이 끝나 지적공부를 새로 작성한 토지의 등기 절차를 정한 대법원규칙입니다.','지적확정측량,등기'],'중앙지적위원회 운영예규':['지적측량 적부심사 등을 맡는 중앙지적위원회의 운영을 정합니다.','법 §28·29,적부심사'],'지적원도 데이터베이스 구축 작업기준':['지적원도를 데이터베이스로 만드는 작업 방법과 절차를 정합니다.','지적원도'],'지적 및 공간정보 분야 전문용어 표준화':['지적·공간정보 전문용어를 쉬운 말로 표준화한 고시입니다. 공문과 안내문을 쓸 때 참고합니다.','표준용어'],'부당한 중개대상물 표시·광고행위의 유형 및 기준':['허위·과장 등 부당한 중개대상물 광고의 유형과 기준을 정합니다.','법 §18의2④,허위매물'],'중개대상물의 표시·광고 명시사항 세부기준':['중개대상물을 광고할 때 반드시 적어야 할 사항을 정합니다.','법 §18의2①·②'],'인터넷을 이용한 중개대상물 표시·광고의 모니터링 세부기준':['인터넷 중개대상물 광고를 점검하는 기준과 절차를 정합니다.','법 §18의3⑥,모니터링'],'중개대상물의 인터넷 표시·광고에 관한 업무 위탁기관 지정':['인터넷 표시·광고 모니터링 업무의 위탁기관을 지정한 고시입니다.','위탁기관'],'부동산개발 공동사업의 협약에 관한 규정':['토지소유자와 등록사업자가 공동으로 개발할 때 맺는 협약의 세부사항을 정합니다.','법 §4④,영 §7③'],'부동산개발의 표시·광고 등에 관한 규정':['등록사업자가 표시·광고할 때 지켜야 할 사항을 정합니다.','법 §8,표시·광고'],'부동산개발사업의 사업성 평가기관 지정 및 운영에 관한 규정':['부동산개발사업 사업성 평가기관의 지정과 운영 기준입니다. 2026년 5월 제정됐습니다.','법 §9,신규'],'공동주택가격 조사·산정 기준':['공동주택가격을 조사·산정하는 세부 기준입니다.','공동주택가격'],'표준주택가격 조사·산정 기준':['표준주택가격의 조사·산정 기준과 절차를 정합니다.','법 §16,영 §31'],'주택가격현황도면의 작성 및 활용지침':['주택가격현황도면의 작성 방법과 활용을 정합니다.','영 §36,현황도면'],'표준지공시지가 조사·평가를 위한 감정평가법인등 선정에 관한 기준':['표준지 조사·평가를 맡길 감정평가법인등의 선정 기준입니다.','법 §3⑤,영 §7⑤'],'공간정보기술자의 등급 및 경력인정 등에 관한 기준':['공간정보기술자의 등급과 경력을 인정하는 기준입니다.','기술자 등급'],'공간정보 전문인력 양성사업 운영에 관한 규정':['공간정보 전문인력 양성사업의 운영 기준입니다.','인력 양성'],'공간정보를 생산·관리하는 민간기관의 범위':['국가공간정보 기본법상 관리기관에 들어가는 민간기관의 범위를 정합니다.','법 §2,영 §2'],'공간정보산업 관련 업무를 위탁받을 수 있는 기관':['공간정보산업 진흥법에 따른 업무를 맡을 수 있는 기관을 정합니다.','진흥법 §27②'],'공간정보오픈플랫폼 운영규정':['공간정보오픈플랫폼의 운영과 관리 기준입니다.','진흥법 §9③,오픈플랫폼'],'주소정보 업무 위탁기관 고시':['주소정보 업무를 맡길 기관을 정한 고시입니다.','위탁기관'],'제한제공 주소정보 보안심사 전문기관 지정 고시':['제공이 제한되는 주소정보의 보안심사 전문기관을 지정했습니다.','보안심사'],'무인비행장치 조종자의 자격 및 전문교육기관 지정기준':['무인비행장치 조종자 증명과 전문교육기관 지정 기준입니다.','법 §125·126,조종자 증명'],'무인비행장치 특별비행을 위한 안전기준 및 승인절차에 관한 기준':['무인비행장치 특별비행의 안전기준과 승인 절차를 정합니다.','법 §129⑤,특별비행'],'무인비행장치 적용특례 공공기관 인정':['재난 대응 등 공공목적으로 긴급히 비행할 때 특례를 적용받는 공공기관을 정합니다. 2026년 12월 23일 개정됐습니다.','법 §131의2,긴급비행'],'초경량비행장치 기술기준':['무인비행장치 등 초경량비행장치의 기술기준입니다.','안전성인증'],'초경량비행장치 조종자의 자격기준 및 전문교육기관 지정요령':['초경량비행장치 조종자 자격과 전문교육기관 지정 기준입니다.','법 §125·126'],'하천편입토지 보상 등에 관한 특별조치법에 따른 등기업무처리지침':['하천편입토지 보상 후 소유권이전등기 절차를 정한 대법원 등기예규입니다.','등기촉탁'],'하천편입토지 보상 등에 관한 특별조치법':['보상청구권 시효가 지나 보상받지 못한 하천편입토지를 도지사가 보상하도록 정합니다. 청구권은 2033년 12월 31일까지입니다.','보상대상 §2,소멸시효 §3,통지 §5,등기 §9'],'하천편입토지 보상 등에 관한 특별조치법 시행령':['편입토지조서 작성, 보상청구, 보상대상자 결정, 보상금 산정을 정합니다.','조서 §2,청구 §3,결정 §4,산정 §7'],'부동산등기 특별조치법':['소유권이전등기 신청 의무, 계약서 검인, 등기를 늦춘 경우의 과태료를 정합니다.','신청의무 §2,검인 §3,과태료 §11'],'부동산등기 특별조치법에 따른 과태료 부과ㆍ징수규칙':['소유권이전등기 신청을 늦춘 경우의 과태료 부과기준입니다.','과태료'],'부동산개발사업 관리 등에 관한 법률':['부동산개발사업의 보고, 사업성 평가, 분쟁 조정, 신속 인허가 지원을 정합니다. 보고 의무는 2027년 5월 28일 시행됩니다.','보고 §5,사업성 평가 §9,조정 §12,인허가 지원 §22의2'],'부동산개발사업 관리 등에 관한 법률 시행령':['사업성 평가, 조정위원회, 신속 인·허가 지원센터 운영을 정합니다.','인허가 지원'],'부동산개발사업 관리 등에 관한 법률 시행규칙':['사업 추진현황 보고 방법과 조정 신청 서식을 정합니다.','보고 §2,서식'],'항공사업법':['드론을 이용한 사업의 등록과 보험 가입 등을 정합니다.','사용사업 등록 §48'],'항공사업법 시행령':['초경량비행장치사용사업 등록 기준 등을 정합니다.','등록 기준'],'항공사업법 시행규칙':['초경량비행장치사용사업 등록 서식과 절차를 정합니다.','등록 절차']});
+const F=['지적·측량','지적재조사','부동산 거래신고','토지거래허가','개발부담금','부동산 중개업','부동산 실명법','부동산개발업','공시지가','공간정보','지명','주소정보','드론','공유재산','','토지보상'];
+const H=[['지적관리(재조사)','지적측량, 토지이동, 지적재조사',[0,1],['#1f5fd0','#8fb6ff']],['토지정책','거래신고, 허가, 개발부담금, 중개업, 실명법, 개발업',[2,3,4,5,6,7,8],['#a3480a','#ffb27a']],['공간정보','공간정보, 지명, 측량',[9,10],['#0b7285','#6cd0e2']],['주소정보','도로명주소, 건물번호, 국가지점번호',[11],['#a02c74','#f3a3d2']],['드론','드론측량, 드론산업, 비행',[12],['#6d3bd1','#c3a6ff']],['기타(공유재산, 보상)','관리계획, 사용허가, 매각, 토지보상, 미지급용지',[13,15],['#0d7a55','#66d4a9']]].map(([n,s,f,c])=>({n,s,f,c:`light-dark(${c})`}));
+const hi=i=>H.findIndex(h=>h.f.includes(i));
+const I=['M4 19V5l6 2 4-2 6 2v14l-6-2-4 2zM10 7v14M14 5v14','M4 20h16M6 20V10l6-5 6 5v10M10 20v-5h4v5','M12 3l9 5-9 5-9-5zM3 13l9 5 9-5','M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 12a2 2 0 100-4 2 2 0 000 4','M9 10h6v5H9zM9 10L6 7M15 10l3-3M9 15l-3 3M15 15l3 3M3 6h5M16 6h5M3 19h5M16 19h5','M4 21h16M5 21V9h14v12M3 9l9-5 9 5M9 21v-8M15 21v-8','M12 3a9 9 0 100 18 9 9 0 000-18M8 9l2 7 2-6 2 6 2-7M7 12h10'];
+const CT=['천안시','공주시','보령시','아산시','서산시','논산시','계룡시','당진시','금산군','부여군','서천군','청양군','홍성군','예산군','태안군'],ct=r=>CT.findIndex(c=>r.n.startsWith(c)),tn=r=>/^대법원규칙/.test(r.o)?'대법원규칙':T[r.t];
+const T=['법률','시행령','시행규칙','훈령','예규','고시·지침','충남도 조례·규칙','충남도 훈령','시·군 조례·규칙'],KC=[0,1,2,3,3,3,4,4,5],kc=t=>`--c:var(--k${KC[t]})`;
+R0.forEach(r=>{r.t=r.k==='시'?8:r.k==='도'?(r.o.startsWith('훈령')?7:6):r.k==='행'?(r.o[0]==='훈'?3:r.o[0]==='예'?4:5):r.o.startsWith('법률')?0:(r.o.startsWith('대통령령')||/시행령$/.test(r.n))?1:2;r.x=D[r.n]||(r.f[0]===13?[/특별회계/.test(r.n)?'공유재산 관리 특별회계의 설치와 운용을 정합니다.':/시행규칙$/.test(r.n)?'공유재산 관리 조례의 서식과 세부 절차를 정합니다.':'시·군 공유재산의 관리와 처분에 필요한 사항을 정합니다.','']:['',''])});R0.sort((a,b)=>a.t-b.t||(a.t===8?ct(a)-ct(b):0)||a.f[0]-b.f[0]);const R=R0.filter(r=>!r.ref),X=R0.filter(r=>r.ref);
+const $=i=>document.getElementById(i),A=s=>[...document.querySelectorAll(s)],by=n=>R0.find(r=>r.n===n),inH=(r,h)=>r.f.some(i=>H[h].f.includes(i));
+const url=r=>'https://www.law.go.kr/'+(r.t>5?'자치법규':r.t>2?'행정규칙':'법령')+'/'+encodeURIComponent(r.n.replace(/\s/g,'')),lk=(r,c)=>`<a class="${c||''}" href="${url(r)}" target="_blank" rel="noopener">${r.n}<small>${r.o}${r.d?', '+r.d:''}${/예정/.test(r.e)?' (시행 '+r.e+')':''}</small></a>`;
+$('pl').innerHTML=`<span class="al">총 ${R.length}건</span>`+[['법률',[0],'#dbe8ff','#1d4ba8'],['시행령',[1],'#d5f3e4','#11633f'],['시행규칙',[2],'#e2e3fd','#403c9e'],['훈령',[3],'#fdf0c9','#7d5206'],['예규',[4],'#ecdffb','#68309e'],['고시',[5],'#fce0ea','#9c2350'],['도 조례',[6,7],'#fde5d3','#8f420c'],['시·군',[8],'#d8eff5','#125c70']].map(([n,t,b,c])=>`<span style="--pb:${b};--pc:${c}">${n} ${R.filter(r=>t.includes(r.t)).length}</span>`).join('');
+$('tabs').innerHTML=[['list','법령 목록','법령 찾기','M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'],['map','법령 체계도','법률에서 조례까지','M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4'],['flow','업무 흐름도','절차와 근거 조문','M3 4h7v5H3zM14 15h7v5h-7zM6 9v8h8'],['prec','판례·해석례','판단과 해석 사례','M4 5a2 2 0 012-2h13v18H6a2 2 0 01-2-2zM4 19a2 2 0 012-2h13M9 7h6M9 11h6'],['review','정비 검토','확인할 규정','M12 3l10 18H2zM12 10v5M12 18h.01']].map(([t,n,d,p],i)=>`<button role="tab" data-t="${t}" style="--c:light-dark(${[['#2f62ad','#9dc0f5'],['#1f7a72','#83d3ca'],['#6a55a8','#c3b4f0'],['#9b4467','#eeb0c8'],['#94622a','#e6bd8a']][i]});--f:${['#33609f','#2a746d','#65559a','#8c4461','#8a6034'][i]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg><span>${n}<small>${d}</small></span></button>`).join('');
+let S={v:3,c:-1,tab:'list',h:0,d:0,fl:0,t:-1,f:-1,q:'',la:false,ra:false,ja:false,jk:'',jq:''};
+
+const P=['대통령령으로 위임','국토교통부령으로 위임'];
+const OM=[
+{x:[['지적측량 의뢰와 실시','공간정보관리법 §23·24','','지적측량 시행규칙 §5·7','지적업무처리규정 §18~20',''],['드론·위성 측량','공간정보관리법 §23','','지적측량 시행규칙 §7','드론지적측량규정, GNSS에 의한 지적측량규정',''],['측량성과 검사','공간정보관리법 §25','','지적측량 시행규칙 §27·28','지적업무처리규정 §26·27, 표본검사 §27의2',''],['지적확정측량','공간정보관리법 §86','시행령 §83','시행규칙 §95, 지적측량 시행규칙 §22','지적확정측량규정, 대상 요건 고시',''],['지적위원회·적부심사','공간정보관리법 §28·29',P[0],'','',''],['토지이동 신청','공간정보관리법 §77~84',P[0],'','지적업무처리규정','서천군 지목현실화 및 공간정보 기술지원 조례'],['등기촉탁·정리 통지','공간정보관리법 §89·90',P[0]+'(통지)',P[1],'',''],['지적측량수수료','공간정보관리법 §106','',P[1],'수수료 산정기준 규정, 2026년 수수료 고시','']],m:'이 분야를 직접 다루는 충남도 조례는 없습니다. 서천군에는 지목현실화 지원 조례가 있고, 지명위원회 조례는 ‘지명’ 분야에 있습니다.'},
+{x:[['실시계획','지적재조사특별법 §6','시행령 §5','','지적재조사 업무규정',''],['지구 지정·심의','지적재조사특별법 §7·29','시행령 §6','시행규칙 §3(동의서)','지적재조사 업무규정','충남도 지적재조사위원회 조례(법 §29⑧)'],['토지현황조사','지적재조사특별법 §10','','시행규칙 §4','지적재조사 업무규정',''],['지적재조사측량','지적재조사특별법 §11','','시행규칙 §5~7','지적재조사 측량규정, 드론지적측량규정',''],['경계결정·이의신청','지적재조사특별법 §14~18','시행령 §11(예정조서)','','','시·군 지적재조사·경계결정위원회 조례 15건(법 §31⑪)'],['조정금','지적재조사특별법 §20~22','시행령 §12·13','','','시·군 지적재조사위원회 심의, 조례로 운영(법 §30⑧)'],['책임수행기관','지적재조사특별법 §5의2','시행령 §4','시행규칙 §2','책임수행기관 운영규정',''],['등기촉탁','지적재조사특별법 §25','','시행규칙 §14','','']]},
+{x:[['공간정보 보안','국가공간정보 기본법',P[0],'','보안성 검토 및 보안처리 규정, 공개제한 공간정보 보안심사 규정','충남도 공간정보 조례 §14, 충남도 공간정보 보안관리 규정'],['국가공간정보센터','국가공간정보 기본법 §25','국가공간정보센터 운영규정','','운영세부규정',''],['공간정보 구축','국가공간정보 기본법','','','기본공간정보 구축규정, 실내공간정보 작업규정','충남도 공간정보 조례 §4, 13개 시·군 공간정보 조례'],['공공측량','공간정보관리법','','','공공측량 작업규정, 무인비행장치 측량 작업규정(§76)',''],['측량성과 국외반출','공간정보관리법','','','국외반출 허가심사 규정, 협의체 규정',''],['산업 진흥','공간정보산업 진흥법','시행령','','','']]},
+{x:[['드론 지적측량','공간정보관리법 §23','','지적측량 시행규칙 §5·7, 지적재조사 시행규칙 §5④','드론지적측량규정',''],['드론 공공측량','공간정보관리법','','','공공측량 작업규정 §76, 무인비행장치 측량 작업규정',''],['산업 육성','드론법 §3·5','시행령 §2~4','','드론 우수사업자 규정','충남도 드론산업 조례 §5·9, 시·군 드론 조례(12개 시·군)'],['드론공원','드론법 §11의2',P[0],'','',''],['기체 신고','항공안전법 §122·123',P[0]+'(신고 제외 대상)',P[1],'','충남도 무인비행장치 운영 규정'],['조종자 증명·준수사항','항공안전법 §125·129','',P[1],'','충남도 무인비행장치 운영 규정'],['비행승인','항공안전법 §127, 국가기관 특례 §131의2','',P[1],'드론지적측량규정 §6','충남도 무인비행장치 운영 규정']]},
+{x:[['지명위원회','공간정보관리법 §91',P[0],'','','충남도 지명위원회 조례, 시·군 조례 15건(법 §91④)'],['지명 정비·관리','공간정보관리법 §91','','','자연·인공지명 정비 및 관리 규정','']],b:['공간정보의 구축 및 관리 등에 관한 법률','공간정보의 구축 및 관리 등에 관한 법률 시행령']},
+{x:[['주소정보위원회','도로명주소법 §29','','','','충남도 주소정보 조례, 시·군 조례 15건(법 §29②)'],['도로명 부여·변경','도로명주소법 §7·8','','','도로구간 등의 설정·변경 세부기준',''],['건물번호·상세주소','도로명주소법 §11·14','','','',''],['사물주소','도로명주소법 §24','','','사물주소 부여 대상 고시',''],['국가지점번호','도로명주소법 §23','','','검증수수료 고시 등',''],['주소정보시설','도로명주소법','','주소정보시설규칙','','']]},
+{x:[['부동산 거래신고','부동산거래신고법 §3','','시행규칙(서식)','부동산거래정보 운영규정',''],['계약 해제 신고','부동산거래신고법 §3의2','','','',''],['신고내용 검증·조사','부동산거래신고법 §5·6','','','검증체계 운영 및 신고내용 조사 규정',''],['주택 임대차 신고','부동산거래신고법 §6의2',P[0]+'(신고 금액·지역)',P[1],'','읍·면·동 위임은 시·군 조례로 정함(법 §6의2⑤)'],['외국인 취득 신고·허가','부동산거래신고법 §8·9','','','',''],['토지거래허가구역 지정','부동산거래신고법 §10',P[0]+'(대상 지역)','','토지거래업무처리규정','도 도시계획위원회 심의(법 §10②)'],['토지거래허가','부동산거래신고법 §11·12','시행령 §9','','토지거래업무처리규정',''],['이용의무·이행강제금','부동산거래신고법 §17·18',P[0]+'(이용의무 기간)','','허가받은 토지의 사후이용관리지침','']],m:'부동산 거래신고를 직접 다루는 충남도와 시·군 조례는 검색되지 않았습니다.',nt:'2026년 12월 17일 시행 개정으로 허위 개발정보 유포 금지(§23의2)와 인터넷 표시·광고 기준(§23의3)이 새로 생겼고, 신고관청이 신고내용 조사를 전문 공공기관에 위탁할 수 있게 됐습니다(§25의3③). 직거래 플랫폼 의무(§23의4)는 2027년 6월 17일 시행됩니다.'},
+{x:[['부과 대상사업','개발이익환수법 §5',P[0]+'(사업 범위·규모)','','부과·징수 업무처리규정',''],['지가 산정·검증','개발이익환수법 §9·10',P[0],'','종료시점지가 검증수수료 기준',''],['개발비용','개발이익환수법 §11·24',P[0],'','단위면적당 표준비용 및 적용기준',''],['부담률','개발이익환수법 §13','','','',''],['결정·부과·고지','개발이익환수법 §14·15',P[0],'서식(예정통지, 심사청구)','부과·징수 업무처리규정',''],['납부·연기·분할','개발이익환수법 §18·20',P[0],'서식(물납)','이자율 고시',''],['징수금 배분','개발이익환수법 §4',P[0],'','','논산시·서천군 토지관리 특별회계 조례'],['체납 정리','개발이익환수법','','','부과·징수 업무처리규정','논산시 개발부담금 체납정리위원회 조례']],m:'충남도 조례는 없고, 논산시와 서천군에 관련 조례가 있습니다.'},
+{x:[['개설등록','공인중개사법 §9·13','','','',''],['교육','공인중개사법 §34','','','',''],['확인·설명','공인중개사법 §25','시행령 §21','서식','',''],['손해배상 보장','공인중개사법 §30',P[0],'','',''],['중개보수','공인중개사법 §32','시행령 §27의2(지급시기)','시행규칙 §20','','충남도 주택의 중개보수 조례(법 §32④), 계룡시 중개보수 지원 조례'],['신청 수수료','공인중개사법 §47','','','','지방자치단체 조례로 정함'],['감독·처분','공인중개사법 §37~39','','','','']]},
+{x:[['표준지공시지가','부동산공시법 §3·7',P[0],'','표준지공시지가 조사·평가 기준, 표준지 선정 및 관리지침',''],['개별공시지가','부동산공시법 §10',P[0],'','개별공시지가 검증업무 처리지침, 지가현황도면 지침',''],['이의신청·정정','부동산공시법 §11·12','','','',''],['주택가격','부동산공시법 §16·17','','','개별주택가격 검증업무 처리지침',''],['가격공시위원회','부동산공시법 §25',P[0],'','','시·군 부동산가격공시위원회 조례 15건']],m:'충남도 조례는 없으며, 시·군마다 부동산가격공시위원회 조례를 두고 있습니다.'}];
+const b='부동산거래신고법',M=[];[0,1,-1,-1,7,8,-1,-1,9,2,4,5,3].forEach((o,i)=>{if(o>=0)M[i]=OM[o]});delete M[10].b;
+M[0].b=[];M[0].m='지적측량을 직접 다루는 충남도 조례는 없으며, 서천군에 지목현실화 지원 조례가 있습니다.';M[10].b=['공간정보의 구축 및 관리 등에 관한 법률','공간정보의 구축 및 관리 등에 관한 법률 시행령'];M[9].b=[];M[9].x.find(x=>x[0]==='공공측량')[1]+=' §17·18';M[10].x=[['지명위원회','공간정보관리법 §91','시행령 §88(도 위원회)','','','충남도 지명위원회 조례 §2~5, 시·군 조례 15건'],['지명 결정·통보·고시','공간정보관리법 §91의2','대통령령으로 위임','시행규칙 §99(조사표)','자연·인공지명 정비 및 관리 규정 §5~22',''],['재심의','공간정보관리법 §91의3','대통령령으로 위임','','',''],['현장조사','','','','자연·인공지명 정비 및 관리 규정 §18','충남도 지명위원회 조례 §6']];
+M[2]={x:OM[6].x.slice(0,5),m:OM[6].m,nt:OM[6].nt};
+M[3]={x:[...OM[6].x.slice(5),['허가 토지 등기신청',b+' §11','','','허가구역 토지 등기신청 업무처리지침(대법원 등기예규)','']],m:'도지사가 허가구역을 지정할 때는 도 도시계획위원회 심의를 거칩니다. 위원회는 충청남도 도시계획 조례를 함께 보시면 됩니다.'};
+M[6]={x:[['명의신탁 금지와 효력','부동산실명법 §3·4','','','',''],['과징금 부과','부동산실명법 §5','시행령 §2·3·3의2','','',''],['물납, 납부 연장·분할','부동산실명법 §5④·5의2','시행령 §4·4의2·4의3','법무부령으로 위임(신청 서식)','',''],['이행강제금','부동산실명법 §6','','','',''],['종중·배우자·종교단체 특례','부동산실명법 §8','','','',''],['조사와 통보','부동산실명법 §9','','','',''],['장기미등기자','부동산실명법 §10','시행령 §4의4','','',''],['벌칙·양벌규정','부동산실명법 §7·12의2','','','','']],m:'법률이 조례에 위임한 사항은 없습니다. 과징금과 이행강제금은 부동산 소재지 시장·군수가 부과합니다.'};
+M[7]={x:[['등록','부동산개발업법 §4','시행령 §3~6','시행규칙 §3·5·6','',''],['전문인력 자격·교육','부동산개발업법 §5','시행령 §9~10의2','시행규칙 §9','교육에 관한 규정, 자격인정방법 및 절차 기준, 교육기관 지정',''],['등록증 변경신청','부동산개발업법 §7','시행령 §11','시행규칙 §8','',''],['표시·광고','부동산개발업법 §8','시행령 §12','','',''],['양도·합병·상속','부동산개발업법 §11~14','시행령 §13','시행규칙 §10~13','',''],['폐업·등록말소','부동산개발업법 §15','','시행규칙 §14·15','',''],['사업실적·변경 보고','부동산개발업법 §17','','시행규칙 §16','',''],['실태조사','부동산개발업법 §18','','시행규칙 §17','',''],['시정조치·처분','부동산개발업법 §22·24~25','시행령 §16·18의2·19','시행규칙 §20~22','',''],['업무 위탁','부동산개발업법 §34','시행령 §25','','','']],m:'등록과 처분은 도지사 사무입니다. 부동산개발업을 직접 다루는 자치법규는 검색되지 않았습니다.'};
+const c='공유재산법',cc='충남도 조례 ';
+M[13]={x:[['공유재산관리계획',c+' §10·10의2','시행령 §6의2·7','','공유재산 운영기준',cc+'§12~14'],['공유재산심의회',c+' §16','시행령 §10의3','','운영기준 §7의2',cc+'§4·5'],['기부채납',c+' §7','시행령 §5','','운영기준 §5',cc+'§15~17'],['행정재산 사용허가',c+' §20·21','시행령 §12·13','','정보처리장치 지정 고시(온비드)',cc+'§19~21'],['사용료와 감면',c+' §22~24','시행령 §14~17','','운영기준 §8, 소상공인 부담 완화 고시',cc+'§23·32'],['일반재산 대부',c+' §29·31~34','시행령 §29~35','','운영기준 §8',cc+'§24~37'],['일반재산 매각',c+' §29·30·36·37','시행령 §27·37~41','','정보처리장치 지정 고시(온비드)',cc+'§38~40'],['대장과 실태조사',c+' §44','시행령 §49','','',cc+'§6·8'],['변상금·원상복구',c+' §81·83','시행령 §81','','',cc+'§62·63'],['은닉재산 신고',c+' §84','시행령 §83·84','','',cc+'§64'],['청사 운영',c+' §94의3','시행령 §95','','청사 기준면적 제외 산정기준','충남도 청사관리·운영 조례']],m:'이 법은 시행규칙이 없고, 행정안전부 고시인 공유재산 운영기준이 그 역할을 합니다. 도와 15개 시·군이 모두 공유재산 관리 조례를 두고 있습니다.',nt:'2026년 10월 13일 개정으로 재난을 입은 지역주민에게 복구·구호 목적으로 사용허가나 대부를 할 때는 지방의회 동의 없이 사용료를 면제할 수 있습니다(§24①4, §34①2). 공유재산 총조사와 관리 진단 제도는 2027년 10월 14일 시행됩니다.'};
+const t='토지보상법';
+M[15]={x:[['토지·물건조서 작성',t+' §14','시행령 §7','시행규칙 §5','토지 및 물건 기본조사서 작성기준',''],['보상계획 열람과 협의',t+' §15~17','시행령 §8','시행규칙 §6','',''],['감정평가와 보상액 산정',t+' §68·70','시행령 §28·37·38','시행규칙 §16·22','',''],['미지급용지',t+' §70','','시행규칙 §25','','충남도 지방하천 편입 미지급용지 보상 조례'],['사업인정',t+' §20~23','시행령 §10·11','시행규칙 §8·9의2','',''],['재결 신청과 재결',t+' §28·30·34','시행령 §12·14','시행규칙 §10·12','',''],['보상금 지급·공탁',t+' §40·42','시행령 §20','','보상금 공탁 사무처리지침(대법원)',''],['농업손실',t+' §77','','시행규칙 §48','농작물실제소득인정기준',''],['이주대책·주거이전비',t+' §78','시행령 §40·41','시행규칙 §53·54','',''],['보상협의회',t+' §82','시행령 §44·44의2','','',''],['이의신청·행정소송',t+' §83~85','시행령 §45','시행규칙 §67','',''],['인도 의무 이행강제금',t+' §43·89의2',P[0],'','',''],['환매권',t+' §91·92','시행령 §48~50','','',''],['등기','','','','보상법 등기사무처리지침(대법원)',''],['보상 재원','','','','','아산시 도시계획시설 토지 보상 등 특별회계 조례']],nt:'2026년 12월 17일부터 정당한 이유 없이 토지나 물건을 인도·이전하지 않은 자에게 시장·군수가 1천만원 이하의 이행강제금을 1년에 2회까지 부과할 수 있습니다(§89의2).'};
+
+const add=(i,...a)=>M[i].x.push(...a),row=(i,n)=>M[i].x.find(x=>x[0]===n);
+row(0,'지적확정측량')[3]+=', 토지개발 등기규칙(대법원규칙)';row(0,'지적위원회·적부심사')[4]='중앙지적위원회 운영예규';
+add(5,['인터넷 표시·광고','공인중개사법 §18의2·18의3','시행령 §17의2','시행규칙 §10의3','명시사항 세부기준, 부당한 표시·광고 유형, 모니터링 세부기준','']);
+add(6,['계약서 검인','부동산등기 특별조치법 §3·4','','대법원규칙으로 위임','',''],['등기신청을 늦춘 경우 과태료','부동산등기 특별조치법 §2·11·12','','과태료 부과·징수규칙','','']);M[6].m='법률이 조례에 위임한 사항은 없습니다. 과징금, 이행강제금, 계약서 검인, 등기 지연 과태료는 모두 부동산 소재지 시장·군수 사무입니다.';
+row(7,'등록')[4]='부동산개발 공동사업의 협약에 관한 규정(법 §4④)';row(7,'표시·광고')[4]='부동산개발의 표시·광고 등에 관한 규정';
+add(7,['개발사업 계획·현황 보고','부동산개발사업관리법 §5~8','','시행규칙 §2','',''],['사업성 평가','부동산개발사업관리법 §9','시행령 §6','','사업성 평가기관 지정 및 운영 규정',''],['개발사업 조정','부동산개발사업관리법 §12~22',P[0],P[1],'',''],['신속 인·허가 지원','부동산개발사업관리법 §22의2·22의3',P[0],'','','']);M[7].nt='부동산개발사업 관리 등에 관한 법률이 2025년 11월 28일부터 단계적으로 시행되고 있습니다. 사업시행자가 국토교통부장관에게 사업계획과 추진현황을 보고하는 의무(§5~8)는 2027년 5월 28일 시행됩니다.';
+M[8].x.splice(1,0,['표준지 감정평가법인 선정','부동산공시법 §3⑤','시행령 §7⑤','','감정평가법인등 선정에 관한 기준','']);row(8,'주택가격')[4]='표준주택가격·공동주택가격 조사·산정 기준, 개별주택가격 검증업무 처리지침, 주택가격현황도면 지침';
+add(9,['공간정보오픈플랫폼','공간정보산업 진흥법 §9③','','','공간정보오픈플랫폼 운영규정',''],['민간기관 범위','국가공간정보 기본법 §2','시행령 §2','','공간정보를 생산·관리하는 민간기관의 범위','']);
+add(11,['업무 위탁·보안심사','도로명주소법','','','주소정보 업무 위탁기관 고시, 보안심사 전문기관 지정 고시','']);
+row(12,'조종자 증명·준수사항')[4]='무인비행장치 조종자의 자격 및 전문교육기관 지정기준';
+add(12,['특별비행','항공안전법 §129⑤','','시행규칙 §312의2','특별비행 안전기준 및 승인절차 기준',''],['공공목적 긴급비행 특례','항공안전법 §131의2','시행령 §25의2','시행규칙 §313의2','적용특례 공공기관 인정 고시',''],['초경량비행장치사용사업 등록','항공사업법 §48',P[0],P[1],'','']);
+add(15,['하천편입토지 보상','하천편입토지보상법 §2~9','시행령 §2~9','','하천편입토지 등기업무처리지침(대법원)','']);M[15].m='하천편입토지보상법은 도지사가 직접 보상하는 제도로, 도 미지급용지 보상 조례와 대상이 다릅니다. 보상청구권은 2033년 12월 31일까지 행사할 수 있습니다.';
+// 참고 법령
+const RN={'한국국토정보공사법':'지적재조사 책임수행기관인 한국국토정보공사의 설립과 사업','한국국토정보공사법 시행령':'공사의 등기, 출연, 채권 발행 등','부동산등기법':'토지표시 변경등기 등 등기 절차','토지개발 등기규칙':'지적확정측량으로 지적공부를 새로 작성한 토지의 등기','법인 아닌 사단ㆍ재단 및 외국인의 부동산등기용 등록번호 부여절차에 관한 규정':'종중 등 단체의 등기용 등록번호 부여','충청남도 시·군 경계조정 지원 조례':'시·군 행정구역 경계조정','국토의 계획 및 이용에 관한 법률':'용도지역, 도시계획위원회, 개발행위허가','토지이용규제 기본법':'지역·지구 지정과 토지이용계획확인서','충청남도 도시계획 조례':'허가구역 지정을 심의하는 도 도시계획위원회','감정평가 및 감정평가사에 관한 법률':'공시지가와 보상액 산정에 참여하는 감정평가법인','감정평가 실무기준':'감정평가의 세부 기준','국유재산법':'국유지의 사용허가, 대부, 매각','지하안전관리에 관한 특별법':'지하공간통합지도','공공토지의 비축에 관한 법률':'공익사업용 토지를 미리 확보하는 토지은행','보상평가 검토전문기관 지정 고시':'지정기간이 2014년에 끝난 고시','부동산거래 전자계약시스템 운영관리 위탁기관 지정':'전자계약시스템 위탁','국토교통부 국가공간정보 보안관리규정':'국토교통부 소속기관용 보안 기준','국가공간정보위원회 운영세칙':'국가 위원회 운영','3차원 국토공간정보구축 사업 관리지침':'국가 구축사업 관리','충청남도 주택임대차 피해 예방 및 주택임차인 보호를 위한 지원 조례':'전세 피해 예방과 개업공인중개사 책임 강화','충청남도 스마트도시 조성 및 운영 등에 관한 조례':'스마트도시 사업','충청남도 지하안전관리 및 유지에 관한 조례':'지하안전 관리','충청남도 정보화 추진 조례':'도 공간정보 조례가 인용','충청남도 공공데이터의 제공 및 이용 활성화에 관한 조례':'공공데이터 제공','충청남도 데이터기반행정 활성화에 관한 조례':'데이터 활용 행정','충청남도 가상융합산업 육성 및 지원에 관한 조례':'가상융합산업'};
+const refs=(a,op)=>a.length?`<details class="ref box"${op?' open':''}><summary><b>참고 법령</b><i>${a.length}</i><span></span></summary><p class="sub">직접 근거는 아니지만 업무에서 함께 보게 되는 유관 법령입니다. 건수에는 넣지 않았습니다.</p><ul>${a.map(r=>`<li style="${kc(r.t)}"><span class="b">${r.o.split(" ")[0]}</span><div><a href="${url(r)}" target="_blank" rel="noopener">${r.n}</a><small>${RN[r.n]||''}</small></div><small>${r.o}${r.d?', '+r.d:''}</small></li>`).join('')}</ul></details>`:'';
+const items=()=>{$('it').innerHTML=H.map((h,i)=>`<button data-i="${i}" aria-pressed="${S.h===i&&!(S.tab==='list'&&S.la)&&!(S.tab==='review'&&S.ra)&&!(S.tab==='prec'&&S.ja)}" style="--c:${h.c}"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[i]}"/></svg>${i+1}. ${h.n}</b><small>${h.s}</small><i>${S.tab==='flow'?FL.filter(f=>hi(f.d)===i).length+'개 업무':S.tab==='prec'?J.filter(j=>hi(j[0])===i).length+'건':S.tab==='review'?V.filter(v=>v[1]===i).length+'건 검토':R.filter(r=>inH(r,i)).length+'건'}</i></button>`).join('')};
+const CO=['법률','시행령','시행규칙','행정규칙','충남 자치법규'];
+const map=()=>{const h=H[S.h];if(!h.f.includes(S.d))S.d=h.f[0];const i=S.d,m=M[i],L=[...(m.b||[]).map(by),...R.filter(r=>r.f.includes(i))];
+ $('mh').textContent=`${S.h+1}. ${h.n} 법령 체계도`;$('ms').hidden=h.f.length<2;$('ms').innerHTML=h.f.map(j=>`<button class="btn" data-i="${j}" aria-pressed="${j===i}">${F[j]} ${R.filter(r=>r.f.includes(j)).length}</button>`).join('');
+ const lev=[L.filter(r=>r.t===0),L.filter(r=>r.t===1),L.filter(r=>r.t===2),L.filter(r=>r.t>2&&r.t<6),L.filter(r=>r.t>5)];
+ const fold=(a,n,t)=>a.length>n?a.slice(0,n).map(r=>lk(r)).join('')+`<details><summary>${t} ${a.length-n}건 더 보기</summary>${a.slice(n).map(r=>lk(r)).join('')}</details>`:a.map(r=>lk(r)).join('');
+ {const o=r=>['무인비행장치 측량 작업규정','드론지적측량규정'].indexOf(r.n);lev[3].sort((a,b)=>o(b)-o(a))}
+ const col=(a,j)=>{if(!a.length)return`<div class="em">${j===4?'연결된 조례 없음':'해당 없음'}</div>`;if(j===4){const d=a.filter(r=>r.t<8),s=a.filter(r=>r.t===8);return fold(d,6,'도 자치법규')+(s.length?`<details><summary>시·군 조례·규칙 ${s.length}건</summary>${s.map(r=>lk(r)).join('')}</details>`:'')}
+  if(j===3&&i===12)return lk(a[0],'hi')+lk(a[1],'hi')+fold(a.slice(2),4,'행정규칙');return fold(a,5,CO[j])};
+ $('mp').innerHTML=`${m.nt?`<p class="nt">${m.nt}</p>`:''}<div class="lv">${lev.map((a,j)=>`<div class="box" style="--c:var(--k${j})"><h3>${CO[j]}<span>${a.length||''}</span></h3>${col(a,j)}</div>`).join('')}</div>${m.m?`<p class="sub">${m.m}</p>`:''}${refs(X.filter(r=>r.f.includes(i)),true)}`+(m.x.length?`<h2 style="font-size:21px;margin-top:22px">${F[i]} 업무별 근거 조문</h2><p class="sub">한 줄이 하나의 업무입니다. 하위 조문 번호를 확인하지 못한 칸은 위임 여부만 적었습니다.</p><div class="tb box"><table><thead><tr><th>업무</th>${CO.map((c,j)=>`<th style="--c:var(--k${j})">${c}</th>`).join('')}</tr></thead><tbody>${m.x.map(x=>`<tr><td>${x[0]}</td>${x.slice(1).map((v,j)=>`<td data-l="${CO[j]}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'')+(FL.some(f=>f.d===i)?`<div class="fl">${FL.map((f,j)=>f.d===i?`<button class="btn" data-go="${j}">${f.t} 흐름도 보기</button>`:'').join('')}</div>`:'')};
+$('ms').onclick=e=>{const b=e.target.closest('button');if(b){S.d=+b.dataset.i;map();$('ms').querySelector(`[data-i="${S.d}"]`).focus({preventScroll:true})}};
+$('mp').onclick=e=>{const b=e.target.closest('[data-go]');if(b){S.fl=+b.dataset.go;flow();tab('flow',1);scrollTo(0,0)}};
+
+// 흐름도: G=[단계, 칸 수], C=담당, N=[담당열, 제목, 근거, 설명, 심사단계, 예외]
+const FL=[
+{t:'지적측량과 토지이동',d:0,s:'경계복원측량과 지적현황측량은 성과검사 대상에서 제외됩니다.',C:[['토지소유자','신청인'],['측량수행자','LX·측량업자'],['지적소관청','시장·군수'],['기타','등기소, 도지사']],N:[[0,'지적측량 의뢰','법 §24',''],[1,'자료조사와 측량준비','처리규정 §18·19','측량준비도 또는 측량준비 파일 작성'],[1,'현지측량','처리규정 §20','의뢰인과 인접 토지소유자 등 입회'],[1,'측량결과도 작성','지적측량 시행규칙 §26',''],[2,'측량성과 검사','법 §25, 지적측량 시행규칙 §28','',1,'지적삼각점과 고시 면적 이상 확정측량은 도지사가 검사'],[2,'측량성과도 발급','처리규정 §28·29','검사받지 않은 성과도는 발급 불가'],[0,'토지이동 신청','법 §77~84','신규등록·등록전환·지목변경은 사유 발생일부터 60일 이내'],[2,'지적공부 정리','법 §64',''],[2,'등기촉탁','법 §89','지체 없이 촉탁'],[3,'토지표시 변경등기(등기소)','',''],[2,'지적정리 통지','법 §90','토지소유자에게 통지'],[3,'표본검사(도지사)','처리규정 §27의2','정리된 측량성과를 연 1회 이상 검사',1]]},
+{t:'드론지적측량',d:3,s:'국토교통부 예규 제371호 드론지적측량규정의 작업순서입니다.',C:[['측량수행자','LX·측량업자'],['드론조종자','비행과 촬영'],['승인기관','지방항공청·관할부대'],['지적소관청','또는 책임수행기관']],N:[[0,'작업계획과 현장답사','규정 §5','촬영계획서 작성, 장애물·기상 확인'],[1,'비행승인·촬영허가 신청','규정 §6',''],[2,'비행승인·촬영허가','항공안전법 §127','',1],[0,'대공표지 설치','규정 §8','식별되는 고정 인공지물이 있으면 생략 가능'],[0,'기준점·검사점 설치와 측량','규정 §9·10','1㎢당 9점 이상, 검사점은 기준점의 3분의 1 이상'],[1,'기체 안전점검','규정 §7',''],[1,'드론영상 촬영','규정 §11','해상도(GSD) 재조사 0.03m, 그 밖 0.05m 이하'],[0,'입체·정사영상 제작','규정 §12','기준점 위치차 ±0.05m 이내'],[0,'정사영상 검증','규정 §13','제작한 자가 검사표로 검증. 검사점 오차 일반 ±0.1m, 재조사 ±0.07m',1,'기준 미달이면 7단계부터 재촬영(§14)'],[0,'지상경계·현황 추출','규정 §15~17','식별이 안 되면 현지측량으로 보완'],[0,'추출성과 자체 검증','규정 §18',''],[3,'추출성과 검증','규정 §18·19','제출일부터 10일 이내, 10일 범위에서 연장 가능',1],[0,'측량에 활용','규정 §20',''],[3,'영상 관리대장 작성','규정 §21','']]},
+{t:'지적재조사',d:1,s:'지적재조사특별법의 절차입니다.',C:[['토지소유자','이해관계인'],['지적소관청','시장·군수'],['측량 수행','책임수행기관'],['위원회','도 위원회·경계결정위원회']],N:[[1,'실시계획 수립','법 §6',''],[0,'지구 지정 동의','법 §7②','토지소유자와 면적 각 3분의 2 이상'],[3,'도 위원회 심의, 지구 지정','법 §7⑥, 영 §6','회부받은 날부터 30일 이내 의결. 충남도 조례 적용',1],[2,'토지현황조사','법 §10','측량과 함께 할 수 있음'],[2,'지적재조사측량','법 §11, 규칙 §5','드론을 쓰면 드론지적측량규정 적용'],[1,'경계설정','법 §14','다툼이 없으면 현실경계 우선'],[1,'임시경계점표지, 확정예정조서','법 §15',''],[3,'경계결정위원회 의결','법 §16','시·군 조례 적용',1,'통지받고 60일 이내 이의신청 가능(§17)'],[1,'경계 확정, 경계점표지 설치','법 §18',''],[1,'조정금 산정','법 §20','시·군 지적재조사위원회 심의'],[0,'조정금 수령 또는 납부','법 §21','',0,'조정금 이의신청 가능(§21의2)'],[1,'사업완료 공고, 새 지적공부 작성','법 §23·24',''],[1,'등기촉탁','법 §25','지체 없이 촉탁']]},
+{t:'부동산 거래신고',d:6,s:'매매 계약 기준이며 2026년 12월 17일 시행 법률로 확인했습니다. 공인중개사가 계약서를 작성했으면 공인중개사가 신고합니다(§3③).',C:[['거래당사자','매도인·매수인'],['신고관청','시장·군수·구청장'],['관계기관','세무관서']],N:[[0,'거래계약 체결','',''],[0,'부동산 거래신고','법 §3','계약일부터 30일 이내 공동 신고',0,'한쪽이 거부하면 단독 신고 가능'],[1,'신고내용 확인, 신고필증 발급','법 §3⑤','지체 없이 발급',1],[1,'거래가격 검증','법 §5','검증체계 활용',1],[2,'검증 결과 통보받음','법 §5','과세자료로 활용'],[1,'신고내용 조사','법 §6','누락·부정확하면 보완이나 자료 제출 요구',1],[0,'계약 해제 신고(해당 시)','법 §3의2','해제 확정일부터 30일 이내']]},
+{t:'토지거래허가',d:6,s:'허가구역 안의 토지를 거래할 때의 절차이며 2026년 12월 17일 시행 법률로 확인했습니다.',C:[['거래당사자','매도인·매수인'],['허가관청','시장·군수·구청장'],['지정권자','국토교통부장관·도지사']],N:[[2,'토지거래허가구역 지정','법 §10','도시계획위원회 심의 후 지정. 5년 이내, 공고일부터 5일 후 효력',1],[0,'허가 신청','법 §11','당사자 공동 신청. 이용계획과 자금조달계획 제출'],[1,'이용목적·면적 심사','법 §12','',1],[1,'허가 또는 불허가','법 §11','처리기간 안에 통지가 없으면 허가한 것으로 봄(§11⑤)',1,'불허가 시 1개월 이내 이의신청(§13)이나 매수청구(§16)'],[0,'계약과 취득','',''],[0,'허가 목적대로 이용','법 §17','5년 범위에서 대통령령으로 정한 기간'],[1,'이용실태 조사','법 §17','',1,'위반하면 이행명령 후 취득가액 10% 범위 이행강제금(§18)']]},
+{t:'개발부담금',d:7,s:'개발이익 환수에 관한 법률의 부과·징수 절차입니다.',C:[['납부의무자','사업시행자'],['부과관청','시장·군수·구청장'],['검증기관','감정평가법인 등']],N:[[0,'개발사업 인가 등','법 §9','부과 개시시점'],[0,'준공인가 등','법 §9','부과 종료시점'],[0,'개발비용 명세서 제출','법 §24',''],[1,'종료시점 지가 산정','법 §10','표준지공시지가와 비교표 활용'],[2,'지가 검증','법 §10','',1],[1,'개발이익과 부담금 산정','법 §8·11·13','종료지가 − 개시지가 − 정상상승분 − 개발비용. 부담률 20% 또는 25%'],[1,'부과 예정 통지','법 §14','',0,'이의가 있으면 고지 전 심사청구'],[1,'결정·부과, 납부고지','법 §14·15','종료시점부터 5개월 이내',1],[0,'납부','법 §18','부과일부터 6개월 이내',0,'곤란하면 3년 연기 또는 5년 분할(§20)'],[1,'징수금 배분','법 §4','50%는 해당 지방자치단체 귀속']]},
+{t:'개별공시지가',d:9,s:'부동산 가격공시에 관한 법률의 절차입니다.',C:[['토지소유자','이해관계인'],['시장·군수·구청장','결정·공시권자'],['국토교통부·검증기관','감정평가법인 등'],['가격공시위원회','시·군·구 위원회']],N:[[2,'표준지공시지가 공시','법 §3','매년 공시기준일 기준'],[1,'개별토지 가격 산정','법 §10','토지가격비준표 활용'],[2,'산정가격 검증','법 §10','감정평가법인 등',1],[3,'위원회 심의','법 §25','시·군 부동산가격공시위원회 조례 적용',1],[1,'결정·공시','법 §10',''],[0,'이의신청','법 §11','결정·공시일부터 30일 이내'],[1,'심사와 결과 통지','법 §11','신청기간 만료일부터 30일 이내',1,'명백한 오류는 지체 없이 정정(§12)']]},
+{t:'중개사무소 개설과 중개',d:8,s:'공인중개사법의 주요 의무를 순서대로 정리했습니다.',C:[['공인중개사','개업공인중개사'],['등록관청','시장·군수·구청장'],['중개의뢰인','거래당사자']],N:[[0,'실무교육 이수','법 §34','등록 신청 전 1년 이내'],[0,'개설등록 신청','법 §9',''],[1,'중개사무소 등록','법 §9','',1],[0,'보증 설정, 인장 등록','법 §16·30','업무 시작 전 보증보험·공제·공탁'],[0,'등록증·보수표 게시','법 §17',''],[0,'확인·설명, 계약서 작성','법 §25·26','확인·설명서 교부'],[2,'중개보수 지급','법 §32','주택은 충남도 조례가 정한 한도 안에서 협의'],[1,'지도·감독','법 §37','',1,'위반하면 업무정지나 등록취소(§38·39)']]}];
+const GG=[['의뢰·준비',2,'측량',2,'검사·발급',2,'토지이동 정리',2,'등기·통지',3,'사후 점검',1],['계획·준비',5,'촬영',2,'영상 제작·검증',2,'추출·검증',3,'활용·관리',2],['지구 지정',3,'조사·측량',2,'경계결정',4,'조정금',2,'사업완료',2],['계약·신고',2,'확인·검증',3,'조사·해제',2],['구역 지정',1,'신청·심사',3,'계약·이용',2,'사후관리',1],['개발사업',2,'부담금 산정',4,'부과',2,'납부·배분',2],['표준지',1,'산정·검증',2,'심의·공시',2,'이의신청',2],['교육·등록',3,'업무 준비',2,'중개',2,'감독',1]];
+FL.forEach((f,i)=>{f.d=[0,1,9,12,10,11,2,4,5,8][f.d];if(i===4)f.d=3;f.G=GG[i]});
+FL.push({t:'부동산 실명법 위반 처리',d:6,s:'명의신탁자에게 과징금과 이행강제금을 부과하는 절차입니다. 명의신탁자는 5년 이하 징역 또는 2억원 이하 벌금, 명의수탁자는 3년 이하 징역 또는 1억원 이하 벌금의 벌칙도 따로 있습니다(법 §7).',G:['인지·조사',3,'과징금',3,'실명등기 이행',2],C:[['위반자','명의신탁자'],['시장·군수·구청장','부동산 소재지 관할'],['업무 담당 공무원','위반을 알게 된 기관']],N:[[2,'위반 사실 통보','법 §9③','직무 중 알게 되면 국세청장과 소재지 관할 시장·군수에게 통보'],[1,'위반 여부 조사','법 §9①','',1],[1,'특례 해당 여부 확인','법 §8','종중, 배우자, 종교단체',1,'조세포탈·강제집행 면탈·법령 회피 목적이면 특례 제외'],[1,'과징금 산정','법 §5, 영 §3의2','부동산 가액의 30% 범위',1,'조세포탈·법령 회피 목적이 아니면 50% 감경 가능'],[1,'과징금 납부고지','영 §3①','위반 확인 후 1개월 이내'],[0,'과징금 납부','영 §3②','고지일부터 3개월 이내',0,'1천만원을 넘으면 물납이나 납부 연장·분할 신청 가능(영 §4·4의2)'],[0,'자신의 명의로 등기','법 §6①','과징금 부과 후 지체 없이'],[1,'이행강제금 부과','법 §6②','1년이 지나면 10%, 다시 1년이 지나면 20%',1]]},
+{t:'부동산개발업 등록과 관리',d:7,s:'등록 관청은 도지사이며, 접수와 확인 업무는 고시로 지정한 기관에 위탁합니다(영 §25).',G:['등록',4,'변경·보고',3,'점검·처분',2],C:[['개발업자','신청인·등록사업자'],['수탁기관','도지사가 지정·고시'],['충청남도','도지사']],N:[[0,'전문인력 확보와 사전교육','법 §4②·5','전문인력 2명 이상 상근'],[0,'등록 신청','법 §4, 영 §3~5','건축물 연면적 3천㎡(연 5천㎡) 또는 토지 5천㎡(연 1만㎡) 이상 개발'],[1,'등록요건 확인','규칙 §5','자본금 법인 3억원, 개인 영업용자산 6억원 이상',1],[2,'등록, 등록증 교부, 공고','법 §4·7, 규칙 §6',''],[0,'변경신청','법 §7②','등록증 기재사항이 바뀌면 30일 이내'],[0,'사업실적 보고','법 §17, 규칙 §16','매년 4월 10일까지, 개인은 6월 10일까지'],[1,'실적 종합 보고','규칙 §16②','4월 30일까지, 개인분은 6월 30일까지'],[2,'실태조사','법 §18, 규칙 §17','예정일 7일 전 통지, 10일 이내 조사',1],[2,'시정조치·영업정지·등록취소','법 §22·24·25','',1]]},
+{t:'행정재산 사용허가',d:13,s:'청사, 도로 부지 등 행정재산을 빌려줄 때의 절차입니다. 일반재산은 사용허가 대신 대부계약(법 §28~35)으로 처리합니다.',G:['검토',2,'선정·허가',3,'사용·점검',2,'종료',2],C:[['신청인','사용허가를 받는 자'],['재산관리관','도·시·군 담당 부서'],['공유재산심의회','위원장 부단체장']],N:[[1,'사용 목적과 장애 여부 검토','법 §20①','본래 목적에 지장이 없는 범위'],[1,'허가 방법 결정','법 §20②, 영 §13','일반입찰이 원칙. 시행령 사유에 해당하면 제한·지명경쟁이나 수의'],[2,'사용료 면제 심의(해당 시)','법 §16②','',1,'재난 복구·구호 목적 면제는 심의 대상에서 제외'],[1,'사용허가','법 §20·21','5년 이내. 입찰은 온비드 이용'],[0,'사용료 납부','법 §22, 영 §14','허가일부터 60일 이내, 사용 전 납부',0,'기한을 넘기면 연체료(§80)'],[0,'허가 목적대로 사용','법 §20③','다른 사람에게 사용하게 할 수 없음'],[1,'매년 실태조사','법 §44②, 조례 §8','',1,'무단점유자에게는 사용료의 120%를 변상금으로 징수(§81)'],[0,'갱신 신청','법 §21','기간 만료 1개월 전까지'],[0,'원상 반환','법 §20⑤','미리 승인받으면 변경된 상태로 반환 가능']]},
+{t:'일반재산 매각',d:13,s:'관리계획 의결부터 소유권 이전까지의 절차입니다. 관리계획에 넣을 금액과 면적 기준은 조례로 정합니다(영 §7).',G:['계획·의결',3,'가격·계약',3,'납부·이전',3],C:[['매수인','신청인·낙찰자'],['재산관리관','도·시·군 담당 부서'],['심의·의결기관','심의회, 지방의회'],['등기소','등기관서']],N:[[1,'공유재산관리계획 수립','법 §10의2, 영 §7','조례로 정한 금액이나 면적 이상인 처분'],[2,'공유재산심의회 심의','법 §16②','',1],[2,'지방의회 의결','법 §10의2','도는 회계연도 개시 50일 전, 시·군은 40일 전까지 제출',1,'토지 면적이나 기준가격이 30% 넘게 바뀌면 변경 의결(영 §7④)'],[1,'감정평가, 예정가격 결정','법 §30, 영 §27','감정평가 2인 이상의 산술평균 이상'],[1,'입찰 또는 수의계약 결정','법 §29, 영 §38','일반입찰이 원칙'],[0,'매매계약 체결','법 §29',''],[0,'매각대금 납부','법 §37','일시납이 원칙',0,'시행령과 조례가 정한 경우 분할납부 가능(영 §39)'],[1,'소유권 이전','영 §41','대금을 모두 낸 뒤 이전',0,'분할납부 중 이전하면 저당권 등 채권 확보'],[3,'소유권 이전등기','','']]},
+{t:'토지보상: 협의에서 수용까지',d:15,s:'협의취득을 먼저 하고, 성립하지 않으면 사업인정과 재결로 갑니다. 국가나 도가 시행하는 사업의 재결은 중앙토지수용위원회가 맡습니다(법 §51).',G:['조사·열람',3,'평가·협의',4,'사업인정·재결',3,'보상·인도',2,'불복',2],C:[['토지소유자','관계인 포함'],['사업시행자','국가·지자체·공사 등'],['인정·추천기관','국토교통부, 도지사'],['토지수용위원회','지방·중앙']],N:[[1,'용지도, 기본조사서 작성','영 §7','지적도나 임야도에 대상 토지 표시'],[1,'토지조서, 물건조서 작성','법 §14','소유자와 관계인의 서명·날인'],[1,'보상계획 공고, 통지, 열람','법 §15','14일 이상 열람',0,'소유자와 관계인이 20인 이하면 공고 생략 가능'],[2,'감정평가법인 추천','법 §68②, 영 §28','도지사와 토지소유자가 각 1인. 열람 만료일부터 30일 이내'],[1,'감정평가, 보상액 산정','법 §68','감정평가법인 3인. 추천이 없으면 2인'],[1,'보상 협의','법 §16, 영 §8','협의기간 30일 이상'],[0,'협의 성립 시 계약','법 §17','계약하면 취득 절차로 종료'],[2,'사업인정과 고시','법 §20~22','협의가 성립하지 않아 수용할 때',1,'다른 법률의 인허가로 의제되는 사업은 중앙토지수용위원회와 협의(§21②)'],[1,'재결 신청','법 §28','사업인정고시일부터 1년 이내',0,'소유자가 청구하면 60일 이내 신청(§30)'],[3,'재결','법 §34·35','심리 시작일부터 14일 이내, 14일 연장 가능',1],[1,'보상금 지급 또는 공탁','법 §40','수용 개시일까지',0,'지급이나 공탁을 하지 않으면 재결 실효(§42)'],[0,'토지·물건 인도','법 §43','수용 개시일까지',0,'위반하면 시장·군수가 이행강제금 부과(§89의2)'],[0,'이의신청','법 §83','재결서를 받은 날부터 30일 이내, 중앙토지수용위원회'],[0,'행정소송','법 §85','재결서를 받은 날부터 90일, 이의재결을 거치면 60일 이내']]},
+{t:'지방하천 미지급용지 보상(충남도)',d:15,s:'충청남도 지방하천 편입 미지급용지 보상에 관한 조례의 절차입니다.',G:['계획·신청',3,'조사',2,'결정·지급',3],C:[['토지소유자','신청인'],['시·군','토지 소재지 관할'],['충청남도','하천 담당 부서']],N:[[2,'연간 보상계획 수립','조례 §4','매년 수립'],[0,'보상신청','조례 §5','신청서와 등기부등본을 관할 시장·군수에게 제출'],[1,'신청서 접수','조례 §5',''],[2,'사실조사','조례 §6','',1],[2,'지적측량(필요 시)','조례 §7','경계가 명확하지 않은 경우'],[2,'보상 여부 결정','조례 §8','',1,'대상이 아니면 결과와 사유를 통지'],[0,'매매계약 체결','조례 §9','감정평가액 2인 이상 산술평균'],[2,'보상금 지급','조례 §9','예산 범위에서 지급']]});
+FL.push({t:'하천편입토지 보상',d:15,w:20,s:'예전에 하천구역으로 편입됐으나 보상청구권 시효가 지나 보상받지 못한 토지를 도지사가 보상하는 절차입니다. 보상청구권은 2033년 12월 31일에 소멸합니다(법 §3).',G:['조서 작성',3,'청구',3,'결정·산정',2,'지급·등기',2],C:[['토지소유자','보상청구인'],['시장·군수','토지 소재지 관할'],['충청남도','도지사']],N:[[1,'하천편입토지조서 작성','영 §2①','',0,'경계가 분명하지 않으면 먼저 분할측량하고 지적공부 정리(영 §2⑤)'],[1,'조서 통지와 공고','영 §2②','14일 이상 공고. 소유자는 의견 제출 가능'],[2,'하천별 조서 작성·공고','영 §2⑦','시·군이 보낸 조서를 모아 작성'],[2,'보상청구 절차 안내','법 §5','청구하지 않은 소유자에게 매년 3월 말까지 문서로 통지'],[0,'보상청구','영 §3①','시장·군수를 거쳐 도지사에게 청구'],[1,'청구내용 공고, 의견서 첨부 송부','영 §3⑥·⑧','14일 이상 공고 후 도지사에게 송부'],[2,'보상대상자 결정','영 §4','보상심의위원회를 둘 수 있음(영 §6)',1],[2,'보상금 산정','영 §7','감정평가 2인 이상의 산술평균'],[2,'보상금 지급 또는 공탁','법 §8, 영 §8','지급일과 금액을 미리 통지'],[2,'소유권이전등기','법 §9','보상금을 지급하거나 공탁한 뒤 지체 없이']]},
+{t:'지명 결정',d:10,s:'한 시·군 안에 있는 지명을 정하는 절차입니다. 둘 이상의 시·군에 걸치면 도지사가 시장·군수 의견을 들은 뒤 도 지명위원회에 올리고, 둘 이상의 시·도에 걸치면 국토교통부장관이 결정합니다(법 §91의2①).',G:['시·군 심의',4,'도 심의·결정',3,'고시·관리',2],C:[['시·군','시장·군수'],['지명위원회','시·군, 도 위원회'],['충청남도','도지사'],['국토교통부','국토지리정보원']],N:[[0,'지명 세부내용 조사표 작성','규정 §18·19','현장조사가 원칙'],[0,'시설관리주체 의견 수렴','규정 §5②','인공시설물 지명인 경우'],[1,'시·군 지명위원회 심의·의결','법 §91의2①, 시·군 조례','',1],[0,'도지사에게 보고','법 §91의2①',''],[1,'도 지명위원회 심의·의결','조례 §3·5, 법 §91의2①','과반수 출석, 출석위원 과반수 찬성',1],[2,'지명 결정','법 §91의2①·③',''],[2,'결정 결과 통보','법 §91의2④','국토교통부장관과 관할 시장·군수에게 통보',0,'통보받은 날부터 30일 이내 재심의 청구 가능(§91의3)'],[3,'지명 고시, 국가기본도 표기','법 §91의2⑤, 규정 §22','재심의 청구기간이 지난 뒤 고시'],[0,'고시된 지명으로 표기','규정 §22③·23','지명관리시스템 활용']]},
+{t:'무인비행장치 측량(공공측량 등)',d:12,w:14,s:'국토지리정보원 고시인 무인비행장치 측량 작업규정의 작업순서입니다. 측량시행자가 지시하거나 승인하면 순서를 바꾸거나 일부를 생략할 수 있습니다(규정 §7).',G:['계획',2,'기준점과 촬영',4,'자료 처리',4,'점검과 납품',2],C:[['측량시행자','발주기관'],['측량 수행자','사업자, 조종자']],N:[[1,'작업계획 수립','규정 §7','요구 정밀도, 장비, 지형, 기상을 고려해 촬영계획 수립(규정 §13)'],[0,'작업방법 변경 협의·승인','규정 §3②','공공측량에서 기준점 수량이나 중복도를 바꾸면 작업계획서에 반영(규정 §9④·13⑤)','',''],[1,'대공표지 설치, 지상기준점 측량','규정 §8~10','기준점은 1㎢당 9점 이상 원칙. 검사점은 기준점의 1/3 이상, 최소 3점(규정 §11)'],[1,'항공 법령 준수 확인','규정 §5','항공안전법과 항공사업법을 지켜야 함'],[1,'항공사진 촬영','규정 §13·14','중복도는 진행방향 65%, 코스 간 60% 이상. 기복이 크거나 고층건물이 있으면 85%, 80% 이상'],[1,'촬영 성과 점검','규정 §16','촬영기록부와 코스별 검사표 작성',1,'중복도 부족, 흐림, 적설 등은 재촬영(규정 §15)'],[1,'항공삼각측량','규정 §17·18','정확도는 항공사진측량 작업규정 기준 이내'],[1,'수치표면모델·수치표고모델 제작','규정 §20~22','필요한 경우 수목과 건물을 제거해 지면자료 제작'],[1,'정사영상 제작','규정 §25·26','','','국가보안시설과 군사시설은 위장처리(규정 §27)'],[1,'지형·지물 묘사, 수치지형도 제작','규정 §30·34','묘사 대상은 측량시행자와 협의'],[1,'품질관리','규정 §38','수직위치와 정사영상 정확도 점검(규정 §23·28)',1],[1,'성과 정리와 납품','규정 §39','최종성과물에 맞춰 정리']]},
+{t:'공공측량',d:9,s:'지방자치단체 등이 공공측량을 할 때의 절차입니다.',G:['계획',3,'실시',2,'성과 심사',3],C:[['공공측량시행자','지방자치단체 등'],['국토교통부','국토지리정보원 등'],['충청남도','도지사']],N:[[0,'작업계획서 제출','법 §17②','측량 전에 제출. 바꾸면 변경 계획서 제출'],[1,'계획서 타당성 검토','법 §17④','결과를 시행자에게 통지',1],[0,'측량지역·기간을 도지사에게 통지','법 §17⑤','측량을 끝냈을 때도 통지'],[2,'시장·군수 통지와 공고','법 §17⑥','지체 없이 처리'],[0,'공공측량 실시','법 §17①','기본측량성과나 다른 공공측량성과를 기초로 실시'],[0,'성과 사본 제출','법 §18①','지체 없이 제출'],[1,'성과 심사','법 §18③','결과를 시행자에게 통지',1],[1,'측량성과 고시','법 §18④','적합하다고 인정된 성과']]},
+{t:'도로명 부여',d:11,s:'도로명 부여권자는 한 시·군 안의 도로는 시장·군수, 둘 이상의 시·군에 걸친 도로는 도지사, 둘 이상의 시·도에 걸친 도로는 행정안전부장관입니다(법 §7②).',G:['신청·확인',2,'의견·심의',2,'부여·고시',3],C:[['신청인','도로명이 필요한 자'],['부여권자','시장·군수 또는 도지사'],['주소정보위원회','시·군, 도 위원회']],N:[[0,'도로명 부여 신청','법 §7③','도로명이 없는 도로'],[1,'도로구간 설정안 마련','법 §7①','기초조사나 요청으로도 시작'],[1,'주민과 지방자치단체장 의견 수렴','법 §7⑤',''],[2,'주소정보위원회 심의','법 §7⑤·29','도와 시·군 주소정보 조례 적용',1],[1,'도로명과 기초번호 부여','법 §7①',''],[1,'고시','법 §7⑥',''],[1,'신청인 고지, 공공기관 통보','법 §7⑥','',0,'도로명 변경은 사용자 과반수 서면 동의도 필요(§8④)']]});
+const kind=b=>/^(법|항공안전법)/.test(b)?0:/^영/.test(b)?1:/^(규칙|지적측량 시행규칙)/.test(b)?2:/^(처리규정|규정)/.test(b)?3:/^조례/.test(b)?4:-1;
+const wire=()=>{const g=$('g');if(!g.offsetWidth)return;const n=A('#g .n'),o=[];for(let i=1;i<n.length;i++){const a=n[i-1],b=n[i],x=a.offsetLeft+a.offsetWidth/2,y=a.offsetTop+a.offsetHeight,X=b.offsetLeft+b.offsetWidth/2,Y=b.offsetTop-2,m=(y+Y)/2-2;o.push(`<path d="M${x} ${y}${X===x?'':`V${m}H${X}`}V${Y}" fill="none" stroke="#5a7168" stroke-width="2.2" marker-end="url(#ar)"/>`)}
+ g.querySelector('svg').innerHTML='<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#5a7168"/></marker></defs>'+o.join('')};
+{const x=M[12].x.find(x=>x[0]==='드론 공공측량');x[1]='공간정보관리법 §12·17·22③';x[3]='시행규칙 §8';x[4]='무인비행장치 측량 작업규정(전체), 공공측량 작업규정 §76'}
+const LW={0:'공간정보의 구축 및 관리 등에 관한 법률',1:'지적재조사에 관한 특별법',2:'부동산 거래신고 등에 관한 법률',4:'개발이익 환수에 관한 법률',5:'공인중개사법',6:'부동산 실권리자명의 등기에 관한 법률',7:'부동산개발업의 관리 및 육성에 관한 법률',8:'부동산 가격공시에 관한 법률',11:'도로명주소법',13:'공유재산 및 물품 관리법',15:'공익사업을 위한 토지 등의 취득 및 보상에 관한 법률'};LW[20]='하천편입토지 보상 등에 관한 특별조치법';LW[3]=LW[2];LW[9]=LW[10]=LW[14]=LW[0];
+const RW={0:'지적업무처리규정',10:'자연·인공지명 정비 및 관리 등에 관한 규정',12:'드론지적측량규정',14:'무인비행장치 측량 작업규정'},OW={10:'충청남도 지명위원회 구성 및 운영에 관한 조례',13:'충청남도 공유재산 관리 조례',15:'충청남도 지방하천 편입 미지급용지 보상에 관한 조례'};
+const law=(p,d)=>p==='항공안전법'||p==='지적측량 시행규칙'?p:/규정$/.test(p)||(!p&&d===12)?RW[d]:p==='조례'?OW[d]:LW[d]+(p==='영'||p==='시행령'?' 시행령':p==='규칙'?' 시행규칙':'');
+const jo=(s,d,first)=>s.replace(/(?:(항공안전법|지적측량 시행규칙|처리규정|규정|조례|규칙|시행령|영|법) )?§(\d[\d의①-⑳·~]*)/g,(m,p,x)=>{const n=law(p,d),u=url(by(n)||{n,t:0});return(p?p+' ':'')+'§'+x.replace(/(\d+)(의\d+)?([①-⑳]*)/g,(a,i,j)=>{const c=first?' class="f0"':'';first=false;return`<a${c} href="${u}/${encodeURIComponent('제'+i+'조'+(j||''))}" target="_blank" rel="noopener" title="${n} 제${i}조${j||''}">${a}</a>`})});
+const HC=['#1b9a6c','#3b7be0','#cf7a13','#1295ad'];
+const flow=()=>{const L=FL.map((f,i)=>i).filter(i=>hi(FL[i].d)===S.h);if(!L.includes(S.fl))S.fl=L[0];const h=H[S.h];$('fh').textContent=`${S.h+1}. ${h.n} 업무 흐름도`;$('fs').innerHTML=L.map(i=>`<button class="btn" data-i="${i}" aria-pressed="${i===S.fl}">${FL[i].t}</button>`).join('');
+ const none=S.fl===undefined;$('ft').hidden=A('#flow .sw')[0].hidden=$('le').hidden=none;if(none){S.fl=0;$('fd').textContent='이 항목은 절차를 정한 업무 흐름이 아직 없습니다.';return}
+ const f=FL[S.fl],g=$('g'),k=f.N.length;$('ft').textContent=f.t;$('fd').innerHTML=jo(f.s,f.w||f.d);g.style.gridTemplateColumns=`132px repeat(${f.C.length},minmax(0,1fr))`;
+ let r=2,s='';for(let j=0;j<f.G.length;j+=2){const e=r+f.G[j+1];s+=`<div class="st" style="grid-area:${r}/1/${e}/2"><small>${j/2+1}단계</small>${f.G[j]}</div>`+f.C.map((_,i)=>`<div class="cl ${j%4?'e':''}" style="grid-area:${r}/${i+2}/${e}/${i+3}"></div>`).join('');r=e}
+ g.innerHTML='<svg aria-hidden="true"></svg><div class="ch s" style="grid-area:1/1">단계<small>담당은 오른쪽</small></div>'+f.C.map((c,i)=>`<div class="ch" style="--h:${HC[i]};grid-area:1/${i+2}">${c[0]}<small>${c[1]}</small></div>`).join('')+s+f.N.map((n,i)=>{const q=kind(n[2]);return`<div class="n ${q===4?'q':''}" style="--c:${q<0?'var(--sub)':`var(--k${q})`};grid-area:${i+2}/${n[0]+2}"><div class="u"><span>${n[4]?'◇ ':''}${String(i+1).padStart(2,'0')}</span>${n[2]?`<span>${jo(n[2],f.w||f.d,true)}</span>`:''}</div><b>${n[1]}</b>${n[3]?`<p>${jo(n[3],f.w||f.d)}</p>`:''}${n[5]?`<p class="x">${jo(n[5],f.w||f.d)}</p>`:''}</div>`}).join('');wire()};
+$('le').innerHTML=[...CO.map((c,i)=>`<span style="--c:var(--k${i})"><i class="${i===4?'q':''}"></i>${i===4?'조례':c} 근거</span>`),'<span>◇ 심사·검증·의결 단계</span>'].join('');
+$('fs').onclick=e=>{const b=e.target.closest('button');if(b){S.fl=+b.dataset.i;flow();$('fs').querySelector(`[data-i="${S.fl}"]`).focus({preventScroll:true})}};
+
+// 목록
+const base=(Z=R)=>{const w=S.q.toLowerCase().replace(/§/g,'').split(/\s+/).filter(Boolean);return Z.filter(r=>(S.la||inH(r,S.h))&&(S.f<0||r.f.includes(S.f))&&w.every(x=>(r.n+r.n.replace(/\s/g,'')+r.o+r.p+r.x+r.f.map(i=>F[i])).toLowerCase().includes(x)))},pick=()=>base().filter(r=>S.t<0||r.t===S.t);
+const list=()=>{const fs=S.la?H.flatMap(h=>h.f):H[S.h].f;if(S.f>=0&&!fs.includes(S.f))S.f=-1;$('fc').innerHTML='<option value="-1">세부 분야 전체</option>'+fs.map(i=>`<option value="${i}">${F[i]}</option>`).join('');$('fc').value=S.f;$('la').checked=S.la;
+ const B=base(),XB=base(X),L=S.t===9?[]:pick(),C=L.filter(r=>r.t<8),G=L.filter(r=>r.t===8);if(S.t!==8)S.c=-1;
+ $('lh').textContent=S.la?'전체 법령 목록':`${S.h+1}. ${H[S.h].n} 법령 목록`;$('cnt').textContent=S.t===9?`참고 법령 ${XB.length}건`:`${L.length}건`;
+ $('ty').innerHTML='<h3>유형</h3>'+[['전체',-1],...T.map((t,i)=>[t,i]),['참고 법령',9]].map(([t,i])=>[t,i,i===9?XB.length:i<0?B.length:B.filter(r=>r.t===i).length]).filter(x=>x[2]||x[1]<0||x[1]===S.t).map(([t,i,n])=>`<button class="${i===9?'rt':''}" data-i="${i}" aria-pressed="${S.t===i}" style="${i<0||i===9?'':kc(i)}">${t}<span>${n}</span></button>`).join('');
+ const card=r=>`<article class="c box" style="${kc(r.t)}"><div class="t"><span class="b">${tn(r)}</span>${r.f.map(i=>`<span class="b z">${F[i]}</span>`).join('')}</div><h3><a href="${url(r)}" target="_blank" rel="noopener">${r.n}</a></h3>${r.x[0]?`<p>${r.x[0]}</p>`:''}${r.x[1]?`<div class="t">${r.x[1].split(',').map(x=>`<span class="b z">${x}</span>`).join('')}</div>`:''}<div class="f"><span>${[r.p,r.o].filter(Boolean).join(', ')||'<span class="no">번호 확인 필요</span>'}<br>${r.d?'개정 '+r.d:'<span class="no">개정일 확인 필요</span>'}${r.e?'<br>시행 '+r.e:''}</span></div></article>`;
+ const cs=CT.map((c,i)=>[c,i,G.filter(r=>ct(r)===i)]).filter(x=>x[2].length);
+ $('cards').innerHTML=(C.length?`<div class="cards">${C.map(card).join('')}</div>`:'')+(S.t<0||S.t===9?refs(XB,true):'')+(cs.length?`<h3 class="sg">시·군 조례·규칙<small>${G.length}건, 직제순</small></h3><div class="fl cy"><button class="btn" data-c="-1" aria-pressed="${S.c<0}">전체</button>${cs.map(([c,i,g])=>`<button class="btn" data-c="${i}" aria-pressed="${S.c===i}">${c} ${g.length}</button>`).join('')}</div>${cs.filter(x=>S.c<0||x[1]===S.c).map(([c,i,g])=>`<section class="ci"><h4>${c}<small>${g.length}건</small></h4><div class="cards">${g.map(card).join('')}</div></section>`).join('')}`:'')||(S.t===9||XB.length?'':'<p class="box" style="padding:22px">조건에 맞는 법령이 없습니다. 검색어를 줄이거나 6개 항목 전체에서 찾아 보세요.</p>');};
+$('cards').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const k=b.dataset.c;S.c=+k;if(S.c>=0)S.t=8;list();$('cards').querySelector(`[data-c="${k}"]`)?.focus({preventScroll:true})};
+$('ty').onclick=e=>{const b=e.target.closest('button');if(b){S.t=+b.dataset.i;list();$('ty').querySelector(`[data-i="${S.t}"]`).focus({preventScroll:true})}};$('q').oninput=e=>{S.q=e.target.value;list()};$('fc').onchange=e=>{S.f=+e.target.value;list()};
+$('la').onchange=e=>{S.la=e.target.checked;list();items()};$('ra').onchange=e=>{S.ra=e.target.checked;rev();items()};
+$('reset').onclick=()=>{S.t=S.f=S.c=-1;S.q='';S.la=false;$('q').value='';list();items()};
+$('copy').onclick=async()=>{const x=['항목\t세부 분야\t유형\t법령명\t번호\t개정\t시행\t링크',...(S.t===9?base(X):pick().filter(r=>S.c<0||ct(r)===S.c)).map(r=>[H[hi(r.f[0])].n,F[r.f[0]],T[r.t],r.n,r.o,r.d,r.e,url(r)].join('\t'))].join('\n');let m='복사했습니다';try{await navigator.clipboard.writeText(x)}catch(_){m='복사 실패'}$('copy').textContent=m;setTimeout(()=>$('copy').textContent='목록 복사',1600)};
+
+const V=[[1,'지적','지적공부 발급 방식과 서식 변경 준비',['공간정보의 구축 및 관리 등에 관한 법률 시행규칙'],'시행규칙 개정안이 2026년 12월 22일 공포돼 2027년 3월 23일 시행됩니다. 지적공부를 통합해 열람하거나 지적통합증명서로 발급할 수 있고, 인터넷 발급이 어려운 65세 이상은 본인 토지의 수수료가 면제됩니다. 대장 서식도 세로로 바뀝니다.','시·군 민원창구 안내문, 수수료 처리, 발급 시스템 준비 상황을 점검합니다.'],
+[1,'공간정보','국가공간정보 기본법 개정에 따른 도 규정 점검',['국가공간정보 기본법','공간정보 보안성 검토 및 보안처리에 관한 규정','충청남도 공간정보의 구축과 활용 등에 관한 조례','충청남도 공간정보 보안관리 규정'],'기본법과 시행령이 2026년 12월 3일 개정 시행됐고, 같은 날 새 보안처리 규정도 시행됐습니다. 도 조례는 2021년 9월 30일, 도 보안관리 규정은 2026년 8월 10일이 마지막 개정입니다. 기본법은 보안관리규정의 경미한 개정 절차(§35③~⑤)와 보안심사 절차를 바꿨습니다.','새 보안 기준과 도 보안관리 규정을 대조하고, 조례 제14조도 함께 살핍니다.'],
+[1,'부동산','부동산거래신고법 개정 시행에 따른 업무자료 점검',['부동산 거래신고 등에 관한 법률'],'법률 제21815호가 2026년 12월 17일 시행됐습니다. 허위 개발정보 유포 금지와 인터넷 표시·광고 기준이 새로 생기고 신고내용 조사를 위탁할 수 있게 됐습니다.','시·군 안내문, 업무편람, 서식이 개정 내용과 맞는지 확인합니다.'],
+[1,'드론','드론지적측량규정의 첫 재검토 시기가 지남',['드론지적측량규정'],'규정 제22조는 2023년 8월 25일을 기준으로 3년마다 타당성을 검토하도록 합니다. 국가법령정보센터의 현행본은 아직 2023년 제정본입니다.','국토교통부에 재검토 여부를 문의하고 도·시군 의견을 모읍니다.'],
+[1,'드론','드론법 개정 이후 바뀌지 않은 도 드론산업 조례',['드론 활용의 촉진 및 기반조성에 관한 법률','충청남도 드론산업 육성 및 지원에 관한 조례'],'조례는 2020년 4월 1일 제정 이후 개정이 없습니다. 조례 제1조가 인용한 드론법 제3조가 2025년 12월 2일 개정돼, 드론을 활용할 공공분야가 재난 전반으로 넓어지고 재정 지원 근거가 생겼습니다. 조례가 인용한 나머지 조문 3건은 바뀌지 않았습니다.','법과 조례 조문을 대조해 정비 여부를 정합니다.'],
+[2,'지적재조사','용어 변경 전에 개정이 멈춘 시·군 지적재조사 조례',['아산시 지적재조사 등에 관한 조례','부여군 지적재조사 위원회 및 추진단 조직과 운영에 관한 조례','공주시 지적재조사 ㆍ 경계결정 위원회 및 추진단의 조직과 운영에 관한 조례','청양군 지적재조사 등에 관한 조례'],'지적재조사특별법은 2019년 12월 개정으로 ‘사업지구’를 ‘지적재조사지구’로 바꿨습니다. 이 4개 조례의 마지막 개정은 그보다 앞섭니다. 조례가 인용한 법 조문 가운데 청양군은 6건, 부여군은 4건이 이후 개정됐습니다.','옛 용어나 바뀐 조문을 인용하고 있는지 해당 시·군에 확인을 요청합니다.'],
+[2,'드론','드론측량 기준이 지적과 공공측량으로 나뉨',['드론지적측량규정','무인비행장치 측량 작업규정','공공측량 작업규정'],'지적측량은 국토교통부 예규를, 공공측량은 공공측량 작업규정 제76조에 따라 국토지리정보원 고시를 적용합니다.','과업지시서에 적용 규정을 밝히고, 함께 쓸 때는 두 기준을 비교합니다.'],
+[2,'드론','드론지적측량규정의 근거 조문 인용',['지적측량 시행규칙','드론지적측량규정'],'규정 제1조는 지적측량 시행규칙 제5조제2항을 인용합니다. 2024년 개정 이후 드론측량 방법을 장관이 정한다는 내용은 제7조에 있습니다.','재검토 의견을 낼 때 제7조를 함께 인용하는 방안을 제안합니다.'],
+[2,'부동산','2017년 이후 바뀌지 않은 토지거래허가 행정규칙',['토지거래업무처리규정','토지거래허가를 받은 토지의 사후이용관리지침'],'두 규정의 마지막 개정은 2017년 6월 1일이고, 모법은 2026년까지 여러 차례 개정됐습니다.','실무에 적용할 때 법과 시행령을 먼저 확인하고, 맞지 않는 부분은 국토교통부에 질의합니다.'],
+[2,'공간정보','공간정보 조례가 인용한 정보화 추진 조례 개정',['충청남도 공간정보의 구축과 활용 등에 관한 조례','충청남도 정보화 추진 조례'],'공간정보 조례 제4조가 인용하는 정보화 추진 조례가 2026년 9월 21일 개정됐습니다.','인용한 절차가 바뀌었는지 확인합니다.'],
+[3,'시행일','연말·연초에 시행되는 시·군 조례',['서산시 부동산가격공시위원회 조례','예산군 부동산가격공시위원회 조례','태안군 부동산가격공시위원회 운영 조례'],'예산군은 2026년 12월 31일, 서산시와 태안군은 2027년 1월 1일 시행 예정입니다. 서산시 지적재조사 조례와 예산군·태안군 지명위원회 조례도 같습니다.','공문에 인용할 때 시행일을 함께 적습니다.']];
+V.forEach(v=>v[1]={지적:0,지적재조사:0,부동산:1,공간정보:2,드론:4,시행일:1}[v[1]]);
+V.push([1,5,'소상공인 사용료·대부료 인하 고시가 2026년 12월 31일 만료',['소상공인 등에 대한 공유재산 사용 부담 완화 적용 기간에 관한 고시'],'고시 제2조는 요율 인하 적용기간을 2025년 1월 1일부터 2026년 12월 31일까지로, 제3조는 고시의 효력을 2026년 12월 31일까지로 정했습니다. 조회일 현재 연장 고시는 검색되지 않았습니다.','2027년분 사용료·대부료를 부과하기 전에 연장 고시가 나왔는지 행정안전부에 확인합니다.'],
+[1,5,'도 공유재산 관리 조례 제5조가 삭제된 법 조항을 인용',['충청남도 공유재산 관리 조례','공유재산 및 물품 관리법'],'조례 제5조제1항은 심의회 심의사항으로 법 제16조제2항제1호부터 제3호까지를 인용합니다. 법 제16조제2항제3호는 2026년 10월 13일 개정으로 삭제됐습니다. 조례의 마지막 개정은 2025년 9월 30일입니다.','조례를 소관하는 세정과에 인용 조항 정비를 제안합니다.'],
+[2,5,'재난 복구·구호 목적 사용료 면제 절차 변경',['공유재산 및 물품 관리법','공유재산 및 물품 관리법 시행령','충청남도 공유재산 관리 조례'],'법 제24조제1항제4호와 제34조제1항제2호가 새로 생겨 지방의회 동의와 심의회 심의 없이 면제할 수 있습니다. 도 조례 제5조는 도유재산의 무상사용과 무상대부를 모두 심의 대상으로 두고 있습니다.','조례 심의 대상에서 재난 면제를 제외할지 검토합니다.'],
+[2,5,'법 개정 이후 고치지 않은 시·군 공유재산 조례',['부여군 공유재산관리 조례','서산시 공유재산 관리 조례','아산시 공유재산 관리 조례','홍성군 공유재산 관리 조례'],'2026년 10월 13일 법 개정 이후 11개 시·군은 조례를 개정했습니다. 이 4개 시·군 조례의 마지막 개정은 2026년 7월 31일부터 9월 28일 사이입니다.','개정이 필요한 내용이 있는지 해당 시·군에 확인합니다.'],
+[1,5,'토지보상법 이행강제금 신설, 부과 주체는 시장·군수',['공익사업을 위한 토지 등의 취득 및 보상에 관한 법률','공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 시행령'],'법 제89조의2가 2026년 12월 17일 시행됐습니다. 부과기준은 대통령령으로 정하도록 했으나, 2026년 11월 10일 시행된 현행 시행령에서는 해당 조문을 찾지 못했습니다.','시행령 부과기준이 언제 마련되는지 국토교통부 토지정책과에 확인하고 시·군에 안내합니다.'],
+[2,5,'도 미지급용지 보상 조례의 인용 조문',['충청남도 지방하천 편입 미지급용지 보상에 관한 조례'],'제9조제1항은 보상결정의 근거를 제7조로 적었으나 보상결정은 제8조이고, 제7조는 지적측량입니다. 같은 항은 감정평가업자를 「부동산 가격공시에 관한 법률」에 따른 자로 적었으나, 토지보상법은 「감정평가 및 감정평가사에 관한 법률」의 감정평가법인등이라는 용어를 씁니다.','조례를 소관하는 하천과에 정비를 제안합니다.'],
+[3,5,'지정기간이 지난 보상평가 검토전문기관 고시',['보상평가 검토전문기관 지정 고시'],'2013년 고시에는 지정기간이 2014년 6월 30일까지로 적혀 있으나 국가법령정보센터에는 현행으로 남아 있습니다.','인용하기 전에 국토교통부에 효력을 확인합니다.'],
+[3,1,'부동산개발 전문인력 교육기관 지정기간',['부동산개발 전문인력 교육기관 지정'],'현재 지정기간은 2025년 6월 24일부터 2027년 6월 23일까지입니다.','2027년 상반기에 새 지정 고시를 확인해 등록 안내자료에 반영합니다.']);
+V.push([1,5,'하천편입토지 보상청구 안내 기한은 매년 3월 말',['하천편입토지 보상 등에 관한 특별조치법','하천편입토지 보상 등에 관한 특별조치법 시행령'],'도지사는 보상을 청구하지 않은 토지의 소유자에게 매년 3월 말까지 청구 절차를 문서로 알려야 합니다(법 제5조). 해당 연도 보상계획도 3월 말일까지 기후에너지환경부장관에게 보고해야 합니다(시행령 제5조). 보상청구권 소멸시효는 2025년 11월 11일 개정으로 2033년 12월 31일까지 늘었습니다.','하천 담당 부서에 2027년 안내와 보고 준비 상황을 확인합니다.'],
+[2,1,'부동산개발사업관리법의 보고 의무 시행 준비',['부동산개발사업 관리 등에 관한 법률','부동산개발사업 관리 등에 관한 법률 시행규칙'],'사업시행자는 협약 체결, 토지 매수, 인허가 등이 있은 날부터 60일 이내에 사업계획과 자금조달계획 등을 국토교통부장관에게 보고해야 합니다(법 제5조). 이 조항은 2027년 5월 28일 시행됩니다.','부동산개발업 등록사업자 안내에 새 보고 의무를 함께 알릴지 검토합니다.']);
+V.push([3,4,'무인비행장치 측량 작업규정의 재검토 기한 확인',['무인비행장치 측량 작업규정'],'제40조는 2021년 1월 1일을 기준으로 3년마다 타당성을 검토하도록 정했습니다. 이 기준으로 두 번째 기한은 2026년 12월 31일입니다. 조회일 현재 마지막 개정은 2020년 12월 30일입니다.','2027년 초에 국토지리정보원의 개정 고시가 나왔는지 확인합니다.']);
+V.sort((a,b)=>a[0]-b[0]);
+const nl=n=>'https://www.law.go.kr/법령/'+encodeURIComponent(n);
+const BL=[[0,'공간정보관리법 시행규칙','2026. 12. 22. 공포, 2027. 3. 23. 시행 예정',nl('공간정보의구축및관리등에관한법률시행규칙')],[1,'부동산거래신고법 §23의4·23의5','2026. 6. 16. 공포, 2027. 6. 17. 시행 예정',nl('부동산거래신고등에관한법률')],[1,'부동산개발사업관리법 §5~8(사업계획 보고 등)','2025. 5. 27. 공포, 2027. 5. 28. 시행 예정',nl('부동산개발사업관리등에관한법률')],[4,'항공안전법 시행령','2026. 11. 10. 공포, 2027. 2. 11. 시행 예정',nl('항공안전법시행령')],[4,'항공안전법 시행령(드론 신고 대상 등)','입법예고 2026. 9. 15. ~ 10. 26., 공포 여부 확인 필요','https://opinion.lawmaking.go.kr/gcom/ogLmPp/88598'],[4,'항공안전법 시행규칙(드론)','입법예고 2026. 9. 30. ~ 11. 9., 공포 여부 확인 필요','https://community.lawmaking.go.kr/gcom/ogLmPp/88852?opnOpYn=Y'],[5,'공유재산법 §6의3(진단)·18의4(전문기관)·44의2(총조사)','2026. 10. 13. 공포, 2027. 10. 14. 시행 예정',nl('공유재산및물품관리법')],[5,'토지보상법 개정분','2026. 6. 16. 공포, 2027. 6. 17.과 2027. 9. 9. 시행 예정',nl('공익사업을위한토지등의취득및보상에관한법률')]];
+const rev=()=>{const N=['','우선 검토','검토','참고'],L=V.filter(v=>S.ra||v[1]===S.h),B=BL.filter(b=>S.ra||b[0]===S.h);$('ra').checked=S.ra;$('rh').textContent=S.ra?'전체 정비 검토':`${S.h+1}. ${H[S.h].n} 정비 검토`;
+ $('rv').innerHTML=L.map(v=>`<article class="r box p${v[0]}"><div class="t"><span class="b">${N[v[0]]}</span>${S.ra?`<span class="b z">${H[v[1]].n}</span>`:''}</div><h3>${v[2]}</h3><p>${v[4]}</p><p class="do"><b>할 일</b> ${v[5]}</p><p class="sub" style="margin:0">관련 규정: ${v[3].map(n=>`<a href="${url(by(n))}" target="_blank" rel="noopener">${n}</a>`).join(', ')}</p></article>`).join('')||'<p class="box" style="padding:20px">이 항목에는 아직 찾은 검토 대상이 없습니다.</p>';
+ $('bw').hidden=!B.length;$('bl').innerHTML=B.map(b=>`<li><a href="${b[3]}" target="_blank" rel="noopener">${b[1]}</a><span class="sub">${b[2]}</span></li>`).join('')};
+
+// 판례·해석례: [분야,P판례/I해석례,일련번호,번호,날짜,결과,결론,요지,조문,옛 법령]
+const J=[[0,"P",235115,"대법원 2022다303766","2023. 6. 15.","파기환송","면적이 잘못 등록된 토지는 소유자 신청으로만 정정","지적소관청은 면적 표시 오류를 직권으로 정정할 수 없습니다. 일부를 점유해 취득시효가 완성된 사람은 소유권 이전에 앞서 토지소유자를 상대로 등록사항 정정절차 이행을 청구할 수 있습니다.","공간정보관리법 §84·87, 시행령 §82①",0],[0,"P",217327,"대법원 2018다207830","2021. 8. 19.","일부 파기환송","지적도가 잘못 작성됐다는 다툼도 경계확정 소송 대상","기술적 착오로 지적도 경계가 실제와 다르다고 이웃 소유자끼리 다투면 토지경계확정의 소를 낼 수 있습니다. 법원은 당사자가 주장하는 경계선에 얽매이지 않고 경계를 정합니다.","민법 제212조",0],[0,"P",157298,"대법원 2011두3371","2011. 8. 25.","상고기각","공공사업 시행자의 면적 정정 대위신청 반려는 위법","고속도로 사업시행자가 토지소유자를 대위해 면적 정정을 신청한 사건입니다. 소유자 승낙서나 확정판결서가 없다는 이유로 거부할 수 없고, 반려는 행정소송 대상인 처분이라고 보았습니다.","구 지적법 제24조, 제28조",1],[0,"P",171769,"대법원 2011두29281","2013. 11. 28.","일부 파기환송","체육용지에는 밀접하게 관련된 부속시설 부지도 포함","체육활동에 직접 쓰는 시설 부지로 한정하지 않습니다. 시설의 조성목적, 이용 상황, 유지에 필요한 사항 등을 종합해 판단합니다. 행정 지침이 아니라 법령을 기준으로 처분의 적법 여부를 판단한다고도 밝혔습니다.","구 지적법 시행령 제5조제23호",1],[0,"P",127086,"대법원 2003두9015 전원합의체","2004. 4. 22.","파기환송","지목변경신청 반려는 행정소송으로 다툴 수 있는 처분","지목은 토지 규제, 개발부담금, 공시지가, 보상액 산정의 기초여서 소유자의 권리와 밀접하게 관련된다고 보았습니다.","구 지적법 제20조, 제38조제2항",1],[0,"P",191716,"대법원 2001다37699","2001. 11. 9.","상고기각","토지 소유권의 범위는 원칙적으로 지적공부의 경계로 확정","특별한 사정이 있으면 지적공부와 달리 위치와 경계를 정할 수 있습니다. 임야도를 복구하면서 토지 위치를 실제와 다르게 표시한 사건입니다.","구 지적법(1975년 개정 전) 제5조, 제7조",1],[0,"I",341181,"법제처 25-0120","2025. 4. 18.","","일반 지적측량에는 지적재조사 경계설정 기준을 적용하지 않음","지적측량수행자가 토지소유자 등의 의뢰를 받아 측량할 때는 지적재조사법 제14조의 경계설정 기준이 적용되지 않습니다.","공간정보관리법 §24②",0],[0,"I",335755,"법제처 22-0651","2023. 3. 20.","","산지전용허가를 받아 형질을 변경한 임야는 등록전환 신청 의무","소유자가 원하지 않는다는 이유로 신청하지 않을 수는 없습니다.","공간정보관리법 §78, 시행령 §64",0],[0,"I",334813,"법제처 22-0303","2022. 11. 15.","","승인이 의제된 1만㎡ 이상 공장설립사업도 지적확정측량 대상","중소기업창업 지원법의 공장 설립계획 승인으로 산업집적법의 공장설립 승인이 의제된 경우입니다.","공간정보관리법 §86①, 시행령 §83①",0],[0,"I",331297,"법제처 20-0012","2020. 3. 20.","","관할이 아닌 토지가 잘못 등록되면 등록사항 정정으로 말소 가능","등록 말소는 토지가 바다로 된 경우에 한정되지 않는다고 보았습니다.","공간정보관리법 §84, 시행령 §82①",0],[0,"I",329763,"법제처 18-0812","2019. 5. 2.","","버섯재배사 부지의 지목은 잡종지로 할 수 없음","임야에 산지전용허가를 받아 토지 전체에 버섯재배사를 설치한 경우입니다.","공간정보관리법 시행령 §58",0],[0,"I",328355,"법제처 16-0513","2016. 11. 2.","","분할 판결이 있어도 건축법 최소면적에 못 미치면 분할 등록 불가","건축물이 있는 대지를 나누라는 확정판결이 있더라도 지적공부에 나누어 등록할 수 없습니다.","공간정보관리법 §79①, 건축법 제57조",0],[0,"I",315256,"법제처 15-0653","2015. 11. 25.","","적법하게 합병한 뒤 생긴 합필등기 제한은 직권정정 사유가 아님","등기관이 합병등기 신청을 각하하고 그 사유를 통지했더라도 지적소관청이 직권으로 정정할 수 없습니다.","공간정보관리법 §84②, 시행령 §82①",0],[0,"I",324905,"법제처 13-0456","2013. 12. 27.","","경계복원측량과 지적현황측량은 측량성과 검사 대상이 아님","두 측량은 항상 검사를 받지 않아도 되는 지적측량이라고 해석했습니다.","구 측량·수로조사 및 지적에 관한 법률 제25조제1항",1],[0,"I",324077,"법제처 11-0313","2011. 8. 11.","","공유토지의 면적이 바뀌는 경계 정정은 공유자 단독 신청 불가","지분 소유자가 다른 공유자의 승낙 없이 혼자 신청할 수 없습니다.","구 측량·수로조사 및 지적에 관한 법률 제84조",1],[1,"P",608525,"대법원 2025두30653","2025. 8. 14.","파기환송","'다툼이 없는 경우'는 담장 등 현실경계 자체에 다툼이 없는 것","현실경계가 소유권의 실제 경계라는 점까지 다툼이 없어야 하는 것은 아닙니다. 면적 증감은 조정금으로 정산하는 구조라는 점을 함께 고려했습니다.","지적재조사법 §14①·20①",0],[1,"P",606517,"대법원 2024두50711","2024. 11. 28.","상고기각","소송 중 조정금을 지급하면 소송촉진법 이율은 적용하지 않음","당진시 조정금 사건입니다. 원금을 지급해 지연손해금만 남은 경우에는 소송촉진 등에 관한 특례법 제3조의 법정이율로 계산할 수 없습니다.","소송촉진 등에 관한 특례법 제3조",0],[1,"P",227225,"대법원 2021두53894","2022. 3. 17.","일부 파기환송","조정금 이의신청 결과 통지도 별도로 다툴 수 있는 처분","이의신청을 받아 위원회 심의를 다시 거쳤다면, 금액이 종전과 같아도 두 번째 통지는 새로운 처분입니다.","지적재조사법 §20·21·21의2",0],[1,"I",339639,"법제처 24-0524","2024. 8. 6.","","경제적 어려움을 이유로 조정금 징수를 유예할 수 없음","분할납부할 수 없는 조정금을 기한까지 내지 않은 경우입니다. 지방행정제재·부과금법에 따른 징수를 하지 않거나 미룰 수 없습니다.","지적재조사법 §21⑤⑥",0],[1,"I",326969,"법제처 16-0112","2016. 10. 27.","","조정금 납부의무는 토지 양수인에게 승계될 수 있음","사업완료 공고 전에 매매계약을 맺고 공고 후에 소유권이 넘어간 경우입니다.","지적재조사법 §21",0],[2,"I",334963,"법제처 22-0536","2022. 12. 7.","","공익사업 협의취득 계약은 부동산 거래신고 대상이 아님","국가나 지방자치단체가 토지보상법에 따라 토지를 협의취득하는 계약은 신고해야 하는 매매계약에 해당하지 않습니다.","부동산거래신고법 §3①",0],[2,"I",326405,"법제처 21-0180","2021. 5. 27.","","신고기한은 계약서에 적힌 날이 아니라 실제 계약 체결일부터 계산","개업공인중개사가 신고할 때도 같습니다. 계약서 작성일과 실제 체결일이 다른 경우의 해석입니다.","부동산거래신고법 §3①③",0],[3,"P",203923,"대법원 90다12243 전원합의체","1991. 12. 24.","일부 파기환송","허가 전 토지거래계약은 무효이나, 허가받으면 소급해 유효","허가받을 것을 전제로 한 계약은 '유동적 무효'입니다. 당사자는 허가 신청에 협력할 의무가 있고, 허가 뒤 계약을 새로 맺을 필요는 없습니다. 처음부터 허가를 피하려는 계약은 확정적으로 무효입니다.","구 국토이용관리법 제21조의3",1],[3,"I",322493,"법제처 10-0101","2010. 6. 4.","","이용계획서의 착수일을 넘기면 이행명령 가능","이행명령을 받고 이행하지 않은 기간에도 토지이용목적 변경을 승인할 수 있다고 보았습니다.","구 국토의 계획 및 이용에 관한 법률 제124조의2",1],[4,"P",623077,"대법원 2025두35759","2026. 4. 30.","상고기각","지상권을 설정한 토지의 개발부담금도 토지소유자가 납부의무자","'타인이 소유하는 토지를 임차하여 개발사업을 시행한 경우'에는 지상권을 설정해 시행한 경우도 포함됩니다.","개발이익환수법 §6①",0],[4,"P",609569,"대법원 2022두37493","2025. 9. 26.","파기환송","일부 토지의 개발 완료는 사용목적에 맞게 공사가 끝난 상태","부과종료시점의 예외는 사업계획에서 정한 용도에 맞을 정도로 공사가 끝났는지로 판단합니다. 도시개발법의 선수금 승인은 처분가격을 종료시점지가로 쓸 수 있는 사유가 아닙니다.","개발이익환수법 §9③·10②, 시행령 §10①·11①",0],[4,"P",231809,"대법원 2022두32900","2022. 5. 26.","파기환송","지하수 관정 설치비는 개발비용으로 공제하지 않음","지하수 개발·이용권은 토지소유권의 범위에 속하지 않아, 설치비가 토지 자체의 가치를 높인 비용이 아니라고 보았습니다. 숙박시설 사업의 기부채납 관정 사건입니다.","개발이익환수법 §8·11①",0],[4,"I",336631,"법제처 23-0443","2023. 7. 17.","","납부기일을 3년 연기받은 뒤에는 분할납부를 추가로 인정할 수 없음","추가로 5년을 인정하는 것도, 2년을 인정하는 것도 안 된다고 해석했습니다.","개발이익환수법 §20①",0],[4,"I",336209,"법제처 23-0081","2023. 5. 31.","","창고시설만 설치하는 사업은 개발부담금 부과 대상이 아님","지목변경이 따르더라도 부지 조성이 사업에 없고 토지형질변경 허가도 따로 받지 않은 경우로 한정한 해석입니다.","개발이익환수법 §5①, 시행령 §4(별표 1)",0],[5,"P",599651,"대법원 2021도17722","2024. 7. 25.","파기환송","동·호수가 정해진 분양권 매매 알선은 '건축물' 중개","완성 전이라도 특정 동·호수가 정해졌으면 건축물 중개에 해당합니다. 거래가 금지된 증서 등의 매매를 중개한 행위로 볼 수 없습니다.","구 공인중개사법 제3조제2호, 제33조제5호",1],[5,"I",343841,"법제처 26-0537","2026. 10. 1.","","업무용 오피스텔도 오피스텔 중개보수 요율 적용","시행규칙이 정한 면적·설비 등의 요건을 모두 갖춘 오피스텔이면 업무용으로 쓰더라도 같은 요율을 적용합니다.","공인중개사법 시행규칙 §20④",0],[5,"I",334687,"법제처 22-0679","2022. 10. 28.","","소속공인중개사의 표시·광고는 고용한 개업공인중개사의 행위","개업공인중개사의 의사에 반해 광고했더라도 마찬가지입니다.","공인중개사법 §15·18의2",0],[6,"P",211807,"대법원 2019두63485","2020. 8. 20.","파기환송","법령상 토지분할이 제한되면 장기미등기의 정당한 사유가 될 수 있음","본인 책임으로 돌릴 수 없는 장애 때문에 등기신청을 기대하기 어려우면 과징금을 부과할 수 없습니다. 건축법령상 분할이 제한된 토지 일부를 매수한 사건입니다.","부동산실명법 §10①",0],[6,"P",208501,"대법원 2013다218156 전원합의체","2019. 6. 20.","상고기각","무효인 명의신탁 등기는 신탁자가 말소를 청구할 수 있음","부동산실명법을 위반했다는 이유만으로 불법원인급여가 되지는 않습니다. 농지법 제한을 피하려 한 명의신탁도 같습니다.","부동산실명법 §4",0],[6,"P",192749,"대법원 2016두53050","2017. 5. 17.","일부 파기환송","토지거래허가를 받지 않은 매수인에게 장기미등기 과징금 부과 불가","허가 전 계약은 효력이 없어 등기를 청구할 수 없기 때문입니다. 명의신탁 과징금과 장기미등기 과징금은 처분사유가 서로 다르다고도 밝혔습니다.","부동산실명법 §5①·10①",0],[7,"I",341053,"법제처 25-0064","2025. 3. 28.","","폐업한 개발업자는 폐업 전 사업실적 보고의무 없음","등록이 취소된 경우에도 개발을 계속하지 않으면 보고의무가 없습니다. 법 제26조에 따라 계속 수행하면 보고해야 합니다.","부동산개발업법 §15·17·25·26",0],[7,"I",340619,"법제처 24-0716","2025. 1. 15.","","건축허가 때 부동산개발업 등록 여부를 심사해 보완 요구 가능","건축행위가 등록 대상 부동산개발에 해당하면 허가권자가 서류 보완을 요구할 수 있습니다.","부동산개발업법 §4①, 건축법 제11조",0],[8,"P",187137,"대법원 2012두15364","2013. 11. 14.","파기환송","비준표 산정가격과 다르다는 이유만으로 개별공시지가가 위법하지 않음","표준지공시지가와 균형을 잃을 만큼 현저히 불합리하지 않으면, 검증의견 등을 종합해 비준표와 다른 가격으로 결정할 수 있습니다.","구 부동산 가격공시 및 감정평가에 관한 법률 제11조",1],[8,"P",215571,"대법원 2008두19987","2010. 1. 28.","상고기각","개별공시지가는 이의신청 뒤에도 행정심판을 거쳐 소송 가능","이의신청 결과를 받은 뒤 다시 행정심판을 거친 경우 제소기간은 재결서 정본을 받은 날부터 계산합니다.","구 부동산 가격공시 및 감정평가에 관한 법률 제12조",1],[9,"P",183615,"대법원 2014두44946","2016. 10. 27.","파기환송","등록기준에 미달한 측량업은 나중에 보완해도 등록취소 대상","기술인력의 사망·실종·퇴직으로 90일 이내 미달한 경우처럼 일시적인 사정이 아니면 등록을 취소해야 합니다.","구 측량·수로조사 및 지적에 관한 법률 제44조, 제52조",1],[9,"I",343615,"법제처 26-0448","2026. 8. 26.","","엔지니어링 고급기술자라는 이유만으로 측량업 '고급기술인'은 아님","건설기술 진흥법 시행령의 고급 등급에 해당하지 않으면 측량업 등록기준의 고급기술인으로 볼 수 없습니다.","공간정보관리법 시행령 별표 8",0],[9,"I",330357,"법제처 18-0288","2018. 7. 9.","","공공측량성과 심사 수탁기관의 지도·감독권은 국토지리정보원장","국토교통부장관이 위임한 권한에 심사업무 지도·감독권이 포함됩니다.","공간정보관리법 시행령 §103①·104①",0],[11,"I",343675,"법제처 26-0557","2026. 9. 8.","","통합 전 요청한 광역도로의 도로명은 통합특별시장이 부여","두 시·도에 걸친 도로가 전남광주통합특별시 출범으로 한 시·도 안에 들어온 경우입니다.","도로명주소법 §7",0],[11,"I",324897,"법제처 13-0606","2014. 3. 13.","","건물번호가 필요 없는 도로는 도로명을 부여하지 않을 수 있음","시행령의 도로별 구분기준에 해당하는 도로라도 도로구간 설정과 도로명 부여를 생략할 수 있다고 보았습니다.","구 도로명주소법 시행령 제6조",1],[12,"I",328463,"법제처 20-0589","2020. 12. 25.","","군·경찰 교육기관도 초경량비행장치 전문교육기관으로 지정 가능","지정기준을 갖춘 조종자 양성 교육기관을 전제로 한 해석입니다.","항공안전법 §126",0],[13,"P",216947,"대법원 2019다269385","2021. 7. 15.","상고기각","용도폐지된 도로를 쓰는 재건축조합은 대부료를 내야 함","용도폐지로 일반재산이 되면 종전 점용허가의 효력이 없어지고, 구 도시정비법의 점용료 면제도 적용되지 않습니다.","공유재산법 §20·28·32",0],[13,"P",209607,"대법원 2018두48298","2019. 9. 9.","파기환송","일반인이 함께 이용하는 공간도 허가 없이 점유하면 변상금 대상","독점적으로 쓰지 않았더라도 무단점유입니다. 변상금은 광장 조례의 사용료 기준이 아니라 공유재산법령의 계산식으로 산정합니다. 서울광장 사건입니다.","공유재산법 §81①, 시행령 §14·81①",0],[13,"P",175051,"대법원 2011두10348","2014. 7. 24.","파기환송","공작물이 있는 공유지 변상금은 사용자가 아닌 공작물 소유자에게 부과","건물이나 공작물의 부지는 그 소유자가 점용하는 것으로 봅니다. 소유자가 아닌 관리기관에 부과한 처분은 위법합니다.","공유재산법 §81",0],[13,"I",338969,"법제처 24-0123","2024. 7. 2.","","대부료 감액 조정의 '전년도 대부료'는 감액하기 전 금액","1년을 넘겨 계속 대부하면서 대부료가 5% 이상 오른 경우의 기준입니다.","공유재산법 §32①·33①, 시행령 §34",0],[13,"I",328583,"법제처 17-0291","2017. 7. 3.","","도시·군관리계획으로 주택용지가 된 도로도 용도폐지 후 매각","계획 결정만으로 용도폐지가 되지 않으므로 공유재산법의 용도폐지 절차를 거쳐야 합니다.","공유재산법 §11",0],[13,"I",315261,"법제처 15-0851","2016. 3. 31.","","일괄매각으로 의결받은 토지를 나눠 팔아도 변경계획 의결은 불필요","의결받은 토지 가운데 65%를 먼저 매각해도 면적이 30%를 초과해 증감된 경우가 아닙니다.","공유재산법 시행령 §7",0],[15,"P",601507,"대법원 2023두61707","2024. 5. 30.","파기환송","하천편입토지 보상은 특별한 희생이나 손실이 있어야 청구 가능","국유가 된 토지를 제약 없이 쓰다가 팔아 대금을 받고 반환할 위험도 없는 종전 소유자 측은 보상을 청구할 수 없다고 본 사건입니다.","하천편입토지보상법 제2조제3호",0],[15,"P",225135,"대법원 2018두55326","2019. 4. 23.","일부 파기환송","현금청산 대상 주택 소유자에게도 이주정착금·주거이전비·이사비 지급","주택재개발사업에서 집이 수용돼 생활 근거를 잃은 소유자가 대상입니다. 보상을 구하는 다툼은 행정소송으로 합니다.","토지보상법 §78, 시행령 §41, 시행규칙 §54·55",0],[15,"P",177975,"대법원 2014두46669","2015. 4. 9.","파기, 소 각하","토지수용청구를 거부한 재결은 사업시행자를 상대로 소송","보상금 증감에 관한 소송에 해당하므로 토지수용위원회를 피고로 하면 부적법합니다.","토지보상법 §72·85②",0],[15,"I",341047,"법제처 25-0012","2025. 3. 28.","","공익사업 변경 사실은 변경 전 사업시행자가 환매권자에게 통지","변경된 사업을 새로 시행하려는 자가 통지하는 것이 아닙니다.","토지보상법 §91⑥",0],[15,"I",335833,"법제처 22-0820","2023. 4. 3.","","영농손실 보상도 공사 착수 전에 전액 지급","공사 착수 전에 지급해야 하는 보상액에 실제 경작자에 대한 농업손실보상이 포함됩니다.","토지보상법 §62·77②",0],[15,"I",326371,"법제처 21-0150","2021. 5. 4.","","소유자가 바뀐 미지급용지도 편입 당시 이용상황으로 평가","종전 공익사업이 시행된 뒤 소유자가 변경된 토지에도 같은 평가기준을 적용합니다.","토지보상법 시행규칙 §25①",0],[15,"I",331111,"법제처 16-0674","2017. 2. 2.","","보상청구권 시효가 끝난 하천편입토지는 사업시행자가 보상할 수 없음","시효가 2013년 12월 31일까지였던 때의 해석입니다. 현행법은 시효를 2033년 12월 31일까지 늘렸으므로 그대로 적용하면 안 됩니다.","하천편입토지보상법 제3조, 제7조",1]];
+const JW=[['등록사항정정','지목변경','경계확정','지적재조사 조정금'],['토지거래허가','개발부담금','공인중개사법','명의신탁 과징금','개별공시지가'],['측량업','공공측량','국가공간정보'],['도로명주소','건물번호'],['초경량비행장치','항공안전법'],['공유재산 변상금','공유재산 매각','토지수용 보상금','하천편입토지']];
+const lg=(p,q)=>'https://www.law.go.kr/'+(p?'precSc.do?menuId=7&subMenuId=47&tabMenuId=213':'expcSc.do?menuId=9&subMenuId=53&tabMenuId=237')+(q?'&query='+encodeURIComponent(q):'');
+const prec=()=>{const w=S.jq.toLowerCase().split(/\s+/).filter(Boolean),B=J.filter(j=>(S.ja||hi(j[0])===S.h)&&w.every(x=>(j.join(' ')+F[j[0]]).toLowerCase().includes(x))),L=B.filter(j=>!S.jk||j[1]===S.jk);$('ja').checked=S.ja;
+ $('jt').textContent=S.ja?'전체 판례·해석례':`${S.h+1}. ${H[S.h].n} 판례·해석례`;$('jp').href=lg(1,S.jq.trim());$('je').href=lg(0,S.jq.trim());
+ $('jw').innerHTML='<span class="sub">국가법령정보센터 판례 바로 검색</span>'+(S.ja?JW.flat():JW[S.h]).map(q=>`<a href="${lg(1,q)}" target="_blank" rel="noopener">${q}</a>`).join('');
+ $('jk').innerHTML=[['','전체'],['P','판례'],['I','법제처 해석례']].map(([k,n])=>`<button class="btn" data-k="${k}" aria-pressed="${S.jk===k}">${n} ${k?B.filter(j=>j[1]===k).length:B.length}</button>`).join('');
+ $('jc').textContent=`${L.length}건`;
+ $('jl').innerHTML=L.map(([f,k,id,no,dt,rs,t,s,a,old])=>`<article class="c box" style="--c:var(--k${k==='P'?3:2})"><div class="t"><span class="b">${k==='P'?'판례':'해석례'}</span><span class="b z">${F[f]}</span>${old?'<span class="b z">옛 법령 기준</span>':''}</div><h3><a class="m" href="https://www.law.go.kr/${k==='P'?'precInfoP.do?precSeq=':'expcInfoP.do?expcSeq='}${id}" target="_blank" rel="noopener">${t}</a></h3><p>${s}</p><div class="f"><b style="color:var(--ink)">${no}</b><br>${k==='P'?dt+' 선고, '+rs:dt+' 회신'}<br>관련 조문: ${old?a:jo(a,f)}</div></article>`).join('')||'<p class="box" style="padding:22px">정리해 둔 자료에는 없습니다. 위 단추로 국가법령정보센터에서 찾아 보세요.</p>'};
+$('jk').onclick=e=>{const b=e.target.closest('button');if(b){S.jk=b.dataset.k;prec();$('jk').querySelector(`[data-k="${S.jk}"]`).focus({preventScroll:true})}};
+$('jq').oninput=e=>{S.jq=e.target.value;prec()};$('jx').onclick=()=>{S.jq=S.jk='';S.ja=false;$('jq').value='';prec();items()};$('ja').onchange=e=>{S.ja=e.target.checked;prec();items()};
+
+const tab=(t,h)=>{if(!['list','map','flow','prec','review'].includes(t))t='list';S.tab=t;A('main>section').forEach(s=>s.hidden=s.id!==t);A('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));if(h)history.replaceState(null,'','#'+t);items();wire()};
+$('it').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.h=+b.dataset.i;S.la=S.ra=S.ja=false;S.jk='';S.t=S.f=S.c=-1;map();flow();list();rev();prec();items();$('it').children[S.h].focus({preventScroll:true})};
+A('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t,1));addEventListener('hashchange',()=>tab(location.hash.slice(1)));
+$('home').onclick=e=>{e.preventDefault();Object.assign(S,{h:0,d:0,fl:0,t:-1,c:-1,f:-1,q:'',la:false,ra:false,ja:false,jk:'',jq:''});$('q').value=$('jq').value='';map();flow();list();rev();prec();tab('list',1);scrollTo(0,0)};
+const start=d=>{if(d&&d.v===3){S={...S,...d};$('q').value=S.q;$('jq').value=S.jq}map();flow();list();rev();prec();tab(d&&d.tab||location.hash.slice(1))};
+const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(start):start(h?.data);
+new ResizeObserver(wire).observe($('g'));document.fonts?.ready.then(wire);
+}</script>
+</body></html>
