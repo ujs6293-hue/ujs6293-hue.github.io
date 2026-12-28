@@ -48,17 +48,64 @@ secs={s['name']:s for s in d['sections']}
 cn,ncn=groups(secs.get('충남 주요이슈',{'items':[]}))
 jm,njm=groups(secs.get('직무 동향(지적·공간정보)',{'items':[]}))
 jm.sort(key=lambda g:0 if JIJ.search(g['t']+''.join(g['o'])) else 1)
+# 담당자 요청(2026. 12. 28.): 한 장 요약에는 같은 유형 기사를 카드 1건만 싣고(충남 기사 우선),
+# 나머지 같은 유형은 그 카드에 '같은 유형' 한 줄로 묶는다. 빈 자리는 다른 유형 기사로 채운다.
+CAT=[('지적재조사','지적재조사|재조사|경계결정|조정금|사업지구|주민설명회'),
+     ('토지행정 평가','종합평가|우수기관|행정평가|평가.*(최우수|우수|대상)'),
+     ('토지거래허가','토지거래허가|토지거래'),
+     ('지가·공시가격','공시지가|개별공시지가|공시가격|지가'),
+     ('조상땅·지적민원','조상땅|토지대장|지적공부|지적도|발급|열람'),
+     ('지적측량·드론','측량|드론'),
+     ('주소·지명','도로명|주소|지명'),
+     ('공간정보','공간정보|디지털트윈|GIS|지도'),
+     ('개발부담금','개발부담금'),
+     ('LX','LX|국토정보공사'),
+     ('대설·재난','대설|폭설|한파|호우|태풍|산불|재난'),
+     ('인사','정기인사|인사 |승진'),
+     ('축제','축제')]
+def cat(g,body=True):
+    for name,pat in CAT:
+        if re.search(pat,g['t']): return name
+    if body:   # 직무 동향만 본문까지 보고 유형을 정함(충남은 제목 기준)
+        t=re.sub(r'\*\*','',' '.join(g['o']))
+        for name,pat in CAT[:10]:
+            if re.search(pat,t): return name
+    return None
+def pick(gs,K=6,body=True):
+    groups={}
+    order=[]
+    for g in gs:
+        c=cat(g,body)
+        key=c or ('_'+g['t'])
+        if key not in groups: groups[key]=[];order.append(key)
+        groups[key].append(g)
+    reps=[]
+    for key in order:
+        gl=groups[key]
+        rep=next((g for g in gl if '충남' in g['t'] or re.match(r'(천안|공주|보령|아산|서산|논산|계룡|당진|금산|부여|서천|청양|홍성|예산|태안)',g['t'])),gl[0])
+        rep=dict(rep);rep['same']=[g for g in gl if g['t']!=rep['t']];rep['cat']=key if not key.startswith('_') else ''
+        reps.append(rep)
+    return reps[:K],reps[K:]
+def who(t): return t.split(',')[0].strip() if ',' in t else t
 def card(g,i,cls):
     b=big(g)
     lines=''.join(f'<li>{html.escape(plain(o,46))}</li>' for o in g['o'][:2])
+    same=''
+    if g.get('same'):
+        same=f'<div class="same">같은 유형({html.escape(g["cat"])}) {len(g["same"])}건 더: '+html.escape(' · '.join(who(x['t']) for x in g['same']))+'</div>'
     return f'''<div class="card {cls}"><div class="hd"><span class="no">{i:02d}</span><span class="tt">{html.escape(g["t"])}</span></div>
-<div class="big">{html.escape(b)}</div><ul>{lines}</ul><div class="src">{src_short(g["r"])}</div></div>'''
+<div class="big">{html.escape(b)}</div><ul>{lines}</ul>{same}<div class="src">{src_short(g["r"])}</div></div>'''
 def rest(gs,start):
     if not gs: return ''
-    return '<div class="rest"><b>그 밖에</b> '+' · '.join(f'{start+k:02d} {html.escape(g["t"])}' for k,g in enumerate(gs))+'</div>'
-K=6
-cn_html=''.join(card(g,i+1,'b') for i,g in enumerate(cn[:K]))+rest(cn[K:],K+1)
-jm_html=''.join(card(g,i+1,'g') for i,g in enumerate(jm[:K]))+rest(jm[K:],K+1)
+    out=[]
+    for k,g in enumerate(gs):
+        x=f'{start+k:02d} {html.escape(g["t"])}'
+        if g.get('same'): x+=f' 외 같은 유형 {len(g["same"])}건'
+        out.append(x)
+    return '<div class="rest"><b>그 밖에</b> '+' · '.join(out)+'</div>'
+cn_show,cn_more=pick(cn,body=False);jm_show,jm_more=pick(jm)
+cn_html=''.join(card(g,i+1,'b') for i,g in enumerate(cn_show))+rest(cn_more,len(cn_show)+1)
+jm_html=''.join(card(g,i+1,'g') for i,g in enumerate(jm_show))+rest(jm_more,len(jm_show)+1)
 nj=sum(1 for g in jm if JIJ.search(g['t']+''.join(g['o'])))
 period=(ncn or njm).replace('연휴 합본: ','')
 sub=f'연휴 합본 · {period}' if period else '전일 보도 기준'
@@ -82,12 +129,13 @@ h1{{font-size:64px;font-weight:900;letter-spacing:-2px;color:#14285a}}h1 span{{c
 .big{{font-size:32px;font-weight:900;margin:10px 0 6px;letter-spacing:-1px}}.b .big{{color:#2563eb}}.g .big{{color:#0d9488}}
 ul{{list-style:none;font-size:16px;line-height:1.5;color:#334155;flex:1}}li::before{{content:"· "}}
 .src{{border-top:1px solid #e2e8f0;margin-top:10px;padding-top:6px;font-size:14px;color:#64748b}}
+.same{{margin-top:8px;background:#f1f5f9;border-radius:8px;padding:6px 10px;font-size:14px;color:#475569}}
 .rest{{grid-column:1/-1;background:#fff;border:1px dashed #cbd5e1;border-radius:12px;padding:12px 18px;font-size:16px;line-height:1.6;color:#334155}}
 .foot{{display:flex;justify-content:space-between;margin-top:22px;font-size:16px;color:#64748b;font-weight:700}}
 </style></head><body><div class="bar"></div>
 <div class="top"><div><h1>오늘의 <span>토지공간</span> 브리핑</h1><div class="kick">지적·공간정보 직무 동향 · 충남 주요이슈 · {sub}</div></div>
 <div class="date"><div class="d">{dt.year}. {dt.month}. {dt.day}.({DOW[dt.weekday()]})</div><div class="c">직무 {len(jm)}건(지적 {nj}) · 충남 {len(cn)}건</div></div></div>
-<div class="chips"><div class="chip"><small>직무 핵심</small><p>{html.escape(plain(jm[0]["t"],22)) if jm else "-"}</p></div>
+<div class="chips"><div class="chip"><small>직무 핵심</small><p>{html.escape(plain(jm_show[0]["t"],22)) if jm else "-"}</p></div>
 <div class="chip"><small>충남 핵심</small><p>{html.escape(plain(top,22))}</p></div>
 <div class="chip"><small>지적 관련</small><p>{nj}건 / 직무 {len(jm)}건</p></div></div>
 <div class="sec g"><span>직무 동향(지적·공간정보)</span><span>{len(jm)}건</span></div><div class="grid">{jm_html}</div>
