@@ -120,13 +120,36 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 .phead{display:none}
 .cardbox{margin:4px 0 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 14px}
 .cardbox summary{cursor:pointer;font-weight:700;font-size:15px;min-height:32px;display:flex;align-items:center;gap:8px}
-.cardbox summary .note{font-weight:400;font-size:12.5px}
-.cardbox img{display:block;width:100%;max-width:760px;height:auto;margin:10px auto 4px;border-radius:10px;border:1px solid var(--line)}
+.cardbox summary .note{font-weight:400;font-size:12.5px}.cardbox summary b{white-space:nowrap}
+#toBoard{position:fixed;right:18px;bottom:18px;z-index:20;font:inherit;font-size:13.5px;font-weight:700;border:0;border-radius:99px;padding:10px 16px;background:var(--blue);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;min-height:44px}
+.bmeta{margin:6px 0 4px;font-size:13px;color:var(--mute)}
+.bsec{margin-top:12px}.bsec h4{display:flex;justify-content:space-between;margin:0 0 10px;padding:8px 14px;border-radius:10px;color:#fff;font-size:15px}
+.bsec.g h4{background:linear-gradient(90deg,#0f5132,#0d9488)}.bsec.b h4{background:linear-gradient(90deg,#14285a,#2f5fd0)}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:1100px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.bgrid{grid-template-columns:1fr}}
+.bc{border:1px solid var(--line);border-radius:12px;background:var(--card);display:flex;flex-direction:column;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.bc:hover{border-color:var(--c);box-shadow:0 4px 14px light-dark(rgba(20,40,90,.1),rgba(0,0,0,.4))}
+.bc.g{--c:light-dark(#0d9488,#5fd3c6)}.bc.b{--c:var(--blue)}
+.bc .go{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:12px 14px 8px;cursor:pointer;flex:1}
+.bc .go:focus-visible{outline:2px solid var(--c);outline-offset:-2px}
+.bc .hd{display:flex;gap:8px;align-items:flex-start}.bc .hd b{font-size:14.5px;line-height:1.35}
+.bc .no{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c);color:light-dark(#fff,#0f1420);font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.bc .big{font-size:22px;font-weight:800;color:var(--c);letter-spacing:-.5px;line-height:1.25}
+.bc .ln{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--mute);line-height:1.45}
+.bc .same{margin:0 14px 6px;background:var(--side);border-radius:8px;padding:5px 9px;font-size:12.5px;color:var(--mute)}
+.bc .same button,.brest button{font:inherit;border:0;background:none;color:var(--c,var(--blue));text-decoration:underline;cursor:pointer;padding:0;min-height:24px}
+.bc .ft{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:7px 14px;font-size:12px;color:var(--mute)}
+.bc .ft a{color:var(--c);text-decoration:none;font-weight:600}.bc .ft a:hover{text-decoration:underline}
+.bc .ft a{min-width:0}.bc .ft button{margin-left:auto;white-space:nowrap;flex:none;font:inherit;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:7px;padding:3px 9px;cursor:pointer;min-height:28px}
+.brest{margin-top:10px;border:1px dashed var(--line);border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.7}.brest b{margin-right:4px}
+.bsec.g .brest{--c:light-dark(#0d9488,#5fd3c6)}
+.item{scroll-margin-top:16px}.item.flash{animation:flash 2.2s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 3px var(--blue);background:var(--soft)}100%{box-shadow:none}}
 @media print{
   @page{size:A4;margin:16mm 14mm}
   :root{color-scheme:light}
   body{background:#fff;color:#000;font-size:11pt}
-  aside,.hero,.dates,.dbtn,.hits,footer,.dept,.cardbox{display:none!important}
+  aside,.hero,.dates,.dbtn,.hits,footer,.dept,.cardbox,#toBoard{display:none!important}
   .app{display:block}main{padding:0}.wrap{max-width:none}
   .phead{display:block;border-bottom:2px solid #1f3f8a;padding-bottom:6px;margin-bottom:10px}
   .phead b{font-size:18pt;display:block}.phead span{font-size:10pt;color:#444}
@@ -171,8 +194,9 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
   </section>
   <div class="dates" id="dates" role="tablist" aria-label="브리핑 날짜"></div>
   <div class="phead"><b>주요동향(충남·지적·공간정보)</b><span id="pDate"></span> · 충청남도 토지공간정책과 · 지적업무 AX실험실 공개용</div>
-  <div class="dhead"><h2 id="dTitle">불러오는 중…</h2><div class="dbtn"><span class="note" id="dMeta"></span><a class="pri" id="pdfLink" href="#" download aria-disabled="true">⤓ PDF 내려받기</a><a id="cardLink" href="#" target="_blank" rel="noopener" aria-disabled="true">🖼 한 장 요약</a><button type="button" id="btnPrint">인쇄</button></div></div>
-  <details class="cardbox" id="cardBox" hidden open><summary>🖼 한 장 요약 <span class="note">(누르면 접기·펴기 · 그림을 누르면 크게 보기)</span></summary><a id="cardA" href="#" target="_blank" rel="noopener"><img id="cardImg" alt="" decoding="async"></a></details>
+  <div class="dhead"><h2 id="dTitle">불러오는 중…</h2><div class="dbtn"><span class="note" id="dMeta"></span><a class="pri" id="pdfLink" href="#" download aria-disabled="true">⤓ PDF 내려받기</a><a id="cardLink" href="#" target="_blank" rel="noopener" aria-disabled="true">🖼 요약 이미지</a><button type="button" id="btnPrint">인쇄</button></div></div>
+  <details class="cardbox" id="cardBox" hidden open><summary><b>📋 한 장 요약</b> <span class="note">(카드를 누르면 아래 해당 기사 브리핑으로 이동 · 「원문 ↗」은 기사 원문 새 창)</span></summary><div id="board"></div></details>
+  <button type="button" id="toBoard" hidden>↑ 한 장 요약으로</button>
   <div id="body"></div>
   <div class="note2" id="about"><b>알려 드립니다.</b> 이 브리핑은 AI가 공개 보도를 검색해 만든 업무 참고용 초안입니다. 수치·일정은 출처 기사와 원문 자료로 확인하고, ⇨ 시사점은 AI 의견이므로 그대로 인용하지 마십시오. 공개용으로 직무 동향과 충남 주요이슈만 싣습니다. PDF도 같은 범위로 만든 공개용입니다.</div>
   <footer>충청남도 토지공간정책과 · 매일 아침 「주요동향 및 여론」 작성 후 자동 반영</footer>
@@ -192,9 +216,9 @@ function chips(){$('#chips').innerHTML=SECS.map(s=>`<button type="button" class=
 function dates(){$('#dates').innerHTML=IDX.map(e=>{const n=e.titles.reduce((a,s)=>a+s[1].length,0);return `<button type="button" role="tab" class="${e.date===cur?'on':''}" data-d="${e.date}" aria-selected="${e.date===cur}"><b>${fmt(e.date)}</b><small>${n}건</small></button>`}).join('');
   document.querySelectorAll('#dates button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.d.replace(/-/g,'')})}
 async function load(d){if(cache[d])return cache[d];const r=await fetch('data/'+d.replace(/-/g,'')+'.json',{cache:'no-cache'});if(!r.ok)throw 0;return cache[d]=await r.json()}
-function itemsHTML(items){const out=[];let c=null;const flush=()=>{if(c){out.push(`<article class="item">${c.join('')}</article>`);c=null}};
+function itemsHTML(items,pre){const out=[];let c=null,n=0,id='';const flush=()=>{if(c){out.push(`<article class="item"${id?` id="it-${id}"`:''}>${c.join('')}</article>`);c=null;id=''}};
   for(const it of items){const[k,v,links]=it;
-    if(k==='T'){flush();c=[`<h4>${md(v)}</h4>`]}
+    if(k==='T'){flush();id=pre?pre+'-'+(n++):'';c=[`<h4>${md(v)}</h4>`]}
     else if(k==='N'){flush();out.push(`<p class="note-n">※ ${md(v)}</p>`)}
     else{if(!c)c=[];
       if(k==='O')c.push(`<p class="o">${md(v)}</p>`);else if(k==='D')c.push(`<p class="d">${md(v)}</p>`);else if(k==='S')c.push(`<p class="s">${md(v)}</p>`);
@@ -202,17 +226,48 @@ function itemsHTML(items){const out=[];let c=null;const flush=()=>{if(c){out.pus
       else if(k==='R')c.push(`<div class="src"><span>출처</span>${(links&&links.length?links.map(l=>`<a href="${esc(/^https:\/\//i.test(String(l.url||''))?l.url:'#')}" target="_blank" rel="noopener noreferrer" title="${esc(l.title)}">${esc(l.media)}(${esc(l.md)}) ${esc(l.title)}</a>`).join(''):`<span>${esc(v)}</span>`)}</div>`);
       else c.push(`<p>${md(v)}</p>`)}}
   flush();return out.join('')}
-async function show(d){if(!d)return;cur=d;dates();$('#dTitle').textContent=fmt(d)+' 브리핑';$('#pDate').textContent=d.replace(/-/g,'. ').replace(/^(\d+)\. (\d+)\. (\d+)$/,(m,a,b,c)=>`${a}. ${+b}. ${+c}.`)+'('+DOW[new Date(d+'T00:00:00').getDay()]+')';const e=IDX.find(x=>x.date===d),pl=$('#pdfLink'),fn=d.replace(/-/g,'');if(e&&e.pdf){pl.href='pdf/'+fn+'_주요동향_충남·직무.pdf';pl.setAttribute('download',fn+'_주요동향_충남·직무.pdf');pl.removeAttribute('aria-disabled');pl.title=''}else{pl.removeAttribute('href');pl.setAttribute('aria-disabled','true');pl.title='PDF 준비 중 — 인쇄 버튼으로 PDF 저장 가능'}const cl=$('#cardLink');if(e&&e.card){cl.href='card/'+fn+'.png';cl.removeAttribute('aria-disabled');cl.title='한 장 요약 이미지(새 창) — 길게 누르거나 오른쪽 단추로 저장'}else{cl.removeAttribute('href');cl.setAttribute('aria-disabled','true');cl.title='한 장 요약 준비 중'}const cb=$('#cardBox'),ci=$('#cardImg');if(e&&e.card){const u='card/'+fn+'.png';ci.src=u;ci.alt=fmt(d)+' 브리핑 한 장 요약 이미지(아래 본문과 같은 내용)';$('#cardA').href=u;cb.hidden=false;try{cb.open=localStorage.getItem('brCardClosed')!=='1'}catch(x){}}else{cb.hidden=true;ci.removeAttribute('src')}$('#body').innerHTML='<p class="note">불러오는 중…</p>';
+/* 한 장 요약(화면용) — tools/make_briefing_card.py 와 같은 규칙: 직무 먼저, 같은 유형은 카드 1건(충남 우선), 구역별 6건 */
+const BCAT=[['지적재조사',/지적재조사|재조사|경계결정|조정금|사업지구|주민설명회/],['토지행정 평가',/종합평가|우수기관|행정평가|평가.*(최우수|우수|대상)/],['토지거래허가',/토지거래허가|토지거래/],['지가·공시가격',/공시지가|개별공시지가|공시가격|지가/],['조상땅·지적민원',/조상땅|토지대장|지적공부|지적도|발급|열람/],['지적측량·드론',/측량|드론/],['주소·지명',/도로명|주소|지명/],['공간정보',/공간정보|디지털트윈|GIS|지도/],['개발부담금',/개발부담금/],['LX',/LX|국토정보공사/],['대설·재난',/대설|폭설|한파|호우|태풍|산불|재난/],['인사',/정기인사|인사 |승진/],['축제',/축제/]];
+const BJIJ=/지적|측량|토지대장|지적도|임야|조상땅|경계|토지행정|지목|토지이동|필지|재조사/;
+const BU1=/\d[\d,.~]*\s?(?:여\s?)?(?:만\s?)?(?:필지|건|명|억 원|억|만 원|원|%|cm|㎢|㎡|시간|배|곳|kWh|MWh)/,BU2=/\d+개\s?[가-힣]+/;
+const SIGUN=/^(충남|천안|공주|보령|아산|서산|논산|계룡|당진|금산|부여|서천|청양|홍성|예산|태안)/;
+const strip=s=>String(s||'').replace(/\*\*/g,'');
+function bGroups(s,pre){const g=[];let n=0;for(const it of s.items){const[k,v,l]=it;if(k==='T')g.push({t:v,o:[],l:[],id:pre+'-'+(n++)});else if(g.length&&k==='O')g[g.length-1].o.push(v);else if(g.length&&k==='R')g[g.length-1].l=l||[]}return g}
+function bBig(g){const bolds=g.o.flatMap(o=>[...o.matchAll(/\*\*(.+?)\*\*/g)].map(m=>m[1].replace(/\s*\(.*?\)/g,'')));const texts=[g.t,...g.o.map(strip)];
+  for(const p of[BU1,BU2]){for(const b of bolds){const m=b.match(p);if(m)return b.length<=14?b:m[0]}for(const t of texts){const m=t.match(p);if(m)return m[0]}}return''}
+function bCat(g,body){for(const[n,p]of BCAT)if(p.test(g.t))return n;if(body){const t=g.o.map(strip).join(' ');for(const[n,p]of BCAT.slice(0,10))if(p.test(t))return n}return null}
+function bPick(gs,body){const m=new Map();for(const g of gs){const k=bCat(g,body)||('_'+g.id);if(!m.has(k))m.set(k,[]);m.get(k).push(g)}
+  return[...m].map(([k,gl])=>{const r=gl.find(x=>SIGUN.test(x.t))||gl[0];return{...r,cat:k[0]==='_'?'':k,same:gl.filter(x=>x!==r)}})}
+const who=t=>t.includes(',')?t.split(',')[0].trim():t;
+const cut=(s,n)=>{s=strip(s);return s.length>n?s.slice(0,n-1)+'…':s};
+function board(j){const box=$('#cardBox'),el=$('#board');const sj=j.sections.find(s=>s.name.startsWith('직무')),sc=j.sections.find(s=>s.name.startsWith('충남'));
+  let jm=sj?bGroups(sj,'j'):[],cn=sc?bGroups(sc,'c'):[];if(!jm.length&&!cn.length){box.hidden=true;return}
+  jm=jm.map((g,i)=>({...g,_i:i,_j:BJIJ.test(g.t+g.o.join(''))?0:1})).sort((a,b)=>a._j-b._j||a._i-b._i);
+  const nj=jm.filter(g=>!g._j).length;
+  const card=(g,i,cls)=>{const b=bBig(g),src=g.l[0];
+    return `<div class="bc ${cls}"><button type="button" class="go" data-go="${g.id}" title="아래 기사 브리핑으로 이동"><span class="hd"><span class="no">${String(i+1).padStart(2,'0')}</span><b>${esc(g.t)}</b></span>${b?`<span class="big">${esc(b)}</span>`:''}<span class="ln">${g.o.slice(0,2).map(o=>`<span>· ${esc(cut(o,52))}</span>`).join('')}</span></button>`+
+      (g.same.length?`<div class="same">같은 유형(${esc(g.cat)}) ${g.same.length}건 더: ${g.same.map(x=>`<button type="button" data-go="${x.id}">${esc(who(x.t))}</button>`).join(' · ')}</div>`:'')+
+      `<div class="ft">${src?`<a href="${esc(/^https:\/\//i.test(String(src.url||''))?src.url:'#')}" target="_blank" rel="noopener noreferrer" title="${esc(src.title)}">${esc(src.media)} ${esc(src.md)} 원문 ↗</a>${g.l.length>1?`<span>외 ${g.l.length-1}</span>`:''}`:''}<button type="button" data-go="${g.id}">브리핑 보기 ↓</button></div></div>`};
+  const part=(name,gs,body,cls)=>{if(!gs.length)return'';const all=bPick(gs,body),show=all.slice(0,6),more=all.slice(6);
+    return `<div class="bsec ${cls}"><h4><span>${name}</span><span>${gs.length}건</span></h4><div class="bgrid">${show.map((g,i)=>card(g,i,cls)).join('')}</div>`+
+      (more.length?`<div class="brest"><b>그 밖에</b> ${more.map((g,k)=>`<button type="button" data-go="${g.id}">${String(show.length+k+1).padStart(2,'0')} ${esc(g.t)}${g.same.length?` 외 같은 유형 ${g.same.length}건`:''}</button>`).join(' · ')}</div>`:'')+'</div>'};
+  const nt=(sj||sc).items.find(i=>i[0]==='N');
+  el.innerHTML=`<p class="bmeta">직무 ${jm.length}건(지적 ${nj}) · 충남 ${cn.length}건${nt?' · '+esc(String(nt[1]).replace(/^연휴 합본: /,'연휴 합본 ')):''}</p>`+part('직무 동향(지적·공간정보)',jm,true,'g')+part('충남 주요이슈',cn,false,'b');
+  el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goItem(b.dataset.go));
+  box.hidden=false;try{box.open=localStorage.getItem('brCardClosed')!=='1'}catch(x){}}
+async function goItem(id){let t=document.getElementById('it-'+id);if(!t&&sec!=='전체'){sec='전체';chips();await show(cur);t=document.getElementById('it-'+id)}
+  if(!t)return;t.scrollIntoView({behavior:'smooth',block:'start'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');t.setAttribute('tabindex','-1');setTimeout(()=>t.focus({preventScroll:true}),400);$('#toBoard').hidden=false}
+async function show(d){if(!d)return;cur=d;dates();$('#dTitle').textContent=fmt(d)+' 브리핑';$('#pDate').textContent=d.replace(/-/g,'. ').replace(/^(\d+)\. (\d+)\. (\d+)$/,(m,a,b,c)=>`${a}. ${+b}. ${+c}.`)+'('+DOW[new Date(d+'T00:00:00').getDay()]+')';const e=IDX.find(x=>x.date===d),pl=$('#pdfLink'),fn=d.replace(/-/g,'');if(e&&e.pdf){pl.href='pdf/'+fn+'_주요동향_충남·직무.pdf';pl.setAttribute('download',fn+'_주요동향_충남·직무.pdf');pl.removeAttribute('aria-disabled');pl.title=''}else{pl.removeAttribute('href');pl.setAttribute('aria-disabled','true');pl.title='PDF 준비 중 — 인쇄 버튼으로 PDF 저장 가능'}const cl=$('#cardLink');if(e&&e.card){cl.href='card/'+fn+'.png';cl.removeAttribute('aria-disabled');cl.title='한 장 요약 이미지(새 창) — 보고·공유용으로 저장'}else{cl.removeAttribute('href');cl.setAttribute('aria-disabled','true');cl.title='한 장 요약 준비 중'}$('#body').innerHTML='<p class="note">불러오는 중…</p>';
   try{const j=await load(d);const ss=j.sections.filter(s=>sec==='전체'||s.name.startsWith(sec.split(' ')[0])).slice().sort((x,y)=>(y.name.startsWith('직무')?1:0)-(x.name.startsWith('직무')?1:0));
-    const n=ss.reduce((a,s)=>a+s.items.filter(i=>i[0]==='T').length,0);$('#dMeta').textContent=`${n}건 · 출처 ${j.sources.length}건`;
-    $('#body').innerHTML=ss.map(s=>`<section class="sec${s.name.startsWith('직무')?' job':''}"><h3><i>${s.name.startsWith('직무')?'직무':'충남'}</i>${esc(s.name)}</h3>${itemsHTML(s.items)}</section>`).join('')||'<p class="note">이 구역 내용이 없습니다.</p>';
-  }catch(e){$('#body').innerHTML='<p class="note">브리핑을 불러오지 못했습니다. 잠시 후 다시 시도하십시오.</p>'}}
+    const n=ss.reduce((a,s)=>a+s.items.filter(i=>i[0]==='T').length,0);$('#dMeta').textContent=`${n}건 · 출처 ${j.sources.length}건`;try{board(j)}catch(x){$('#cardBox').hidden=true}
+    $('#body').innerHTML=ss.map(s=>`<section class="sec${s.name.startsWith('직무')?' job':''}"><h3><i>${s.name.startsWith('직무')?'직무':'충남'}</i>${esc(s.name)}</h3>${itemsHTML(s.items,s.name.startsWith('직무')?'j':'c')}</section>`).join('')||'<p class="note">이 구역 내용이 없습니다.</p>';
+  }catch(e){$('#cardBox').hidden=true;$('#body').innerHTML='<p class="note">브리핑을 불러오지 못했습니다. 잠시 후 다시 시도하십시오.</p>'}}
 $('#q').addEventListener('input',()=>{const q=$('#q').value.trim();const h=$('#hits');if(!q){h.hidden=true;return}
   const r=[];IDX.forEach(e=>e.titles.forEach(([s,ts])=>ts.forEach(t=>{if(t.includes(q))r.push({d:e.date,s,t})})));
   h.hidden=false;h.innerHTML=r.length?r.slice(0,30).map(x=>`<button type="button" data-d="${x.d}"><small>${fmt(x.d)}</small><span>${esc(x.t)} <small>· ${esc(x.s.split('(')[0])}</small></span></button>`).join(''):'<p class="note" style="padding:10px 14px;margin:0">맞는 제목이 없습니다.</p>';
   h.querySelectorAll('button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.d.replace(/-/g,'');h.hidden=true;$('#q').value='';window.scrollTo({top:$('#dates').offsetTop-10,behavior:'smooth'})})});
 function route(){const m=location.hash.match(/^#(\d{8})$/);const want=m?`${m[1].slice(0,4)}-${m[1].slice(4,6)}-${m[1].slice(6)}`:null;const d=IDX.find(e=>e.date===want)?want:(IDX[0]&&IDX[0].date);show(d)}
-addEventListener('hashchange',route);$('#cardBox').addEventListener('toggle',()=>{try{localStorage.setItem('brCardClosed',$('#cardBox').open?'0':'1')}catch(x){}});chips();
+addEventListener('hashchange',route);$('#toBoard').onclick=()=>{$('#cardBox').scrollIntoView({behavior:'smooth',block:'start'});$('#toBoard').hidden=true};$('#cardBox').addEventListener('toggle',()=>{try{localStorage.setItem('brCardClosed',$('#cardBox').open?'0':'1')}catch(x){}});chips();
 $('#btnPrint').onclick=()=>{const prev=sec;if(sec!=='전체'){sec='전체';chips();show(cur).then(()=>setTimeout(()=>{window.print();sec=prev;chips();show(cur)},300))}else window.print()};
 fetch('data/index.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{IDX=j;if(!IDX.length){$('#dTitle').textContent='아직 브리핑이 없습니다';return}route()}).catch(()=>{$('#dTitle').textContent='브리핑 목록을 불러오지 못했습니다'});
 }
